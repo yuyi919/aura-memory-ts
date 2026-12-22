@@ -1,6 +1,6 @@
 # Full-stack TypeScript Workspace Starter
 
-一个可直接运行的 Web + Node 全栈工作区。浏览器表单真实调用 Node HTTP API；开发走 Vite 代理，生产由 Node 同源提供页面、静态资源和 API。
+一个可直接运行的 Web + Node 全栈工作区。Todo 示例使用 Effect 4 的内置 UI 和 oRPC v2，通过共享契约调用 Node 服务；开发走 Vite 代理，生产由 Node 同源提供页面、静态资源和 API。
 
 | 工作区              | 负责什么                        | 制品                             |
 | ------------------- | ------------------------------- | -------------------------------- |
@@ -16,7 +16,11 @@ pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-开发先 pack 两个库，再启动应用与库监听。打开 <http://127.0.0.1:5173>，提交一个名字，验证页面显示真实 API 响应。Server 开发端口为 3001。生产验证：
+开发先 pack 两个库，再启动应用与库监听。打开 <http://127.0.0.1:5173>，新增任务后刷新页面，确认它仍在列表中。改名、勾选完成，切换 Active 和 Completed 验证筛选，再删除任务。开发服务器通过代理访问 3001 端口的 `/api/rpc`。
+
+任务保存在 Node 服务实例的内存中，所有访问者共享。服务重启（包括开发时服务端热重启）会恢复四条示例任务。可在浏览器开发者工具中阻止 `*/api/rpc/list` 后刷新页面，解除阻止并点击 Try again 验证恢复。
+
+运行 `pnpm run verify` 执行自动检查。单独验证生产制品前先停止开发服务，释放 3001 端口。
 
 ```sh
 pnpm run build
@@ -29,11 +33,22 @@ pnpm run start
 
 从模板创建项目后，同步替换清单包名、内部依赖键、源码 import 和 Server 的 pack 匹配；不要手改 lockfile。用固定 pnpm 执行 `pnpm install --lockfile-only` 后，重跑 [开发门禁](CONTRIBUTING.md)。许可证由新项目维护者决定。
 
-模板已包含 [Backlog.md 工作流](.agents/skills/backlog-workflow/SKILL.md) 和空看板。创建项目后，在仓库根用实际项目名替换下方的 `My Project`，无需重新初始化。
+模板已包含 [Backlog.md 工作流](.agents/skills/backlog-workflow/SKILL.md) 和示例任务记录。创建项目后，在仓库根用实际项目名替换下方的 `My Project`，无需重新初始化。
 
 ```sh
 pnpm --silent dlx backlog.md@1.57.4 config set projectName "My Project"
 pnpm --silent dlx backlog.md@1.57.4 config get projectName
 ```
+
+## 可选的 Agent 技能
+
+从 [workflow-skills](https://github.com/yuyi919/workflow-skills) 安装到 Codex 用户目录，跨项目复用。应用构建和运行不依赖这些技能。
+
+```sh
+npx skills add yuyi919/workflow-skills -g -a codex --skill effect-ts orpc orpc-contract -y
+npx skills update
+```
+
+UI 的组件、查询和命令用法可参考 [Effect 官方示例](https://github.com/Effect-TS/effect/tree/effect%404.2.1/ai-docs/src/90_ui) 和 [ADR 0003](docs/adr/0003-effect-ui-orpc.md)。
 
 [开发与 CI](CONTRIBUTING.md) · [任务编排](docs/TASKS.md) · [Agent 约定](AGENTS.md) · [架构与边界](docs/ARCHITECTURE.md)

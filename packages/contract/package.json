@@ -12,5 +12,9 @@
   },
   "scripts": {
     "watch:workspace": "vp pack --watch --no-clean"
+  },
+  "dependencies": {
+    "@orpc/contract": "catalog:",
+    "effect": "catalog:"
   }
 }

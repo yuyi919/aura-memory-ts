@@ -37,7 +37,7 @@ try {
   const page = await get("/")
   assert.equal(page.status, 200)
   const html = await page.text()
-  assert.match(html, /id="greeting-form"/)
+  assert.match(html, /id="root"/)
   const js = /<script\b[^>]+src="([^"]+)"/.exec(html)?.[1]
   const css = /<link\b[^>]+href="([^"]+\.css)"/.exec(html)?.[1]
   assert.ok(js?.startsWith("/") && css?.startsWith("/"), "Expected built HTML asset references")
@@ -51,12 +51,20 @@ try {
     await response.arrayBuffer()
   }
 
-  const greeting = await get(`/api/greeting?${new URLSearchParams({ name: "世界" })}`)
-  assert.equal(greeting.status, 200)
-  assert.deepEqual(await greeting.json(), { kind: "greeting", message: "Hello, 世界!" })
-  const invalid = await get("/api/greeting")
-  assert.equal(invalid.status, 400)
-  assert.equal((await invalid.json()).kind, "invalid-name")
+  const rpc = (name, json) =>
+    fetch(`http://127.0.0.1:${port}/api/rpc/${name}`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ json }),
+      signal: AbortSignal.timeout(5000),
+    })
+  const created = await rpc("create", { title: "  世界  " })
+  assert.equal(created.status, 200)
+  const { json: todo } = await created.json()
+  assert.equal(todo.title, "世界")
+  assert.deepEqual((await (await rpc("list")).json()).json[0], todo)
+  assert.equal((await rpc("create", { title: " " })).status, 400)
+  assert.equal((await get("/api/health")).status, 200)
   assert.equal((await get("/api/unknown")).status, 404)
   console.log("Production Web assets, API contract and error path OK")
 } finally {

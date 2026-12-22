@@ -3,22 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Full-stack workspace starter</title>
+    <meta name="theme-color" content="#f7f7fc" />
+    <link rel="icon" href="/check.svg" />
+    <title>Daymark · My tasks</title>
   </head>
   <body>
-    <main>
-      <p class="eyebrow">Workspace starter · live API</p>
-      <h1>Say hello.</h1>
-      <p>This form sends a real request to the Node server using the shared API contract.</p>
-      <form id="greeting-form">
-        <label for="name">Your name</label>
-        <div class="controls">
-          <input id="name" name="name" required autocomplete="given-name" placeholder="Ada" />
-          <button type="submit">Send greeting</button>
-        </div>
-      </form>
-      <p id="greeting-status" role="status" aria-live="polite">Ready to send a greeting.</p>
-    </main>
+    <div id="root"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

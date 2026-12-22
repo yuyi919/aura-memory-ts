@@ -11,10 +11,11 @@
 | 起步、端口、模板改名 | [README](README.md) |
 | 构建、测试、隔离产物验证 | [CONTRIBUTING](CONTRIBUTING.md) |
 | 跨包边界、增包、共享包导出 | [架构](docs/ARCHITECTURE.md) 和 [ADR 0002](docs/adr/0002-packed-shared-packages.md) |
-| Effect v4 服务子包隔离与 Forma 规范 | [ADR 0003](docs/adr/0003-forma-effect-service-isolation.md) 和 [2026-12-22 调研](docs/discussions/2026-12-22-forma-effektive-effect-services.md) |
+| Effect v4 服务子包隔离与 Forma 规范 | [ADR 0004](docs/adr/0004-forma-effect-service-isolation.md) 和 [2026-12-22 调研](docs/discussions/2026-12-22-forma-effektive-effect-services.md) |
 | Vite+、锁文件、任务编排、CI | [Vite+ Skill](.agents/skills/vite-plus-workflow/SKILL.md) 和 [任务图](docs/TASKS.md) |
 | 查找、分派或交接内部任务 | [Backlog.md Skill](.agents/skills/backlog-workflow/SKILL.md) |
 | 分诊 GitHub Issue 或审查 PR | [外环检查规则](docs/REVIEW.md) |
+| Todo 界面、RPC 和 Schema | [ADR 0003](docs/adr/0003-effect-ui-orpc.md)，按需使用已安装的 `effect-ts`、`orpc` 和 `orpc-contract`，安装方式见 README |
 | 记录架构取舍 | [讨论记录](docs/discussions/README.md) 和相关 ADR |
 
 下方 Backlog.md 通用说明中的 `backlog` 使用仓库根的 `pnpm --silent dlx backlog.md@1.57.4`；不属于安装或构建步骤。

@@ -6,7 +6,11 @@
     "watch:workspace": "vp dev"
   },
   "dependencies": {
+    "@orpc/client": "catalog:",
+    "@orpc/contract": "catalog:",
+    "@orpc/effect": "catalog:",
     "@starter/contract": "workspace:*",
-    "@starter/shared": "workspace:*"
+    "@starter/shared": "workspace:*",
+    "effect": "catalog:"
   }
 }

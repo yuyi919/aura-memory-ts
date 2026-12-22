@@ -21,8 +21,16 @@ export default defineConfig({
     dts: false,
     sourcemap: true,
     deps: {
-      alwaysBundle: [/^@starter\//, "sirv"],
-      onlyBundle: ["sirv", "@polka/url", "mrmime", "totalist"],
+      alwaysBundle: [/^@starter\//, "sirv", "effect", /^@orpc\//, /^@standard-server\//],
+      onlyBundle: [
+        "sirv",
+        "@polka/url",
+        "mrmime",
+        "totalist",
+        "effect",
+        /^@orpc\//,
+        /^@standard-server\//,
+      ],
     },
   },
 })

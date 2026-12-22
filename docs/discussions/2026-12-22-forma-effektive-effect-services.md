@@ -41,7 +41,7 @@
 
 1. **单一 DSL 优先**：在“只要 Agent 接受语法即可”的前提下，混用 Forma 与 Effektive 会带来双倍语法上下文税与双套错误通道，直接违背降上下文目标。优先采用 **`@forma-language/forma` 单一 DSL + 纯 TS Effect 4 宿主层**。
 2. **上下文防双倍污染**：DSL 源码（`spec/*.forma.md`）作为唯一业务真相源；编译产物隔离至 `src/generated/`，从 Agent 检索与格式化范围中排除，避免 Agent 同时读取 DSL 与展开后的 TS。
-3. **正式提案落地**：将子包分层、隔离规则与门禁约束沉淀为 [ADR 0003](../adr/0003-forma-effect-service-isolation.md)（状态：`提案`），本分支不改 `pnpm-lock.yaml`，待 Spike 验证通过后再进入实施任务。
+3. **正式提案落地**：将子包分层、隔离规则与门禁约束沉淀为 [ADR 0004](../adr/0004-forma-effect-service-isolation.md)（状态：`提案`），本分支不改 `pnpm-lock.yaml`，待 Spike 验证通过后再进入实施任务。
 
 ## 未决项（实施前 Spike 清单）
 

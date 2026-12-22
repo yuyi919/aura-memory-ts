@@ -1,9 +1,18 @@
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import {
+  realpathSync,
+  symlinkSync,
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs"
 import { createRequire } from "node:module"
 import { tmpdir } from "node:os"
-import { join } from "node:path"
+import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
@@ -22,11 +31,17 @@ function stageLibrary(folder, internalModule) {
     readFileSync(join(dest, "dist", "index.mjs"), "utf8"),
     new RegExp(`\\./${internalModule}\\.mjs`),
   )
+  // Resolve declared third-party packages without linking workspace source.
+  for (const name of Object.keys(pkg.dependencies ?? {})) {
+    const link = join(dest, "node_modules", name)
+    mkdirSync(dirname(link), { recursive: true })
+    symlinkSync(realpathSync(join(source, "node_modules", name)), link, "junction")
+  }
   return JSON.stringify(pkg.name)
 }
 
 try {
-  const contract = stageLibrary("contract", "greeting")
+  const contract = stageLibrary("contract", "todo")
   const shared = stageLibrary("shared", "label")
   const runtime = join(stage, "consumer.mjs")
   const types = join(stage, "consumer.mts")
@@ -34,19 +49,21 @@ try {
     runtime,
     `
     import assert from "node:assert/strict"
-    import { parseGreetingResponse } from ${contract}
+    import { contract } from ${contract}
     import { normalizeLabel } from ${shared}
     assert.equal(normalizeLabel("  Ada  "), "Ada")
-    assert.equal(parseGreetingResponse({ kind: "greeting", message: "Hello" }).message, "Hello")
+    assert.ok(contract.create && contract.list)
   `,
   )
   writeFileSync(
     types,
     `
-    import { parseGreetingResponse, type GreetingResponse } from ${contract}
+    import { type Todo } from ${contract}
     import { normalizeLabel } from ${shared}
-    const response: GreetingResponse = parseGreetingResponse({ kind: "greeting", message: "Hello" })
-    const normalized: string = normalizeLabel(response.message)
+    const response: Todo = { id:"1", title:"Hello", completed:false }
+    // @ts-expect-error completion must be boolean
+    const invalid: Todo = {...response, completed:1}
+    const normalized: string = normalizeLabel(response.title)
     // @ts-expect-error the declaration must describe a string result
     const wrong: number = normalizeLabel(normalized)
   `,

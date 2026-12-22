@@ -1,6 +1,9 @@
 import { once } from "node:events"
 import { expect, test } from "vite-plus/test"
-import { greetingPath, parseGreetingResponse } from "@starter/contract"
+import { createORPCClient } from "@orpc/client"
+import { RPCLink } from "@orpc/client/fetch"
+import type { RouterContractClient } from "@orpc/contract"
+import { type contract, rpcPath, healthPath } from "@starter/contract"
 import { createApp } from "../src/app.ts"
 
 test("HTTP app shares response contracts and keeps unrelated routes distinct", async () => {
@@ -11,17 +14,24 @@ test("HTTP app shares response contracts and keeps unrelated routes distinct", a
     const address = app.address()
     if (address === null || typeof address === "string") throw new Error("Missing TCP address")
     const base = `http://127.0.0.1:${address.port}`
-    const query = new URLSearchParams({ name: "  世界  " })
-    const valid = await fetch(`${base}${greetingPath}?${query.toString()}`)
-    expect(valid.status).toBe(200)
-    expect(parseGreetingResponse(await valid.json())).toEqual({
-      kind: "greeting",
-      message: "Hello, 世界!",
+    const client: RouterContractClient<typeof contract> = createORPCClient(
+      new RPCLink({ origin: base, url: rpcPath }),
+    )
+    const { id } = await client.create({ title: "  Hello    世界  " })
+    expect(await client.list()).toContainEqual({ id, title: "Hello 世界", completed: false })
+    await client.rename({ id, title: "Updated" })
+    await client.setCompleted({ id, completed: true })
+    expect(await client.setCompleted({ id, completed: true })).toEqual({
+      id,
+      title: "Updated",
+      completed: true,
     })
-    const invalid = await fetch(base + greetingPath)
-    expect(invalid.status).toBe(400)
-    expect(parseGreetingResponse(await invalid.json()).kind).toBe("invalid-name")
-    expect((await fetch(base + greetingPath, { method: "POST" })).status).toBe(405)
+    await client.remove({ id })
+    expect((await client.list()).some((row) => row.id === id)).toBe(false)
+    await expect(client.remove({ id })).rejects.toMatchObject({ code: "NOT_FOUND" })
+    await expect(client.create({ title: "  " })).rejects.toMatchObject({ code: "BAD_REQUEST" })
+    expect(await (await fetch(base + healthPath)).json()).toEqual({ status: "ok" })
+    expect((await fetch(base + healthPath, { method: "POST" })).status).toBe(405)
     expect((await fetch(base + "/api/missing")).status).toBe(404)
   } finally {
     app.closeAllConnections()

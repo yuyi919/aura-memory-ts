@@ -1,4 +1,4 @@
-# ADR 0003 · 基于 Forma 的 Effect v4 服务子包隔离架构
+# ADR 0004 · 基于 Forma 的 Effect v4 服务子包隔离架构
 
 状态：提案
 
@@ -43,7 +43,7 @@ apps/server ───────┼──> packages/shared（纯工具与通用
 
 ### 3. pnpm 12 单实例 Effect 锁定与 AST 门禁扩展
 
-实施阶段在 `pnpm-workspace.yaml` 统一锁定 `effect: "4.1.2"`（同时兼容 Forma `^4.1.1`），并配置 `overrides: { "effect@*": "catalog:" }` 防止多实例破坏 `Context` / `FiberRef` / `TypeId` 身份检查；CI 增设 `pnpm peers check`。
+当前仓库已随 [ADR 0003](0003-effect-ui-orpc.md) 在 `pnpm-workspace.yaml` 锁定 `effect: "4.2.1"`（兼容 Forma `^4.1.1`）；实施阶段在运行 `pnpm install` 更新锁文件时补充，并配置 `overrides: { "effect@*": "catalog:" }` 防止多实例破坏 `Context` / `FiberRef` / `TypeId` 身份检查；CI 增设 `pnpm peers check`。
 
 实施阶段在 `tests/workspace.test.ts` 追加以下隔离校验：
 1. `packages/service-*` 禁止导入其他 `packages/service-*`。
