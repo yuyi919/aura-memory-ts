@@ -1,0 +1,46 @@
+---
+id: TASK-5.2
+title: 4.2 实现时间窗口因果模式挖掘、拓扑图与邻域足迹
+status: To Do
+assignee: []
+created_date: '2026-12-19T21:27:57Z'
+labels:
+  - phase-4
+  - causal
+  - topology
+milestone: m-0
+dependencies:
+  - TASK-4.4
+references:
+  - >-
+    https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L63
+  - >-
+    https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/topology.rs#L53
+  - >-
+    https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/neighbor_mass.rs#L47
+documentation:
+  - >-
+    backlog/docs/plans/doc-1 -
+    Aura-Memory-Pure-TS-Rewrite-Roadmap-and-Source-Position-Manifest.md
+parent_task_id: TASK-5
+priority: medium
+ordinal: 24000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+对照 causal.rs:L63-L2337、topology.rs:L53-L884、neighbor_mass.rs:L47-L276 实现 7 天窗口 / 24 小时分桶统计、反事实比例门控（<=0.50）、causal_strength 权重（0.35/0.30/0.20/0.15）与 Precedes/Causes/Enables/Refutes 分类。
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 严格限定同命名空间内因果挖掘，MAX_EDGES_PER_NAMESPACE=5000 与 MAX_TEMPORAL_SUCCESSORS_PER_RECORD=16 生效
+- [ ] #2 support < 2 或反事实比例超限时正确降级或拒绝
+- [ ] #3 topology 边权上限与 neighbor_mass 位图重叠计算结果与原逻辑一致
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 补充因果提升度与反事实拦截测试用例
+<!-- DOD:END -->

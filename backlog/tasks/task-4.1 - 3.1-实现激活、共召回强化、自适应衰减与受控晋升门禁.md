@@ -1,0 +1,56 @@
+---
+id: TASK-4.1
+title: 3.1 实现激活、共召回强化、自适应衰减与受控晋升门禁
+status: To Do
+assignee: []
+created_date: '2026-12-19T21:27:56Z'
+updated_date: '2026-12-21T06:05:58Z'
+labels:
+  - phase-3
+  - decay
+  - promotion
+milestone: m-0
+dependencies:
+  - TASK-3.5
+references:
+  - >-
+    https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L35
+  - >-
+    https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/consolidation.rs#L12
+  - >-
+    https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/gates.rs#L8
+  - >-
+    https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L87
+documentation:
+  - >-
+    backlog/docs/plans/doc-1 -
+    Aura-Memory-Pure-TS-Rewrite-Roadmap-and-Source-Position-Manifest.md
+parent_task_id: TASK-4
+priority: high
+ordinal: 18000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+对照 record.rs:L328-L475、maintenance_service.rs:L87-L130、consolidation.rs:L12-L295、retention.rs:L7-L31、gates.rs:L8-L38 实现：activate()（EMA alpha=0.3 且受 feedback_negative <= feedback_positive 约束）、Top-10 共召回边强化 w+0.05(1-w)、两个独立的衰减方法——apply_decay()（旧版频率/层级/0.03*salience）与 apply_route_state_decay()（maintenance_service.rs:L104 实际调用，按 RouteStateClass: Refuted=1.0 / Confirmed=0.98 / EvidenceDebt=0.90 / Candidate=0.80），维护期边权重衰减（删除 <0.05 或已归档边，存活边 *0.99）与伤疤防归档保护，以及 auto_promotion_block_reason 晋升拦截规则。
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 严格拆分 apply_decay()（L361-L371）与 apply_route_state_decay()（L413-L424），维护循环默认调用 apply_route_state_decay()，禁止将两者公式混写
+- [ ] #2 pinned、Identity 与 Refuted 伤疤记录衰减保留率严格为 1.0 且维护期不被归档删除（L112 保护）
+- [ ] #3 activate() 在 feedback_negative > feedback_positive 时不提升 strength（L348）；维护期删除 <0.05 或指向归档节点的边并将存活边乘以 0.99（L116-L129）
+- [ ] #4 晋升至 Domain/Identity 时对 contradiction / conflict_mass>0 / volatility>=0.20 实施硬拦截；晋升至 Identity 额外校验 activation_count>=20 && strength>=0.9
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 补充时间推进模拟测试与晋升拦截边界测试
+<!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-21 交叉核对 doc-3（GPT 报告）与本地源码后修正：原描述误将 apply_decay() 与 RouteStateClass 混为一体；已按 record.rs:L328-L424 与 maintenance_service.rs:L104-L129 精确拆分为双轨衰减并补齐负反馈抑制与边权重 *0.99 衰减。
+<!-- SECTION:NOTES:END -->

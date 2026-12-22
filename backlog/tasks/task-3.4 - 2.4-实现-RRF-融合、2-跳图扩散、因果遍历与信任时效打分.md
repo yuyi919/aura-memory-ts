@@ -1,0 +1,50 @@
+---
+id: TASK-3.4
+title: 2.4 实现 RRF 融合、2 跳图扩散、因果遍历与信任时效打分
+status: To Do
+assignee: []
+created_date: '2026-12-19T21:27:55Z'
+labels:
+  - phase-2
+  - rrf
+  - graph-walk
+  - trust
+milestone: m-0
+dependencies:
+  - TASK-3.1
+  - TASK-3.2
+  - TASK-3.3
+references:
+  - >-
+    https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L29
+  - >-
+    https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/trust.rs#L18
+  - >-
+    https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/graph.rs#L14
+documentation:
+  - >-
+    backlog/docs/plans/doc-1 -
+    Aura-Memory-Pure-TS-Rewrite-Roadmap-and-Source-Position-Manifest.md
+parent_task_id: TASK-3
+priority: high
+ordinal: 15000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+对照 recall.rs:L29-L3926、recall_service.rs:L26-L319、trust.rs:L18-L430、credibility.rs:L11-L552、graph.rs:L14-L492、relation.rs:L9-L262 实现召回管线，通过 Effect Context 消费 Storage、Algorithm 与可选 LLM Context。
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 支持 equal / family / embedding_only / bm25_embedding 四种 RRF 模式与可选 EmbeddingProvider 叠加
+- [ ] #2 graph_walk 2 跳扩散（damping=0.6, max=30）与 causal_walk 3 跳遍历严格遵守阈值约束
+- [ ] #3 effective_trust 精确实现整小时 floor(age_hours)、source_authority、source_type_factor 与不可信重复衰减 0.5^surplus
+- [ ] #4 recall_as_of 严格只读不触发激活，recall_at 按系统时间截断
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 基于 InMemoryStorageLayer + DefaultNoopLlmLayer + 注入 Clock 完成端到端确定性测试
+<!-- DOD:END -->
