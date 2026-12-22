@@ -9,7 +9,8 @@
 ### 1. `@forma-language/forma`
 
 - **定位与版本**：MIT 协议的 Pre-alpha（`0.x`）静态类型 Lisp（`.lisp` / `.forma.md`），具备 Hindley-Milner 类型推断与能力/错误集检查，编译输出原生 Effect v4 TypeScript 与 Effect Schema；npm 最新版本 `0.15.0`（0 运行时依赖，ESM + CJS，要求 Node `>=22.19`）。
-- **Effect 兼容性**：**仅支持 Effect v4**（peer `effect@^4.1.1`），生成 `Context.Service`、`Schema.TaggedError`、`Schema.Class`、`Layer`、`Effect.gen`，并提供 `forma:effect/http-api`、`rpc`、`cluster` 虚拟模块与 `generateEffectSystem`。
+- **Effect 兼容性**：**仅支持 Effect v4**（peer `effect@^4.1.1`，与仓库当前锁定的 `effect@4.2.1` 兼容），生成 `Context.Service`、`Schema.TaggedError`、`Schema.Class`、`Layer`、`Effect.gen`，并提供 `forma:effect/http-api`、`rpc`、`cluster` 虚拟模块与 `generateEffectSystem`。
+- **单向出口与互操作边界**：Forma 代码无法直接导入现有 TS 函数/类型或调用 npm 包；现有 TS 复杂算法与 I/O 服务需在 Forma 侧声明 `(service ...)` 契约，在宿主 TS 侧通过 `Layer` 反向注入。生成产物零 Forma 运行时依赖。
 - **Monorepo 与 Agent 能力**：
   - 原生支持 `package.json#forma` 清单与 `node_modules/` 向上发现，可将共享契约放入 `packages/contract` 供各子包直接解析。
   - 原生提供 `forma mcp`（18 个结构化工具，含 `check`、`run`、`format`、`apply_repair`、`describe_nodes`、结构化 `edit`、`semantic_verify`），可直接接入编码 Agent 形成确定性修复闭环。
@@ -33,18 +34,17 @@
 ### 3. 本模板与 pnpm 12 + Effect v4 交互约束
 
 - **预打包 `dist` 契约**：本模板遵循 [ADR 0002](../adr/0002-packed-shared-packages.md)，所有 `packages/*` 由 `vp pack`（`unbundle: true`、`dts: true`、`exports: { enabled: true }`）生成 `dist/`，且 `typescript@7.1.2` 下 `vp pack` 默认使用 `tsgo` 生成声明文件（[Vite+ Migration Rules](https://viteplus.dev/guide/migrate-rules)）。
-- **单实例 `effect` 约束**：pnpm 中一旦出现多份 `effect`（或测试混用 `src/*.ts` 与 `dist/*.mjs`），非全局 `Symbol`（`TypeId`、`FiberRef`、内部 `Context` 键）会失配导致运行时静默失效。需在 `pnpm-workspace.yaml` 用 `catalog:` + `overrides: { "effect@*": "catalog:" }` 统一锁定 `effect@4.1.2`，并配合 `pnpm peers check`（[pnpm peers](https://pnpm.io/cli/peers)）校验。
+- **单实例 `effect` 约束**：pnpm 中一旦出现多份 `effect`（或测试混用 `src/*.ts` 与 `dist/*.mjs`），非全局 `Symbol`（`TypeId`、`FiberRef`、内部 `Context` 键）会失配导致运行时静默失效。仓库当前已随 [ADR 0003](../adr/0003-effect-ui-orpc.md) 锁定 `effect@4.2.1` 并验证服务端打包，后续装包时需补上 `overrides: { "effect@*": "catalog:" }` 并配合 `pnpm peers check`（[pnpm peers](https://pnpm.io/cli/peers)）校验。
 - **`TS2742` 与显式门面导出**：pnpm 嵌套 `.pnpm/` 路径下直接导出未标注类型的 Effect `Layer` 易触发 `TS2742`（[typescript-go#2233](https://github.com/microsoft/typescript-go/issues/2233)），子包应仅在 `src/index.ts` 手写显式标注类型的导出门面，不暴露内部生成的模块。
 - **pnpm 12 `peerDependencies` 留意项**：`pnpm@12.0.0–12.1.0` 曾存在 `peerDependencies` 内 `catalog:` 不展开回归（[pnpm#14361](https://github.com/pnpm/pnpm/issues/14361)），在 `pnpm@12.29.0` 中使用前需实测确认。
 
 ## 已确认项
 
-1. **单一 DSL 优先**：在“只要 Agent 接受语法即可”的前提下，混用 Forma 与 Effektive 会带来双倍语法上下文税与双套错误通道，直接违背降上下文目标。优先采用 **`@forma-language/forma` 单一 DSL + 纯 TS Effect 4 宿主层**。
-2. **上下文防双倍污染**：DSL 源码（`spec/*.forma.md`）作为唯一业务真相源；编译产物隔离至 `src/generated/`，从 Agent 检索与格式化范围中排除，避免 Agent 同时读取 DSL 与展开后的 TS。
-3. **正式提案落地**：将子包分层、隔离规则与门禁约束沉淀为 [ADR 0004](../adr/0004-forma-effect-service-isolation.md)（状态：`提案`），本分支不改 `pnpm-lock.yaml`，待 Spike 验证通过后再进入实施任务。
+1. **单一 DSL + 清晰分工**：在“只要 Agent 接受语法即可”的前提下，采用 **`@forma-language/forma` 负责记忆流程编排与契约 + 纯 TypeScript 负责 45 个核心复杂算法与宿主 I/O**，顶层严格对齐 `backlog/decisions/decision-4` 的三轴 `Context.Service`（`Storage` / `Algorithm` / `LLM`）。
+2. **上下文防双倍污染**：DSL 源码（`spec/*.forma.md`）作为编排层唯一真相源；编译产物隔离至 `src/generated/`，已纳入 `vite.config.ts` 的 `fmt.ignorePatterns` 并从 Agent 检索范围排除。
+3. **正式提案与逃生舱**：沉淀为 [ADR 0004](../adr/0004-forma-effect-service-isolation.md)（状态：`提案`），先通过 1 小时垂直 Spike 验收；若摩擦过大，可直接将无运行时依赖的 `src/generated/*.ts` 转为手写 TS 零重写接管。
 
-## 未决项（实施前 Spike 清单）
+## 未决项（实施前 1 小时垂直 Spike 清单）
 
-1. **Forma 生成产物 × TS 7.1.2 (`tsgo`) 实测**：在 `packages/contract` 放入最小 `.forma.md` 契约，验证生成 TS 能否直接通过本模板的 `exactOptionalPropertyTypes: true`、`noUncheckedIndexedAccess: true`、`verbatimModuleSyntax: true`、`vp pack` 与 `scripts/smoke-packages.mjs`。
-2. **`pnpm@12.29.0` `peerDependencies` 中的 `catalog:` 展开实测**：运行 `pnpm peers check` 与 `vp why effect`，确认工作区仅存在唯一 `effect@4.1.2` 实例。
-3. **测试与服务端打包实测**：确认 `packages/service-*` 用 `Layer.succeed` 在 `vite-plus/test`（`vitest@5.1.2`）下无 I/O 运行；评估 `apps/server/vite.config.ts` 的 `onlyBundle` 与 `scripts/smoke-production.mjs` 如何处理 `effect` 依赖。
+1. **最短记忆闭环 × TS 7.1.2 (`tsgo`) 实测**：仅用 Forma 编写一条最短流程（如 `remember` 写入流），验证生成 TS 能否直接通过本模板的 `exactOptionalPropertyTypes: true`、`noUncheckedIndexedAccess: true`、`verbatimModuleSyntax: true`、`vp pack`、`scripts/smoke-packages.mjs` 与 `vite-plus/test`（`vitest@5.1.2`）隔离单测。
+2. **`pnpm@12.29.0` `peerDependencies` 中的 `catalog:` 展开实测**：安装 Forma 后运行 `pnpm peers check` 与 `vp why effect`，确认工作区仅存在唯一 `effect@4.2.1` 实例。
