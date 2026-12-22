@@ -12,6 +12,7 @@
 | 构建、测试、隔离产物验证 | [CONTRIBUTING](CONTRIBUTING.md) |
 | 跨包边界、增包、共享包导出 | [架构](docs/ARCHITECTURE.md) 和 [ADR 0002](docs/adr/0002-packed-shared-packages.md) |
 | Aura Memory 重写路线与核心决策 | `backlog/docs/` 与 `backlog/decisions/`（与 `docs/` 重复时以 `backlog/` 为准） |
+| 源码锚点、Golden Fixtures 与纯算法红线 | [重写工程规范](docs/REWRITE_STANDARDS.md) |
 | Effect v4 服务子包隔离与 Forma 规范 | [ADR 0004](docs/adr/0004-forma-effect-service-isolation.md) 和 [2026-12-22 调研](docs/discussions/2026-12-22-forma-effektive-effect-services.md) |
 | Vite+、锁文件、任务编排、CI | [Vite+ Skill](.agents/skills/vite-plus-workflow/SKILL.md) 和 [任务图](docs/TASKS.md) |
 | 查找、分派或交接内部任务 | [Backlog.md Skill](.agents/skills/backlog-workflow/SKILL.md) |

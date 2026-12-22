@@ -49,6 +49,23 @@ const packages = globSync("{apps,packages}/*/package.json").map((path) => ({
 }))
 const byName = new Map(packages.map((pkg) => [pkg.manifest.name, pkg]))
 
+function normalizeRoot(root: string): string {
+  return root.replaceAll("\\", "/")
+}
+
+function isNodeHostPackage(root: string): boolean {
+  const normalized = normalizeRoot(root)
+  return normalized === "apps/server" || /^packages\/infra-.+-node$/.test(normalized)
+}
+
+function isServicePackage(root: string): boolean {
+  return normalizeRoot(root).startsWith("packages/service-")
+}
+
+function isNodeInfraPackage(root: string): boolean {
+  return /^packages\/infra-.+-node$/.test(normalizeRoot(root))
+}
+
 function packageName(id: string): string {
   return id
     .split("/")
@@ -56,8 +73,14 @@ function packageName(id: string): string {
     .join("/")
 }
 
-function verifyImport(pkg: (typeof packages)[number], file: string, id: string): void {
+function verifyImport(
+  pkg: (typeof packages)[number],
+  file: string,
+  id: string,
+  registry: ReadonlyMap<string, (typeof packages)[number]> = byName,
+): void {
   const fail = (reason: string) => new Error(`${file}: ${id} (${reason})`)
+  const sourceRoot = normalizeRoot(pkg.root)
   if (id.startsWith(".")) {
     const dest = relative(resolve(pkg.root), resolve(dirname(file), id)).replaceAll("\\", "/")
     if (dest.startsWith("../") || dest === ".." || dest.startsWith("node_modules/")) {
@@ -66,18 +89,24 @@ function verifyImport(pkg: (typeof packages)[number], file: string, id: string):
     return
   }
   if (isBuiltin(id)) {
-    if (pkg.root !== "apps/server" && pkg.root.replaceAll("\\", "/") !== "apps/server") {
-      throw fail("Node builtins belong to the Node app")
+    if (!isNodeHostPackage(sourceRoot)) {
+      throw fail("Node builtins belong to apps/server or packages/infra-*-node")
     }
     return
   }
   const name = packageName(id)
   const spec = pkg.manifest.dependencies?.[name]
   if (!spec) throw fail("undeclared direct dependency")
-  const workspace = byName.get(name)
+  const workspace = registry.get(name)
   if (!workspace) return
-  const target = workspace.root.replaceAll("\\", "/")
+  const target = normalizeRoot(workspace.root)
   if (!target.startsWith("packages/")) throw fail("apps cannot be imported by other workspaces")
+  if (isServicePackage(sourceRoot) && isServicePackage(target) && sourceRoot !== target) {
+    throw fail("service packages cannot import sibling service packages; depend on contract instead")
+  }
+  if (sourceRoot === "apps/web" && (isServicePackage(target) || isNodeInfraPackage(target))) {
+    throw fail("apps/web cannot import service or Node infra packages")
+  }
   const entry = "." + id.slice(name.length)
   if (spec !== "workspace:*" || !workspace.manifest.exports?.[entry]) {
     throw fail("use workspace:* and a declared public export")
@@ -90,6 +119,17 @@ test("each workspace owns its TypeScript and Vite build config", () => {
   for (const { root } of packages) {
     expect(existsSync(resolve(root, "tsconfig.json")), root).toBe(true)
     expect(existsSync(resolve(root, "vite.config.ts")), root).toBe(true)
+  }
+})
+
+test("all workspaces declaring effect pin it via catalog:", () => {
+  for (const { root, manifest } of packages) {
+    const effectSpec = manifest.dependencies?.effect
+    if (effectSpec !== undefined) {
+      expect(effectSpec, `${root} must use catalog: for effect to avoid duplicate instances`).toBe(
+        "catalog:",
+      )
+    }
   }
 })
 
@@ -108,33 +148,96 @@ test("production imports respect declared dependencies, public entries and host 
   }
 })
 
-test("policy rejects app imports, undeclared packages, private paths and Node in shared code", () => {
-  const web = packages.find((pkg) => pkg.root.replaceAll("\\", "/") === "apps/web")
-  const server = packages.find((pkg) => pkg.root.replaceAll("\\", "/") === "apps/server")
-  const shared = packages.find((pkg) => pkg.root.replaceAll("\\", "/") === "packages/shared")
-  if (!web || !server || !shared) throw new Error("Expected the three starter fixtures")
+test("policy rejects app imports, undeclared packages, private paths, sibling services and Node in shared code", () => {
+  const web = packages.find((pkg) => normalizeRoot(pkg.root) === "apps/web")
+  const server = packages.find((pkg) => normalizeRoot(pkg.root) === "apps/server")
+  const shared = packages.find((pkg) => normalizeRoot(pkg.root) === "packages/shared")
+  const contract = packages.find((pkg) => normalizeRoot(pkg.root) === "packages/contract")
+  if (!web || !server || !shared || !contract) throw new Error("Expected the starter fixtures")
+
+  const serviceA = {
+    path: "packages/service-a/package.json",
+    root: "packages/service-a",
+    manifest: {
+      name: "@aura-memory/service-a",
+      dependencies: {
+        [contract.manifest.name]: "workspace:*",
+        "@aura-memory/service-b": "workspace:*",
+      },
+      exports: { ".": "./dist/index.mjs" },
+    },
+  }
+  const serviceB = {
+    path: "packages/service-b/package.json",
+    root: "packages/service-b",
+    manifest: {
+      name: "@aura-memory/service-b",
+      dependencies: { [contract.manifest.name]: "workspace:*" },
+      exports: { ".": "./dist/index.mjs" },
+    },
+  }
+  const infraNode = {
+    path: "packages/infra-storage-node/package.json",
+    root: "packages/infra-storage-node",
+    manifest: {
+      name: "@aura-memory/infra-storage-node",
+      dependencies: { [contract.manifest.name]: "workspace:*" },
+      exports: { ".": "./dist/index.mjs" },
+    },
+  }
+  const registry = new Map([
+    ...byName,
+    [serviceA.manifest.name, serviceA],
+    [serviceB.manifest.name, serviceB],
+    [infraNode.manifest.name, infraNode],
+  ])
+
   const app = {
     ...web,
     manifest: {
       ...web.manifest,
-      dependencies: { ...web.manifest.dependencies, [server.manifest.name]: "workspace:*" },
+      dependencies: {
+        ...web.manifest.dependencies,
+        [server.manifest.name]: "workspace:*",
+        [serviceA.manifest.name]: "workspace:*",
+        [infraNode.manifest.name]: "workspace:*",
+      },
     },
   }
-  const contract = packages.find((pkg) => pkg.root.replaceAll("\\", "/") === "packages/contract")
-  if (!contract) throw new Error("Expected the contract fixture")
   const file = resolve(web.root, "src", "fixture.ts")
-  expect(() => verifyImport(app, file, server.manifest.name)).toThrow(/apps cannot/)
-  expect(() => verifyImport(web, file, "unlisted-module")).toThrow(/undeclared/)
-  expect(() => verifyImport(web, file, contract.manifest.name + "/src/internal")).toThrow(
+  expect(() => verifyImport(app, file, server.manifest.name, registry)).toThrow(/apps cannot/)
+  expect(() => verifyImport(app, file, serviceA.manifest.name, registry)).toThrow(/apps\/web/)
+  expect(() => verifyImport(app, file, infraNode.manifest.name, registry)).toThrow(/apps\/web/)
+  expect(() => verifyImport(web, file, "unlisted-module", registry)).toThrow(/undeclared/)
+  expect(() => verifyImport(web, file, contract.manifest.name + "/src/internal", registry)).toThrow(
     /public export/,
   )
-  expect(() => verifyImport(shared, resolve(shared.root, "src", "fixture.ts"), "node:fs")).toThrow(
-    /Node builtins/,
-  )
-  expect(() => verifyImport(web, file, "../../../packages/shared/src/index.ts")).toThrow(
+  expect(() =>
+    verifyImport(shared, resolve(shared.root, "src", "fixture.ts"), "node:fs", registry),
+  ).toThrow(/Node builtins/)
+  expect(() =>
+    verifyImport(infraNode, resolve(infraNode.root, "src", "fixture.ts"), "node:sqlite", registry),
+  ).not.toThrow()
+  expect(() =>
+    verifyImport(
+      serviceA,
+      resolve(serviceA.root, "src", "fixture.ts"),
+      serviceB.manifest.name,
+      registry,
+    ),
+  ).toThrow(/sibling service/)
+  expect(() =>
+    verifyImport(
+      serviceA,
+      resolve(serviceA.root, "src", "fixture.ts"),
+      contract.manifest.name,
+      registry,
+    ),
+  ).not.toThrow()
+  expect(() => verifyImport(web, file, "../../../packages/shared/src/index.ts", registry)).toThrow(
     /relative import/,
   )
-  expect(() => verifyImport(web, file, contract.manifest.name)).not.toThrow()
+  expect(() => verifyImport(web, file, contract.manifest.name, registry)).not.toThrow()
   expect(imports('export * from "x"; type T = import("y").T; import(name)', "fixture.ts")).toEqual([
     { id: "x" },
     { id: "y" },

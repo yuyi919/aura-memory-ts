@@ -1,16 +1,23 @@
-import { existsSync, readFileSync } from "node:fs"
+import { existsSync, globSync, readFileSync } from "node:fs"
 import { dirname, resolve } from "node:path"
 import { expect, test } from "vite-plus/test"
 
 const ROOT = resolve(import.meta.dirname, "..")
-const DOC_FILES = [
+const CORE_DOC_FILES = [
   "AGENTS.md",
   "README.md",
   "CONTRIBUTING.md",
   "docs/ARCHITECTURE.md",
   "docs/REVIEW.md",
+  "docs/REWRITE_STANDARDS.md",
+  ".agents/skills/README.md",
   ".agents/skills/backlog-workflow/SKILL.md",
 ]
+
+function collectDocFiles(): string[] {
+  const extra = globSync("docs/{adr,discussions,plans}/*.md", { cwd: ROOT })
+  return [...new Set([...CORE_DOC_FILES, ...extra])]
+}
 
 test("multi-harness entry files forward cleanly to AGENTS.md", () => {
   for (const name of ["CLAUDE.md", "GEMINI.md"]) {
@@ -22,14 +29,15 @@ test("multi-harness entry files forward cleanly to AGENTS.md", () => {
   }
 })
 
-test("root docs contain no broken relative Markdown links", () => {
+test("root and architecture docs contain no broken relative Markdown links", () => {
   const linkRe = /\[[^\]]*\]\(([^)\s]+)\)/g
-  for (const rel of DOC_FILES) {
+  for (const rel of collectDocFiles()) {
     const abs = resolve(ROOT, rel)
     const text = readFileSync(abs, "utf8")
     for (const match of text.matchAll(linkRe)) {
-      const target = match[1]?.split("#")[0]?.trim()
-      if (!target || /^(https?:|mailto:)/.test(target)) continue
+      const rawTarget = match[1]?.split("#")[0]?.trim()
+      if (!rawTarget || /^(https?:|mailto:)/.test(rawTarget)) continue
+      const target = decodeURIComponent(rawTarget)
       const resolved = resolve(dirname(abs), target)
       expect(existsSync(resolved), `${rel} has broken link -> ${match[1]}`).toBe(true)
     }

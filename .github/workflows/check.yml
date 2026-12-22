@@ -17,5 +17,6 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm peers check
       - run: pnpm run verify
       - run: git diff --exit-code -- packages
