@@ -3,7 +3,7 @@ import { expect, test } from "vite-plus/test"
 import { createORPCClient } from "@orpc/client"
 import { RPCLink } from "@orpc/client/fetch"
 import type { RouterContractClient } from "@orpc/contract"
-import { type contract, rpcPath, healthPath } from "@starter/contract"
+import { type contract, rpcPath, healthPath } from "@aura-memory/contract"
 import { createApp } from "../src/app.ts"
 
 test("HTTP app shares response contracts and keeps unrelated routes distinct", async () => {

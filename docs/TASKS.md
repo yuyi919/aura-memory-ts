@@ -16,7 +16,7 @@ build:workspace  ──> check:workspace ──┐
 | 需要什么                 | 命令                                                                               |
 | ------------------------ | ---------------------------------------------------------------------------------- |
 | 完整生产验收             | `pnpm run verify`                                                                  |
-| 只构建 Web 和它需要的库  | `pnpm exec vp run '@starter/web#build:unit'`                                       |
+| 只构建 Web 和它需要的库  | `pnpm exec vp run '@aura-memory/web#build:unit'`                                       |
 | 构建 shared 和它的使用方 | `pnpm exec vp run --filter '...{./packages/shared}' --fail-if-no-match build:unit` |
 | 查看完整验证计划         | `pnpm exec vp run --dry-run --json verify:workspace`                               |
 | 查看单次缓存细节         | `pnpm exec vp run --last-details`                                                  |
@@ -30,7 +30,7 @@ build:workspace  ──> check:workspace ──┐
 Web 的任务提供了限定工作区 lockfile、Node pin 和 `dist` 的本地候选策略。支持 Vite Task 文件追踪的环境可以显式运行：
 
 ```text
-pnpm exec vp run --cache --remote-cache off '@starter/web#build:unit'
+pnpm exec vp run --cache --remote-cache off '@aura-memory/web#build:unit'
 ```
 
 在模板固定版本上实测 Ubuntu 与 Windows：冷跑 miss、再次运行 hit、删除 Web 的 dist 后逐文件哈希恢复一致；分别改变 Vite 环境变量、共享库构建结果和锁文件，都令 Web 重新构建。两次单轮样本的整个目标命令（包括仍会重跑的库）冷跑约 2.16–2.29 秒，热跑约 1.39–1.46 秒；这不是长期基准，也没测跨机器共享。

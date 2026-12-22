@@ -37,7 +37,7 @@ export default defineConfig({
   fmt: {
     semi: false,
     singleQuote: false,
-    ignorePatterns: [".agents/skills/**", "AGENTS.md", "backlog/**"],
+    ignorePatterns: [".agents/skills/**", "AGENTS.md", "backlog/**", "**/src/generated/**"],
   },
   test: { include: ["{apps,packages}/*/tests/**/*.test.ts", "tests/**/*.test.ts"] },
 })

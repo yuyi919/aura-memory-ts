@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto"
 import { Context, Effect } from "effect"
 import { implement } from "@orpc/server"
 import { handlerGen, type WithEffectContext } from "@orpc/effect"
-import { contract, type Todo } from "@starter/contract"
-import { normalizeLabel } from "@starter/shared"
+import { contract, type Todo } from "@aura-memory/contract"
+import { normalizeLabel } from "@aura-memory/shared"
 
 interface Store {
   list: Effect.Effect<Todo[]>

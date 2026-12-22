@@ -4,7 +4,7 @@ import type { RouterContractClient } from "@orpc/contract"
 import { createEffectClient } from "@orpc/effect"
 import { Effect, Layer, Schema } from "effect"
 import { Command, Query, UiSchema } from "effect/ui"
-import { type contract, rpcPath, Todos } from "@starter/contract"
+import { type contract, rpcPath, Todos } from "@aura-memory/contract"
 
 export const Action = UiSchema.TaggedEnum({
   Add: { title: Schema.String },

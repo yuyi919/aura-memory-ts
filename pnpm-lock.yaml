@@ -234,6 +234,12 @@ importers:
 
   apps/server:
     dependencies:
+      '@aura-memory/contract':
+        specifier: workspace:*
+        version: link:../../packages/contract
+      '@aura-memory/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       '@orpc/client':
         specifier: 'catalog:'
         version: 2.0.0-beta.55
@@ -246,12 +252,6 @@ importers:
       '@orpc/server':
         specifier: 'catalog:'
         version: 2.0.0-beta.55
-      '@starter/contract':
-        specifier: workspace:*
-        version: link:../../packages/contract
-      '@starter/shared':
-        specifier: workspace:*
-        version: link:../../packages/shared
       effect:
         specifier: 'catalog:'
         version: 4.2.1
@@ -261,6 +261,12 @@ importers:
 
   apps/web:
     dependencies:
+      '@aura-memory/contract':
+        specifier: workspace:*
+        version: link:../../packages/contract
+      '@aura-memory/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       '@orpc/client':
         specifier: 'catalog:'
         version: 2.0.0-beta.55
@@ -270,12 +276,6 @@ importers:
       '@orpc/effect':
         specifier: 'catalog:'
         version: 2.0.0-beta.55(effect@4.2.1)
-      '@starter/contract':
-        specifier: workspace:*
-        version: link:../../packages/contract
-      '@starter/shared':
-        specifier: workspace:*
-        version: link:../../packages/shared
       effect:
         specifier: 'catalog:'
         version: 4.2.1

@@ -2,7 +2,7 @@ import { Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { Command, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import { normalizeLabel } from "@starter/shared"
+import { normalizeLabel } from "@aura-memory/shared"
 import { Action, List, Write } from "./client.ts"
 
 const filters = ["All", "Active", "Completed"] as const

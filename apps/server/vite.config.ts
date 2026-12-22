@@ -21,7 +21,7 @@ export default defineConfig({
     dts: false,
     sourcemap: true,
     deps: {
-      alwaysBundle: [/^@starter\//, "sirv", "effect", /^@orpc\//, /^@standard-server\//],
+      alwaysBundle: [/^@aura-memory\//, "sirv", "effect", /^@orpc\//, /^@standard-server\//],
       onlyBundle: [
         "sirv",
         "@polka/url",

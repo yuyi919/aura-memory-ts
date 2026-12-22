@@ -1,6 +1,6 @@
 import { createServer, type ServerResponse } from "node:http"
 import sirv from "sirv"
-import { healthPath, rpcPath } from "@starter/contract"
+import { healthPath, rpcPath } from "@aura-memory/contract"
 import { Context } from "effect"
 import { RPCHandler } from "@orpc/server/node"
 import { router, TodoStore, memoryStore } from "./router.ts"

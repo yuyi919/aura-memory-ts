@@ -31,9 +31,9 @@ apps/server ───────┼──> packages/shared（纯工具与通用
 ```
 
 - **`packages/contract`**（`platform: "neutral"`）：存放共享 `spec/*.forma.md`（或 `.lisp`）与 `package.json#forma` 清单，只导出 Effect 4 `Context.Service` Tag、`Schema` 与 `TaggedError`，零 I/O、零具体实现。需要更细粒度依赖切片时，按能力拆细 Service Tag。
-- **`packages/service-*`**（隔离服务子包）：每个子包只实现单一领域服务，依赖 `@starter/contract` 与 `@starter/shared`（均用 `workspace:*`），**严禁直接导入其他 `packages/service-*`**；跨服务协作一律通过 `packages/contract` 的 Service Tag 表达，推迟至组合根装配。
+- **`packages/service-*`**（隔离服务子包）：每个子包只实现单一领域服务，依赖 `@aura-memory/contract` 与 `@aura-memory/shared`（均用 `workspace:*`），**严禁直接导入其他 `packages/service-*`**；跨服务协作一律通过 `packages/contract` 的 Service Tag 表达，推迟至组合根装配。
 - **`apps/server`**（唯一组合根）：持有 Node 平台层、数据库/外部 I/O 驱动、环境配置，并用 `Layer.provide` / `Layer.provideMerge` / `Layer.mergeAll` 装配所有 `service-*` 的 Live Layer。
-- **`apps/web`**：仅消费 `@starter/contract` 与 `@starter/shared`，严禁依赖或导入任何 `packages/service-*`。
+- **`apps/web`**：仅消费 `@aura-memory/contract` 与 `@aura-memory/shared`，严禁依赖或导入任何 `packages/service-*`。
 
 ### 2. Agent 上下文隔离与 `vp pack` 门面约定
 

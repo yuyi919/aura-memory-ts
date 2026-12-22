@@ -1,17 +1,17 @@
 {
-  "name": "@starter/server",
+  "name": "@aura-memory/server",
   "private": true,
   "type": "module",
   "scripts": {
     "watch:workspace": "vpx --watch ./src/server.ts"
   },
   "dependencies": {
+    "@aura-memory/contract": "workspace:*",
+    "@aura-memory/shared": "workspace:*",
     "@orpc/client": "catalog:",
     "@orpc/contract": "catalog:",
     "@orpc/effect": "catalog:",
     "@orpc/server": "catalog:",
-    "@starter/contract": "workspace:*",
-    "@starter/shared": "workspace:*",
     "effect": "catalog:",
     "sirv": "catalog:"
   }

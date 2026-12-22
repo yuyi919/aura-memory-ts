@@ -1,16 +1,16 @@
 {
-  "name": "@starter/web",
+  "name": "@aura-memory/web",
   "private": true,
   "type": "module",
   "scripts": {
     "watch:workspace": "vp dev"
   },
   "dependencies": {
+    "@aura-memory/contract": "workspace:*",
+    "@aura-memory/shared": "workspace:*",
     "@orpc/client": "catalog:",
     "@orpc/contract": "catalog:",
     "@orpc/effect": "catalog:",
-    "@starter/contract": "workspace:*",
-    "@starter/shared": "workspace:*",
     "effect": "catalog:"
   }
 }
