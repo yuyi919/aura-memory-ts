@@ -1,0 +1,24 @@
+{
+  "name": "@aura-memory/service-forma-spike",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "check:generated": "forma check spec/remember.lisp && node generate.mjs --check",
+    "smoke": "node smoke.mjs",
+    "generate": "forma check spec/remember.lisp && node generate.mjs"
+  },
+  "dependencies": {
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@forma-language/forma": "0.22.0"
+  }
+}

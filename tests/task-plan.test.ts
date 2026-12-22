@@ -41,7 +41,12 @@ test("verification expands one workspace build and waits for all preflight tasks
   const result = plan("verify:workspace")
   const expanded = result["build:workspace"]?.steps?.find((step) => step.plan)?.plan ?? {}
   expect(Object.keys(expanded).map(slash).sort()).toEqual(
-    ["apps/server#build:unit", "apps/web#build:unit", ...libraries].sort(),
+    [
+      "apps/server#build:unit",
+      "apps/web#build:unit",
+      "packages/service-forma-spike#build:unit",
+      ...libraries,
+    ].sort(),
   )
   const preflight = ["check:workspace", "smoke:packages", "test:workspace"]
   for (const task of preflight) expect(result[task]?.dependsOn).toEqual(["build:workspace"])
