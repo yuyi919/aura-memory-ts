@@ -16,6 +16,7 @@
 | Effect v4 服务子包隔离与 Forma 规范 | [ADR 0004](docs/adr/0004-forma-effect-service-isolation.md) 和 [2026-12-22 调研](docs/discussions/2026-12-22-forma-effektive-effect-services.md) |
 | Vite+、锁文件、任务编排、CI | [Vite+ Skill](.agents/skills/vite-plus-workflow/SKILL.md) 和 [任务图](docs/TASKS.md) |
 | 查找、分派或交接内部任务 | [Backlog.md Skill](.agents/skills/backlog-workflow/SKILL.md) |
+| 子代理分工、升级与独立复核 | [Subagent 调度](.agents/skills/subagent/SKILL.md) |
 | 分诊 GitHub Issue 或审查 PR | [外环检查规则](docs/REVIEW.md) |
 | 预留 Playground、oRPC 与 Schema | [ADR 0003](docs/adr/0003-effect-ui-orpc.md) 与 [本地 Skills](.agents/skills/README.md)（已装 `effect-ts`、`orpc`、`orpc-contract`） |
 | 记录架构取舍 | [讨论记录](docs/discussions/README.md) 和相关 ADR |
