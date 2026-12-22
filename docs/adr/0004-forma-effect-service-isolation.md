@@ -10,12 +10,12 @@
 
 ## 候选与取舍
 
-| 方案 | 核心收益 | 主要代价与风险 | 结论 |
-| :--- | :--- | :--- | :--- |
+| 方案                                                                                  | 核心收益                                                                                                                                                                                    | 主要代价与风险                                                                                    | 结论     |
+| :------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------ | :------- |
 | **A. `@forma-language/forma`（记忆流程编排 + 契约）+ 纯 TS（复杂算法 + 宿主 Layer）** | 原生 npm 分发（`0.15.0`，Node `>=22.19`）；原生 `forma mcp`（18 工具含 `apply_repair` / `describe_nodes`）；`package.json#forma` 跨包契约发现；生成物零 Forma 运行时依赖，可零重写退回纯 TS | Pre-alpha（`0.x`）API 演进快；需通过垂直 Spike 验证 `tsgo` 兼容性并维护 `src/generated/` 漂移门禁 | **推荐** |
-| **B. Effektive（`srdjan/effektive-lang`）单一 DSL** | 函数式直写语法、`with Service.method` 方法级能力切片、`architecture` 规则 | 无 npm 包；强锁 Deno `2.9.9`；原生 Windows 未验证；跨包互操作延后；无 MCP 修复闭环 | 暂不采纳 |
-| **C. Forma + Effektive 双 DSL 混用** | 兼得 Forma 契约/HTTP 与 Effektive 编排语法 | 双倍语法上下文税、双套错误标签体系、额外边界适配器与 Deno 工具链维护 | 否决 |
-| **D. 全纯 TypeScript Effect v4（无 DSL）** | 零编译器风险、生态最稳定 | 编排层样板代码多、Agent 上下文压缩收益低 | 回滚基线 |
+| **B. Effektive（`srdjan/effektive-lang`）单一 DSL**                                   | 函数式直写语法、`with Service.method` 方法级能力切片、`architecture` 规则                                                                                                                   | 无 npm 包；强锁 Deno `2.9.9`；原生 Windows 未验证；跨包互操作延后；无 MCP 修复闭环                | 暂不采纳 |
+| **C. Forma + Effektive 双 DSL 混用**                                                  | 兼得 Forma 契约/HTTP 与 Effektive 编排语法                                                                                                                                                  | 双倍语法上下文税、双套错误标签体系、额外边界适配器与 Deno 工具链维护                              | 否决     |
+| **D. 全纯 TypeScript Effect v4（无 DSL）**                                            | 零编译器风险、生态最稳定                                                                                                                                                                    | 编排层样板代码多、Agent 上下文压缩收益低                                                          | 回滚基线 |
 
 ## 决策与非目标
 
@@ -57,6 +57,7 @@ apps/server ───────┼──> packages/shared（纯工具与通用
 当前仓库已随 [ADR 0003](0003-effect-ui-orpc.md) 在 `pnpm-workspace.yaml` 锁定 `effect: "4.2.1"`（兼容 Forma `^4.1.1`）。实施阶段在安装 `@forma-language/forma` 并更新 `pnpm-lock.yaml` 时，同步在 `pnpm-workspace.yaml` 补充 `overrides: { "effect@*": "catalog:" }` 防止多实例破坏 `Context` / `FiberRef` / `TypeId` 身份检查，并在 CI 增设 `pnpm peers check`。
 
 实施阶段在 `tests/workspace.test.ts` 追加以下隔离校验：
+
 1. `packages/service-*` 禁止导入其他 `packages/service-*`。
 2. `apps/web` 禁止依赖或导入 `packages/service-*` 与 `packages/infra-*-node`。
 3. 声明 `effect` 的工作区必须使用 `catalog:`，禁止各自锁定离散版本范围。

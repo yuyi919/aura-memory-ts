@@ -102,7 +102,9 @@ function verifyImport(
   const target = normalizeRoot(workspace.root)
   if (!target.startsWith("packages/")) throw fail("apps cannot be imported by other workspaces")
   if (isServicePackage(sourceRoot) && isServicePackage(target) && sourceRoot !== target) {
-    throw fail("service packages cannot import sibling service packages; depend on contract instead")
+    throw fail(
+      "service packages cannot import sibling service packages; depend on contract instead",
+    )
   }
   if (sourceRoot === "apps/web" && (isServicePackage(target) || isNodeInfraPackage(target))) {
     throw fail("apps/web cannot import service or Node infra packages")

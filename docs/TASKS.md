@@ -16,7 +16,7 @@ build:workspace  ──> check:workspace ──┐
 | 需要什么                 | 命令                                                                               |
 | ------------------------ | ---------------------------------------------------------------------------------- |
 | 完整生产验收             | `pnpm run verify`                                                                  |
-| 只构建 Web 和它需要的库  | `pnpm exec vp run '@aura-memory/web#build:unit'`                                       |
+| 只构建 Web 和它需要的库  | `pnpm exec vp run '@aura-memory/web#build:unit'`                                   |
 | 构建 shared 和它的使用方 | `pnpm exec vp run --filter '...{./packages/shared}' --fail-if-no-match build:unit` |
 | 查看完整验证计划         | `pnpm exec vp run --dry-run --json verify:workspace`                               |
 | 查看单次缓存细节         | `pnpm exec vp run --last-details`                                                  |
