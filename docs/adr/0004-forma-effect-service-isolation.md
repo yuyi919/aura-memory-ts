@@ -1,6 +1,8 @@
 # ADR 0004 · 基于 Forma 的记忆流程编排与 Effect v4 服务子包隔离架构
 
-状态：提案
+状态：采纳
+
+采纳范围为单模块 Forma 编排与纯 TS 服务隔离。跨包契约发现、多模块链接和生成仍需单独验证。
 
 ## 背景与约束
 
@@ -10,12 +12,12 @@
 
 ## 候选与取舍
 
-| 方案                                                                                  | 核心收益                                                                                                                                                                                    | 主要代价与风险                                                                                    | 结论     |
-| :------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------ | :------- |
-| **A. `@forma-language/forma`（记忆流程编排 + 契约）+ 纯 TS（复杂算法 + 宿主 Layer）** | 原生 npm 分发（`0.15.0`，Node `>=22.19`）；原生 `forma mcp`（18 工具含 `apply_repair` / `describe_nodes`）；`package.json#forma` 跨包契约发现；生成物零 Forma 运行时依赖，可零重写退回纯 TS | Pre-alpha（`0.x`）API 演进快；需通过垂直 Spike 验证 `tsgo` 兼容性并维护 `src/generated/` 漂移门禁 | **推荐** |
-| **B. Effektive（`srdjan/effektive-lang`）单一 DSL**                                   | 函数式直写语法、`with Service.method` 方法级能力切片、`architecture` 规则                                                                                                                   | 无 npm 包；强锁 Deno `2.9.9`；原生 Windows 未验证；跨包互操作延后；无 MCP 修复闭环                | 暂不采纳 |
-| **C. Forma + Effektive 双 DSL 混用**                                                  | 兼得 Forma 契约/HTTP 与 Effektive 编排语法                                                                                                                                                  | 双倍语法上下文税、双套错误标签体系、额外边界适配器与 Deno 工具链维护                              | 否决     |
-| **D. 全纯 TypeScript Effect v4（无 DSL）**                                            | 零编译器风险、生态最稳定                                                                                                                                                                    | 编排层样板代码多、Agent 上下文压缩收益低                                                          | 回滚基线 |
+| 方案                                                                                  | 核心收益                                                                                                                                                                                               | 主要代价与风险                                                                     | 结论     |
+| :------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------- | :------- |
+| **A. `@forma-language/forma`（记忆流程编排 + 契约）+ 纯 TS（复杂算法 + 宿主 Layer）** | 原生 npm 分发（Spike 使用 `0.22.0`，Node `>=22.19`）；原生 `forma mcp`（18 工具含 `apply_repair` / `describe_nodes`）；`package.json#forma` 跨包契约发现；生成物零 Forma 运行时依赖，可零重写退回纯 TS | Pre-alpha（`0.x`）API 演进快；需维护 `src/generated/` 漂移门禁                     | **推荐** |
+| **B. Effektive（`srdjan/effektive-lang`）单一 DSL**                                   | 函数式直写语法、`with Service.method` 方法级能力切片、`architecture` 规则                                                                                                                              | 无 npm 包；强锁 Deno `2.9.9`；原生 Windows 未验证；跨包互操作延后；无 MCP 修复闭环 | 暂不采纳 |
+| **C. Forma + Effektive 双 DSL 混用**                                                  | 兼得 Forma 契约/HTTP 与 Effektive 编排语法                                                                                                                                                             | 双倍语法上下文税、双套错误标签体系、额外边界适配器与 Deno 工具链维护               | 否决     |
+| **D. 全纯 TypeScript Effect v4（无 DSL）**                                            | 零编译器风险、生态最稳定                                                                                                                                                                               | 编排层样板代码多、Agent 上下文压缩收益低                                           | 回滚基线 |
 
 ## 决策与非目标
 
@@ -54,9 +56,9 @@ apps/server ───────┼──> packages/shared（纯工具与通用
 
 ### 4. pnpm 12 单实例 Effect 锁定与 AST 门禁扩展
 
-当前仓库已随 [ADR 0003](0003-effect-ui-orpc.md) 在 `pnpm-workspace.yaml` 锁定 `effect: "4.2.1"`（兼容 Forma `^4.1.1`）。实施阶段在安装 `@forma-language/forma` 并更新 `pnpm-lock.yaml` 时，同步在 `pnpm-workspace.yaml` 补充 `overrides: { "effect@*": "catalog:" }` 防止多实例破坏 `Context` / `FiberRef` / `TypeId` 身份检查，并在 CI 增设 `pnpm peers check`。
+当前仓库已随 [ADR 0003](0003-effect-ui-orpc.md) 在 `pnpm-workspace.yaml` 锁定 `effect: "4.2.1"`（兼容 Forma `^4.1.1`）。Spike 在试验包中将 `@forma-language/forma@0.22.0` 锁为开发依赖，在 `pnpm-workspace.yaml` 使用 `overrides: { "effect@*": "catalog:" }`，避免多实例破坏服务身份。通过 `pnpm peers check` 和 `pnpm exec vp why effect` 核验。将 peer 检查接入 CI 仍是后续工作。
 
-实施阶段在 `tests/workspace.test.ts` 追加以下隔离校验：
+`tests/workspace.test.ts` 覆盖以下隔离规则：
 
 1. `packages/service-*` 禁止导入其他 `packages/service-*`。
 2. `apps/web` 禁止依赖或导入 `packages/service-*` 与 `packages/infra-*-node`。
@@ -65,7 +67,7 @@ apps/server ───────┼──> packages/shared（纯工具与通用
 
 ### 非目标
 
-- 本 ADR 提案不修改现有 `pnpm-lock.yaml` 与运行时依赖；实际装包与 `tests/workspace.test.ts` 变更在垂直 Spike 通过后独立提交。
+- 试验包只验证编排与产物消费，不向既有应用引入 Forma 运行时。
 - 不将 45 个核心复杂算法模块重写进 Forma。
 - 不在主 CI 引入 Deno 运行时，也不把 Effektive 纳入跨平台默认工具链。
 
@@ -73,12 +75,10 @@ apps/server ───────┼──> packages/shared（纯工具与通用
 
 - **调研记录**：完整工具链版本核实、对比依据与参考链接见 [2026-12-22 调研讨论](../discussions/2026-12-22-forma-effektive-effect-services.md)。
 - **已核实基线**：`packages/*` 采用 `vp pack`（`unbundle: true`、`dts: true`、`exports.enabled: true`）；[ADR 0003](0003-effect-ui-orpc.md) 已验证 `effect@4.2.1` + `@orpc/*` 在 `apps/server/vite.config.ts` 的 `onlyBundle` 独立生产打包与 `scripts/smoke-production.mjs` 可用。
-- **落地前 1 小时垂直 Spike 验收项（通过后方可全面铺开）**：
-  1. 仅选取最短记忆流程闭环（如 `remember`：Schema 校验 → 调用纯 TS `Algorithm` stub → 调用 `Storage` stub → 归口 `StorageError`）用 Forma 编写。
-  2. 验证 `@forma-language/forma@0.15.0` 生成的 Effect 4 TS 能在 `typescript@7.1.2`（`tsgo` + `exactOptionalPropertyTypes` + `verbatimModuleSyntax`）下零报错通过 `vp pack`、`scripts/smoke-packages.mjs` 与 `vite-plus/test`（`vitest@5.1.2`）隔离单测。
-  3. 验证 `pnpm@12.29.0` 在 `peerDependencies` 中使用 `catalog:` 是否已修复 `pnpm#14361`，并通过 `pnpm peers check` 与 `vp why effect` 确认工作区仅存在唯一 `effect@4.2.1` 实例。
+- **单模块垂直 Spike 已通过**。见[实测报告与复现命令](../../packages/service-forma-spike/README.md)。Linux x64 下，`remember` 通过 Schema 解码、内存 Storage Layer 成功与失败路径、TS 7.1.2 类型检查、`vp pack`、独立消费和工作区验证。六处解析得到同一个 Effect 实例。此次未接入算法或生产存储。
+- **生成限制**。`forma check` 校验完整模块。单程序生成器拒绝顶层 `export`，试验脚本在校验后仅剥离预期的末尾导出声明，再调用 `generateEffectProgram`。构建前检查生成物漂移。该适配仅适用于当前单文件，Windows 和 MCP 尚未实测。
 
 ## 回滚与复查条件
 
-- **零重写逃生舱（回滚至方案 D：全纯 TS Effect 4）**：由于 Forma 生成的是**零 Forma 运行时依赖的标准 Effect 4 TypeScript**，若 1 小时 Spike 发现生成产物与 `typescript@7.1.2` / `vp pack` 存在阻塞性类型摩擦，或 `0.x` 小版本升级维护成本高于省下的 Agent 上下文收益，可直接移除 `spec/` 与 Forma 编译链路，将已提交的 `src/generated/*.ts` 转为普通手写 TS 文件接管，保留三轴契约、子包隔离与全部纯 TS 算法实现，无需重写。
+- **零重写逃生舱（回滚至方案 D：全纯 TS Effect 4）**：由于 Forma 生成的是**零 Forma 运行时依赖的标准 Effect 4 TypeScript**，若后续发现生成产物与 `typescript@7.1.2` / `vp pack` 存在阻塞性类型摩擦，或 `0.x` 小版本升级维护成本高于省下的 Agent 上下文收益，可直接移除 `spec/` 与 Forma 编译链路，将已提交的 `src/generated/*.ts` 转为普通手写 TS 文件接管，保留三轴契约、子包隔离与全部纯 TS 算法实现，无需重写。
 - **触发复查 Effektive**：若 Effektive 发布稳定 npm 包、解除 Deno `2.9.9` 硬锁、补齐跨包互操作并验证原生 Windows CI，可重新评估其作为编排层可选编译器的可行性。
