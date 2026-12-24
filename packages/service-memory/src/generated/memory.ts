@@ -79,6 +79,176 @@ export const WriteStamp = Schema.Struct({
 });
 export type WriteStamp = typeof WriteStamp.Type;
 
+export const RelationCount = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991));
+export type RelationCount = typeof RelationCount.Type;
+
+export const StructuralRelation = Schema.Struct({
+  sourceRecordId: Schema.String,
+  targetRecordId: Schema.String,
+  relationType: Schema.String,
+  weight: Schema.Number.check(Schema.isFinite()),
+  namespace: Schema.String,
+  evidenceRecordIds: Schema.Array(Schema.String),
+});
+export type StructuralRelation = typeof StructuralRelation.Type;
+
+export const RelationEdge = Schema.Struct({
+  sourceRecordId: Schema.String,
+  targetRecordId: Schema.String,
+  relationType: Schema.String,
+  weight: Schema.Number.check(Schema.isFinite()),
+  namespace: Schema.String,
+  structural: Schema.Boolean,
+});
+export type RelationEdge = typeof RelationEdge.Type;
+
+export const RelationDigest = Schema.Struct({
+  anchorRecordId: Schema.String,
+  namespace: Schema.String,
+  anchorTags: Schema.Array(Schema.String),
+  anchorContent: Schema.String,
+  relationCount: RelationCount,
+  structuralRelations: RelationCount,
+  nonStructuralRelations: RelationCount,
+  relationTypes: Schema.Record(Schema.String, RelationCount),
+  linkedRecordIds: Schema.Array(Schema.String),
+  edges: Schema.Array(RelationEdge),
+});
+export type RelationDigest = typeof RelationDigest.Type;
+
+export const EntityDigest = Schema.Struct({
+  entityId: Schema.String,
+  namespace: Schema.String,
+  recordIds: Schema.Array(Schema.String),
+  relationCount: RelationCount,
+  tags: Schema.Record(Schema.String, RelationCount),
+  levels: Schema.Record(Schema.String, RelationCount),
+});
+export type EntityDigest = typeof EntityDigest.Type;
+
+export const EntityRelationEdge = Schema.Struct({
+  sourceEntityId: Schema.String,
+  targetEntityId: Schema.String,
+  relationType: Schema.String,
+  weight: Schema.Number.check(Schema.isFinite()),
+  namespace: Schema.String,
+  sourceRecordId: Schema.String,
+  targetRecordId: Schema.String,
+});
+export type EntityRelationEdge = typeof EntityRelationEdge.Type;
+
+export const EntityGraphNeighbor = Schema.Struct({
+  entityId: Schema.String,
+  anchorRecordId: Schema.String,
+  recordCount: RelationCount,
+  relationCount: RelationCount,
+  relationTypes: Schema.Record(Schema.String, RelationCount),
+  strongestWeight: Schema.Number.check(Schema.isFinite()),
+});
+export type EntityGraphNeighbor = typeof EntityGraphNeighbor.Type;
+
+export const EntityGraphDigest = Schema.Struct({
+  entity: EntityDigest,
+  anchorRecordId: Schema.String,
+  neighborCount: RelationCount,
+  relationTypes: Schema.Record(Schema.String, RelationCount),
+  neighbors: Schema.Array(EntityGraphNeighbor),
+  edges: Schema.Array(EntityRelationEdge),
+});
+export type EntityGraphDigest = typeof EntityGraphDigest.Type;
+
+export const FamilyRelationMember = Schema.Struct({
+  recordId: Schema.String,
+  relationType: Schema.String,
+  weight: Schema.Number.check(Schema.isFinite()),
+  tags: Schema.Array(Schema.String),
+  content: Schema.String,
+});
+export type FamilyRelationMember = typeof FamilyRelationMember.Type;
+
+export const FamilyGraphSnapshot = Schema.Struct({
+  namespace: Schema.String,
+  profileRecordId: Schema.String,
+  relationCount: RelationCount,
+  relationTypes: Schema.Record(Schema.String, RelationCount),
+  members: Schema.Array(FamilyRelationMember),
+});
+export type FamilyGraphSnapshot = typeof FamilyGraphSnapshot.Type;
+
+export const PersonDigest = Schema.Struct({
+  namespace: Schema.String,
+  profileRecordId: Schema.String,
+  personRecordId: Schema.String,
+  relationType: Schema.String,
+  weight: Schema.Number.check(Schema.isFinite()),
+  personTags: Schema.Array(Schema.String),
+  personContent: Schema.String,
+});
+export type PersonDigest = typeof PersonDigest.Type;
+
+export const ProjectGraphSnapshot = Schema.Struct({
+  projectId: Schema.String,
+  projectRecordId: Schema.String,
+  projectTopic: Schema.String,
+  namespace: Schema.String,
+  memberRecordIds: Schema.Array(Schema.String),
+  memberTags: Schema.Record(Schema.String, RelationCount),
+  relationCount: RelationCount,
+});
+export type ProjectGraphSnapshot = typeof ProjectGraphSnapshot.Type;
+
+export const ProjectStatusSnapshot = Schema.Struct({
+  projectId: Schema.String,
+  projectRecordId: Schema.String,
+  projectTopic: Schema.String,
+  namespace: Schema.String,
+  projectStatus: Schema.String,
+  totalMembers: RelationCount,
+  reports: RelationCount,
+  scheduledTasks: RelationCount,
+  openTasks: RelationCount,
+  completedTasks: RelationCount,
+  todos: RelationCount,
+  openTodos: RelationCount,
+  completedTodos: RelationCount,
+  notes: RelationCount,
+  dueTasks: RelationCount,
+  highPriorityTodos: RelationCount,
+});
+export type ProjectStatusSnapshot = typeof ProjectStatusSnapshot.Type;
+
+export const ProjectTimelineEntry = Schema.Struct({
+  recordId: Schema.String,
+  content: Schema.String,
+  kind: Schema.String,
+  status: Schema.String,
+  createdAt: Schema.Number.check(Schema.isFinite()),
+  dueDate: Schema.optionalKey(Schema.String),
+  overdue: Schema.Boolean,
+  tags: Schema.Array(Schema.String),
+});
+export type ProjectTimelineEntry = typeof ProjectTimelineEntry.Type;
+
+export const ProjectTimelineSnapshot = Schema.Struct({
+  projectId: Schema.String,
+  projectRecordId: Schema.String,
+  projectTopic: Schema.String,
+  namespace: Schema.String,
+  totalEntries: RelationCount,
+  overdueEntries: RelationCount,
+  upcomingEntries: RelationCount,
+  openEntries: RelationCount,
+  entries: Schema.Array(ProjectTimelineEntry),
+});
+export type ProjectTimelineSnapshot = typeof ProjectTimelineSnapshot.Type;
+
+export const ProjectDigest = Schema.Struct({
+  graph: ProjectGraphSnapshot,
+  status: ProjectStatusSnapshot,
+  timeline: ProjectTimelineSnapshot,
+});
+export type ProjectDigest = typeof ProjectDigest.Type;
+
 export const EmbedKind = Schema.Literals(["document", "query"]);
 export type EmbedKind = typeof EmbedKind.Type;
 

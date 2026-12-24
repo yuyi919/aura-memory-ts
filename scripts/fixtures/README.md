@@ -336,3 +336,25 @@ for example in stamp trust-decimal stamp-page; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 2 结构关系与图召回
+
+沿用页首固定提交的 `work`。[文本和类型](relation.rs)直接调用 `relation.rs` 四个公开函数。[关系投影](relation-graph.rs)在同一临时库写入五个命名空间，通过 `get`、`get_structural_relations`、`get_family_graph` 和 `get_person_digest` 读回两端连接和检查结果。只比较结构边，验证权重对称与命名空间隔离。无序集合以别名稳定排序，家庭成员保留上游次序。
+
+[召回](relation-recall.rs)另建真实库，在最低强度和时效加成均为 0、无向量时调用 `recall_as_of`。五份正文具有互异的并列排序键，不依赖随机 ID。[检查结构](relation-shapes.rs)直接序列化合成 Rust 结构体，并保留原始字段和投影后的字段。`usize` 样本经 `u32` 检查，字段名转为 camelCase，动态键不变，缺省日期省略。仅检查序列化，独立于行为样本。
+
+```bash
+for example in relation relation-graph relation-recall relation-shapes; do
+  cp "scripts/fixtures/$example.rs" "$work/examples/"
+  for run in 1 2; do
+    CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+      --frozen --locked --no-default-features --example "$example" \
+      > "$work/$run.json" 2> "$work/$run.log" || { cat "$work/$run.log"; exit 1; }
+    if grep -F 'failed to close on drop' "$work/$run.log"; then exit 1; fi
+  done
+  cmp "$work/1.json" "$work/2.json"
+  fixture="fixtures/golden/phase-2/$example.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```

@@ -71,6 +71,21 @@ try {
     import { Effect, Layer, Option } from "effect"
     import { Bm25Algorithm, createMemory, InMemoryStorage, LLM, Storage, withEmbeddings, makeMultiSignalAlgorithm } from ${memory}
     import { sqliteStorage } from ${sqlite}
+    import { makeStructuralGraph } from ${memory}
+    const scoped = [
+      {record:{id:"p",namespace:"lab",content:"x",tags:["user-profile","route"]}},
+      {record:{id:"m",namespace:"lab",content:"x"},familyRelation:"family.sister"},
+    ]
+    const family = makeStructuralGraph("lab",scoped)
+    assert.equal(family.relations[0].weight,Math.fround(0.95))
+    const familyMemory = createMemory(Layer.merge(InMemoryStorage,makeMultiSignalAlgorithm({nodes:family.nodes,expandConnections:true})))
+    try {
+      for (const {record} of scoped) await familyMemory.remember(record)
+      const hits = await familyMemory.recall({namespace:"lab",query:"route",at:0,limit:2})
+      assert.deepEqual(hits.map(h=>h.record.id),["p","m"])
+    } finally {
+      await familyMemory.close()
+    }
     import { memoryWriteStamp, SourceCredibility, makeProvenanceRanker, recallProvenanceRanked } from ${memory}
     assert.equal(new SourceCredibility().getScore("github.com"),Math.fround(0.7))
     import { makeTemporalMemory, remember, recallAt, recallAsOf, memoryActivity, DefaultNoopLlmLayer } from ${memory}
@@ -192,6 +207,12 @@ try {
     import { sqliteStorage } from ${sqlite}
     await createMemory(Layer.merge(sqliteStorage("file.sqlite", { pushdown: false }), Bm25Algorithm)).close()
     import { makeTemporalMemory, recallAt, recallAsOf, memoryActivity, type MemoryActivity } from ${memory}
+    import { makeStructuralGraph, type StructuralGraph, type StructuralRecord } from ${memory}
+    const hostRecords: readonly StructuralRecord[] = [{record:{id:"p",namespace:"lab",content:"x"},projectId:"plan"}]
+    const snapshot: StructuralGraph = makeStructuralGraph("lab",hostRecords)
+    const connected: MultiSignalOptions = { nodes:snapshot.nodes,expandConnections:true }
+    // @ts-expect-error structural metadata is never part of an ordinary external write
+    const forgedFamily: MemoryRecord = {id:"p",namespace:"lab",content:"x",familyRelation:"family.sister"}
     import { memoryWriteStamp, type WriteStamp, type WriteSettings, recallProvenanceRanked, type ProvenanceHit, type StructuredQuery } from ${memory}
     const historical = makeTemporalMemory().pipe(Layer.provide(DefaultNoopLlmLayer))
     const write: WriteSettings = {channel:"agent-worker",stableTags:new Set(["active"])}
@@ -285,11 +306,12 @@ try {
     join(stage, "index.html"),
     `<script type="module" src="./demo.mjs"></script>
     <script type="module">
-      import { MiniSearchMemory, MultiSignalMemory, createMemory, DefaultNoopLlmLayer, InMemoryStorage, withEmbeddings, makeTemporalMemory, recallAsOf, recallProvenanceRanked, memoryWriteStamp } from ${memory}
+      import { MiniSearchMemory, MultiSignalMemory, createMemory, DefaultNoopLlmLayer, InMemoryStorage, withEmbeddings, makeTemporalMemory, recallAsOf, recallProvenanceRanked, memoryWriteStamp, makeStructuralGraph } from ${memory}
       await createMemory(MiniSearchMemory).close()
       await createMemory(MultiSignalMemory).close()
       import { Layer, Effect } from "effect"
-      const layer = makeTemporalMemory({write:{channel:"voice"}}).pipe(Layer.provide(DefaultNoopLlmLayer))
+      const {nodes} = makeStructuralGraph("lab",[])
+      const layer = makeTemporalMemory({nodes,write:{channel:"voice"}}).pipe(Layer.provide(DefaultNoopLlmLayer))
       await Effect.runPromise(memoryWriteStamp("lab","worker").pipe(Effect.provide(layer)))
       await Effect.runPromise(recallProvenanceRanked({namespace:"lab",query:"quartz",limit:1}).pipe(Effect.provide(layer)))
       await Effect.runPromise(recallAsOf({namespace:"lab",query:"quartz",at:42,limit:1}).pipe(Effect.provide(layer)))

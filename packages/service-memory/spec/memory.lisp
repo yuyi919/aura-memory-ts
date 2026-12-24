@@ -12,6 +12,45 @@
                       :activationCount Int :activationVelocity Float :strength Float})
 (type WriteStamp {:source String :sourceType String :verified Bool :trustScoreText String
                   :volatility String :timestamp String :channel (Optional String)})
+(type RelationCount (Int :min 0 :max 9007199254740991))
+(type StructuralRelation {:sourceRecordId String :targetRecordId String :relationType String
+                          :weight (Float :finite true) :namespace String :evidenceRecordIds (List String)})
+(type RelationEdge {:sourceRecordId String :targetRecordId String :relationType String
+                    :weight (Float :finite true) :namespace String :structural Bool})
+(type RelationDigest {:anchorRecordId String :namespace String :anchorTags (List String)
+                      :anchorContent String :relationCount RelationCount :structuralRelations RelationCount
+                      :nonStructuralRelations RelationCount :relationTypes (Map String RelationCount)
+                      :linkedRecordIds (List String) :edges (List RelationEdge)})
+(type EntityDigest {:entityId String :namespace String :recordIds (List String) :relationCount RelationCount
+                    :tags (Map String RelationCount) :levels (Map String RelationCount)})
+(type EntityRelationEdge {:sourceEntityId String :targetEntityId String :relationType String
+                          :weight (Float :finite true) :namespace String :sourceRecordId String :targetRecordId String})
+(type EntityGraphNeighbor {:entityId String :anchorRecordId String :recordCount RelationCount
+                           :relationCount RelationCount :relationTypes (Map String RelationCount)
+                           :strongestWeight (Float :finite true)})
+(type EntityGraphDigest {:entity EntityDigest :anchorRecordId String :neighborCount RelationCount
+                         :relationTypes (Map String RelationCount) :neighbors (List EntityGraphNeighbor)
+                         :edges (List EntityRelationEdge)})
+(type FamilyRelationMember {:recordId String :relationType String :weight (Float :finite true)
+                            :tags (List String) :content String})
+(type FamilyGraphSnapshot {:namespace String :profileRecordId String :relationCount RelationCount
+                           :relationTypes (Map String RelationCount) :members (List FamilyRelationMember)})
+(type PersonDigest {:namespace String :profileRecordId String :personRecordId String :relationType String
+                    :weight (Float :finite true) :personTags (List String) :personContent String})
+(type ProjectGraphSnapshot {:projectId String :projectRecordId String :projectTopic String :namespace String
+                            :memberRecordIds (List String) :memberTags (Map String RelationCount)
+                            :relationCount RelationCount})
+(type ProjectStatusSnapshot {:projectId String :projectRecordId String :projectTopic String :namespace String
+                             :projectStatus String :totalMembers RelationCount :reports RelationCount
+                             :scheduledTasks RelationCount :openTasks RelationCount :completedTasks RelationCount
+                             :todos RelationCount :openTodos RelationCount :completedTodos RelationCount
+                             :notes RelationCount :dueTasks RelationCount :highPriorityTodos RelationCount})
+(type ProjectTimelineEntry {:recordId String :content String :kind String :status String
+                            :createdAt (Float :finite true) :dueDate (Optional String) :overdue Bool :tags (List String)})
+(type ProjectTimelineSnapshot {:projectId String :projectRecordId String :projectTopic String :namespace String
+                               :totalEntries RelationCount :overdueEntries RelationCount :upcomingEntries RelationCount
+                               :openEntries RelationCount :entries (List ProjectTimelineEntry)})
+(type ProjectDigest {:graph ProjectGraphSnapshot :status ProjectStatusSnapshot :timeline ProjectTimelineSnapshot})
 (type EmbedKind (Union :document :query))
 (error EmbeddingError {:reason String})
 (error StorageError {:reason String})
@@ -67,4 +106,4 @@
   (let [hits (recall request)]
     (AuraAlgorithm.pack hits request.namespace budget)))
 
-(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity WriteStamp EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule)
+(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity WriteStamp EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule RelationCount StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest)

@@ -1,0 +1,171 @@
+{
+  "cases": [
+    { "expected": { "family": null, "normalized": " " }, "input": "" },
+    { "expected": { "family": null, "normalized": " " }, "input": "👪" },
+    { "expected": { "family": null, "normalized": " " }, "input": "文 字" },
+    { "expected": { "family": null, "normalized": " " }, "input": "  " },
+    { "expected": { "family": null, "normalized": " 9 a b c " }, "input": "9.A_B//C" },
+    { "expected": { "family": null, "normalized": " foo 2 3 " }, "input": "٤ fOo 2 ０ 3" },
+    { "expected": { "family": null, "normalized": " i k " }, "input": "ÄÉİſK ΑΣ" },
+    {
+      "expected": { "family": "family.brother", "normalized": " my brother " },
+      "input": "my brother"
+    },
+    {
+      "expected": { "family": "family.sister", "normalized": " my sister " },
+      "input": "my sister"
+    },
+    {
+      "expected": { "family": "family.mother", "normalized": " my mother " },
+      "input": "my mother"
+    },
+    {
+      "expected": { "family": "family.father", "normalized": " my father " },
+      "input": "my father"
+    },
+    { "expected": { "family": "family.mother", "normalized": " my mom " }, "input": "my mom" },
+    { "expected": { "family": "family.father", "normalized": " my dad " }, "input": "my dad" },
+    { "expected": { "family": "family.wife", "normalized": " my wife " }, "input": "my wife" },
+    {
+      "expected": { "family": "family.husband", "normalized": " my husband " },
+      "input": "my husband"
+    },
+    { "expected": { "family": "family.son", "normalized": " my son " }, "input": "my son" },
+    {
+      "expected": { "family": "family.daughter", "normalized": " my daughter " },
+      "input": "my daughter"
+    },
+    {
+      "expected": { "family": "family.grandmother", "normalized": " my grandmother " },
+      "input": "my grandmother"
+    },
+    {
+      "expected": { "family": "family.grandfather", "normalized": " my grandfather " },
+      "input": "my grandfather"
+    },
+    {
+      "expected": { "family": "family.brother", "normalized": " my brother " },
+      "input": "MY-BROTHER"
+    },
+    { "expected": { "family": "family.mother", "normalized": " my mom " }, "input": "my…Mom" },
+    { "expected": { "family": "family.father", "normalized": " my dad " }, "input": "my__DaD" },
+    { "expected": { "family": "family.wife", "normalized": " my wife " }, "input": "My\nWife" },
+    {
+      "expected": { "family": "family.sister", "normalized": " text my sister " },
+      "input": "text: MY \tSISTER!"
+    },
+    {
+      "expected": { "family": "family.daughter", "normalized": " my daughter " },
+      "input": "my👪daughter"
+    },
+    {
+      "expected": { "family": "family.sister", "normalized": " my dad and my sister " },
+      "input": "My dad and my sister"
+    },
+    {
+      "expected": { "family": "family.father", "normalized": " my mom my father " },
+      "input": "my mom, my father"
+    },
+    {
+      "expected": { "family": "family.brother", "normalized": " my mother my brother " },
+      "input": "my mother / my brother"
+    },
+    {
+      "expected": { "family": "family.brother", "normalized": " my sister and my brother " },
+      "input": "my sister and my brother"
+    },
+    {
+      "expected": {
+        "family": "family.grandmother",
+        "normalized": " my grandfather then my grandmother "
+      },
+      "input": "my grandfather then my grandmother"
+    },
+    {
+      "expected": { "family": "family.mother", "normalized": " my dad then my mom " },
+      "input": "my dad then my mom"
+    },
+    {
+      "expected": { "family": "family.wife", "normalized": " my son my wife " },
+      "input": "my son, my wife"
+    },
+    {
+      "expected": { "family": "family.son", "normalized": " my daughter followed by my son " },
+      "input": "my daughter followed by my son"
+    },
+    { "expected": { "family": "family.son", "normalized": " my song " }, "input": "my song" },
+    {
+      "expected": { "family": "family.sister", "normalized": " dummy sisterhood " },
+      "input": "dummy sisterhood"
+    },
+    {
+      "expected": { "family": "family.brother", "normalized": " enemy brotherhood " },
+      "input": "enemy brotherhood"
+    },
+    { "expected": { "family": "family.mother", "normalized": " my mommy " }, "input": "My mommy" },
+    {
+      "expected": { "family": "family.father", "normalized": " my fatherland " },
+      "input": "my fatherland"
+    },
+    { "expected": { "family": null, "normalized": " myself " }, "input": "myself" },
+    { "expected": { "family": null, "normalized": " myfather " }, "input": "myfather" },
+    { "expected": { "family": null, "normalized": " my 3 son " }, "input": "my 3 son" },
+    { "expected": { "family": null, "normalized": " my grandma " }, "input": "my grandma" },
+    {
+      "expected": { "family": null, "normalized": " my step brother " },
+      "input": "my step brother"
+    },
+    { "expected": { "family": null, "normalized": " my ister " }, "input": "my şister" },
+    { "expected": { "family": null, "normalized": " my si ster " }, "input": "MY SİSTER" },
+    {
+      "expected": { "family": "family.sister", "normalized": " my sister " },
+      "input": "my sIster"
+    },
+    { "expected": { "family": null, "normalized": " my on " }, "input": "my ſon" },
+    { "expected": { "family": null, "normalized": " a b " }, "input": "àb" },
+    {
+      "expected": { "family": null, "normalized": " james is my sibling " },
+      "input": "James is my sibling"
+    },
+    { "expected": { "family": null, "normalized": " " }, "input": "我的妹妹" },
+    { "expected": { "family": "family.son", "normalized": " amy son " }, "input": "amy-son" },
+    { "expected": { "family": null, "normalized": " my2brother " }, "input": "my2brother" },
+    { "expected": { "family": null, "normalized": " kelvi n " }, "input": "KELVİN" },
+    {
+      "expected": { "family": "family.husband", "normalized": " foo my husband " },
+      "input": "foo\u0000MYhusband"
+    },
+    {
+      "expected": { "family": "family.daughter", "normalized": " my daughter " },
+      "input": "﻿MY\u000bDAUGHTER"
+    }
+  ],
+  "projectType": "belongs_to_project",
+  "schemaVersion": 1,
+  "sourceAnchor": "src/relation.rs:L9-L262",
+  "types": [
+    { "expected": { "family": false, "structural": false }, "input": "" },
+    { "expected": { "family": false, "structural": false }, "input": "family" },
+    { "expected": { "family": true, "structural": true }, "input": "family." },
+    { "expected": { "family": true, "structural": true }, "input": "family.sister" },
+    { "expected": { "family": true, "structural": true }, "input": "family.sister.more" },
+    { "expected": { "family": true, "structural": true }, "input": "family.家人" },
+    { "expected": { "family": true, "structural": true }, "input": "family. " },
+    { "expected": { "family": false, "structural": false }, "input": "Family.son" },
+    { "expected": { "family": false, "structural": false }, "input": "familyX" },
+    { "expected": { "family": false, "structural": false }, "input": " family.son" },
+    { "expected": { "family": true, "structural": true }, "input": "family.." },
+    { "expected": { "family": false, "structural": false }, "input": "unrelated" },
+    { "expected": { "family": false, "structural": false }, "input": "associative" },
+    { "expected": { "family": false, "structural": true }, "input": "belongs_to_project" },
+    { "expected": { "family": false, "structural": false }, "input": "belongs_to_project." },
+    { "expected": { "family": false, "structural": false }, "input": "belongs_to_project " },
+    { "expected": { "family": false, "structural": false }, "input": "BELONGS_TO_PROJECT" },
+    { "expected": { "family": false, "structural": false }, "input": "project" },
+    { "expected": { "family": false, "structural": false }, "input": "project.member" },
+    { "expected": { "family": false, "structural": false }, "input": "__proto__" },
+    { "expected": { "family": false, "structural": false }, "input": "constructor" }
+  ],
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f",
+  "weights": { "family": 0.949999988079071, "project": 0.9200000166893005 }
+}
