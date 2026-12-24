@@ -20,7 +20,7 @@ try {
 
 ## 使用边界
 
-- 每次调用 `createMemory` 都有独立的 Map。每个实例可重复查询。相同命名空间下重复 ID 会收到 `StorageError`，原记录保留。数据只在当前实例中可用，没有持久化。`namespace` 按字符串精确匹配，调用方负责鉴权。
+- 使用 `MemoryLive` 或 `Bm25Memory` 时，`InMemoryStorage` 为每个客户端分配独立的 Map。每个实例可重复查询。相同命名空间下重复 ID 会收到 `StorageError`，原记录保留。数据只在当前实例中可用，没有持久化。`namespace` 按字符串精确匹配，调用方负责鉴权。
 - `id`、`namespace`、`content` 和 `query` 要求有非空白文本。拒绝未配对代理码元和额外字段。`validFrom`、`validUntil` 可省略，显式 `null` 或 `undefined` 会失败。时间均为有限 Unix 秒，`at` 由调用方指定，有效区间左闭右开。
 - `recall` 仅搜索同域有效记录的正文。`limit` 为 1 到 100 的整数。仅匹配完整词，`ERR_AUTH_431` 保持为一个词。连续汉字不自动分词。按请求重建索引适用于小集合。
 - `contextCapsule` 重新召回，再按得分顺序装入条目。预算为 1 到 32768 的整数，实际估算不会超预算。剩余 24 或更少时停止。`omittedCount` 仅包含本次限量召回中未装入的记录。截断的条目标记 `truncated`，不会改写原文。这是上游标量估算，模型实际消耗可能不同。
@@ -32,7 +32,7 @@ try {
 
 无参 `createMemory()` 和 `demo:memory` 沿用 `MemoryLive`。其中 `LexicalAlgorithm` 是 `MiniSearchAlgorithm` 的兼容别名，使用当前 JS 引擎的 Unicode 数据，平分按 ID 的 UTF-16 码元排序。MiniSearch 的分数与命中顺序可能不同，限量时会改变胶囊内容。两条路径共用同一份输入校验、存储契约、编排与打包规则。
 
-`Storage` 与 `Algorithm` 是 Effect v4 服务。通过 `Layer.merge(InMemoryStorage, MiniSearchAlgorithm)` 显式选择适配器，或用同样方式组合自定义服务后传给 `createMemory(layer)`。替代存储应在同域内保证 ID 唯一，重复的有效词法文档会导致 `AlgorithmError`。宿主接入生产存储时还须处理权限、迁移、事务和恢复。[注入测试](tests/services.test.ts)覆盖服务错误传播。
+`Storage` 与 `Algorithm` 是 Effect v4 服务。通过 `Layer.merge(InMemoryStorage, MiniSearchAlgorithm)` 显式选择适配器，或用同样方式组合自定义服务后传给 `createMemory(layer)`。替代存储应在同域内保证 ID 唯一。建立索引时发现有词的有效文档 ID 重复会报 `AlgorithmError`。纯 TS 路径遇到无词查询会直接返回空结果。宿主接入生产存储时还须处理权限、迁移、事务和恢复。[注入测试](tests/services.test.ts)覆盖服务错误传播。
 
 从根目录验证。`pnpm run verify` 已包括下面的生成校验、测试、产物消费与浏览器打包。修改[规格](spec/memory.lisp)后先运行 `pnpm --dir packages/service-memory run generate`。
 

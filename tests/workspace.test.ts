@@ -86,6 +86,9 @@ function verifyImport(
     if (dest.startsWith("../") || dest === ".." || dest.startsWith("node_modules/")) {
       throw fail("use a public workspace entry, not a relative import")
     }
+    if (sourceRoot === "packages/service-memory" && !dest.startsWith("src/")) {
+      throw fail("relative memory imports must stay inside src")
+    }
     return
   }
   if (isBuiltin(id)) {
@@ -157,6 +160,25 @@ test("production imports respect declared dependencies, public entries and host 
       }
     }
   }
+})
+
+test("the memory demo uses the public entry and core imports stay inside src", () => {
+  const memory = byName.get("@aura-memory/service-memory")
+  if (!memory) throw new Error("Expected the memory workspace")
+  const demo = resolve(memory.root, "demo.mjs")
+  expect(imports(readFileSync(demo, "utf8"), demo)).toEqual([{ id: memory.manifest.name }])
+
+  const file = resolve(memory.root, "src", "api.ts")
+  expect(() => verifyImport(memory, file, "./generated/memory.ts")).not.toThrow()
+  for (const id of [
+    "../demo.mjs",
+    "../vite.config.ts",
+    "../tests/memory.test.ts",
+    "../dist/index.mjs",
+  ]) {
+    expect(() => verifyImport(memory, file, id), id).toThrow(/stay inside src/)
+  }
+  expect(() => verifyImport(memory, file, "node:fs")).toThrow(/Node builtins/)
 })
 
 test("policy rejects app imports, undeclared packages, private paths, sibling services and Node in shared code", () => {

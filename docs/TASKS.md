@@ -15,6 +15,12 @@ build:workspace  ──> check:workspace ──┐
 
 全量验证包含六个 `build:unit`。两个应用都等待两个共享库，记忆服务依赖 `shared` 的 UTF-8 编码，等待其产物就绪。记忆服务与试验包分别校验生成物并打包。构建结束后，静态检查、测试与共享包消费验证可并行执行。CI 先检查 peer，再运行 `pnpm run verify` 并检查生成的包清单。`smoke:packages` 验证 `contract`、`shared`、`service-memory` 的无源码消费和记忆示例的浏览器打包。试验包的独立消费需在构建后另跑。
 
+在 `pnpm run verify` 的 12 个任务中，下列检查随已有任务一起执行。
+
+- `test:workspace` 的[锚点测试](../tests/anchors.test.ts)按固定上游提交和 89 文件清单检查手写模块的 `@aura-source` 及两份 Rust 夹具。跳过生成目录和 `index` 出口。检查范围合法性，语义仍需[核对上游](REWRITE_STANDARDS.md)。
+- [工作区测试](../tests/workspace.test.ts)扫描各包 `src` 的 `.ts`、`.tsx`、`.mts`，解析静态导入、再导出、类型导入、动态导入与 `require`。拒绝无法静态识别的动态目标、跨包相对路径、未声明依赖、私有入口、禁止的服务或 Node 依赖。单独检查清单依赖环、记忆示例的公开入口及核心反向引用。
+- `smoke:packages` 从打包产物独立消费，构建含两种 Layer 的浏览器入口，拒绝打包时解析到的 Node 内置模块，并用 Node 检查输出脚本语法。真实浏览器实跑另验。
+
 | 需要什么                 | 命令                                                                               |
 | ------------------------ | ---------------------------------------------------------------------------------- |
 | 完整生产验收             | `pnpm run verify`                                                                  |
