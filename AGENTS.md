@@ -20,7 +20,7 @@
 | 子代理分工、升级与独立复核 | [Subagent 调度](.agents/skills/subagent/SKILL.md) |
 | 分诊 GitHub Issue 或审查 PR | [外环检查规则](docs/REVIEW.md) |
 | 预留 Playground、oRPC 与 Schema | [ADR 0003](docs/adr/0003-effect-ui-orpc.md) 与 [本地 Skills](.agents/skills/README.md)（已装 `effect-ts`、`orpc`、`orpc-contract`） |
-| 记忆交付与实现边界 | [ADR 0006](docs/adr/0006-vertical-delivery.md)、[ADR 0007](docs/adr/0007-memory-slice-runtime.md)、[ADR 0008](docs/adr/0008-lexical-default-and-storage-search.md)、[ADR 0010](docs/adr/0010-in-memory-multisignal.md) 和[记忆服务](packages/service-memory/README.md) |
+| 记忆交付与实现边界 | [ADR 0006](docs/adr/0006-vertical-delivery.md)、[ADR 0007](docs/adr/0007-memory-slice-runtime.md)、[ADR 0008](docs/adr/0008-lexical-default-and-storage-search.md)、[ADR 0010](docs/adr/0010-in-memory-multisignal.md)、[ADR 0011](docs/adr/0011-scoped-lexical-index.md) 和[记忆服务](packages/service-memory/README.md) |
 | 记录架构取舍 | 重大选择按 [ADR 模板](docs/adr/0000-template.md)新建记录，列出候选、最终理由、证据与回退条件。探索过程可留在[讨论记录](docs/discussions/README.md) |
 
 下方 Backlog.md 通用说明中的 `backlog` 使用仓库根的 `pnpm --silent dlx backlog.md@1.57.4`；不属于安装或构建步骤。
@@ -31,7 +31,8 @@
 - Web 用 `vp build`，Node 应用用 `vp pack`；共享包统一用自身配置的 `pack`，默认 `unbundle: true`。用 `exports.enabled` 生成出口，只在 `pack.entry` 维护公开入口，不手改产物路径。
 - 从干净检出或变更构建、入口时，交接前运行 `pnpm run verify`。单独改包出口可先跑 `pnpm run build:packages`，核对并提交预期的生成清单差异。修复先写可复现的失败用例；构建变更用隔离的实际产物验收。
 - 多 Agent 使用独立 worktree，不碰别人未提交的修改；不在本文件记动态任务或进度。只使用合成数据，不写凭据；未经授权不推送主分支、不部署、不发布。
-- 创建或更新 PR 时，将 `pnpm --silent run status:port` 生成的 Markdown 快照原样放在描述顶部。统计口径见[重写规范](docs/REWRITE_STANDARDS.md)。
+- 创建或更新 PR 时，将 `pnpm --silent run status:port` 生成的 Markdown 快照原样放在描述顶部。统计口径见[重写规范](docs/REWRITE_STANDARDS.md)。PR 中的 ADR 使用仓库相对路径或 GitHub 链接。
+- 无专题归属的纯引用文档统一放入 `docs/references/`。
 - 交接说明改动、实际运行的验证及结果、未验证项。架构改动附候选、实证和回滚条件。
 
 <!--VITE PLUS START-->

@@ -18,7 +18,7 @@
 ## 决策与非目标
 
 1. [MultiSignalMemory](../../packages/service-memory/src/layers.ts) 组合 `InMemoryStorage` 与 `MultiSignalAlgorithm`。`createMemory()` 仍用 BM25。`Storage.search` 存在时权威返回完整页面，未提供时才走 `read → Algorithm.rank`。不拿下推页补算其他信号。无需修改 `Storage`、`Algorithm`、Forma 或共享契约。
-2. [内存索引](../../packages/service-memory/src/multisignal.ts) 先按命名空间和 `[validFrom, validUntil)` 选择记录，再建索引。只比较有序 ID 和正文，命中从本次可见记录取回，避免复用旧的时间或分区。拒绝重复可见 ID。可见集合变化时重建，不保留多份分区缓存。BM25 仍按请求统计。与上游先搜索再放宽候选池的差异仅在多域或不可见数据混杂时出现，本轮真值范围是同一可见集。
+2. [内存索引](../../packages/service-memory/src/multisignal.ts) 先按命名空间和 `[validFrom, validUntil)` 选择记录，再建索引。只比较有序 ID 和正文，命中从本次可见记录取回，避免复用旧的时间或分区。拒绝重复可见 ID。可见集合变化时重建，不保留多份分区缓存。BM25 仍按请求统计，词频和倒排复用见 [ADR 0011](0011-scoped-lexical-index.md)。与上游先搜索再放宽候选池的差异仅在多域或不可见数据混杂时出现，本轮真值范围是同一可见集。
 3. [MinHash](../../packages/service-memory/src/ngram.ts) 按整句小写、非字母数字分隔、单空格拼接，切 UTF-8 **字节**三元组，短串整体取哈希。复用 XXH3，导出上游锁定的 128 对系数，按 u64 回绕和模素数运算。每个签名位置单独投票。重复 ID 必须先删除再添加，防止上游重复投票。分词与整句小写共用 Unicode 18 数据，Sigma 上下文也覆盖标点和组合符。
 4. [SDR](../../packages/service-memory/src/sdr.ts) 在 Unicode **标量**上编码。Full 共 65536 位，前 4096 位为保护区。Lite 共 16384 位，前 1024 位为保护区。密度上限为各区的 1/8。超限先按哈希的确定性排名采样，再按位置去重。当前记录只有普通区，查询编码两区。倒排按 `2 × limit` 选稀有位和候选池，再用稀疏 Tanimoto 排名。等长桶跨过截断点时，稳定排序会改变重叠计数，按固定 Rust 版本复现[选择顺序](../../packages/service-memory/src/inverted-index.ts)，保留 [MIT 许可](../../packages/service-memory/THIRD-PARTY-NOTICES.md)。
 5. [上游直达融合](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L1661-L1705) 按 SDR、BM25、MinHash 的顺序移除空路。各路最多 `limit` 条。按从 1 开始的名次累加 `1 / (60 + rank)`，除以 `非空路数 / 61`，每步舍入到 `f32`。最终按分数降序、正文 XXH3-64 升序和 ID 的 UTF-8 字节序截断。三路都居首时，原值为 `0.9999999403953552`。

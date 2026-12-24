@@ -1,7 +1,7 @@
 import { Effect, Layer } from "effect"
 import { Storage } from "./storage.ts"
 import { pack } from "./algorithm.ts"
-import { rankBm25 } from "./bm25.ts"
+import { createBm25Ranker } from "./bm25.ts"
 import { rankMiniSearch } from "./minisearch.ts"
 import { createMultiSignalSearch } from "./multisignal.ts"
 import {
@@ -54,7 +54,7 @@ function rankingLayer(acquire: () => Rank) {
 }
 
 // Constructing the layers does not acquire resources. Let browser builds omit unused adapters.
-export const Bm25Algorithm = /* @__PURE__ */ rankingLayer(() => rankBm25)
+export const Bm25Algorithm = /* @__PURE__ */ rankingLayer(createBm25Ranker)
 export const MiniSearchAlgorithm = /* @__PURE__ */ rankingLayer(() => rankMiniSearch)
 
 // @aura-source src/recall.rs:L1661-L1705

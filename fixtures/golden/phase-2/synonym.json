@@ -1,0 +1,274 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "empty": true,
+        "expanded": ["", "", "Hi THERE﻿!"],
+        "lookups": [
+          {
+            "contains": false,
+            "members": null
+          },
+          {
+            "contains": false,
+            "members": null
+          }
+        ],
+        "size": 0
+      },
+      "input": {
+        "groups": [[], ["Only"]],
+        "iterationOrder": [],
+        "pairs": [],
+        "texts": ["", "\t  ", "  HiTHERE﻿!　 "],
+        "tokens": ["Only", ""]
+      },
+      "name": "empty-still-collapses-whitespace"
+    },
+    {
+      "expected": {
+        "empty": false,
+        "expanded": ["A b", "c b", "A a A b", "A C b", "B c a", "b A C", "B A c"],
+        "lookups": [
+          {
+            "contains": true,
+            "members": ["b"]
+          },
+          {
+            "contains": true,
+            "members": ["a", "c"]
+          },
+          {
+            "contains": true,
+            "members": ["b"]
+          },
+          {
+            "contains": false,
+            "members": null
+          }
+        ],
+        "size": 3
+      },
+      "input": {
+        "groups": [],
+        "iterationOrder": [],
+        "pairs": [
+          ["A", "B"],
+          ["b", "C"],
+          ["B", "a"]
+        ],
+        "texts": ["A", "c", "A a A", "A C", "B c", "b A C", "B A"],
+        "tokens": ["A", "B", "c", "D"]
+      },
+      "name": "one-hop-preserves-duplicates"
+    },
+    {
+      "expected": {
+        "empty": false,
+        "expanded": [
+          "Fast CAT fast quick kitten",
+          "Cat FAST fast CAT kitten quick",
+          "FAST Quick",
+          "cat! FAST quick",
+          "﻿Fast Cat kitten"
+        ],
+        "lookups": [
+          {
+            "contains": true,
+            "members": ["quick"]
+          },
+          {
+            "contains": true,
+            "members": ["fast"]
+          },
+          {
+            "contains": true,
+            "members": ["kitten"]
+          },
+          {
+            "contains": true,
+            "members": ["cat"]
+          },
+          {
+            "contains": false,
+            "members": null
+          }
+        ],
+        "size": 4
+      },
+      "input": {
+        "groups": [],
+        "iterationOrder": [],
+        "pairs": [
+          ["FAST", "Quick"],
+          ["Cat", "Kitten"]
+        ],
+        "texts": ["Fast\tCAT fast", "Cat FAST fast CAT", "FAST Quick", "cat!FAST", "﻿Fast Cat"],
+        "tokens": ["fast", "QUICK", "CAT", "kitten", "fast!"]
+      },
+      "name": "append-in-original-word-order"
+    },
+    {
+      "expected": {
+        "empty": false,
+        "expanded": ["Same", "X y", "X y", "SKIP ", "Tag TAG two words"],
+        "lookups": [
+          {
+            "contains": true,
+            "members": ["same"]
+          },
+          {
+            "contains": true,
+            "members": ["x", "y"]
+          },
+          {
+            "contains": true,
+            "members": ["x"]
+          },
+          {
+            "contains": true,
+            "members": ["skip"]
+          },
+          {
+            "contains": true,
+            "members": [""]
+          },
+          {
+            "contains": true,
+            "members": ["tag"]
+          }
+        ],
+        "size": 7
+      },
+      "input": {
+        "groups": [
+          ["same", "SAME"],
+          ["x", "X", "Y"]
+        ],
+        "iterationOrder": [],
+        "pairs": [
+          ["", "skip"],
+          ["tag", "Two Words"]
+        ],
+        "texts": ["Same", "X", "X y", "SKIP", "Tag TAG"],
+        "tokens": ["SAME", "x", "Y", "", "SKIP", "TWO WORDS"]
+      },
+      "name": "self-edges-and-empty-words"
+    },
+    {
+      "expected": {
+        "empty": false,
+        "expanded": ["cafe CAFÉ ΟΣ İ Кіт kaffee end dotted 猫", "猫 КІТ", "ΟΣ end İ DOTTED"],
+        "lookups": [
+          {
+            "contains": false,
+            "members": null
+          },
+          {
+            "contains": true,
+            "members": ["kaffee"]
+          },
+          {
+            "contains": false,
+            "members": null
+          },
+          {
+            "contains": false,
+            "members": null
+          },
+          {
+            "contains": true,
+            "members": ["end"]
+          },
+          {
+            "contains": true,
+            "members": ["dotted"]
+          },
+          {
+            "contains": true,
+            "members": ["猫"]
+          },
+          {
+            "contains": true,
+            "members": ["кіт"]
+          }
+        ],
+        "size": 8
+      },
+      "input": {
+        "groups": [],
+        "iterationOrder": [],
+        "pairs": [
+          ["CAFÉ", "Kaffee"],
+          ["ΟΣ", "End"],
+          ["İ", "Dotted"],
+          ["КІТ", "猫"]
+        ],
+        "texts": ["cafe CAFÉ ΟΣ İ Кіт", "猫 КІТ", "ΟΣ end İ DOTTED"],
+        "tokens": ["cafe", "café", "Κ", "οσ", "ος", "i̇", "кіт", "猫"]
+      },
+      "name": "lowercase-no-diacritic-fold"
+    },
+    {
+      "expected": {
+        "empty": false,
+        "expanded": ["BIG large huge", "Big BIG large huge", "Big HUGE large", "BIG large HUGE"],
+        "lookups": [
+          {
+            "contains": true,
+            "members": ["huge", "large"]
+          },
+          {
+            "contains": true,
+            "members": ["big", "huge"]
+          },
+          {
+            "contains": true,
+            "members": ["big", "large"]
+          }
+        ],
+        "size": 3
+      },
+      "input": {
+        "groups": [["BIG", "large", "huge"]],
+        "iterationOrder": ["large", "huge"],
+        "pairs": [],
+        "texts": ["BIG", "Big BIG", "Big HUGE", "BIG large HUGE"],
+        "tokens": ["big", "LARGE", "huge"]
+      },
+      "name": "large-first"
+    },
+    {
+      "expected": {
+        "empty": false,
+        "expanded": ["BIG huge large", "Big BIG huge large", "Big HUGE large", "BIG large HUGE"],
+        "lookups": [
+          {
+            "contains": true,
+            "members": ["huge", "large"]
+          },
+          {
+            "contains": true,
+            "members": ["big", "huge"]
+          },
+          {
+            "contains": true,
+            "members": ["big", "large"]
+          }
+        ],
+        "size": 3
+      },
+      "input": {
+        "groups": [["BIG", "large", "huge"]],
+        "iterationOrder": ["huge", "large"],
+        "pairs": [],
+        "texts": ["BIG", "Big BIG", "Big HUGE", "BIG large HUGE"],
+        "tokens": ["big", "LARGE", "huge"]
+      },
+      "name": "huge-first"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/synonym.rs:L12-L116",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

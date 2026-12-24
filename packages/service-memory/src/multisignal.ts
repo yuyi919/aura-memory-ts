@@ -1,4 +1,4 @@
-import { rankBm25, topHits } from "./bm25.ts"
+import { createBm25Ranker, topHits } from "./bm25.ts"
 import type { Hit, MemoryRecord, RecallQuery } from "./generated/memory.ts"
 import { InvertedIndex } from "./inverted-index.ts"
 import { isVisible } from "./lexical.ts"
@@ -86,6 +86,7 @@ function buildIndex(rows: readonly MemoryRecord[]) {
 // @aura-source src/recall.rs:L1661-L1705
 // Keep just the most recent visible corpus per Algorithm acquisition.
 export function createMultiSignalSearch() {
+  const rankBm25 = createBm25Ranker()
   let index: ReturnType<typeof buildIndex> | undefined
   return (records: readonly MemoryRecord[], request: RecallQuery) => {
     const visible = records.filter((record) => isVisible(record, request))

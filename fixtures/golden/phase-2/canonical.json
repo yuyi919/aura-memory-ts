@@ -1,0 +1,257 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "afterTokens": ["0", "0"],
+        "empty": true,
+        "lookups": [null, null],
+        "projections": [
+          {
+            "stats": ["0", "0"],
+            "text": ""
+          },
+          {
+            "stats": ["0", "0"],
+            "text": "  HI\tTHERE  "
+          }
+        ],
+        "size": 0
+      },
+      "input": {
+        "groups": [],
+        "insert": [],
+        "merge": [],
+        "pairs": [],
+        "texts": ["", "  HI\tTHERE  "],
+        "tokens": ["HI", ""]
+      },
+      "name": "empty-preserves-input"
+    },
+    {
+      "expected": {
+        "afterTokens": ["0", "0"],
+        "empty": true,
+        "lookups": [null],
+        "projections": [
+          {
+            "stats": ["0", "0"],
+            "text": "  X \t Y "
+          }
+        ],
+        "size": 0
+      },
+      "input": {
+        "groups": [[], ["One"], ["X", "x"]],
+        "insert": [],
+        "merge": [],
+        "pairs": [],
+        "texts": ["  X \t Y "],
+        "tokens": ["x"]
+      },
+      "name": "skip-short-and-identity"
+    },
+    {
+      "expected": {
+        "afterTokens": ["0", "0"],
+        "empty": false,
+        "lookups": [null, "lion", "cat", "kitten"],
+        "projections": [
+          {
+            "stats": ["3", "1"],
+            "text": "cat lion cat kitten"
+          },
+          {
+            "stats": ["5", "2"],
+            "text": "kitten kitten cat!"
+          }
+        ],
+        "size": 3
+      },
+      "input": {
+        "groups": [
+          ["Cat", "CAT", "KiTtEn", "Kitty"],
+          ["Lion", "kitten"],
+          ["Kitten", "cub", "KITTEN"]
+        ],
+        "insert": [],
+        "merge": [],
+        "pairs": [],
+        "texts": ["Cat  KITTEN Kitty CUB", "CUB cub Cat!"],
+        "tokens": ["cat", "kitten", "KITTY", "CUB"]
+      },
+      "name": "last-group-wins-without-chaining"
+    },
+    {
+      "expected": {
+        "afterTokens": ["0", "0"],
+        "empty": false,
+        "lookups": ["x", "", "empty", "two words", null],
+        "projections": [
+          {
+            "stats": ["4", "0"],
+            "text": "x  two words "
+          },
+          {
+            "stats": ["5", "0"],
+            "text": ""
+          },
+          {
+            "stats": ["5", "0"],
+            "text": ""
+          },
+          {
+            "stats": ["5", "0"],
+            "text": ""
+          }
+        ],
+        "size": 4
+      },
+      "input": {
+        "groups": [],
+        "insert": [],
+        "merge": [],
+        "pairs": [
+          ["X", "Wrong"],
+          ["x", "X"],
+          ["Y", ""],
+          ["", "Empty"],
+          ["Z", "Two Words"]
+        ],
+        "texts": ["X Y Z Y", " Y ", "", " 　 "],
+        "tokens": ["X", "Y", "", "Z", "missing"]
+      },
+      "name": "explicit-identity-and-empty-values"
+    },
+    {
+      "expected": {
+        "afterTokens": ["0", "0"],
+        "empty": false,
+        "lookups": ["first", "final", "added", "new"],
+        "projections": [
+          {
+            "stats": ["4", "0"],
+            "text": "first final added new"
+          },
+          {
+            "stats": ["6", "1"],
+            "text": "added added unknown"
+          }
+        ],
+        "size": 4
+      },
+      "input": {
+        "groups": [],
+        "insert": [
+          ["b", "FINAL"],
+          ["D", "New"]
+        ],
+        "merge": [
+          ["a", "ignored"],
+          ["C", "added"],
+          ["B", "ignored"]
+        ],
+        "pairs": [
+          ["A", "first"],
+          ["B", "second"]
+        ],
+        "texts": ["a B C D", "C C unknown"],
+        "tokens": ["A", "B", "c", "d"]
+      },
+      "name": "merge-preserves-keys-insert-overwrites"
+    },
+    {
+      "expected": {
+        "afterTokens": ["0", "0"],
+        "empty": false,
+        "lookups": [null, null, "résumé", "résumé", "æ", null, null, null],
+        "projections": [
+          {
+            "stats": ["3", "4"],
+            "text": "café cafe résumé résumé æ über naïve"
+          },
+          {
+            "stats": ["3", "7"],
+            "text": "résumé ß ÿ"
+          }
+        ],
+        "size": 5
+      },
+      "input": {
+        "groups": [],
+        "insert": [["NAÏVE", "unreachable"]],
+        "merge": [["ÜBER", "also-inaccessible"]],
+        "pairs": [
+          ["CAFÉ", "inaccessible"],
+          ["resume", "RÉSUMÉ"],
+          ["A", "Æ"]
+        ],
+        "texts": ["Café CAFE RÉSUMÉ resume Æ Über NAÏVE", "résumé ß Ÿ"],
+        "tokens": ["café", "CAFE", "résumé", "resume", "Æ", "ÜBER", "NAIVE", "naïve"]
+      },
+      "name": "lookup-only-folding"
+    },
+    {
+      "expected": {
+        "afterTokens": ["0", "0"],
+        "empty": false,
+        "lookups": ["cat", "end", null, "middle", "i", "code", null],
+        "projections": [
+          {
+            "stats": ["6", "0"],
+            "text": "cat end middle i cat code"
+          },
+          {
+            "stats": ["7", "3"],
+            "text": "﻿кіт 猫! err_1, cat"
+          },
+          {
+            "stats": ["7", "3"],
+            "text": ""
+          }
+        ],
+        "size": 6
+      },
+      "input": {
+        "groups": [],
+        "insert": [
+          ["КІТ", "Cat"],
+          ["ΟΣ", "End"],
+          ["AΣ́B", "Middle"],
+          ["İ", "I"],
+          ["猫", "CAT"],
+          ["ERR_1", "Code"]
+        ],
+        "merge": [],
+        "pairs": [],
+        "texts": ["\tКІТΟΣ\nAΣ́B　İ 猫 ERR_1  ", "﻿КІТ 猫! ERR_1, 猫", ""],
+        "tokens": ["Кіт", "ος", "οσ", "AΣ́B", "i̇", "ERR_1", "猫!"]
+      },
+      "name": "whitespace-punctuation-and-unicode"
+    }
+  ],
+  "counters": [
+    {
+      "expected": "9007199254740992",
+      "input": "9007199254740991"
+    },
+    {
+      "expected": "9007199254740993",
+      "input": "9007199254740992"
+    },
+    {
+      "expected": "18446744073709551615",
+      "input": "18446744073709551614"
+    },
+    {
+      "expected": "0",
+      "input": "18446744073709551615"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/canonical.rs:L27-L220",
+  "stripDiacritics": {
+    "expected": "aaaaaaaceeeeiiiidnooooo×ouuuuytßaaaaaaaceeeeiiiidnooooo÷ouuuuyty Ÿ œ Ā Á КІТ 猫 🌌",
+    "input": "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ Ÿ œ Ā Á КІТ 猫 🌌"
+  },
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
