@@ -25,6 +25,56 @@ const fts = `fts5(body, tokenize="ascii tokenchars '_'")`
 
 const applicationId = 0x41555241 // AURA
 
+const termsTable = `CREATE VIRTUAL TABLE terms USING ${fts}`
+const tagColumn = "tags_json TEXT"
+function recordsTable(version: 1 | 2) {
+  return `CREATE TABLE records (
+    rowid_key INTEGER PRIMARY KEY,
+    namespace TEXT NOT NULL,
+    id TEXT NOT NULL,
+    content TEXT NOT NULL,
+    validFrom REAL,
+    validUntil REAL,${version === 2 ? " " + tagColumn + "," : ""}
+    UNIQUE(namespace, id)
+  ) STRICT`
+}
+
+// Another connection can upgrade v1 between calls. Check the header and both owned
+// tables in the same snapshot as the operation, keeping the tokenizer literal exact.
+function schemaVersion(db: DatabaseSync, initialize = false) {
+  if (db.prepare("PRAGMA encoding").get()?.encoding !== "UTF-8") {
+    throw new Error("Expected UTF-8 database")
+  }
+  const version = db.prepare("PRAGMA user_version").get()?.user_version
+  const owner = db.prepare("PRAGMA application_id").get()?.application_id
+  if (
+    initialize &&
+    owner === 0 &&
+    version === 0 &&
+    !db.prepare("SELECT 1 FROM sqlite_schema LIMIT 1").get()
+  ) {
+    db.exec(`
+      ${recordsTable(1)};
+      ${termsTable};
+      PRAGMA application_id = ${applicationId};
+      PRAGMA user_version = 1;
+    `)
+    return 1
+  }
+  const tables = db.prepare("SELECT sql FROM sqlite_schema WHERE type = 'table' AND name = ?")
+  const records = tables.get("records")?.sql
+  if (
+    owner !== applicationId ||
+    (version !== 1 && version !== 2) ||
+    typeof records !== "string" ||
+    records.replace(/[ \n\r\t]+/g, " ") !== recordsTable(version).replace(/[ \n\r\t]+/g, " ") ||
+    tables.get("terms")?.sql !== termsTable
+  ) {
+    throw new Error("Unknown database or unsupported schema version")
+  }
+  return version
+}
+
 function open(path: string) {
   // SQLite interprets file: URIs (including mode=memory). Only :memory: opts into volatile storage.
   if (!path || path.startsWith("file:") || /[\0\ud800-\udfff]/u.test(path)) {
@@ -32,35 +82,7 @@ function open(path: string) {
   }
   const db = new DatabaseSync(path)
   try {
-    transaction(db, () => {
-      if (db.prepare("PRAGMA encoding").get()?.encoding !== "UTF-8") {
-        throw new Error("Expected UTF-8 database")
-      }
-      const version = db.prepare("PRAGMA user_version").get()?.user_version
-      const owner = db.prepare("PRAGMA application_id").get()?.application_id
-      if (
-        owner === 0 &&
-        version === 0 &&
-        !db.prepare("SELECT 1 FROM sqlite_schema LIMIT 1").get()
-      ) {
-        db.exec(`
-          CREATE TABLE records (
-            rowid_key INTEGER PRIMARY KEY,
-            namespace TEXT NOT NULL,
-            id TEXT NOT NULL,
-            content TEXT NOT NULL,
-            validFrom REAL,
-            validUntil REAL,
-            UNIQUE(namespace, id)
-          ) STRICT;
-          CREATE VIRTUAL TABLE terms USING ${fts};
-          PRAGMA application_id = ${applicationId};
-          PRAGMA user_version = 1;
-        `)
-      } else if (owner !== applicationId || version !== 1) {
-        throw new Error("Unknown database or unsupported schema version")
-      }
-    })
+    transaction(db, () => schemaVersion(db, true))
     return db
   } catch (error) {
     db.close()
@@ -82,12 +104,19 @@ function words(text: string) {
 function insert(db: DatabaseSync, record: MemoryRecord) {
   return transaction(db, () => {
     const { namespace, id, content, validFrom, validUntil } = record
+    const version = schemaVersion(db)
+    const tags = record.tags === undefined ? undefined : Object.freeze([...record.tags])
+    if (version === 1 && tags !== undefined) {
+      db.exec(`ALTER TABLE records ADD COLUMN ${tagColumn}; PRAGMA user_version = 2`)
+    }
+    const values = [namespace, id, content, validFrom ?? null, validUntil ?? null]
+    if (tags !== undefined) values.push(JSON.stringify(tags))
     const row = db
       .prepare(`
-      INSERT INTO records (namespace, id, content, validFrom, validUntil)
-      VALUES (?, ?, ?, ?, ?) ON CONFLICT(namespace, id) DO NOTHING
+      INSERT INTO records (${fields}${tags === undefined ? "" : ", tags_json"})
+      VALUES (${values.map(() => "?").join(", ")}) ON CONFLICT(namespace, id) DO NOTHING
     `)
-      .run(namespace, id, content, validFrom ?? null, validUntil ?? null)
+      .run(...values)
     if (!row.changes) throw new StorageError({ reason: "duplicate id" })
     const terms = words(content)
     if (terms.length) {
@@ -96,11 +125,16 @@ function insert(db: DatabaseSync, record: MemoryRecord) {
         terms.join(" "),
       )
     }
-    return Object.freeze({ ...record })
+    return Object.freeze({ ...record, ...(tags === undefined ? {} : { tags }) })
   })
 }
 
 const fields = "namespace, id, content, validFrom, validUntil"
+// Read the bytes so malformed UTF-8 is rejected instead of replaced by U+FFFD.
+const utf8 = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })
+function selectFields(db: DatabaseSync) {
+  return `${fields}, ${schemaVersion(db) === 2 ? "CAST(tags_json AS BLOB)" : "NULL"} AS tags_json`
+}
 const visible = `namespace = :namespace AND (validFrom IS NULL OR validFrom <= :at)
                  AND (validUntil IS NULL OR :at < validUntil)`
 
@@ -125,13 +159,14 @@ function corpus(db: DatabaseSync, scope: { namespace: string; at: number }) {
 
 function search(db: DatabaseSync, { namespace, query, at, limit }: RecallQuery) {
   const terms = [...new Set(words(query))].sort()
-  if (!terms.length) return []
   const match = terms.map((term) => '"' + term + '"').join(" OR ")
   return transaction(db, () => {
+    const columns = selectFields(db)
+    if (!terms.length) return []
     const index = corpus(db, { namespace, at })
     return db
       .prepare(`
-      SELECT ${fields}, -bm25(${index}) AS score
+      SELECT ${columns}, -bm25(${index}) AS score
       FROM ${index} JOIN records ON records.rowid_key = ${index}.rowid
       WHERE ${index} MATCH :match AND ${visible}
       ORDER BY score DESC, id COLLATE BINARY ASC LIMIT :limit
@@ -141,14 +176,25 @@ function search(db: DatabaseSync, { namespace, query, at, limit }: RecallQuery) 
 }
 
 type Row = Record<string, SQLOutputValue>
-function decode({ namespace, id, content, validFrom, validUntil }: Row) {
-  return decodeRecord({
-    namespace,
-    id,
-    content,
-    ...(validFrom === null ? {} : { validFrom }),
-    ...(validUntil === null ? {} : { validUntil }),
-  }).pipe(Effect.mapError(() => new StorageError({ reason: "invalid stored record" })))
+function decode({ namespace, id, content, validFrom, validUntil, tags_json: bytes }: Row) {
+  return attempt("invalid stored tags", () => {
+    if (bytes === null) return {}
+    if (!ArrayBuffer.isView(bytes)) throw new Error("Expected tag bytes")
+    const tags: unknown = JSON.parse(utf8.decode(bytes))
+    return { tags }
+  }).pipe(
+    Effect.flatMap((tags) =>
+      decodeRecord({
+        namespace,
+        id,
+        content,
+        ...(validFrom === null ? {} : { validFrom }),
+        ...(validUntil === null ? {} : { validUntil }),
+        ...tags,
+      }),
+    ),
+    Effect.mapError(() => new StorageError({ reason: "invalid stored record" })),
+  )
 }
 
 function decodeHit(row: Row) {
@@ -187,9 +233,13 @@ export function sqliteStorage(
       const save = (record: MemoryRecord) => use("sqlite save failed", (db) => insert(db, record))
       const read = (namespace: string) =>
         use("sqlite read failed", (db) =>
-          db
-            .prepare(`SELECT ${fields} FROM records WHERE namespace = ? ORDER BY rowid_key`)
-            .all(namespace),
+          transaction(db, () =>
+            db
+              .prepare(
+                `SELECT ${selectFields(db)} FROM records WHERE namespace = ? ORDER BY rowid_key`,
+              )
+              .all(namespace),
+          ),
         ).pipe(Effect.flatMap((rows) => Effect.forEach(rows, decode)))
       if (!pushdown) return Storage.of({ save, read })
       return Storage.of({

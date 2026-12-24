@@ -149,6 +149,8 @@ cmp "$work/formatted.json" "$fixture"
 
 ```bash
 git -C ../aura-memory show "$commit:src/ngram.rs" > "$work/src/ngram.rs"
+mkdir -p "$work/examples/signals"
+cp scripts/fixtures/signals/mod.rs "$work/examples/signals/"
 cp scripts/fixtures/multisignal.rs "$work/examples/"
 for run in 1 2; do
   CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
@@ -182,3 +184,25 @@ done
 ```
 
 词法样本独立指定建库、更新、可见记录和统计模式。投影样本含折叠表与计数回绕。Rust 同义词展开依赖 `HashSet` 的实例顺序。对同一组 `BIG, large, huge` 最多各构造 256 次，分别取得两种 `BIG` 邻居顺序，采不到即失败。只对无序成员集合做规范化序列化，`iterationOrder` 和 `expand` 保留原值。[回归](../../packages/service-memory/tests/synonym.test.ts)先用原始组比较成员，再用实测顺序重放展开，禁止对展开文本排序。
+
+## Phase 2 标签和四路等权融合
+
+[标签真值](tags.rs)和三路基准使用同一份[候选收集代码](signals/mod.rs)。它按上游原样标签建键，直接调用 `collect_tags`、`fusion_lists` 和 `rrf_fuse`。[外部写入](tag-ingress.rs)通过隔离临时库的 `Aura::store_temporal` 取得原始标签或错误，固定 `Working` 等级。构建临时副本后执行下列命令，三路样本需按本页“三路直达召回”一节一同重放。
+
+```bash
+mkdir -p "$work/examples/signals"
+cp scripts/fixtures/signals/mod.rs "$work/examples/signals/"
+for example in tags tag-ingress; do
+  cp "scripts/fixtures/$example.rs" "$work/examples/"
+  for run in 1 2; do
+    CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+      --frozen --locked --no-default-features --example "$example" > "$work/$example-$run.json"
+  done
+  cmp "$work/$example-1.json" "$work/$example-2.json"
+  fixture="fixtures/golden/phase-2/$example.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$example-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```
+
+[四路回归](../../packages/service-memory/tests/tags.test.ts)同时检查各路、融合结果与外部写入。10 组写入包括 50 与 51 个重复标签、4 种保留值、大小写变体、空串和 NUL。18 组查询含同分截断、U+0085、U+FEFF 和空路。无外部模型或联网调用。

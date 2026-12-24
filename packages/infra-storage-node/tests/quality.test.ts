@@ -3,9 +3,10 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { expect, test } from "vite-plus/test"
 import { Layer } from "effect"
-import { Bm25Algorithm, createMemory } from "@aura-memory/service-memory"
+import { Bm25Algorithm, createMemory, MultiSignalAlgorithm } from "@aura-memory/service-memory"
 import { sqliteStorage } from "@aura-memory/infra-storage-node"
 import corpus from "../../../fixtures/evaluation/lexical-quality.json" with { type: "json" }
+import tagged from "../../../fixtures/golden/phase-2/tags.json" with { type: "json" }
 import golden from "../../../fixtures/golden/phase-2/lexical-quality.json" with { type: "json" }
 
 async function replay(mode: "memory" | "fallback" | "fts", noise = false, path = ":memory:") {
@@ -76,4 +77,44 @@ test("read-only retrieval replays Rust exactly, FTS5 changes scores and one tie"
   expect(Math.abs((top?.score ?? 0) - 6.3190845823304524)).toBeLessThan(tolerance)
   const tie = direct.find((row) => row.id === "q08")?.hits
   expect(tie?.[1]?.score).toEqual(tie?.[2]?.score)
+})
+
+test("tagged SQLite records replay all four signals after a restart with pushdown off", async () => {
+  using dir = mkdtempDisposableSync(join(tmpdir(), "aura tags corpus "))
+  const path = join(dir.path, "tagged.sqlite")
+  const { namespace, limit } = tagged
+  const writer = createMemory(Layer.merge(sqliteStorage(path), MultiSignalAlgorithm))
+  try {
+    for (const item of tagged.documents) await writer.remember({ ...item, namespace })
+    for (const scope of [
+      { namespace: "other" },
+      { namespace, validUntil: 100 },
+      { namespace, validFrom: 101 },
+    ]) {
+      const id = "noise-" + JSON.stringify(scope)
+      await writer.remember({ ...scope, id, content: "route", tags: ["route"] })
+    }
+    // Explicit direct search has precedence and never indexes tags as body terms.
+    expect(await writer.recall({ namespace, limit, at: 100, query: "route" })).toEqual([])
+  } finally {
+    await writer.close()
+  }
+  const memory = createMemory(
+    Layer.merge(sqliteStorage(path, { pushdown: false }), MultiSignalAlgorithm),
+  )
+  try {
+    for (const { input, expected } of tagged.cases) {
+      const q = { namespace, limit, query: input.query, at: 100 }
+      const hits = await memory.recall(q)
+      expect(
+        hits.map(({ record, score }) => ({ id: record.id, score })),
+        input.id,
+      ).toStrictEqual(expected.fused)
+      expect((await memory.contextCapsule(q, 512)).entries.map((e) => e.id)).toEqual(
+        expected.fused.map((h) => h.id),
+      )
+    }
+  } finally {
+    await memory.close()
+  }
 })

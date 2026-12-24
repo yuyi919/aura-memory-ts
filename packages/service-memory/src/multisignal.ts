@@ -1,7 +1,7 @@
 import { createBm25Ranker, topHits } from "./bm25.ts"
 import type { Hit, MemoryRecord, RecallQuery } from "./generated/memory.ts"
 import { InvertedIndex } from "./inverted-index.ts"
-import { isVisible } from "./lexical.ts"
+import { isVisible, lowercase } from "./lexical.ts"
 import { NgramIndex } from "./ngram.ts"
 import { SdrEncoder } from "./sdr.ts"
 
@@ -27,6 +27,32 @@ function fuse(lists: readonly (readonly Hit[])[], limit: number): readonly Hit[]
     score: f32(score / maximum),
   }))
   return topHits(normalized, limit)
+}
+
+// @aura-source src/aura.rs:L1934-L1943
+// @aura-source src/recall.rs:L215-L269
+// The tag index is keyed by raw labels. Only the union uses lowercase record tags.
+// Scan the current visible view so changes to labels alone cannot reuse old matches.
+function collectTags(records: readonly MemoryRecord[], { query, limit }: RecallQuery) {
+  if (!records.some((record) => record.tags?.length)) return []
+  const words = new Set((query.match(/\P{White_Space}+/gu) ?? []).map(lowercase))
+  const hits: Hit[] = []
+  for (const record of records) {
+    if (!record.tags?.length) continue
+    const distinct = new Set(record.tags)
+    let intersection = 0
+    for (const tag of distinct) if (words.has(tag)) intersection++
+    if (!intersection) continue
+    // Count the union without cloning an arbitrarily long query once per candidate.
+    const extra = new Set<string>()
+    for (const tag of distinct) {
+      const key = lowercase(tag)
+      if (!words.has(key)) extra.add(key)
+    }
+    const size = words.size + extra.size
+    hits.push({ record, score: f32(f32(intersection) / f32(size)) })
+  }
+  return topHits(hits, limit)
 }
 
 // @aura-source src/recall.rs:L100-L171
@@ -93,7 +119,8 @@ export function createMultiSignalSearch() {
     if (!index?.matches(visible)) index = buildIndex(visible)
     const { sdr, ngram } = index.collect(visible, request)
     const bm25 = rankBm25(visible, request)
-    const fused = fuse([sdr, bm25, ngram], request.limit)
-    return { sdr, bm25, ngram, fused }
+    const tags = collectTags(visible, request)
+    const fused = fuse([sdr, bm25, ngram, tags], request.limit)
+    return { sdr, bm25, ngram, tags, fused }
   }
 }

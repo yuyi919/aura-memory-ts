@@ -3,7 +3,7 @@ import * as program from "./generated/memory.ts"
 import {
   decodeBudget,
   decodeQuery,
-  decodeRecord,
+  decodeRememberInput,
   type MemoryRecord,
   type RecallQuery,
 } from "./model.ts"
@@ -14,7 +14,7 @@ const withSearch = Effect.provideServiceEffect(program.AuraLexical, lexical)
 // @aura-source src/api_groups.rs:L67-L124
 // The first projection accepts caller IDs and scopes each request to a single namespace.
 export function remember(input: MemoryRecord) {
-  return Effect.flatMap(decodeRecord(input), program.remember).pipe(
+  return Effect.flatMap(decodeRememberInput(input), program.remember).pipe(
     Effect.provideServiceEffect(program.AuraWriter, Storage),
   )
 }

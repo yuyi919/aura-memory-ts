@@ -31,6 +31,12 @@ try {
 }
 ```
 
+## 可选标签和版本兼容
+
+旧版 v1 库可照常读取和追加无标签记录。第一次成功写入显式 `tags`（包括空数组）时，记录、FTS 和可空标签列在同一事务内升级到 v2。**旧版适配器无法重新打开 v2 文件**。如需保留回退能力，先备份旧库。省略字段不会升级 v1。仅支持本仓创建的专用表结构。
+
+两种查询都会返回标签，只有内存多路排名将其用于检索。要让持久化记录参与四路召回，导入 `MultiSignalAlgorithm`，改用 `createMemory(Layer.merge(sqliteStorage(path, { pushdown: false }), MultiSignalAlgorithm))`。默认 FTS5 仍只索引正文。详见 [ADR 0012](../../docs/adr/0012-tag-jaccard.md)。
+
 ## 两种查询方式
 
 - 默认由 SQLite 过滤命名空间、业务时间并排序限量。查询词按完整词做并集，保留下划线，不解释 FTS5 语法。同分按 ID 的 UTF-8 字节序升序。只有选中的页面进入 TS。胶囊仍由传入的算法打包。

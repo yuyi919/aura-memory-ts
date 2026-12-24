@@ -22,7 +22,10 @@ export const InMemoryStorage = Layer.sync(Storage, () => {
       Effect.suspend(() => {
         const rows = namespaces.get(record.namespace) ?? new Map<string, MemoryRecord>()
         if (rows.has(record.id)) return Effect.fail(new StorageError({ reason: "duplicate id" }))
-        const snapshot = Object.freeze({ ...record })
+        const snapshot = Object.freeze({
+          ...record,
+          ...(record.tags ? { tags: Object.freeze([...record.tags]) } : {}),
+        })
         rows.set(record.id, snapshot)
         namespaces.set(record.namespace, rows)
         return Effect.succeed(snapshot)
