@@ -1,0 +1,1771 @@
+{
+  "boundaries": [
+    {
+      "expected": { "future": false, "now": "1970-01-01T00:00:00.123+00:00" },
+      "input": { "ms": "123", "value": "1970-01-01T00:00:00.123000000Z" }
+    },
+    {
+      "expected": { "future": true, "now": "1970-01-01T00:00:00.123+00:00" },
+      "input": { "ms": "123", "value": "1970-01-01T00:00:00.123000001Z" }
+    },
+    {
+      "expected": { "future": false, "now": "1970-01-01T00:00:00.123+00:00" },
+      "input": { "ms": "123", "value": "1970-01-01T00:00:00.122999999Z" }
+    },
+    {
+      "expected": { "future": false, "now": "1970-01-01T00:00:00.123+00:00" },
+      "input": { "ms": "123", "value": "1970-01-01T00:00:00.1230000009Z" }
+    },
+    {
+      "expected": { "future": false, "now": "1970-01-01T00:00:00.123+00:00" },
+      "input": { "ms": "123", "value": "1970-01-01T01:00:00.123+01:00" }
+    },
+    {
+      "expected": { "future": true, "now": "1970-01-01T00:00:00.123+00:00" },
+      "input": { "ms": "123", "value": "1969-12-31T23:00:00.123000001-01:00" }
+    },
+    {
+      "expected": { "future": false, "now": "1970-01-01T00:00:00.123+00:00" },
+      "input": { "ms": "123", "value": "1969-12-31T23:59:60.999Z" }
+    },
+    {
+      "expected": { "future": false, "now": "1970-01-01T00:00:00.123+00:00" },
+      "input": { "ms": "123", "value": "1970-01-01T00:00:00+00:01" }
+    },
+    {
+      "expected": { "future": false, "now": "1970-01-01T00:00:00.123+00:00" },
+      "input": { "ms": "123", "value": "1970-01-01T00:00:00.124" }
+    },
+    {
+      "expected": { "future": false, "now": "1970-01-01T00:00:00.123+00:00" },
+      "input": { "ms": "123", "value": "" }
+    },
+    {
+      "expected": { "future": true, "now": "1970-01-01T00:00:00.123+00:00" },
+      "input": { "ms": "123", "value": "1970-01-01t00:00:00.12301z" }
+    },
+    {
+      "expected": { "future": false, "now": "1970-01-01T00:00:00+00:00" },
+      "input": { "ms": "0", "value": "1970-01-01T00:00:00Z" }
+    },
+    {
+      "expected": { "future": true, "now": "1970-01-01T00:00:00.999+00:00" },
+      "input": { "ms": "999", "value": "1970-01-01T00:00:01Z" }
+    },
+    {
+      "expected": { "future": true, "now": "1970-01-01T00:00:59.999+00:00" },
+      "input": { "ms": "59999", "value": "1970-01-01T00:00:60Z" }
+    },
+    {
+      "expected": { "future": false, "now": "1970-01-01T00:01:00+00:00" },
+      "input": { "ms": "60000", "value": "1970-01-01T00:00:60.999999999Z" }
+    },
+    {
+      "expected": { "future": false, "now": "1970-01-01T00:00:01.001+00:00" },
+      "input": { "ms": "1001", "value": "1970-01-01T00:00:01.001Z" }
+    },
+    {
+      "expected": { "future": true, "now": "2023-11-14T22:13:20.125+00:00" },
+      "input": { "ms": "1700000000125", "value": "2023-11-14T22:13:20.125000001Z" }
+    },
+    {
+      "expected": { "future": true, "now": "9999-12-31T23:59:59.999+00:00" },
+      "input": { "ms": "253402300799999", "value": "9999-12-31T23:59:59.999000001Z" }
+    }
+  ],
+  "cases": [
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": null, "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": { "channel": "", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "inferred"
+      },
+      "input": { "channel": "agent", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agent-autonomous",
+          "timestamp": "@write",
+          "trust_score": "0.40",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agent-autonomous",
+          "timestamp": "@write",
+          "trustScore": 0.4000000059604645,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "inferred"
+      },
+      "input": { "channel": "agent-autonomous", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agent-interactive",
+          "timestamp": "@write",
+          "trust_score": "0.70",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agent-interactive",
+          "timestamp": "@write",
+          "trustScore": 0.699999988079071,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "inferred"
+      },
+      "input": { "channel": "agent-interactive", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agent-worker",
+          "timestamp": "@write",
+          "trust_score": "0.35",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agent-worker",
+          "timestamp": "@write",
+          "trustScore": 0.3499999940395355,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "inferred"
+      },
+      "input": { "channel": "agent-worker", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agent-inference",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agent-inference",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "inferred"
+      },
+      "input": { "channel": "agent-inference", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "AGENT-oracle",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "AGENT-oracle",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "inferred"
+      },
+      "input": { "channel": "AGENT-oracle", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": " Agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": " Agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "inferred"
+      },
+      "input": { "channel": " Agent", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agentweb",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agentweb",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": { "channel": "agentweb", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "user",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "user",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": "user", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "user-",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "true",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "user-",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": true,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": "user-", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "user-confirmed",
+          "timestamp": "@write",
+          "trust_score": "1.00",
+          "verified": "true",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "user-confirmed",
+          "timestamp": "@write",
+          "trustScore": 1.0,
+          "verified": true,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": "user-confirmed", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "User-Desktop",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "User-Desktop",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": "User-Desktop", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "userland",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "userland",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": { "channel": "userland", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "USER",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "USER",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": "USER", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "user-telegram",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "true",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "user-telegram",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": true,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": "telegram", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "user-voice",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "true",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "user-voice",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": true,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": "voice", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "user-desktop",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "true",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "user-desktop",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": true,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": "desktop", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": " Telegram ",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": " Telegram ",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": " Telegram ", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "system",
+          "timestamp": "@write",
+          "trust_score": "0.60",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "system",
+          "timestamp": "@write",
+          "trustScore": 0.6000000238418579,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": "system", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "web_scrape",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "web_scrape",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": { "channel": "web_scrape", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "api",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "api",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": { "channel": "api", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "email",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "email",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": { "channel": "email", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "system-user",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "system-user",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": { "channel": "system-user", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "user-访客",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "true",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "user-访客",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": true,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": "user-访客", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "SYSTEM",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "SYSTEM",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": "SYSTEM", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agent-",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agent-",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "inferred"
+      },
+      "input": { "channel": "agent-", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "ſystem",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "ſystem",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": { "channel": "ſystem", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "Kit",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "Kit",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": { "channel": "Kit", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agEnt",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agEnt",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "inferred"
+      },
+      "input": { "channel": "agEnt", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "﻿user",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "﻿user",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": { "channel": "﻿user", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "aGENT\n",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "aGENT\n",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "inferred"
+      },
+      "input": { "channel": "aGENT\n", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "constructor",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "constructor",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": { "channel": "constructor", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "__proto__",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "__proto__",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": { "channel": "__proto__", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": " user-voice ",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": " user-voice ",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": " user-voice ", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "voice​",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "voice​",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": { "channel": "voice​", "custom": false, "metadata": {}, "tags": [] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "stable",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "stable"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": null, "custom": false, "metadata": {}, "tags": ["identity", "cache"] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "stable",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "stable"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": null, "custom": false, "metadata": {}, "tags": ["cache", "financial"] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "volatile"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": {
+        "channel": null,
+        "custom": false,
+        "metadata": {},
+        "tags": ["todo-item", "todo-item"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": null, "custom": false, "metadata": {}, "tags": ["Cache"] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": null, "custom": false, "metadata": {}, "tags": [" cache "] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": null, "custom": false, "metadata": {}, "tags": ["session-summary"] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "stable",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "stable"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": null, "custom": false, "metadata": {}, "tags": ["credential"] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": null, "custom": false, "metadata": {}, "tags": ["user-profile"] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": null, "custom": false, "metadata": {}, "tags": ["consequence-support"] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "volatile"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": null, "custom": false, "metadata": {}, "tags": ["scheduled-task"] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "volatile"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": null, "custom": false, "metadata": {}, "tags": ["web-search-cache"] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "stable",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "stable"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": null, "custom": false, "metadata": {}, "tags": ["person"] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "stable",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "stable"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": null, "custom": false, "metadata": {}, "tags": ["contact"] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": null, "custom": false, "metadata": {}, "tags": ["volatile"] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": { "channel": null, "custom": false, "metadata": {}, "tags": [""] }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "moderate",
+        "metadata": {
+          "extra": "kept",
+          "source": "worker",
+          "timestamp": "@write",
+          "trust_score": "0.12",
+          "verified": "false",
+          "volatility": "moderate"
+        },
+        "provenance": {
+          "source": "worker",
+          "timestamp": "@write",
+          "trustScore": 0.125,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": {
+        "channel": "worker",
+        "custom": true,
+        "metadata": { "extra": "kept" },
+        "tags": ["cache", "contact"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "extra": "kept",
+          "source": "worker",
+          "timestamp": "@write",
+          "trust_score": "0.12",
+          "verified": "false",
+          "volatility": "volatile"
+        },
+        "provenance": {
+          "source": "worker",
+          "timestamp": "@write",
+          "trustScore": 0.125,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": {
+        "channel": "worker",
+        "custom": true,
+        "metadata": { "extra": "kept" },
+        "tags": ["volatile"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "stable",
+        "metadata": {
+          "extra": "kept",
+          "source": "worker",
+          "timestamp": "@write",
+          "trust_score": "0.12",
+          "verified": "false",
+          "volatility": "stable"
+        },
+        "provenance": {
+          "source": "worker",
+          "timestamp": "@write",
+          "trustScore": 0.125,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": {
+        "channel": "worker",
+        "custom": true,
+        "metadata": { "extra": "kept" },
+        "tags": ["volatile", "both"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "stable",
+        "metadata": {
+          "extra": "kept",
+          "source": "worker",
+          "timestamp": "@write",
+          "trust_score": "0.12",
+          "verified": "false",
+          "volatility": "stable"
+        },
+        "provenance": {
+          "source": "worker",
+          "timestamp": "@write",
+          "trustScore": 0.125,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": {
+        "channel": "worker",
+        "custom": true,
+        "metadata": { "extra": "kept" },
+        "tags": ["stable"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "stable",
+        "metadata": {
+          "extra": "kept",
+          "source": "worker",
+          "timestamp": "@write",
+          "trust_score": "0.12",
+          "verified": "false",
+          "volatility": "stable"
+        },
+        "provenance": {
+          "source": "worker",
+          "timestamp": "@write",
+          "trustScore": 0.125,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "retrieved"
+      },
+      "input": {
+        "channel": "worker",
+        "custom": true,
+        "metadata": { "extra": "kept" },
+        "tags": ["both"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "stable",
+        "metadata": {
+          "claimed_trust_score": "0.375",
+          "source": "user-voice",
+          "timestamp": "@write",
+          "trust_score": "0.38",
+          "verified": "true",
+          "volatility": "stable"
+        },
+        "provenance": {
+          "source": "user-voice",
+          "timestamp": "@write",
+          "trustScore": 0.375,
+          "verified": true,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": {
+        "channel": "voice",
+        "custom": true,
+        "metadata": { "trust_score": "0.375" },
+        "tags": ["stable"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "claimed_source": "user-confirmed",
+          "claimed_trust_score": "1",
+          "claimed_verified": "true",
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "frozen"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": {
+        "channel": null,
+        "custom": false,
+        "metadata": {
+          "source": "user-confirmed",
+          "timestamp": "9999-12-31T23:59:59.123Z",
+          "trust_score": "1",
+          "verified": "true",
+          "volatility": "frozen"
+        },
+        "tags": ["cache"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "claimed_source": "before",
+          "claimed_trust_score": "first",
+          "claimed_verified": "also",
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "volatile"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": {
+        "channel": null,
+        "custom": false,
+        "metadata": {
+          "claimed_source": "before",
+          "claimed_trust_score": "first",
+          "claimed_verified": "also",
+          "source": "agent",
+          "trust_score": "0.50",
+          "verified": "false"
+        },
+        "tags": ["cache"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "claimed_source": "",
+          "claimed_trust_score": "0.5",
+          "claimed_verified": "False",
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "volatile"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": {
+        "channel": null,
+        "custom": false,
+        "metadata": {
+          "claimed_source": "before",
+          "claimed_trust_score": "first",
+          "claimed_verified": "also",
+          "source": "",
+          "trust_score": "0.5",
+          "verified": "False"
+        },
+        "tags": ["cache"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": ""
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": {
+        "channel": null,
+        "custom": false,
+        "metadata": {
+          "source": "agent",
+          "timestamp": "",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": ""
+        },
+        "tags": ["cache"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "2021-09-04T16:54:38.001-08:00",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "volatile"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": {
+        "channel": null,
+        "custom": false,
+        "metadata": { "timestamp": "2021-09-04T16:54:38.001-08:00" },
+        "tags": ["cache"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "2000-01-01T19:00:00.000000001Z",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "volatile"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": {
+        "channel": null,
+        "custom": false,
+        "metadata": { "timestamp": "2000-01-01T19:00:00.000000001Z" },
+        "tags": ["cache"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "9999-02-29T12:00:00Z",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "volatile"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": {
+        "channel": null,
+        "custom": false,
+        "metadata": { "timestamp": "9999-02-29T12:00:00Z" },
+        "tags": ["cache"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "9999-01-01T00:00:00+25:03",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "volatile"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": {
+        "channel": null,
+        "custom": false,
+        "metadata": { "timestamp": "9999-01-01T00:00:00+25:03" },
+        "tags": ["cache"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "volatile"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": {
+        "channel": null,
+        "custom": false,
+        "metadata": { "timestamp": "9998-12-31t23:59:60.9z" },
+        "tags": ["cache"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "volatile"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": {
+        "channel": null,
+        "custom": false,
+        "metadata": { "timestamp": "9999-12-30 03:00:00−03:00" },
+        "tags": ["cache"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "claimed_source": "user-voice",
+          "created_at": "old",
+          "kind": "regular",
+          "source": "agent",
+          "timestamp": "not-a-time",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "volatile"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": {
+        "channel": null,
+        "custom": false,
+        "metadata": {
+          "created_at": "old",
+          "kind": "regular",
+          "source": "user-voice",
+          "timestamp": "not-a-time"
+        },
+        "tags": ["cache"]
+      }
+    },
+    {
+      "expected": {
+        "inferredVolatility": "volatile",
+        "metadata": {
+          "channel": "user-voice",
+          "claimed_source": "kept",
+          "other": "标签",
+          "source": "agent",
+          "timestamp": "@write",
+          "trust_score": "0.50",
+          "verified": "false",
+          "volatility": "volatile",
+          "x": "original"
+        },
+        "provenance": {
+          "source": "agent",
+          "timestamp": "@write",
+          "trustScore": 0.5,
+          "verified": false,
+          "volatility": "moderate"
+        },
+        "sourceType": "recorded"
+      },
+      "input": {
+        "channel": null,
+        "custom": false,
+        "metadata": {
+          "channel": "user-voice",
+          "claimed_source": "kept",
+          "other": "标签",
+          "x": "original"
+        },
+        "tags": ["cache"]
+      }
+    }
+  ],
+  "defaults": {
+    "archiveProtectedTags": [
+      "contact",
+      "extracted-fact",
+      "health-metric",
+      "identity",
+      "person",
+      "relationship"
+    ],
+    "consolidationSkipTags": [
+      "contact",
+      "credential",
+      "extracted-fact",
+      "financial",
+      "health-metric",
+      "identity",
+      "person",
+      "scheduled-task",
+      "session-summary",
+      "todo-item",
+      "user-profile"
+    ],
+    "fusionMode": "family",
+    "identityTags": ["identity", "user-profile"],
+    "nonIdentityTags": [
+      "action-plan",
+      "autonomous-goal",
+      "autonomous-outcome",
+      "cache",
+      "consolidated-meta",
+      "outcome",
+      "plan",
+      "proactive-session",
+      "reflection",
+      "research-finding",
+      "research-project",
+      "scheduled-task",
+      "session-reflection",
+      "session-summary",
+      "web-search-cache"
+    ],
+    "recencyBoostMax": 0.20000000298023224,
+    "recencyHalfLifeDays": 7.0,
+    "sensitiveTags": ["credential", "financial", "wallet"],
+    "sourceAuthority": {
+      "agent": 0.8500000238418579,
+      "agent-autonomous": 0.75,
+      "agent-inference": 0.6499999761581421,
+      "agent-interactive": 1.0,
+      "agent-worker": 0.699999988079071,
+      "system": 0.8999999761581421,
+      "user-confirmed": 1.2000000476837158,
+      "user-desktop": 1.2000000476837158,
+      "user-telegram": 1.2000000476837158,
+      "user-voice": 1.2000000476837158
+    },
+    "sourceTrust": {
+      "agent": 0.5,
+      "agent-autonomous": 0.4000000059604645,
+      "agent-interactive": 0.699999988079071,
+      "agent-worker": 0.3499999940395355,
+      "system": 0.6000000238418579,
+      "user-confirmed": 1.0
+    },
+    "stableTags": ["contact", "credential", "financial", "identity", "person"],
+    "volatileTags": ["cache", "scheduled-task", "todo-item", "web-search-cache"]
+  },
+  "schemaVersion": 1,
+  "sourceAnchor": "src/trust.rs:L18-L290",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

@@ -47,6 +47,27 @@ export function recallAt(input: RecallQuery) {
   return Effect.flatMap(decodeTemporalQuery(input), program.recallAt)
 }
 
+function validKey(namespace: string, id: string) {
+  return (
+    typeof namespace === "string" && typeof id === "string" && hasText(namespace) && hasText(id)
+  )
+}
+
+// @aura-source src/aura.rs:L1870-L1885
+/** Read the write-time provenance snapshot, if channel stamping was enabled. */
+export function memoryWriteStamp(
+  namespace: string,
+  id: string,
+): Effect.Effect<
+  Option.Option<program.WriteStamp>,
+  InputError | program.StorageError,
+  program.AuraTimeline
+> {
+  if (!validKey(namespace, id))
+    return Effect.fail(new InputError({ reason: "Expected a namespace and id" }))
+  return program.memoryWriteStamp(namespace, id)
+}
+
 // @aura-source src/aura.rs:L3165-L3198
 export function memoryActivity(
   namespace: string,
@@ -56,12 +77,7 @@ export function memoryActivity(
   InputError | program.StorageError,
   program.AuraTimeline
 > {
-  if (
-    typeof namespace !== "string" ||
-    typeof id !== "string" ||
-    !hasText(namespace) ||
-    !hasText(id)
-  ) {
+  if (!validKey(namespace, id)) {
     return Effect.fail(new InputError({ reason: "Expected a namespace and id" }))
   }
   return program.memoryActivity(namespace, id)

@@ -68,6 +68,17 @@ export const MemoryActivity = Schema.Struct({
 });
 export type MemoryActivity = typeof MemoryActivity.Type;
 
+export const WriteStamp = Schema.Struct({
+  source: Schema.String,
+  sourceType: Schema.String,
+  verified: Schema.Boolean,
+  trustScoreText: Schema.String,
+  volatility: Schema.String,
+  timestamp: Schema.String,
+  channel: Schema.optionalKey(Schema.String),
+});
+export type WriteStamp = typeof WriteStamp.Type;
+
 export const EmbedKind = Schema.Literals(["document", "query"]);
 export type EmbedKind = typeof EmbedKind.Type;
 
@@ -118,6 +129,7 @@ export class AuraTimeline extends Context.Service<
     readonly searchAsOf: (arg0: RecallQuery) => Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError>;
     readonly searchAt: (arg0: RecallQuery) => Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError>;
     readonly activate: (arg0: ReadonlyArray<Hit>) => Effect.Effect<ReadonlyArray<Hit>, StorageError>;
+    readonly writeStamp: (arg0: string, arg1: string) => Effect.Effect<Option.Option<WriteStamp>, StorageError>;
     readonly activity: (arg0: string, arg1: string) => Effect.Effect<Option.Option<MemoryActivity>, StorageError>;
   }
 >()("AuraTimeline") {}
@@ -181,6 +193,15 @@ export const memoryActivity = (
   Effect.gen(function* () {
     const auraTimeline = yield* AuraTimeline;
     return yield* auraTimeline.activity(namespace, id);
+  });
+
+export const memoryWriteStamp = (
+  scope: string,
+  id: string,
+): Effect.Effect<Option.Option<WriteStamp>, StorageError, AuraTimeline> =>
+  Effect.gen(function* () {
+    const auraTimeline = yield* AuraTimeline;
+    return yield* auraTimeline.writeStamp(scope, id);
   });
 
 export const contextCapsule = (

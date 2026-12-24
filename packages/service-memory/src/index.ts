@@ -13,6 +13,7 @@ export {
   type EmbedKind,
   StorageError,
   type MemoryActivity,
+  type WriteStamp,
   type StructuredQuery,
   type ProvenanceKind,
   type ProvenanceHit,
@@ -29,6 +30,7 @@ export {
   recallAt,
   recallProvenanceRanked,
   memoryActivity,
+  memoryWriteStamp,
   contextCapsule,
 } from "./api.ts"
 export {
@@ -48,6 +50,7 @@ export { DefaultNoopLlmLayer, withEmbeddings } from "./embedding-layer.ts"
 export type { FusionMode } from "./fusion.ts"
 export type { MultiSignalOptions, RecallNode, RecallProvenance } from "./expansion.ts"
 export type { TrustSettings } from "./trust.ts"
-export { makeTemporalMemory } from "./temporal.ts"
+export type { WriteSettings } from "./stamp.ts"
+export { makeTemporalMemory, type TemporalMemoryOptions } from "./temporal.ts"
 export { SourceCredibility } from "./credibility.ts"
 export { makeProvenanceRanker } from "./provenance.ts"

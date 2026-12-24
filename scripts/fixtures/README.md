@@ -314,3 +314,25 @@ for example in credibility credibility-page; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 2 写入渠道与来源信任
+
+沿用页首固定提交的 `work`。[写入原语](stamp.rs)直接调用 `get_provenance`、`infer_volatility`、`source_type_for_channel` 与 `stamp_provenance`。对 7 组集合排序，墙钟值在调用前后核验并用 `@write` 表示。附加的 18 组时点把 `i64` 毫秒保存为十进制字符串，仅在确认可安全转换后使用。上游对照使用与上游相同的 chrono 解析、比较及默认 RFC 3339 输出。
+
+[原始数字](trust-decimal.rs)比较 Rust 的 `parse::<f32>()`、`compute_effective_trust` 与写入时的两位小数。负零和非有限值以文本保存。[真实提交](stamp-page.rs)每组在临时库调用 `store_with_channel`，经 `get` 回读后调用 `recall_provenance_ranked`。固定 Working、同域、无向量、无扩散，时效加成和最低强度均为 0。随机 ID 替换为别名，写入时间独立检查。
+
+```bash
+for example in stamp trust-decimal stamp-page; do
+  cp "scripts/fixtures/$example.rs" "$work/examples/"
+  for run in 1 2; do
+    CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+      --frozen --locked --no-default-features --example "$example" \
+      > "$work/$run.json" 2> "$work/$run.log" || { cat "$work/$run.log"; exit 1; }
+    if grep -F 'failed to close on drop' "$work/$run.log"; then exit 1; fi
+  done
+  cmp "$work/1.json" "$work/2.json"
+  fixture="fixtures/golden/phase-2/$example.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```

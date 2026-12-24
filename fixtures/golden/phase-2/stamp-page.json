@@ -1,0 +1,1322 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.42499998211860657,
+            "id": "report",
+            "kind": "external_source",
+            "score": 0.42499998211860657
+          },
+          {
+            "baseScore": 0.4159327447414398,
+            "id": "note",
+            "kind": "external_source",
+            "score": 0.4159327447414398
+          },
+          {
+            "baseScore": 0.4137203097343445,
+            "id": "map",
+            "kind": "external_source",
+            "score": 0.4137203097343445
+          }
+        ],
+        "stored": [
+          {
+            "channel": null,
+            "id": "map",
+            "source": "agent",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "stable"
+          },
+          {
+            "channel": null,
+            "id": "report",
+            "source": "agent",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "volatile"
+          },
+          {
+            "channel": null,
+            "id": "note",
+            "source": "agent",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": null,
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": null,
+        "sourceType": null
+      },
+      "name": "default without a channel"
+    },
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.36124998331069946,
+            "id": "report",
+            "kind": "model_generated",
+            "score": 0.2528749704360962
+          },
+          {
+            "baseScore": 0.35354283452033997,
+            "id": "note",
+            "kind": "model_generated",
+            "score": 0.24747997522354126
+          },
+          {
+            "baseScore": 0.351662278175354,
+            "id": "map",
+            "kind": "model_generated",
+            "score": 0.24616359174251556
+          }
+        ],
+        "stored": [
+          {
+            "channel": "agent",
+            "id": "map",
+            "source": "agent",
+            "sourceType": "inferred",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "stable"
+          },
+          {
+            "channel": "agent",
+            "id": "report",
+            "source": "agent",
+            "sourceType": "inferred",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "volatile"
+          },
+          {
+            "channel": "agent",
+            "id": "note",
+            "source": "agent",
+            "sourceType": "inferred",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": "agent",
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": null,
+        "sourceType": null
+      },
+      "name": "explicit agent channel"
+    },
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.2082499861717224,
+            "id": "report",
+            "kind": "model_generated",
+            "score": 0.1457749903202057
+          },
+          {
+            "baseScore": 0.2038070410490036,
+            "id": "note",
+            "kind": "model_generated",
+            "score": 0.14266492426395416
+          },
+          {
+            "baseScore": 0.2027229517698288,
+            "id": "map",
+            "kind": "model_generated",
+            "score": 0.14190606772899628
+          }
+        ],
+        "stored": [
+          {
+            "channel": "agent-worker",
+            "id": "map",
+            "source": "agent-worker",
+            "sourceType": "inferred",
+            "trustScore": "0.35",
+            "verified": "false",
+            "volatility": "stable"
+          },
+          {
+            "channel": "agent-worker",
+            "id": "report",
+            "source": "agent-worker",
+            "sourceType": "inferred",
+            "trustScore": "0.35",
+            "verified": "false",
+            "volatility": "volatile"
+          },
+          {
+            "channel": "agent-worker",
+            "id": "note",
+            "source": "agent-worker",
+            "sourceType": "inferred",
+            "trustScore": "0.35",
+            "verified": "false",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": "agent-worker",
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": null,
+        "sourceType": null
+      },
+      "name": "worker channel"
+    },
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.42499998211860657,
+            "id": "report",
+            "kind": "external_source",
+            "score": 0.42499998211860657
+          },
+          {
+            "baseScore": 0.4159327447414398,
+            "id": "note",
+            "kind": "external_source",
+            "score": 0.4159327447414398
+          },
+          {
+            "baseScore": 0.4137203097343445,
+            "id": "map",
+            "kind": "external_source",
+            "score": 0.4137203097343445
+          }
+        ],
+        "stored": [
+          {
+            "channel": "user",
+            "id": "map",
+            "source": "user",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "stable"
+          },
+          {
+            "channel": "user",
+            "id": "report",
+            "source": "user",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "volatile"
+          },
+          {
+            "channel": "user",
+            "id": "note",
+            "source": "user",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": "user",
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": null,
+        "sourceType": null
+      },
+      "name": "bare user"
+    },
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.9999999403953552,
+            "id": "report",
+            "kind": "external_source",
+            "score": 0.9999999403953552
+          },
+          {
+            "baseScore": 0.9786652326583862,
+            "id": "note",
+            "kind": "external_source",
+            "score": 0.9786652326583862
+          },
+          {
+            "baseScore": 0.9734595417976379,
+            "id": "map",
+            "kind": "external_source",
+            "score": 0.9734595417976379
+          }
+        ],
+        "stored": [
+          {
+            "channel": "user-confirmed",
+            "id": "map",
+            "source": "user-confirmed",
+            "sourceType": "recorded",
+            "trustScore": "1.00",
+            "verified": "true",
+            "volatility": "stable"
+          },
+          {
+            "channel": "user-confirmed",
+            "id": "report",
+            "source": "user-confirmed",
+            "sourceType": "recorded",
+            "trustScore": "1.00",
+            "verified": "true",
+            "volatility": "volatile"
+          },
+          {
+            "channel": "user-confirmed",
+            "id": "note",
+            "source": "user-confirmed",
+            "sourceType": "recorded",
+            "trustScore": "1.00",
+            "verified": "true",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": "user-confirmed",
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": null,
+        "sourceType": null
+      },
+      "name": "confirmed user"
+    },
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.5999999642372131,
+            "id": "report",
+            "kind": "external_source",
+            "score": 0.5999999642372131
+          },
+          {
+            "baseScore": 0.5871991515159607,
+            "id": "note",
+            "kind": "external_source",
+            "score": 0.5871991515159607
+          },
+          {
+            "baseScore": 0.5840757489204407,
+            "id": "map",
+            "kind": "external_source",
+            "score": 0.5840757489204407
+          }
+        ],
+        "stored": [
+          {
+            "channel": "telegram",
+            "id": "map",
+            "source": "user-telegram",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "true",
+            "volatility": "stable"
+          },
+          {
+            "channel": "telegram",
+            "id": "report",
+            "source": "user-telegram",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "true",
+            "volatility": "volatile"
+          },
+          {
+            "channel": "telegram",
+            "id": "note",
+            "source": "user-telegram",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "true",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": "telegram",
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": null,
+        "sourceType": null
+      },
+      "name": "telegram alias"
+    },
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.5999999642372131,
+            "id": "report",
+            "kind": "external_source",
+            "score": 0.5999999642372131
+          },
+          {
+            "baseScore": 0.5871991515159607,
+            "id": "note",
+            "kind": "external_source",
+            "score": 0.5871991515159607
+          },
+          {
+            "baseScore": 0.5840757489204407,
+            "id": "map",
+            "kind": "external_source",
+            "score": 0.5840757489204407
+          }
+        ],
+        "stored": [
+          {
+            "channel": "desktop",
+            "id": "map",
+            "source": "user-desktop",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "true",
+            "volatility": "stable"
+          },
+          {
+            "channel": "desktop",
+            "id": "report",
+            "source": "user-desktop",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "true",
+            "volatility": "volatile"
+          },
+          {
+            "channel": "desktop",
+            "id": "note",
+            "source": "user-desktop",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "true",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": "desktop",
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": null,
+        "sourceType": null
+      },
+      "name": "desktop alias"
+    },
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.5999999642372131,
+            "id": "report",
+            "kind": "external_source",
+            "score": 0.5999999642372131
+          },
+          {
+            "baseScore": 0.5871991515159607,
+            "id": "note",
+            "kind": "external_source",
+            "score": 0.5871991515159607
+          },
+          {
+            "baseScore": 0.5840757489204407,
+            "id": "map",
+            "kind": "external_source",
+            "score": 0.5840757489204407
+          }
+        ],
+        "stored": [
+          {
+            "channel": "voice",
+            "id": "map",
+            "source": "user-voice",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "true",
+            "volatility": "stable"
+          },
+          {
+            "channel": "voice",
+            "id": "report",
+            "source": "user-voice",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "true",
+            "volatility": "volatile"
+          },
+          {
+            "channel": "voice",
+            "id": "note",
+            "source": "user-voice",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "true",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": "voice",
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": null,
+        "sourceType": null
+      },
+      "name": "voice alias"
+    },
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.42499998211860657,
+            "id": "report",
+            "kind": "external_source",
+            "score": 0.42499998211860657
+          },
+          {
+            "baseScore": 0.4159327447414398,
+            "id": "note",
+            "kind": "external_source",
+            "score": 0.4159327447414398
+          },
+          {
+            "baseScore": 0.4137203097343445,
+            "id": "map",
+            "kind": "external_source",
+            "score": 0.4137203097343445
+          }
+        ],
+        "stored": [
+          {
+            "channel": "TELEGRAM",
+            "id": "map",
+            "source": "TELEGRAM",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "stable"
+          },
+          {
+            "channel": "TELEGRAM",
+            "id": "report",
+            "source": "TELEGRAM",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "volatile"
+          },
+          {
+            "channel": "TELEGRAM",
+            "id": "note",
+            "source": "TELEGRAM",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": "TELEGRAM",
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": null,
+        "sourceType": null
+      },
+      "name": "uppercase alias"
+    },
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.36124998331069946,
+            "id": "report",
+            "kind": "model_generated",
+            "score": 0.2528749704360962
+          },
+          {
+            "baseScore": 0.35354283452033997,
+            "id": "note",
+            "kind": "model_generated",
+            "score": 0.24747997522354126
+          },
+          {
+            "baseScore": 0.351662278175354,
+            "id": "map",
+            "kind": "model_generated",
+            "score": 0.24616359174251556
+          }
+        ],
+        "stored": [
+          {
+            "channel": "  Agent-WORKER\t",
+            "id": "map",
+            "source": "  Agent-WORKER\t",
+            "sourceType": "inferred",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "stable"
+          },
+          {
+            "channel": "  Agent-WORKER\t",
+            "id": "report",
+            "source": "  Agent-WORKER\t",
+            "sourceType": "inferred",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "volatile"
+          },
+          {
+            "channel": "  Agent-WORKER\t",
+            "id": "note",
+            "source": "  Agent-WORKER\t",
+            "sourceType": "inferred",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": "  Agent-WORKER\t",
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": null,
+        "sourceType": null
+      },
+      "name": "padded mixed-case agent"
+    },
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.38249996304512024,
+            "id": "report",
+            "kind": "external_source",
+            "score": 0.38249996304512024
+          },
+          {
+            "baseScore": 0.37433943152427673,
+            "id": "note",
+            "kind": "external_source",
+            "score": 0.37433943152427673
+          },
+          {
+            "baseScore": 0.37234827876091003,
+            "id": "map",
+            "kind": "external_source",
+            "score": 0.37234827876091003
+          }
+        ],
+        "stored": [
+          {
+            "channel": "  ",
+            "id": "map",
+            "source": "  ",
+            "sourceType": "retrieved",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "stable"
+          },
+          {
+            "channel": "  ",
+            "id": "report",
+            "source": "  ",
+            "sourceType": "retrieved",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "volatile"
+          },
+          {
+            "channel": "  ",
+            "id": "note",
+            "source": "  ",
+            "sourceType": "retrieved",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": "  ",
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": null,
+        "sourceType": null
+      },
+      "name": "blank channel"
+    },
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.5399999618530273,
+            "id": "report",
+            "kind": "external_source",
+            "score": 0.5399999618530273
+          },
+          {
+            "baseScore": 0.5284792184829712,
+            "id": "note",
+            "kind": "external_source",
+            "score": 0.5284792184829712
+          },
+          {
+            "baseScore": 0.5256681442260742,
+            "id": "map",
+            "kind": "external_source",
+            "score": 0.5256681442260742
+          }
+        ],
+        "stored": [
+          {
+            "channel": "system",
+            "id": "map",
+            "source": "system",
+            "sourceType": "recorded",
+            "trustScore": "0.60",
+            "verified": "false",
+            "volatility": "stable"
+          },
+          {
+            "channel": "system",
+            "id": "report",
+            "source": "system",
+            "sourceType": "recorded",
+            "trustScore": "0.60",
+            "verified": "false",
+            "volatility": "volatile"
+          },
+          {
+            "channel": "system",
+            "id": "note",
+            "source": "system",
+            "sourceType": "recorded",
+            "trustScore": "0.60",
+            "verified": "false",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": "system",
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": null,
+        "sourceType": null
+      },
+      "name": "host configuration"
+    },
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.38249996304512024,
+            "id": "report",
+            "kind": "external_source",
+            "score": 0.38249996304512024
+          },
+          {
+            "baseScore": 0.37433943152427673,
+            "id": "note",
+            "kind": "external_source",
+            "score": 0.37433943152427673
+          },
+          {
+            "baseScore": 0.37234827876091003,
+            "id": "map",
+            "kind": "external_source",
+            "score": 0.37234827876091003
+          }
+        ],
+        "stored": [
+          {
+            "channel": "web_scrape",
+            "id": "map",
+            "source": "web_scrape",
+            "sourceType": "retrieved",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "stable"
+          },
+          {
+            "channel": "web_scrape",
+            "id": "report",
+            "source": "web_scrape",
+            "sourceType": "retrieved",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "volatile"
+          },
+          {
+            "channel": "web_scrape",
+            "id": "note",
+            "source": "web_scrape",
+            "sourceType": "retrieved",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": "web_scrape",
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": null,
+        "sourceType": null
+      },
+      "name": "external feed"
+    },
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.47999998927116394,
+            "id": "report",
+            "kind": "model_generated",
+            "score": 0.335999995470047
+          },
+          {
+            "baseScore": 0.46975934505462646,
+            "id": "note",
+            "kind": "model_generated",
+            "score": 0.3288315236568451
+          },
+          {
+            "baseScore": 0.46726059913635254,
+            "id": "map",
+            "kind": "model_generated",
+            "score": 0.32708242535591125
+          }
+        ],
+        "stored": [
+          {
+            "channel": "telegram",
+            "id": "map",
+            "source": "user-telegram",
+            "sourceType": "generated",
+            "trustScore": "0.50",
+            "verified": "true",
+            "volatility": "stable"
+          },
+          {
+            "channel": "telegram",
+            "id": "report",
+            "source": "user-telegram",
+            "sourceType": "generated",
+            "trustScore": "0.50",
+            "verified": "true",
+            "volatility": "volatile"
+          },
+          {
+            "channel": "telegram",
+            "id": "note",
+            "source": "user-telegram",
+            "sourceType": "generated",
+            "trustScore": "0.50",
+            "verified": "true",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": "telegram",
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": null,
+        "sourceType": "generated"
+      },
+      "name": "explicit generated overrides user"
+    },
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.42499998211860657,
+            "id": "report",
+            "kind": "external_source",
+            "score": 0.42499998211860657
+          },
+          {
+            "baseScore": 0.4159327447414398,
+            "id": "note",
+            "kind": "external_source",
+            "score": 0.4159327447414398
+          },
+          {
+            "baseScore": 0.4137203097343445,
+            "id": "map",
+            "kind": "external_source",
+            "score": 0.4137203097343445
+          }
+        ],
+        "stored": [
+          {
+            "channel": "web_scrape",
+            "id": "map",
+            "source": "web_scrape",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "stable"
+          },
+          {
+            "channel": "web_scrape",
+            "id": "report",
+            "source": "web_scrape",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "volatile"
+          },
+          {
+            "channel": "web_scrape",
+            "id": "note",
+            "source": "web_scrape",
+            "sourceType": "recorded",
+            "trustScore": "0.50",
+            "verified": "false",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": "web_scrape",
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": null,
+        "sourceType": "recorded"
+      },
+      "name": "explicit recorded overrides external"
+    },
+    {
+      "expected": {
+        "ranked": [
+          {
+            "baseScore": 0.14399999380111694,
+            "id": "report",
+            "kind": "external_source",
+            "score": 0.14399999380111694
+          },
+          {
+            "baseScore": 0.14092780649662018,
+            "id": "note",
+            "kind": "external_source",
+            "score": 0.14092780649662018
+          },
+          {
+            "baseScore": 0.14017818868160248,
+            "id": "map",
+            "kind": "external_source",
+            "score": 0.14017818868160248
+          }
+        ],
+        "stored": [
+          {
+            "channel": "voice",
+            "id": "map",
+            "source": "user-voice",
+            "sourceType": "recorded",
+            "trustScore": "0.12",
+            "verified": "true",
+            "volatility": "stable"
+          },
+          {
+            "channel": "voice",
+            "id": "report",
+            "source": "user-voice",
+            "sourceType": "recorded",
+            "trustScore": "0.12",
+            "verified": "true",
+            "volatility": "volatile"
+          },
+          {
+            "channel": "voice",
+            "id": "note",
+            "source": "user-voice",
+            "sourceType": "recorded",
+            "trustScore": "0.12",
+            "verified": "true",
+            "volatility": "moderate"
+          }
+        ]
+      },
+      "input": {
+        "channel": "voice",
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "map",
+            "tags": ["cache", "contact"]
+          },
+          {
+            "content": "quartz cedar",
+            "id": "report",
+            "tags": ["todo-item"]
+          },
+          {
+            "content": "quartz archive post",
+            "id": "note",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "query": "quartz cedar",
+        "recencyBoostMax": 0.0,
+        "sourceTrust": {
+          "source": "user-voice",
+          "weight": 0.125
+        },
+        "sourceType": null
+      },
+      "name": "round trust after resolving alias"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/aura.rs:L1870-L1885",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

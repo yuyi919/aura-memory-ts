@@ -1,0 +1,117 @@
+{
+  "cases": [
+    { "expected": { "effective": "0.5", "parsed": "0.5" }, "input": null },
+    { "expected": { "effective": "0.5", "parsed": "0.5" }, "input": "" },
+    { "expected": { "effective": "0.5", "parsed": "0.5" }, "input": " " },
+    { "expected": { "effective": "0.5", "parsed": "0.5" }, "input": " 0.9" },
+    { "expected": { "effective": "0.5", "parsed": "0.5" }, "input": "0.9\n" },
+    { "expected": { "effective": "0.5", "parsed": "0.5" }, "input": "0x1" },
+    { "expected": { "effective": "0.5", "parsed": "0.5" }, "input": "0b1" },
+    { "expected": { "effective": "0.5", "parsed": "0.5" }, "input": "0_1" },
+    { "expected": { "effective": "0.5", "parsed": "0.5" }, "input": "." },
+    { "expected": { "effective": "0.5", "parsed": "0.5" }, "input": "+" },
+    { "expected": { "effective": "0.5", "parsed": "0.5" }, "input": "1e" },
+    { "expected": { "effective": "0.5", "parsed": "0.5" }, "input": "-e1" },
+    { "expected": { "effective": "0.5", "parsed": "0.5" }, "input": "１２" },
+    {
+      "expected": { "effective": "0.699999988079071", "parsed": "0.699999988079071" },
+      "input": ".7"
+    },
+    { "expected": { "effective": "1", "parsed": "1" }, "input": "1." },
+    { "expected": { "effective": "0.05000000074505806", "parsed": "-0.25" }, "input": "-.25" },
+    {
+      "expected": { "effective": "0.3100000023841858", "parsed": "0.3100000023841858" },
+      "input": "+003.1E-1"
+    },
+    {
+      "expected": { "effective": "0.699999988079071", "parsed": "0.699999988079071" },
+      "input": "7.e-1"
+    },
+    { "expected": { "effective": "0.05000000074505806", "parsed": "-0" }, "input": "-0" },
+    {
+      "expected": { "effective": "0.05000000074505806", "parsed": "0" },
+      "input": "0e9999999999999999"
+    },
+    { "expected": { "effective": "1", "parsed": "Infinity" }, "input": "1e9999999999999999" },
+    {
+      "expected": { "effective": "0.05000000074505806", "parsed": "-0" },
+      "input": "-1e-9999999999999999"
+    },
+    { "expected": { "effective": "NaN", "parsed": "NaN" }, "input": "nAn" },
+    { "expected": { "effective": "NaN", "parsed": "NaN" }, "input": "+NaN" },
+    { "expected": { "effective": "NaN", "parsed": "NaN" }, "input": "-NaN" },
+    { "expected": { "effective": "1", "parsed": "Infinity" }, "input": "inf" },
+    { "expected": { "effective": "1", "parsed": "Infinity" }, "input": "+inFiniTy" },
+    { "expected": { "effective": "0.05000000074505806", "parsed": "-Infinity" }, "input": "-InF" },
+    { "expected": { "effective": "0.5", "parsed": "0.5" }, "input": "Infinity " },
+    {
+      "expected": {
+        "effective": "0.05000000074505806",
+        "parsed": "0.000000000000000000000000000000000000000000001401298464324817"
+      },
+      "input": "1e-45"
+    },
+    { "expected": { "effective": "0.05000000074505806", "parsed": "0" }, "input": "7e-46" },
+    {
+      "expected": {
+        "effective": "0.05000000074505806",
+        "parsed": "0.000000000000000000000000000000000000011754943508222875"
+      },
+      "input": "1.17549435e-38"
+    },
+    {
+      "expected": { "effective": "1", "parsed": "340282346638528860000000000000000000000" },
+      "input": "3.4028235e38"
+    },
+    {
+      "expected": { "effective": "1", "parsed": "340282346638528860000000000000000000000" },
+      "input": "340282356779733661637539395458142568447"
+    },
+    {
+      "expected": { "effective": "1", "parsed": "Infinity" },
+      "input": "340282356779733661637539395458142568448"
+    },
+    {
+      "expected": { "effective": "0.05000000074505806", "parsed": "0" },
+      "input": "700649232162408535461864791644958065640130970938257885878534141944895541342930300743319094181060791015625e-150"
+    },
+    {
+      "expected": {
+        "effective": "0.05000000074505806",
+        "parsed": "0.000000000000000000000000000000000000000000001401298464324817"
+      },
+      "input": "700649232162408535461864791644958065640130970938257885878534141944895541342930300743319094181060791015626e-150"
+    },
+    { "expected": { "effective": "0.5", "parsed": "0.5" }, "input": "0.5000000298023223876953125" },
+    {
+      "expected": { "effective": "0.5000000596046448", "parsed": "0.5000000596046448" },
+      "input": "0.50000002980232238769531250001"
+    },
+    {
+      "expected": { "effective": "0.05000000074505806", "parsed": "-0.5000000596046448" },
+      "input": "-0050000002980232238769531250001e-29"
+    },
+    {
+      "expected": { "effective": "0.5000000596046448", "parsed": "0.5000000596046448" },
+      "input": "0.50000008940696716308593749999"
+    },
+    {
+      "expected": { "effective": "0.5000001192092896", "parsed": "0.5000001192092896" },
+      "input": "0.5000000894069671630859375"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/trust.rs:L249-L345",
+  "stamps": [
+    { "expected": "-0.00", "input": "-0" },
+    { "expected": "0.00", "input": "0" },
+    { "expected": "0.00", "input": "0.005" },
+    { "expected": "0.12", "input": "0.125" },
+    { "expected": "0.38", "input": "0.375" },
+    { "expected": "0.62", "input": "0.625" },
+    { "expected": "0.88", "input": "0.875" },
+    { "expected": "1.00", "input": "0.995" },
+    { "expected": "1.00", "input": "1" }
+  ],
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
