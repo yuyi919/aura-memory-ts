@@ -14,6 +14,13 @@ import {
 } from "./generated/memory.ts"
 
 // @aura-source src/record.rs:L214-L252
+export function snapshotRecord(record: MemoryRecord): MemoryRecord {
+  return Object.freeze({
+    ...record,
+    ...(record.tags ? { tags: Object.freeze([...record.tags]) } : {}),
+  })
+}
+
 // The caller supplies identity. One map per acquisition keeps runtimes independent.
 export const InMemoryStorage = Layer.sync(Storage, () => {
   const namespaces = new Map<string, Map<string, MemoryRecord>>()
@@ -22,10 +29,7 @@ export const InMemoryStorage = Layer.sync(Storage, () => {
       Effect.suspend(() => {
         const rows = namespaces.get(record.namespace) ?? new Map<string, MemoryRecord>()
         if (rows.has(record.id)) return Effect.fail(new StorageError({ reason: "duplicate id" }))
-        const snapshot = Object.freeze({
-          ...record,
-          ...(record.tags ? { tags: Object.freeze([...record.tags]) } : {}),
-        })
+        const snapshot = snapshotRecord(record)
         rows.set(record.id, snapshot)
         namespaces.set(record.namespace, rows)
         return Effect.succeed(snapshot)
@@ -38,21 +42,28 @@ export const InMemoryStorage = Layer.sync(Storage, () => {
 // @aura-source src/context_capsule.rs:L292-L333
 type Rank = (records: readonly MemoryRecord[], request: RecallQuery) => readonly Hit[]
 
+export function tryRank<A>(run: () => A) {
+  return Effect.try({
+    try: run,
+    catch: () => new AlgorithmError({ reason: "lexical ranking failed" }),
+  })
+}
+
+export function rankingService(rank: typeof AuraAlgorithm.Service.rank) {
+  return AuraAlgorithm.of({
+    rank,
+    pack: (hits, namespace, budget) =>
+      Effect.try({
+        try: () => pack(hits, namespace, budget),
+        catch: () => new AlgorithmError({ reason: "capsule packing failed" }),
+      }),
+  })
+}
+
 function rankingLayer(acquire: () => Rank) {
   return Layer.sync(AuraAlgorithm, () => {
     const rank = acquire()
-    return AuraAlgorithm.of({
-      rank: (records, request) =>
-        Effect.try({
-          try: () => rank(records, request),
-          catch: () => new AlgorithmError({ reason: "lexical ranking failed" }),
-        }),
-      pack: (hits, namespace, budget) =>
-        Effect.try({
-          try: () => pack(hits, namespace, budget),
-          catch: () => new AlgorithmError({ reason: "capsule packing failed" }),
-        }),
-    })
+    return rankingService((records, request) => tryRank(() => rank(records, request)))
   })
 }
 

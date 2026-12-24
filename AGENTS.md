@@ -15,7 +15,7 @@
 | 源码锚点、Golden Fixtures 与算法选型 | [重写工程规范](docs/REWRITE_STANDARDS.md) 和 [ADR 0005](docs/adr/0005-algorithm-library-adoption-boundaries.md) |
 | Effect v4 服务子包隔离与 Forma 规范 | [ADR 0004](docs/adr/0004-forma-effect-service-isolation.md)、[Forma Skill](.agents/skills/forma/SKILL.md) 和 [2026-12-22 调研](docs/discussions/2026-12-22-forma-effektive-effect-services.md) |
 | Vite+、锁文件、任务编排、CI | [Vite+ Skill](.agents/skills/vite-plus-workflow/SKILL.md) 和 [任务图](docs/TASKS.md) |
-| 可选标签与四路召回 | [ADR 0012](docs/adr/0012-tag-jaccard.md) 和[记忆服务](packages/service-memory/README.md) |
+| 可选标签、向量与 RRF | [ADR 0012](docs/adr/0012-tag-jaccard.md)、[ADR 0013](docs/adr/0013-optional-embedding-fusion.md) 和[记忆服务](packages/service-memory/README.md) |
 | Node 持久化与 FTS5 | [ADR 0009](docs/adr/0009-node-sqlite-fts5.md) 和 [SQLite 适配器](packages/infra-storage-node/README.md) |
 | 查找、分派或交接内部任务 | [Backlog.md Skill](.agents/skills/backlog-workflow/SKILL.md) |
 | 子代理分工、升级与独立复核 | [Subagent 调度](.agents/skills/subagent/SKILL.md) |

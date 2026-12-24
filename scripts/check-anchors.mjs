@@ -53,6 +53,9 @@ for (const name of [
   "phase-2/sdr.json",
   "phase-2/multisignal.json",
   "phase-2/tags.json",
+  "phase-2/fusion.json",
+  "phase-2/embedding.json",
+  "phase-2/embedding-hook.json",
   "phase-2/tag-ingress.json",
 ]) {
   const fixture = JSON.parse(readFileSync(resolve(root, "fixtures/golden", name), "utf8"))

@@ -68,6 +68,40 @@ try {
 
 多路实例在 BM25 之外还缓存最近一次可见集合的 SDR 和 MinHash 索引。写入、有效期、分区或写入次序改变时，按当前可见 ID、正文及顺序判断是否重建。只在 `Storage` 没有提供 `search` 时运行内存排名。请勿把下推返回的一页当成多路候选全集。见 [ADR 0010](../../docs/adr/0010-in-memory-multisignal.md)，运行 `pnpm run eval:multisignal` 可复测[中文整句及退化样本](../../fixtures/evaluation/README.md)。
 
+## 显式启用向量召回
+
+`withEmbeddings(mode)` 接收 `Storage` 和 `LLM` 两个 Layer 提供的服务。下面的固定向量只演示注入。返回 `Option.none()` 表示本次不能提供向量。离线可直接用 `DefaultNoopLlmLayer` 替换 `model`。
+
+```ts
+import { Effect, Layer, Option } from "effect"
+import { createMemory, InMemoryStorage, LLM, withEmbeddings } from "@aura-memory/service-memory"
+
+const model = Layer.succeed(LLM, {
+  embed: (text, kind) =>
+    Effect.succeed(kind === "document" || text === "🪐" ? Option.some([1, 0]) : Option.none()),
+})
+const live = withEmbeddings("family").pipe(Layer.provide(Layer.merge(InMemoryStorage, model)))
+const memory = createMemory(live)
+try {
+  await memory.remember({ namespace: "lab", id: "m1", content: "x" })
+  const hits = await memory.recall({ namespace: "lab", query: "🪐", at: 100, limit: 1 })
+  console.log(hits[0]?.record.id) // m1
+} finally {
+  await memory.close()
+}
+```
+
+| 有向量命中时的模式    | 参与最终 RRF 的列表                    |
+| --------------------- | -------------------------------------- |
+| `equal`（省略参数时） | 各条非空词法信号和向量分别投票         |
+| `family`              | 全部词法信号先合并成一票，再加向量一票 |
+| `embedding_only`      | 仅向量                                 |
+| `bm25_embedding`      | 非空的 BM25 和向量                     |
+
+没有向量命中时，**所有模式**都使用可用的词法信号。向量输入必须是非空、同域同维度、可表示为有限 `f32` 的数字数组。宿主负责模型授权和超时。模型失败不撤销已保存记录。中断仍会传播，重试前请确认记录是否已提交。允许覆盖的存储须按提交顺序完成 `save`。
+
+默认客户端和普通 `MultiSignalMemory` 不调用模型。仅在显式启用向量且存储未提供 `search` 时，新提交的正文和存在可见向量时的查询会传给注入的提供者。向量仅在当前实例内使用，不自动补算历史记录。重开 SQLite 后旧记录仍可通过词法查询，默认 FTS5 下推始终优先。范围及失败语义见 [ADR 0013](../../docs/adr/0013-optional-embedding-fusion.md)。
+
 ## 替换存储
 
 `createMemory(Layer.merge(storage, Bm25Algorithm))` 可接收自定义 `Storage` Layer。`save` 必填，须原样保存可选标签。不支持的适配器应在含标签记录写入前返回 `StorageError`。`read` 与 `save` 返回的记录由适配器保证有效，来自外部的数据应先用 `decodeRecord` 校验，校验失败映射为 `StorageError`。另提供以下至少一个方法。所有方法都必须返回 Effect。适配器负责用 `Effect.try` 或 `Effect.tryPromise` 把驱动异常映射为 `StorageError`。

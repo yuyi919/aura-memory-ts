@@ -1,0 +1,217 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "calls": [],
+        "contents": [],
+        "saved": ["quartz", "harbor"]
+      },
+      "input": {
+        "documents": [
+          {
+            "content": "quartz",
+            "vector": [1.0, 0.0]
+          },
+          {
+            "content": "harbor",
+            "vector": [0.0, 1.0]
+          }
+        ],
+        "enabled": false,
+        "query": "🪐",
+        "vector": [0.0, 1.0]
+      },
+      "name": "no provider"
+    },
+    {
+      "expected": {
+        "calls": [
+          ["document", "quartz"],
+          ["document", "harbor"]
+        ],
+        "contents": [],
+        "saved": ["quartz", "harbor"]
+      },
+      "input": {
+        "documents": [
+          {
+            "content": "quartz",
+            "vector": null
+          },
+          {
+            "content": "harbor",
+            "vector": null
+          }
+        ],
+        "enabled": true,
+        "query": "🪐",
+        "vector": [1.0, 0.0]
+      },
+      "name": "no documents embedded"
+    },
+    {
+      "expected": {
+        "calls": [
+          ["document", "quartz"],
+          ["document", "harbor"],
+          ["query", "🪐"]
+        ],
+        "contents": ["harbor"],
+        "saved": ["quartz", "harbor"]
+      },
+      "input": {
+        "documents": [
+          {
+            "content": "quartz",
+            "vector": [1.0, 0.0]
+          },
+          {
+            "content": "harbor",
+            "vector": [0.0, 1.0]
+          }
+        ],
+        "enabled": true,
+        "query": "🪐",
+        "vector": [0.0, 1.0]
+      },
+      "name": "document then query"
+    },
+    {
+      "expected": {
+        "calls": [
+          ["document", "quartz"],
+          ["document", "harbor"],
+          ["query", "🪐"]
+        ],
+        "contents": ["quartz"],
+        "saved": ["quartz", "harbor"]
+      },
+      "input": {
+        "documents": [
+          {
+            "content": "quartz",
+            "vector": [1.0, 0.0]
+          },
+          {
+            "content": "harbor",
+            "vector": null
+          }
+        ],
+        "enabled": true,
+        "query": "🪐",
+        "vector": [1.0, 0.0]
+      },
+      "name": "second document unavailable"
+    },
+    {
+      "expected": {
+        "calls": [
+          ["document", "quartz"],
+          ["document", "harbor"],
+          ["query", "🪐"]
+        ],
+        "contents": [],
+        "saved": ["quartz", "harbor"]
+      },
+      "input": {
+        "documents": [
+          {
+            "content": "quartz",
+            "vector": [1.0, 0.0]
+          },
+          {
+            "content": "harbor",
+            "vector": [0.0, 1.0]
+          }
+        ],
+        "enabled": true,
+        "query": "🪐",
+        "vector": null
+      },
+      "name": "query unavailable"
+    },
+    {
+      "expected": {
+        "calls": [
+          ["document", "quartz"],
+          ["document", "harbor"]
+        ],
+        "contents": [],
+        "saved": ["quartz", "harbor"]
+      },
+      "input": {
+        "documents": [
+          {
+            "content": "quartz",
+            "vector": null
+          },
+          {
+            "content": "harbor",
+            "vector": []
+          }
+        ],
+        "enabled": true,
+        "query": "🪐",
+        "vector": [1.0, 0.0]
+      },
+      "name": "missing vector and empty vector"
+    },
+    {
+      "expected": {
+        "calls": [
+          ["document", "quartz"],
+          ["document", "harbor"],
+          ["query", "🪐"]
+        ],
+        "contents": ["quartz"],
+        "saved": ["quartz", "harbor"]
+      },
+      "input": {
+        "documents": [
+          {
+            "content": "quartz",
+            "vector": [1.0, 0.0]
+          },
+          {
+            "content": "harbor",
+            "vector": [1.0]
+          }
+        ],
+        "enabled": true,
+        "query": "🪐",
+        "vector": [1.0, 0.0]
+      },
+      "name": "wrong dimension still stored"
+    },
+    {
+      "expected": {
+        "calls": [
+          ["document", "quartz"],
+          ["document", "harbor"],
+          ["query", "🪐"]
+        ],
+        "contents": [],
+        "saved": ["quartz", "harbor"]
+      },
+      "input": {
+        "documents": [
+          {
+            "content": "quartz",
+            "vector": [1.0, 0.0]
+          },
+          {
+            "content": "harbor",
+            "vector": [0.0, 1.0]
+          }
+        ],
+        "enabled": true,
+        "query": "🪐",
+        "vector": [1.0]
+      },
+      "name": "query dimension mismatch"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/embedding.rs:L15-L27",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
