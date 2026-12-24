@@ -4,7 +4,7 @@ import { EmbeddingIndex } from "./embedding.ts"
 import { prepareRecall, type MultiSignalOptions } from "./expansion.ts"
 import type { FusionMode } from "./fusion.ts"
 import { AuraAlgorithm, AuraLLM, type EmbedKind } from "./generated/memory.ts"
-import { rankingService, snapshotRecord, tryRank } from "./layers.ts"
+import { rankingService, snapshotRecord, tryRank, rankAtClock } from "./layers.ts"
 import { isVisible } from "./lexical.ts"
 import { createMultiSignalSearch } from "./multisignal.ts"
 import { Storage } from "./storage.ts"
@@ -74,10 +74,15 @@ export function withEmbeddings(mode: FusionMode = "equal", options?: MultiSignal
             index.hasVisible(records.filter((r) => isVisible(r, request))),
           )
           const vector = active ? yield* embed(llm, request.query, "query") : undefined
-          return yield* tryRank(
-            () =>
-              search(records, request, mode, (visible) =>
-                vector ? index.search(visible, vector, request.limit) : [],
+          return yield* rankAtClock(
+            plan,
+            (now) =>
+              search(
+                records,
+                request,
+                mode,
+                (visible) => (vector ? index.search(visible, vector, request.limit) : []),
+                now,
               ).ranked,
           )
         }),

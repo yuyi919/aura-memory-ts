@@ -1,0 +1,363 @@
+{
+  "cases": [
+    {
+      "expected": 0.42500001192092896,
+      "input": { "evidence": {}, "nowUnix": 0.0, "settings": {} },
+      "name": "defaults"
+    },
+    {
+      "expected": 0.5950000286102295,
+      "input": {
+        "evidence": { "timestamp": "1970-01-01T00:00:00.999999999999Z" },
+        "nowUnix": -3600.0,
+        "settings": {}
+      },
+      "name": "future"
+    },
+    {
+      "expected": 0.5950000286102295,
+      "input": {
+        "evidence": { "timestamp": "1970-01-01T00:00:00.999999999999Z" },
+        "nowUnix": 0.0,
+        "settings": {}
+      },
+      "name": "fresh"
+    },
+    {
+      "expected": 0.5950000286102295,
+      "input": {
+        "evidence": { "timestamp": "1970-01-01T00:00:00.999999999999Z" },
+        "nowUnix": 3599.999,
+        "settings": {}
+      },
+      "name": "before-hour"
+    },
+    {
+      "expected": 0.5939881205558777,
+      "input": {
+        "evidence": { "timestamp": "1970-01-01T00:00:00.999999999999Z" },
+        "nowUnix": 3600.0,
+        "settings": {}
+      },
+      "name": "whole-hour"
+    },
+    {
+      "expected": 0.42601191997528076,
+      "input": {
+        "evidence": { "timestamp": "1970-01-01T00:00:00.999999999999Z" },
+        "nowUnix": 604799.999,
+        "settings": {}
+      },
+      "name": "last-hour"
+    },
+    {
+      "expected": 0.42500001192092896,
+      "input": {
+        "evidence": { "timestamp": "1970-01-01T00:00:00.999999999999Z" },
+        "nowUnix": 604800.0,
+        "settings": {}
+      },
+      "name": "week"
+    },
+    {
+      "expected": 0.42500001192092896,
+      "input": {
+        "evidence": { "timestamp": "1970-01-01T00:00:00.999999999999Z" },
+        "nowUnix": 608400.0,
+        "settings": {}
+      },
+      "name": "past-week"
+    },
+    {
+      "expected": 0.6000000238418579,
+      "input": { "evidence": { "source": "user-telegram" }, "nowUnix": 0.0, "settings": {} },
+      "name": "source-user-telegram"
+    },
+    {
+      "expected": 0.6000000238418579,
+      "input": { "evidence": { "source": "user-desktop" }, "nowUnix": 0.0, "settings": {} },
+      "name": "source-user-desktop"
+    },
+    {
+      "expected": 0.6000000238418579,
+      "input": { "evidence": { "source": "user-voice" }, "nowUnix": 0.0, "settings": {} },
+      "name": "source-user-voice"
+    },
+    {
+      "expected": 0.6000000238418579,
+      "input": { "evidence": { "source": "user-confirmed" }, "nowUnix": 0.0, "settings": {} },
+      "name": "source-user-confirmed"
+    },
+    {
+      "expected": 0.5,
+      "input": { "evidence": { "source": "agent-interactive" }, "nowUnix": 0.0, "settings": {} },
+      "name": "source-agent-interactive"
+    },
+    {
+      "expected": 0.44999998807907104,
+      "input": { "evidence": { "source": "system" }, "nowUnix": 0.0, "settings": {} },
+      "name": "source-system"
+    },
+    {
+      "expected": 0.42500001192092896,
+      "input": { "evidence": { "source": "agent" }, "nowUnix": 0.0, "settings": {} },
+      "name": "source-agent"
+    },
+    {
+      "expected": 0.375,
+      "input": { "evidence": { "source": "agent-autonomous" }, "nowUnix": 0.0, "settings": {} },
+      "name": "source-agent-autonomous"
+    },
+    {
+      "expected": 0.3499999940395355,
+      "input": { "evidence": { "source": "agent-worker" }, "nowUnix": 0.0, "settings": {} },
+      "name": "source-agent-worker"
+    },
+    {
+      "expected": 0.32499998807907104,
+      "input": { "evidence": { "source": "agent-inference" }, "nowUnix": 0.0, "settings": {} },
+      "name": "source-agent-inference"
+    },
+    {
+      "expected": 0.42500001192092896,
+      "input": { "evidence": { "source": "SYSTEM" }, "nowUnix": 0.0, "settings": {} },
+      "name": "source-SYSTEM"
+    },
+    {
+      "expected": 0.42500001192092896,
+      "input": { "evidence": { "source": "constructor" }, "nowUnix": 0.0, "settings": {} },
+      "name": "source-constructor"
+    },
+    {
+      "expected": 0.42500001192092896,
+      "input": { "evidence": { "sourceType": "recorded" }, "nowUnix": 0.0, "settings": {} },
+      "name": "type-recorded"
+    },
+    {
+      "expected": 0.3824999928474426,
+      "input": { "evidence": { "sourceType": "retrieved" }, "nowUnix": 0.0, "settings": {} },
+      "name": "type-retrieved"
+    },
+    {
+      "expected": 0.36125001311302185,
+      "input": { "evidence": { "sourceType": "inferred" }, "nowUnix": 0.0, "settings": {} },
+      "name": "type-inferred"
+    },
+    {
+      "expected": 0.3400000035762787,
+      "input": { "evidence": { "sourceType": "generated" }, "nowUnix": 0.0, "settings": {} },
+      "name": "type-generated"
+    },
+    {
+      "expected": 0.3824999928474426,
+      "input": { "evidence": { "sourceType": "unknown" }, "nowUnix": 0.0, "settings": {} },
+      "name": "type-unknown"
+    },
+    {
+      "expected": 0.3824999928474426,
+      "input": { "evidence": { "sourceType": "" }, "nowUnix": 0.0, "settings": {} },
+      "name": "type-"
+    },
+    {
+      "expected": 0.5950000286102295,
+      "input": {
+        "evidence": { "createdAt": "1970-01-01T00:00:00.999999999999Z" },
+        "nowUnix": 0.0,
+        "settings": {}
+      },
+      "name": "created"
+    },
+    {
+      "expected": 0.5939881205558777,
+      "input": {
+        "evidence": {
+          "createdAt": "1970-01-01T00:00:00.999999999999Z",
+          "timestamp": "1970-01-01T00:30:00+01:30"
+        },
+        "nowUnix": 0.0,
+        "settings": {}
+      },
+      "name": "timestamp-first"
+    },
+    {
+      "expected": 0.5100000500679016,
+      "input": {
+        "evidence": { "createdAt": "1970-01-01T00:00:00.999999999999Z", "timestamp": "" },
+        "nowUnix": 0.0,
+        "settings": { "recencyHalfLifeDays": 28 }
+      },
+      "name": "empty-timestamp"
+    },
+    {
+      "expected": 0.5100000500679016,
+      "input": {
+        "evidence": {
+          "createdAt": "1970-01-01T00:00:00.999999999999Z",
+          "timestamp": "1970-02-29T00:00:00Z"
+        },
+        "nowUnix": 0.0,
+        "settings": { "recencyHalfLifeDays": 28 }
+      },
+      "name": "bad-date"
+    },
+    {
+      "expected": 0.5100000500679016,
+      "input": { "evidence": {}, "nowUnix": 0.0, "settings": { "recencyHalfLifeDays": 28 } },
+      "name": "unknown-age"
+    },
+    {
+      "expected": 0.20499999821186066,
+      "input": {
+        "evidence": { "source": "system" },
+        "nowUnix": 0.0,
+        "settings": { "sourceAuthority": { "lab": 1.27, "system": 0.41 } }
+      },
+      "name": "override"
+    },
+    {
+      "expected": 0.6349999904632568,
+      "input": {
+        "evidence": { "source": "lab" },
+        "nowUnix": 0.0,
+        "settings": { "sourceAuthority": { "lab": 1.27, "system": 0.41 } }
+      },
+      "name": "additional"
+    },
+    {
+      "expected": 0.6000000238418579,
+      "input": {
+        "evidence": { "source": "user-confirmed" },
+        "nowUnix": 0.0,
+        "settings": { "sourceAuthority": { "lab": 1.27, "system": 0.41 } }
+      },
+      "name": "retained"
+    },
+    {
+      "expected": 0.5799999833106995,
+      "input": { "evidence": {}, "nowUnix": 0.0, "settings": { "sourceAuthority": { "": 1.16 } } },
+      "name": "absent-source"
+    },
+    {
+      "expected": 0.42500001192092896,
+      "input": {
+        "evidence": { "timestamp": "1970-01-01T00:00:00.999999999999Z" },
+        "nowUnix": 0.0,
+        "settings": { "recencyBoostMax": 0 }
+      },
+      "name": "zero-boost"
+    },
+    {
+      "expected": 0.05000000074505806,
+      "input": {
+        "evidence": { "source": "system" },
+        "nowUnix": 0.0,
+        "settings": { "sourceAuthority": { "system": 0 } }
+      },
+      "name": "zero-weight"
+    },
+    {
+      "expected": 0.05000000074505806,
+      "input": {
+        "evidence": { "sourceType": "generated", "trustScore": 0 },
+        "nowUnix": 0.0,
+        "settings": {}
+      },
+      "name": "lower"
+    },
+    {
+      "expected": 1.0,
+      "input": {
+        "evidence": {
+          "source": "user-voice",
+          "timestamp": "1970-01-01T00:00:00.999999999999Z",
+          "trustScore": 1
+        },
+        "nowUnix": 0.0,
+        "settings": {}
+      },
+      "name": "upper"
+    },
+    {
+      "expected": 0.7956001162528992,
+      "input": {
+        "evidence": {
+          "source": "agent",
+          "sourceType": "generated",
+          "timestamp": "1970-01-01T00:00:00.999999999999Z",
+          "trustScore": 0.97
+        },
+        "nowUnix": 0.0,
+        "settings": {}
+      },
+      "name": "clamp-last"
+    },
+    {
+      "expected": 0.4113052785396576,
+      "input": {
+        "evidence": {
+          "source": "lab",
+          "sourceType": "inferred",
+          "timestamp": "1970-01-01T00:00:00.999999999999Z",
+          "trustScore": 0.43
+        },
+        "nowUnix": 7200.0,
+        "settings": {
+          "recencyBoostMax": 0.239,
+          "recencyHalfLifeDays": 2.25,
+          "sourceAuthority": { "lab": 0.733 }
+        }
+      },
+      "name": "round-each-step"
+    },
+    {
+      "expected": 0.18498988449573517,
+      "input": {
+        "evidence": { "timestamp": "1970-01-01T00:00:00.999999999999Z", "trustScore": 0.12 },
+        "nowUnix": 111600.0,
+        "settings": { "recencyBoostMax": 0.15, "recencyHalfLifeDays": 3.7 }
+      },
+      "name": "round-decay"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/trust.rs:L299-L346",
+  "timestamps": [
+    { "expected": "0", "input": "1970-01-01T00:00:00.999999999999Z" },
+    { "expected": "0", "input": "1970-01-01 00:00:00Z" },
+    { "expected": "-1", "input": "1969-12-31t23:59:59.999z" },
+    { "expected": "5400", "input": "1970-01-01T00:00:00−01:30" },
+    { "expected": "5400", "input": "1970-01-01T00:00:00-01:30" },
+    { "expected": "0", "input": "1970-01-01T00:00:00-00:00" },
+    { "expected": "-86340", "input": "1970-01-01T00:00:00+23:59" },
+    { "expected": "-62162121600", "input": "0000-02-29T00:00:00Z" },
+    { "expected": "-62135683140", "input": "0001-01-01T00:00:00+23:59" },
+    { "expected": "-59042995200", "input": "0099-01-01T00:00:00Z" },
+    { "expected": "253402387139", "input": "9999-12-31T23:59:59-23:59" },
+    { "expected": "951791050", "input": "2000-02-29T08:09:10.1+05:45" },
+    { "expected": "1483228799", "input": "2016-12-31T23:59:60Z" },
+    { "expected": "59", "input": "1970-01-01T01:00:60.123456789012+01:00" },
+    { "expected": null, "input": "1900-02-29T00:00:00Z" },
+    { "expected": null, "input": "2023-04-31T00:00:00Z" },
+    { "expected": null, "input": "2023-01-00T00:00:00Z" },
+    { "expected": null, "input": "2023-13-01T00:00:00Z" },
+    { "expected": null, "input": "1970-01-01T24:00:00Z" },
+    { "expected": null, "input": "1970-01-01T00:60:00Z" },
+    { "expected": null, "input": "1970-01-01T00:00:61Z" },
+    { "expected": null, "input": "1970-01-01T00:00:00.Z" },
+    { "expected": null, "input": "1970-01-01T00:00:00,1Z" },
+    { "expected": null, "input": "1970-01-01T00:00:00" },
+    { "expected": null, "input": "1970-01-01T00:00:00+0100" },
+    { "expected": null, "input": "1970-01-01T00:00:00+01" },
+    { "expected": null, "input": "1970-01-01T00:00:00-24:00" },
+    { "expected": null, "input": "1970-01-01T00:00:00+00:60" },
+    { "expected": null, "input": "1970-01-01T00:00:00Z\n" },
+    { "expected": null, "input": " 1970-01-01T00:00:00Z" },
+    { "expected": null, "input": "1970-01-01T00:00:00 Z" },
+    { "expected": null, "input": "1970-01-01\t00:00:00Z" },
+    { "expected": null, "input": "1970-1-01T00:00:00Z" },
+    { "expected": null, "input": "+001970-01-01T00:00:00Z" },
+    { "expected": null, "input": "1970-01-01" },
+    { "expected": null, "input": "" }
+  ],
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

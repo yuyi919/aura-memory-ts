@@ -248,3 +248,23 @@ for example in walk expansion; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 2 信任时效与重复来源
+
+沿用上方固定提交的 `work`。`trust` 使用固定 Unix 秒和 Chrono，已解析的 `trustScore` 以可回读的 `f32` 文本传给 Rust。`guard` 调用 `effective_source_type` 与 `discount_repeated_untrusted`。`trust-pipeline` 在同一份 35 条记录的索引上运行 `recall_pipeline_with_trace` 和 `recall_pipeline`。前者仅导出候选，后者给出实际最终 ID、次序和分数。完整查询只用缺省、久远及远期时间，避免实时时钟改变预期。整小时边界单独用固定时钟核验。
+
+```bash
+mkdir -p "$work/examples/signals"
+cp scripts/fixtures/signals/mod.rs "$work/examples/signals/"
+for example in trust guard trust-pipeline; do
+  cp "scripts/fixtures/$example.rs" "$work/examples/"
+  for run in 1 2; do
+    CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+      --frozen --locked --no-default-features --example "$example" > "$work/$run.json"
+  done
+  cmp "$work/1.json" "$work/2.json"
+  fixture="fixtures/golden/phase-2/$example.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```

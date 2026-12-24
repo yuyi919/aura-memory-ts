@@ -16,7 +16,19 @@ fn results(list: &[(String, f32)]) -> Vec<Value> {
         .collect()
 }
 
-pub fn collect(data: &Value, limit: usize) -> Vec<Value> {
+// Keep the store directory alive for both direct collectors and the complete recall pipeline.
+pub struct Corpus {
+    pub storage: AuraStorage,
+    pub postings: InvertedIndex,
+    pub encoder: SDRInterpreter,
+    pub lsh: NGramIndex,
+    pub records: HashMap<String, Record>,
+    pub tags: HashMap<String, HashSet<String>>,
+    pub lexical: LexicalIndex,
+    _dir: tempfile::TempDir,
+}
+
+pub fn index(data: &Value) -> Corpus {
     let dir = tempfile::tempdir().unwrap();
     let storage = AuraStorage::new(dir.path()).unwrap();
     let postings = InvertedIndex::new(dir.path());
@@ -62,6 +74,29 @@ pub fn collect(data: &Value, limit: usize) -> Vec<Value> {
         assert!(records.insert(record.id.clone(), record).is_none());
     }
     let lexical = LexicalIndex::from_records(&records);
+    Corpus {
+        storage,
+        postings,
+        encoder,
+        lsh,
+        records,
+        tags,
+        lexical,
+        _dir: dir,
+    }
+}
+
+pub fn collect(data: &Value, limit: usize) -> Vec<Value> {
+    let Corpus {
+        storage,
+        postings,
+        encoder,
+        lsh,
+        records,
+        tags,
+        lexical,
+        _dir,
+    } = index(data);
     let mut cases = vec![];
     let ns = &["lab"];
     for row in data["queries"].as_array().unwrap() {

@@ -64,7 +64,7 @@ function buildIndex(rows: readonly MemoryRecord[]) {
     return true
   }
 
-  function collect(records: readonly MemoryRecord[], { query, limit }: RecallQuery) {
+  function collectors(records: readonly MemoryRecord[], query: string) {
     const current = new Map(records.map((row) => [row.id, row]))
     function lookup(id: string) {
       const record = current.get(id)
@@ -72,20 +72,21 @@ function buildIndex(rows: readonly MemoryRecord[]) {
       return record
     }
     const vector = encoder.query(query)
-    const candidates: Hit[] = []
-    for (const { id } of postings.search(vector.all, 2 * limit, 1)) {
-      const document = documents.get(id)
-      if (!document) throw new Error("missing SDR vector")
-      const score = encoder.similarity(vector, document.bits)
-      if (score > 0) candidates.push({ record: lookup(id), score })
+    function sdr(limit: number) {
+      const candidates: Hit[] = []
+      for (const { id } of postings.search(vector.all, 2 * limit, 1)) {
+        const document = documents.get(id)
+        if (!document) throw new Error("missing SDR vector")
+        const score = encoder.similarity(vector, document.bits)
+        if (score > 0) candidates.push({ record: lookup(id), score })
+      }
+      return topHits(candidates, limit)
     }
-    const sdr = topHits(candidates, limit)
-    const ngram = ngrams
-      .search(query, limit)
-      .map(({ id, score }) => ({ record: lookup(id), score }))
+    const ngram = (limit: number) =>
+      ngrams.search(query, limit).map(({ id, score }) => ({ record: lookup(id), score }))
     return { sdr, ngram }
   }
-  return { matches, collect }
+  return { matches, collectors }
 }
 
 // @aura-source src/record.rs:L286-L303
@@ -96,19 +97,32 @@ export function createMultiSignalSearch(plan?: ReturnType<typeof prepareRecall>)
   let index: ReturnType<typeof buildIndex> | undefined
   return (
     records: readonly MemoryRecord[],
-    request: RecallQuery,
+    { namespace, query, at, limit: topK }: RecallQuery,
     mode: FusionMode = "equal",
     collectEmbedding?: (visible: readonly MemoryRecord[]) => readonly Hit[],
+    nowUnix?: number,
   ) => {
+    // Direct Algorithm callers can provide getters or non-enumerable fields.
+    // Read the same four fields once and vary only the candidate budget.
+    const request = { namespace, query, at, limit: topK }
+    const page = (limit: number) => (limit === topK ? request : { namespace, query, at, limit })
     const visible = records.filter((record) => isVisible(record, request))
     if (!index?.matches(visible)) index = buildIndex(visible)
-    const { sdr, ngram } = index.collect(visible, request)
-    const bm25 = rankBm25(visible, request)
-    const tags = collectTags(visible, request)
+    // @aura-source src/recall.rs:L684-L715
+    // @aura-source src/recall.rs:L1661-L1686
+    // Widen each crowded lexical source independently. A vector list
+    // has already been ranked and limited by its own collector.
+    const indexed = index.collectors(visible, query)
+    const collect = (run: (limit: number) => readonly Hit[]) =>
+      plan?.guard ? plan.guard.collect(topK, run) : run(topK)
+    const sdr = collect(indexed.sdr)
+    const bm25 = collect((limit) => rankBm25(visible, page(limit)))
+    const ngram = collect(indexed.ngram)
+    const tags = collect((limit) => collectTags(visible, page(limit)))
     const signals = { sdr, bm25, ngram, tags }
     const embedding = collectEmbedding?.(visible) ?? []
-    const { lists, fused } = fuseSignals(signals, embedding, mode, request.limit, plan?.eligible)
-    const expanded = plan?.expand(visible, fused, request.limit) ?? {
+    const { lists, fused } = fuseSignals(signals, embedding, mode, topK, plan?.eligible)
+    const expanded = plan?.expand(visible, fused, topK, nowUnix) ?? {
       graph: fused,
       causal: fused,
       ranked: fused,

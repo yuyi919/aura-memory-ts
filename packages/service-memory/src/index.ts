@@ -34,4 +34,5 @@ export {
 export { createMemory } from "./client.ts"
 export { DefaultNoopLlmLayer, withEmbeddings } from "./embedding-layer.ts"
 export type { FusionMode } from "./fusion.ts"
-export type { MultiSignalOptions, RecallNode } from "./expansion.ts"
+export type { MultiSignalOptions, RecallNode, RecallProvenance } from "./expansion.ts"
+export type { TrustSettings } from "./trust.ts"

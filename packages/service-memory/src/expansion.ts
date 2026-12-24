@@ -2,7 +2,13 @@
 // @aura-source src/record.rs:L214-L252
 import { topHits } from "./bm25.ts"
 import type { Hit, MemoryRecord } from "./generated/memory.ts"
+import { sourceGuard, type EvidenceOrigin } from "./guard.ts"
+import { makeTrustScorer, type TrustEvidence, type TrustSettings } from "./trust.ts"
 import { graphWalk, causalWalk, type WalkNode } from "./walk.ts"
+
+// @aura-source src/trust.rs:L299-L346
+// @aura-source src/recall.rs:L657-L682
+export type RecallProvenance = TrustEvidence & EvidenceOrigin
 
 /** A trusted snapshot. A connection ID or causal parent always refers to the same namespace. */
 export type RecallNode = {
@@ -11,12 +17,14 @@ export type RecallNode = {
   readonly strength?: number
   readonly connections?: readonly { readonly id: string; readonly weight: number }[]
   readonly causedById?: string
+  readonly provenance?: RecallProvenance
 }
 
 export type MultiSignalOptions = {
   readonly nodes?: readonly RecallNode[]
   readonly minStrength?: number
   readonly expandConnections?: boolean
+  readonly trust?: TrustSettings
 }
 
 function requireArray(value: unknown) {
@@ -49,21 +57,67 @@ function connections(edges: RecallNode["connections"] = []) {
   return weights
 }
 
+// Read the declared fields once, including non-enumerable ones. Object spread
+// alone could silently classify a generated record as first-hand.
+const textFields = [
+  "source",
+  "sourceType",
+  "timestamp",
+  "createdAt",
+  "channel",
+  "claimCertainty",
+] as const
+
+function snapshotProvenance(
+  value: RecallProvenance | undefined,
+  enabled: boolean,
+): RecallProvenance {
+  if (value === undefined) return {}
+  if (!enabled || !value || typeof value !== "object" || Array.isArray(value)) {
+    throw new RangeError("provenance requires trusted recall settings")
+  }
+  const text: Partial<Record<(typeof textFields)[number], string>> = {}
+  for (const name of textFields) {
+    const field = value[name]
+    if (field === undefined) continue
+    if (typeof field !== "string" || /[\ud800-\udfff]/u.test(field)) {
+      throw new RangeError("invalid provenance text")
+    }
+    text[name] = field
+  }
+  const { trustScore, relayedByModel } = value
+  if (
+    trustScore !== undefined &&
+    (!Number.isFinite(trustScore) || trustScore < 0 || trustScore > 1)
+  ) {
+    throw new RangeError("invalid trust score")
+  }
+  if (relayedByModel !== undefined && typeof relayedByModel !== "boolean") {
+    throw new RangeError("invalid relay status")
+  }
+  return {
+    ...text,
+    ...(trustScore === undefined ? {} : { trustScore }),
+    ...(relayedByModel === undefined ? {} : { relayedByModel }),
+  }
+}
+
 // @aura-source src/recall.rs:L353-L398
 // @aura-source src/recall.rs:L1703-L1716
 // Copy trusted metadata once at configuration time. It cannot create a record,
 // grant access to one or supply stale content in place of the current read.
 export function prepareRecall(options?: MultiSignalOptions) {
   if (options === undefined) return
-  const { nodes = [], minStrength = 0, expandConnections = false } = options
+  const { nodes = [], minStrength = 0, expandConnections = false, trust } = options
   requireArray(nodes)
   if (typeof expandConnections !== "boolean") {
     throw new RangeError("invalid recall configuration")
   }
   const minimum = strength(minStrength)
-  type Details = Omit<WalkNode, "record">
+  const scoreTrust = trust === undefined ? undefined : makeTrustScorer(trust)
+  type Details = Omit<WalkNode, "record"> & { readonly provenance: RecallProvenance }
   const byNamespace = new Map<string, Map<string, Details>>()
-  const defaults: Details = { strength: 1, connections: new Map() }
+  const defaults: Details = { strength: 1, connections: new Map(), provenance: {} }
   for (let i = 0; i < nodes.length; i++) {
     const node = nodes[i]
     if (!Object.hasOwn(nodes, i) || !node) throw new RangeError("invalid recall node")
@@ -72,6 +126,7 @@ export function prepareRecall(options?: MultiSignalOptions) {
     if (bucket.has(key(id))) throw new RangeError("duplicate recall node")
     bucket.set(id, {
       strength: strength(value),
+      provenance: snapshotProvenance(node.provenance, scoreTrust !== undefined),
       connections: connections(node.connections),
       ...(causedById === undefined ? {} : { causedById: key(causedById) }),
     })
@@ -83,7 +138,13 @@ export function prepareRecall(options?: MultiSignalOptions) {
   function eligible(record: MemoryRecord) {
     return metadata(record).strength >= minimum
   }
-  function expand(visible: readonly MemoryRecord[], fused: readonly Hit[], limit: number) {
+  const guard = scoreTrust ? sourceGuard((record) => metadata(record).provenance) : undefined
+  function expand(
+    visible: readonly MemoryRecord[],
+    fused: readonly Hit[],
+    limit: number,
+    nowUnix?: number,
+  ) {
     let graph = fused
     let causal = fused
     if (expandConnections && fused.length) {
@@ -93,12 +154,18 @@ export function prepareRecall(options?: MultiSignalOptions) {
       causal = causalWalk(graph, current, minimum)
     }
     // @aura-source src/recall.rs:L824-L853
-    // Only strength is configured here. Trust is fixed at one.
-    const weighted = causal.map(({ record, score }) => ({
-      record,
-      score: Math.fround(score * metadata(record).strength),
-    }))
-    return { graph, causal, ranked: topHits(weighted, limit) }
+    // Follow the ordinary pipeline: round RRF × strength before applying trust.
+    // The diagnostic trace instead pre-multiplies strength and trust.
+    const weighted = causal.map(({ record, score }) => {
+      const { strength, provenance } = metadata(record)
+      const scaled = Math.fround(score * strength)
+      if (!scoreTrust) return { record, score: scaled }
+      if (nowUnix === undefined || !Number.isFinite(nowUnix))
+        throw new RangeError("missing recall time")
+      return { record, score: Math.fround(scaled * scoreTrust(provenance, nowUnix)) }
+    })
+    const adjusted = guard ? [...guard.discount(weighted)] : weighted
+    return { graph, causal, ranked: topHits(adjusted, limit) }
   }
-  return { eligible, expand }
+  return { eligible, expand, guard }
 }
