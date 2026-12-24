@@ -198,6 +198,43 @@ try {
 
 默认按 `family` 融合，开启关系扩散和信任，最低强度为 0.1。`recall` 与 `contextCapsule` 在此装配上仍只读。召回按当前的同域统计量和关系权重计算，事后新增记录可能改变过去时点的分数。命名空间的访问控制由宿主负责。排名后、激活前可以取消。即使单独运行 `recallAt`，在状态已发布、结果尚未送达时仍可能收到中断，已完成的激活不会回滚。重试前可检查 `memoryActivity`。并发时计数无法唯一标识某次调用，避免盲目重试。释放实例后无历史恢复。详见 [ADR 0016](../../docs/adr/0016-temporal-recall.md)。
 
+## 按证据来源重排
+
+`recallProvenanceRanked` 以当前时间取原始前 K 条，激活其中前十条，再按证据类型调整分数。同分保留原次序。示例中的草稿更接近查询原文，记录报告经调整后排在首位。
+
+```ts
+import { Effect, Layer } from "effect"
+import {
+  DefaultNoopLlmLayer,
+  makeTemporalMemory,
+  recallProvenanceRanked,
+  remember,
+} from "@aura-memory/service-memory"
+
+const namespace = "lab"
+const layer = makeTemporalMemory({
+  nodes: [{ namespace, id: "draft", provenance: { sourceType: "generated" } }],
+  expandConnections: false,
+  minStrength: 0,
+  trust: { recencyBoostMax: 0 },
+}).pipe(Layer.provide(DefaultNoopLlmLayer))
+
+const results = await Effect.runPromise(
+  Effect.gen(function* () {
+    yield* remember({ namespace, id: "report", content: "quartz" })
+    yield* remember({ namespace, id: "draft", content: "quartz cedar" })
+    return yield* recallProvenanceRanked({ namespace, query: "quartz cedar", limit: 2 })
+  }).pipe(Effect.provide(layer)),
+)
+console.log(
+  results.map(({ record, kind, baseScore, score }) => [record.id, kind, baseScore, score]),
+)
+```
+
+只传 `namespace`、`query` 和 `limit`，不要传 `at`。宿主可在 `nodes` 的 `provenance.cuProvenance` 提供以换行分隔的可信证据，禁止直接透传外部输入。证据只绑定命名空间和 ID。宿主须分配或校验 ID，并在开放外部写入前用可信记录占用已配置证据的 ID，否则抢先写入的正文会继承这些证据。
+
+相同请求会再次激活。已有 `Hit[]` 可用 `makeProvenanceRanker(nodes)(hits)` 只读重排，不会扩大候选页或激活记录。`new SourceCredibility().getScore(url)` 仅做本地启发式评分，不参与上述查询，也不能用于安全检查。详见 [ADR 0017](../../docs/adr/0017-provenance-credibility.md)。
+
 ## 替换存储
 
 `createMemory(Layer.merge(storage, Bm25Algorithm))` 可接收自定义 `Storage` Layer。`save` 必填，须原样保存可选标签。不支持的适配器应在含标签记录写入前返回 `StorageError`。`read` 与 `save` 返回的记录由适配器保证有效，来自外部的数据应先用 `decodeRecord` 校验，校验失败映射为 `StorageError`。另提供以下至少一个方法。所有方法都必须返回 Effect。适配器负责用 `Effect.try` 或 `Effect.tryPromise` 把驱动异常映射为 `StorageError`。

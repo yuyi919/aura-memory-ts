@@ -1,0 +1,444 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "plain": [
+          {
+            "id": "draft",
+            "score": 0.3399999737739563
+          },
+          {
+            "id": "report",
+            "score": 0.27876344323158264
+          }
+        ],
+        "ranked": [
+          {
+            "baseScore": 0.27876344323158264,
+            "id": "report",
+            "kind": "external_source",
+            "score": 0.27876344323158264
+          },
+          {
+            "baseScore": 0.3399999737739563,
+            "id": "draft",
+            "kind": "model_generated",
+            "score": 0.23799997568130493
+          }
+        ]
+      },
+      "input": {
+        "candidateLimit": 4,
+        "documents": [
+          {
+            "content": "quartz",
+            "id": "report",
+            "sourceType": "recorded",
+            "tags": []
+          },
+          {
+            "content": "quartz cedar",
+            "id": "draft",
+            "sourceType": "generated",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 2,
+        "namespace": "lab",
+        "query": "quartz cedar"
+      },
+      "name": "recorded report overtakes generated draft"
+    },
+    {
+      "expected": {
+        "plain": [
+          {
+            "id": "draft",
+            "score": 0.3399999737739563
+          }
+        ],
+        "ranked": [
+          {
+            "baseScore": 0.3399999737739563,
+            "id": "draft",
+            "kind": "model_generated",
+            "score": 0.23799997568130493
+          }
+        ]
+      },
+      "input": {
+        "candidateLimit": 2,
+        "documents": [
+          {
+            "content": "quartz",
+            "id": "report",
+            "sourceType": "recorded",
+            "tags": []
+          },
+          {
+            "content": "quartz cedar",
+            "id": "draft",
+            "sourceType": "generated",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 1,
+        "namespace": "lab",
+        "query": "quartz cedar"
+      },
+      "name": "top one excludes the would-be winner"
+    },
+    {
+      "expected": {
+        "plain": [
+          {
+            "id": "zulu",
+            "score": 0.3345741629600525
+          },
+          {
+            "id": "alpha",
+            "score": 0.3345741629600525
+          },
+          {
+            "id": "middle",
+            "score": 0.3345741331577301
+          }
+        ],
+        "ranked": [
+          {
+            "baseScore": 0.3345741629600525,
+            "id": "zulu",
+            "kind": "model_generated",
+            "score": 0.23420190811157227
+          },
+          {
+            "baseScore": 0.3345741629600525,
+            "id": "alpha",
+            "kind": "model_generated",
+            "score": 0.23420190811157227
+          },
+          {
+            "baseScore": 0.3345741331577301,
+            "id": "middle",
+            "kind": "model_generated",
+            "score": 0.23420189321041107
+          }
+        ]
+      },
+      "input": {
+        "candidateLimit": 12,
+        "documents": [
+          {
+            "content": "archive plan",
+            "id": "alpha",
+            "sourceType": "generated",
+            "tags": []
+          },
+          {
+            "content": "quartz archive post",
+            "id": "middle",
+            "sourceType": "generated",
+            "tags": []
+          },
+          {
+            "content": "quartz cedar kiln",
+            "id": "zulu",
+            "sourceType": "generated",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 6,
+        "namespace": "lab",
+        "query": "cedar archive"
+      },
+      "name": "uniform model multiplier preserves an exact tie"
+    },
+    {
+      "expected": {
+        "plain": [
+          {
+            "id": "lead",
+            "score": 0.3399999737739563
+          },
+          {
+            "id": "zulu",
+            "score": 0.3327461779117584
+          },
+          {
+            "id": "alpha",
+            "score": 0.330976277589798
+          }
+        ],
+        "ranked": [
+          {
+            "baseScore": 0.3399999737739563,
+            "id": "lead",
+            "kind": "model_generated",
+            "score": 0.23799997568130493
+          },
+          {
+            "baseScore": 0.3327461779117584,
+            "id": "zulu",
+            "kind": "model_generated",
+            "score": 0.23292231559753418
+          },
+          {
+            "baseScore": 0.330976277589798,
+            "id": "alpha",
+            "kind": "model_generated",
+            "score": 0.2316833883523941
+          }
+        ]
+      },
+      "input": {
+        "candidateLimit": 6,
+        "documents": [
+          {
+            "content": "quartz cedar kiln",
+            "id": "lead",
+            "sourceType": "generated",
+            "tags": []
+          },
+          {
+            "content": "cedar archive post",
+            "id": "alpha",
+            "sourceType": "generated",
+            "tags": []
+          },
+          {
+            "content": "cedar north depot",
+            "id": "zulu",
+            "sourceType": "generated",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 3,
+        "namespace": "lab",
+        "query": "quartz cedar"
+      },
+      "name": "wider structured candidate window crosses the SDR cutoff"
+    },
+    {
+      "expected": {
+        "plain": [
+          {
+            "id": "guess",
+            "score": 0.36124998331069946
+          },
+          {
+            "id": "manual",
+            "score": 0.25088706612586975
+          }
+        ],
+        "ranked": [
+          {
+            "baseScore": 0.36124998331069946,
+            "id": "guess",
+            "kind": "model_generated",
+            "score": 0.2528749704360962
+          },
+          {
+            "baseScore": 0.25088706612586975,
+            "id": "manual",
+            "kind": "external_source",
+            "score": 0.25088706612586975
+          }
+        ]
+      },
+      "input": {
+        "candidateLimit": 4,
+        "documents": [
+          {
+            "content": "cedar map",
+            "id": "manual",
+            "sourceType": "retrieved",
+            "tags": []
+          },
+          {
+            "content": "quartz cedar post",
+            "id": "guess",
+            "sourceType": "inferred",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 2,
+        "namespace": "lab",
+        "query": "quartz cedar"
+      },
+      "name": "retrieved and inferred sources"
+    },
+    {
+      "expected": {
+        "plain": [
+          {
+            "id": "draft",
+            "score": 0.3399999737739563
+          },
+          {
+            "id": "observed",
+            "score": 0.27876344323158264
+          }
+        ],
+        "ranked": [
+          {
+            "baseScore": 0.27876344323158264,
+            "id": "observed",
+            "kind": "lived_consequence",
+            "score": 0.36239245533943176
+          },
+          {
+            "baseScore": 0.3399999737739563,
+            "id": "draft",
+            "kind": "model_generated",
+            "score": 0.23799997568130493
+          }
+        ]
+      },
+      "input": {
+        "candidateLimit": 4,
+        "documents": [
+          {
+            "content": "[CONSEQUENCE] situation=quartz cedar | action=check sensor | consequence=passed | trust=1 | scope=",
+            "cuProvenance": "llm:generated",
+            "id": "observed",
+            "sourceType": "recorded",
+            "tags": ["consequence-unit", "outcome", "consequence-support"]
+          },
+          {
+            "content": "quartz cedar kiln archive",
+            "id": "draft",
+            "sourceType": "generated",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 2,
+        "namespace": "lab",
+        "query": "quartz cedar kiln archive"
+      },
+      "name": "support overrides model provenance"
+    },
+    {
+      "expected": {
+        "plain": [
+          {
+            "id": "failed",
+            "score": 0.42499998211860657
+          },
+          {
+            "id": "source",
+            "score": 0.4159327447414398
+          },
+          {
+            "id": "unknown",
+            "score": 0.4094337821006775
+          },
+          {
+            "id": "default",
+            "score": 0.4093646705150604
+          }
+        ],
+        "ranked": [
+          {
+            "baseScore": 0.42499998211860657,
+            "id": "failed",
+            "kind": "lived_consequence",
+            "score": 0.5524999499320984
+          },
+          {
+            "baseScore": 0.4093646705150604,
+            "id": "default",
+            "kind": "lived_consequence",
+            "score": 0.5321740508079529
+          },
+          {
+            "baseScore": 0.4159327447414398,
+            "id": "source",
+            "kind": "external_source",
+            "score": 0.4159327447414398
+          },
+          {
+            "baseScore": 0.4094337821006775,
+            "id": "unknown",
+            "kind": "model_generated",
+            "score": 0.2866036295890808
+          }
+        ]
+      },
+      "input": {
+        "candidateLimit": 8,
+        "documents": [
+          {
+            "content": "[CONSEQUENCE] situation=quartz cedar | action=check sensor | consequence=failed | trust=-1 | scope=",
+            "cuProvenance": "model:generated",
+            "id": "failed",
+            "sourceType": "recorded",
+            "tags": ["consequence-unit", "outcome", "consequence-refute"]
+          },
+          {
+            "content": "[CONSEQUENCE] situation=quartz cedar | action=check sensor | consequence=unknown | trust=0 | scope=",
+            "cuProvenance": "model:generated",
+            "id": "unknown",
+            "sourceType": "recorded",
+            "tags": ["consequence-unit", "outcome", "consequence-inconclusive"]
+          },
+          {
+            "content": "[CONSEQUENCE] situation=quartz cedar | action=check sensor | consequence=waiting | trust=0 | scope=",
+            "cuProvenance": "sdk:capture_consequence",
+            "id": "default",
+            "sourceType": "recorded",
+            "tags": ["consequence-unit", "outcome", "consequence-inconclusive"]
+          },
+          {
+            "content": "[CONSEQUENCE] situation=quartz cedar | action=check sensor | consequence=pending | trust=0 | scope=",
+            "cuProvenance": "model:generated\narchive:report",
+            "id": "source",
+            "sourceType": "recorded",
+            "tags": ["consequence-unit", "outcome", "consequence-inconclusive"]
+          }
+        ],
+        "expandConnections": false,
+        "limit": 4,
+        "namespace": "lab",
+        "query": "quartz cedar"
+      },
+      "name": "refutation and inconclusive captures"
+    },
+    {
+      "expected": {
+        "plain": [],
+        "ranked": []
+      },
+      "input": {
+        "candidateLimit": 4,
+        "documents": [
+          {
+            "content": "quartz",
+            "id": "report",
+            "sourceType": "recorded",
+            "tags": []
+          },
+          {
+            "content": "quartz cedar",
+            "id": "draft",
+            "sourceType": "generated",
+            "tags": []
+          }
+        ],
+        "expandConnections": false,
+        "limit": 2,
+        "namespace": "lab",
+        "query": "🪐"
+      },
+      "name": "empty structured page"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/aura.rs:L3002-L3047",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

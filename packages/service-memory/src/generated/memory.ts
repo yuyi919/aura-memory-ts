@@ -18,6 +18,24 @@ export const RecallQuery = Schema.Struct({
 });
 export type RecallQuery = typeof RecallQuery.Type;
 
+export const StructuredQuery = Schema.Struct({
+  namespace: Schema.String,
+  query: Schema.String,
+  limit: Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)).check(Schema.isLessThanOrEqualTo(100)),
+});
+export type StructuredQuery = typeof StructuredQuery.Type;
+
+export const ProvenanceKind = Schema.Literals(["model_generated", "external_source", "lived_consequence"]);
+export type ProvenanceKind = typeof ProvenanceKind.Type;
+
+export const ProvenanceHit = Schema.Struct({
+  record: MemoryRecord,
+  baseScore: Schema.Number,
+  score: Schema.Number,
+  kind: ProvenanceKind,
+});
+export type ProvenanceHit = typeof ProvenanceHit.Type;
+
 export const Hit = Schema.Struct({
   record: MemoryRecord,
   score: Schema.Number,
@@ -86,9 +104,17 @@ export class AuraLexical extends Context.Service<
   }
 >()("AuraLexical") {}
 
+export class AuraProvenance extends Context.Service<
+  AuraProvenance,
+  {
+    readonly adjust: (arg0: ReadonlyArray<Hit>) => Effect.Effect<ReadonlyArray<ProvenanceHit>, AlgorithmError>;
+  }
+>()("AuraProvenance") {}
+
 export class AuraTimeline extends Context.Service<
   AuraTimeline,
   {
+    readonly searchStructured: (arg0: StructuredQuery) => Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError>;
     readonly searchAsOf: (arg0: RecallQuery) => Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError>;
     readonly searchAt: (arg0: RecallQuery) => Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError>;
     readonly activate: (arg0: ReadonlyArray<Hit>) => Effect.Effect<ReadonlyArray<Hit>, StorageError>;
@@ -135,6 +161,17 @@ export const recallAt = (
     const auraTimeline = yield* AuraTimeline;
     const hits = yield* auraTimeline.searchAt(request);
     return yield* auraTimeline.activate(hits);
+  });
+
+export const recallProvenanceRanked = (
+  request: StructuredQuery,
+): Effect.Effect<ReadonlyArray<ProvenanceHit>, StorageError | AlgorithmError, AuraProvenance | AuraTimeline> =>
+  Effect.gen(function* () {
+    const auraProvenance = yield* AuraProvenance;
+    const auraTimeline = yield* AuraTimeline;
+    const hits = yield* auraTimeline.searchStructured(request);
+    const page = yield* auraTimeline.activate(hits);
+    return yield* auraProvenance.adjust(page);
   });
 
 export const memoryActivity = (

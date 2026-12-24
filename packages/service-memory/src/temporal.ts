@@ -14,11 +14,13 @@ import {
   AuraAlgorithm,
   AuraLLM,
   AuraTimeline,
+  AuraProvenance,
   StorageError,
   type MemoryRecord,
   type MemoryActivity,
 } from "./generated/memory.ts"
-import { InMemoryStorage } from "./layers.ts"
+import { rankByProvenance, structuredLimit } from "./provenance.ts"
+import { InMemoryStorage, tryRank } from "./layers.ts"
 import { Storage } from "./storage.ts"
 
 type Timed = Activation & {
@@ -100,9 +102,29 @@ export function makeTemporalMemory(options: MultiSignalOptions = {}, mode: Fusio
           ).pipe(Effect.uninterruptible, commit),
       })
       const { storage, algorithm, rank } = attachEmbeddings(timed, llm, mode, plan, true)
+      // @aura-source src/aura.rs:L3002-L3047
+      const provenance = AuraProvenance.of({
+        adjust: (hits) =>
+          tryRank(() => rankByProvenance(hits, (record) => lookup(record)?.provenance)),
+      })
       // @aura-source src/aura.rs:L3343-L3364
       // @aura-source src/recall_service.rs:L302-L319
       const timeline = AuraTimeline.of({
+        // @aura-source src/aura.rs:L3471-L3535
+        // @aura-source src/aura.rs:L3725-L3789
+        // This is the bounded candidate window with the cognitive engines off.
+        searchStructured: ({ namespace, query, limit }) =>
+          Effect.gen(function* () {
+            const rows = yield* read(namespace)
+            const at = yield* systemTime
+            const candidates = yield* rank(rows, {
+              namespace,
+              query,
+              at,
+              limit: structuredLimit(limit),
+            })
+            return candidates.slice(0, limit)
+          }),
         searchAsOf: (request) =>
           Effect.flatMap(read(request.namespace), (rows) => rank(rows, request)),
         searchAt: (request) =>
@@ -146,6 +168,7 @@ export function makeTemporalMemory(options: MultiSignalOptions = {}, mode: Fusio
       return Context.make(Storage, storage).pipe(
         Context.add(AuraAlgorithm, algorithm),
         Context.add(AuraTimeline, timeline),
+        Context.add(AuraProvenance, provenance),
       )
     }),
   ).pipe(Layer.provide(Layer.fresh(InMemoryStorage)))

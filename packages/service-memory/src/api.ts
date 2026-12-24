@@ -5,6 +5,7 @@ import {
   decodeQuery,
   decodeRememberInput,
   decodeTemporalQuery,
+  decodeStructuredQuery,
   hasText,
   InputError,
   type MemoryRecord,
@@ -64,4 +65,10 @@ export function memoryActivity(
     return Effect.fail(new InputError({ reason: "Expected a namespace and id" }))
   }
   return program.memoryActivity(namespace, id)
+}
+
+// @aura-source src/aura.rs:L3002-L3047
+/** Recall at the current time, activate the base page, then adjust by provenance. */
+export function recallProvenanceRanked(input: program.StructuredQuery) {
+  return Effect.flatMap(decodeStructuredQuery(input), program.recallProvenanceRanked)
 }

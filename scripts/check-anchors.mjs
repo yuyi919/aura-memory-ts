@@ -61,6 +61,8 @@ for (const name of [
   "phase-2/trust-pipeline.json",
   "phase-2/temporal.json",
   "phase-2/activation.json",
+  "phase-2/credibility.json",
+  "phase-2/credibility-page.json",
   "phase-2/embedding.json",
   "phase-2/embedding-hook.json",
   "phase-2/tag-ingress.json",

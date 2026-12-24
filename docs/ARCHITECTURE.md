@@ -37,4 +37,6 @@ createMemory() 或调用方提供的 Effect Layer
 
 [ADR 0016](adr/0016-temporal-recall.md) 允许显式装配 `makeTemporalMemory`。独立内存实例持有写入时间与活动状态。同域索引保留全量统计，`recallAsOf` 只查业务有效性，`recallAt` 再检查系统写入时间并在命中后激活前十条。
 
+[ADR 0017](adr/0017-provenance-credibility.md) 在时态层显式提供来源重排。先按原页激活再调分，已有结果可只读重排。域名信誉独立计算。
+
 `packages/service-forma-spike` 保留最小兼容性试验。跨包 Forma 生成尚待实测。

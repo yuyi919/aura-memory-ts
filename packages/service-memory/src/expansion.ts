@@ -8,7 +8,12 @@ import { graphWalk, causalWalk, type WalkNode } from "./walk.ts"
 
 // @aura-source src/trust.rs:L299-L346
 // @aura-source src/recall.rs:L657-L682
-export type RecallProvenance = TrustEvidence & EvidenceOrigin
+// @aura-source src/credibility.rs:L291-L319
+export type RecallProvenance = TrustEvidence &
+  EvidenceOrigin & {
+    /** Trusted newline-separated consequence provenance. Never accepted on public writes. */
+    readonly cuProvenance?: string
+  }
 
 /** A trusted snapshot. A connection ID or causal parent always refers to the same namespace. */
 export type RecallNode = {
@@ -66,6 +71,7 @@ const textFields = [
   "createdAt",
   "channel",
   "claimCertainty",
+  "cuProvenance",
 ] as const
 
 function snapshotProvenance(

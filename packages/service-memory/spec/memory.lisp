@@ -1,6 +1,9 @@
 (type MemoryRecord {:id String :namespace String :content String :tags (Optional (List String))
                     :validFrom (Optional (Float :finite true)) :validUntil (Optional (Float :finite true))})
 (type RecallQuery {:namespace String :query String :at (Float :finite true) :limit (Int :min 1 :max 100)})
+(type StructuredQuery {:namespace String :query String :limit (Int :min 1 :max 100)})
+(type ProvenanceKind (Union :model_generated :external_source :lived_consequence))
+(type ProvenanceHit {:record MemoryRecord :baseScore Float :score Float :kind ProvenanceKind})
 (type Hit {:record MemoryRecord :score Float})
 (type CapsuleEntry {:id String :content String :estimatedTokens Int :truncated Bool})
 (type Capsule {:namespace String :tokenBudget Int :estimatedTokens Int
@@ -18,7 +21,10 @@
   (: save (-> MemoryRecord (Effect MemoryRecord [StorageError]))))
 (service AuraLexical
   (: search (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError]))))
+(service AuraProvenance
+  (: adjust (-> (List Hit) (Effect (List ProvenanceHit) [AlgorithmError]))))
 (service AuraTimeline
+  (: searchStructured (-> StructuredQuery (Effect (List Hit) [StorageError AlgorithmError])))
   (: searchAsOf (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError])))
   (: searchAt (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError])))
   (: activate (-> (List Hit) (Effect (List Hit) [StorageError])))
@@ -41,6 +47,12 @@
   (let [hits (AuraTimeline.searchAt request)]
     (AuraTimeline.activate hits)))
 
+(: recallProvenanceRanked (-> StructuredQuery (Effect (List ProvenanceHit) [StorageError AlgorithmError] [AuraTimeline.searchStructured AuraTimeline.activate AuraProvenance.adjust])))
+(define recallProvenanceRanked [request]
+  (let [hits (AuraTimeline.searchStructured request)]
+    (let [page (AuraTimeline.activate hits)]
+      (AuraProvenance.adjust page))))
+
 (: memoryActivity (-> String String (Effect (Option MemoryActivity) [StorageError] [AuraTimeline.activity])))
 (define memoryActivity [namespace id] (AuraTimeline.activity namespace id))
 
@@ -49,4 +61,4 @@
   (let [hits (recall request)]
     (AuraAlgorithm.pack hits request.namespace budget)))
 
-(export MemoryRecord RecallQuery Hit CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraAlgorithm remember recall recallAsOf recallAt memoryActivity contextCapsule)
+(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity contextCapsule)
