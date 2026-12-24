@@ -86,6 +86,9 @@ function verifyImport(
     if (dest.startsWith("../") || dest === ".." || dest.startsWith("node_modules/")) {
       throw fail("use a public workspace entry, not a relative import")
     }
+    if (sourceRoot === "packages/service-memory" && !dest.startsWith("src/")) {
+      throw fail("relative memory imports must stay inside src")
+    }
     return
   }
   if (isBuiltin(id)) {
@@ -108,6 +111,15 @@ function verifyImport(
   }
   if (sourceRoot === "apps/web" && (isServicePackage(target) || isNodeInfraPackage(target))) {
     throw fail("apps/web cannot import service or Node infra packages")
+  }
+  if (
+    (sourceRoot === "packages/contract" || sourceRoot === "packages/shared") &&
+    isServicePackage(target)
+  ) {
+    throw fail("shared libraries cannot import service implementations")
+  }
+  if (isNodeInfraPackage(target) && !isNodeHostPackage(sourceRoot)) {
+    throw fail("only Node hosts may import Node infra packages")
   }
   const entry = "." + id.slice(name.length)
   if (spec !== "workspace:*" || !workspace.manifest.exports?.[entry]) {
@@ -148,6 +160,25 @@ test("production imports respect declared dependencies, public entries and host 
       }
     }
   }
+})
+
+test("the memory demo uses the public entry and core imports stay inside src", () => {
+  const memory = byName.get("@aura-memory/service-memory")
+  if (!memory) throw new Error("Expected the memory workspace")
+  const demo = resolve(memory.root, "demo.mjs")
+  expect(imports(readFileSync(demo, "utf8"), demo)).toEqual([{ id: memory.manifest.name }])
+
+  const file = resolve(memory.root, "src", "api.ts")
+  expect(() => verifyImport(memory, file, "./generated/memory.ts")).not.toThrow()
+  for (const id of [
+    "../demo.mjs",
+    "../vite.config.ts",
+    "../tests/memory.test.ts",
+    "../dist/index.mjs",
+  ]) {
+    expect(() => verifyImport(memory, file, id), id).toThrow(/stay inside src/)
+  }
+  expect(() => verifyImport(memory, file, "node:fs")).toThrow(/Node builtins/)
 })
 
 test("policy rejects app imports, undeclared packages, private paths, sibling services and Node in shared code", () => {
@@ -206,6 +237,20 @@ test("policy rejects app imports, undeclared packages, private paths, sibling se
       },
     },
   }
+  for (const library of [contract, shared]) {
+    const invalid = {
+      ...library,
+      manifest: { ...library.manifest, dependencies: { [serviceA.manifest.name]: "workspace:*" } },
+    }
+    expect(() =>
+      verifyImport(
+        invalid,
+        resolve(library.root, "src", "fixture.ts"),
+        serviceA.manifest.name,
+        registry,
+      ),
+    ).toThrow(/shared libraries/)
+  }
   const file = resolve(web.root, "src", "fixture.ts")
   expect(() => verifyImport(app, file, server.manifest.name, registry)).toThrow(/apps cannot/)
   expect(() => verifyImport(app, file, serviceA.manifest.name, registry)).toThrow(/apps\/web/)
@@ -245,6 +290,36 @@ test("policy rejects app imports, undeclared packages, private paths, sibling se
     { id: "y" },
     { computed: true },
   ])
+})
+
+test("only Node hosts can consume a public Node infrastructure entry", () => {
+  const name = "@aura-memory/infra-storage-node"
+  const infra = {
+    root: "packages/infra-storage-node",
+    path: "packages/infra-storage-node/package.json",
+    manifest: { name, exports: { ".": "./dist/index.mjs" } },
+  }
+  const registry = new Map([[name, infra]])
+  const consume = (root: string) =>
+    verifyImport(
+      {
+        root,
+        path: root + "/package.json",
+        manifest: { name: root, dependencies: { [name]: "workspace:*" } },
+      },
+      root + "/src/entry.ts",
+      name,
+      registry,
+    )
+  expect(() => consume("apps/server")).not.toThrow()
+  for (const root of [
+    "packages/service-algorithm",
+    "packages/service-memory",
+    "packages/contract",
+    "packages/shared",
+  ]) {
+    expect(() => consume(root), root).toThrow(/Node infra/)
+  }
 })
 
 test("workspace manifest dependency graph has no cycles", () => {

@@ -1,53 +1,64 @@
-import { existsSync, globSync, readFileSync } from "node:fs"
+import { globSync, readFileSync } from "node:fs"
 import { resolve } from "node:path"
 
-const ANCHOR_RE = /^\/\/\s*@aura-source\s+[a-zA-Z0-9._/-]+:L\d+-L\d+\s*$/
-const EXPORT_RE = /^export\s+(?:async\s+)?(?:function|class|const)\s+([A-Za-z0-9_]+)/
+const commit = "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+const root = resolve(import.meta.dirname, "..")
+const [manifest] = globSync("backlog/docs/plans/doc-1 - *.md", { cwd: root })
+const lengths = new Map()
+for (const line of readFileSync(resolve(root, manifest), "utf8").split(/\r?\n/)) {
+  const match = /^\| \[`(src\/[\w./-]+\.rs)`\]\(([^)]+)\) \| (\d+) \|/.exec(line)
+  if (!match) continue
+  const [, file, url, length] = match
+  if (url !== "https://github.com/teolex2020/aura-memory/blob/" + commit + "/" + file) {
+    throw new Error("Unexpected source URL for " + file)
+  }
+  lengths.set(file, Number(length))
+}
 
-const targets = globSync("packages/{algorithm,service-algorithm}/src/**/*.ts")
-  .filter((file) => !file.endsWith("/index.ts") && !file.includes("/generated/"))
-  .sort()
-
-if (targets.length === 0) {
-  console.log("check-anchors: no algorithm source files yet (skipped)")
-  process.exit(0)
+function validRange(anchor) {
+  const match = /^(src\/[\w./-]+\.rs):L([1-9]\d*)-L([1-9]\d*)$/.exec(anchor)
+  return match && Number(match[2]) <= Number(match[3]) && Number(match[3]) <= lengths.get(match[1])
 }
 
 const failures = []
-for (const rel of targets) {
-  const abs = resolve(rel)
-  if (!existsSync(abs)) continue
-  const lines = readFileSync(abs, "utf8").split(/\r?\n/)
-  for (let i = 0; i < lines.length; i += 1) {
-    const match = EXPORT_RE.exec(lines[i] ?? "")
-    if (!match) continue
-    let cursor = i - 1
-    let found = false
-    while (cursor >= 0) {
-      const prev = (lines[cursor] ?? "").trim()
-      if (prev === "") {
-        cursor -= 1
-        continue
-      }
-      if (ANCHOR_RE.test(prev)) {
-        found = true
-        break
-      }
-      if (prev.startsWith("//") || prev.startsWith("*") || prev.startsWith("/*")) {
-        cursor -= 1
-        continue
-      }
-      break
-    }
-    if (!found) {
-      failures.push(`${rel}:${i + 1} export '${match[1]}' is missing a // @aura-source anchor`)
-    }
+function golden(name) {
+  return JSON.parse(readFileSync(resolve(root, "fixtures/golden/phase-1", name), "utf8"))
+}
+
+const memory = golden("memory.json")
+const lexical = golden("lexical.json")
+for (const [name, fixture, extra] of [
+  ["memory.json", memory, memory.ranking?.sourceAnchor],
+  ["lexical.json", lexical, lexical.tieAnchor],
+]) {
+  if (
+    fixture.upstreamCommit !== commit ||
+    !validRange(fixture.sourceAnchor) ||
+    !validRange(extra)
+  ) {
+    failures.push(name + ": invalid upstream commit or source anchor")
   }
 }
-
-if (failures.length > 0) {
-  console.error("Missing @aura-source anchors:\n" + failures.map((f) => `  - ${f}`).join("\n"))
+const targets = globSync("packages/{algorithm,service-algorithm,service-memory}/src/**/*.{ts,mts}")
+  .map((file) => file.replaceAll("\\", "/"))
+  .filter((file) => !/\/index\.m?ts$/.test(file) && !file.includes("/generated/"))
+  .sort()
+if (targets.length === 0) failures.push("no handwritten source files found")
+for (const file of targets) {
+  let found = false
+  const lines = readFileSync(file, "utf8").split(/\r?\n/)
+  for (const [i, line] of lines.entries()) {
+    if (!line.includes("@aura-source")) continue
+    const range = /^\s*\/\/\s*@aura-source\s+(\S+)\s*$/.exec(line)?.[1]
+    if (!validRange(range)) failures.push(file + ":" + (i + 1) + " invalid @aura-source")
+    found = true
+  }
+  if (!found) failures.push(file + ": missing @aura-source")
+}
+if (failures.length) {
+  console.error(failures.join("\n"))
   process.exit(1)
 }
-
-console.log(`check-anchors: verified ${targets.length} file(s)`)
+console.log(
+  "check-anchors: verified " + targets.length + " file(s) against " + lengths.size + " sources",
+)

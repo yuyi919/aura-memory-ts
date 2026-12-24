@@ -1,0 +1,86 @@
+# Phase 1 记忆样本
+
+在本仓根目录用 Bash 运行。假设 `../aura-memory` 含指定提交，Rust 和 Cargo 已安装。先按仓库说明安装锁定的依赖。示例只写入临时副本。首次缺依赖缓存时去掉 `--frozen` 允许下载，保留 `--locked`。常规验证直接读取已提交的 JSON。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for example in memory lexical; do
+  cp "scripts/fixtures/$example.rs" "$work/examples/$example.rs"
+  for run in 1 2; do
+    CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+      --frozen --locked --no-default-features --example "$example" > "$work/$run.json"
+  done
+  cmp "$work/1.json" "$work/2.json"
+  fixture="fixtures/golden/phase-1/$example.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```
+
+先逐字节比较两轮 Rust 输出，再通过仓库格式化器统一 JSON 空白并与提交版本比较。基线为 Linux x64、glibc 2.41、Rust 1.100.1。若其他环境输出不同，保留原值并查明差异。
+
+- [memory.rs](memory.rs) 固定 `Working` 记录的 ID 和时间，使用 `LexicalIndex::search` 在同一命名空间取首条命中，再交给 `build_context_capsule_at`。预算 24 时遗漏一条，25 时保留第 35 个标量 🌌 并追加省略号，26 时恰好装下 40 个标量。`ranking` 另存同域两条记录的排名和分数。源码范围为 `src/record.rs:L214-L252`、`src/lexical.rs:L31-L75`、`L109-L232`、`src/context_capsule.rs:L172-L188`、`L241-L333`、`L568-L589`。
+- [lexical.rs](lexical.rs) 调用固定提交的 `LexicalIndex::from_records`、`search` 生成 16 组词法真值，调用 `Record::tie_key` 生成 24 个十进制字符串。对应 `src/lexical.rs:L10-L244` 和 `src/record.rs:L255-L260`。时间可见性在服务外层单独测试。
+- [原始样本](../../packages/service-memory/tests/golden.test.ts)和[补充查询](../../packages/service-memory/tests/bm25.test.ts)用纯 TS 比较原始得分和顺序，不设容差。[MiniSearch 测试](../../packages/service-memory/tests/minisearch.test.ts)单独跟踪 [ADR 0007](../../docs/adr/0007-memory-slice-runtime.md) 中的分差与顺序反转。
+
+## 复核分词和小写表
+
+[生成器](lexical-unicode.rs)遍历 Rust 1.100.1 的 Unicode 18 标量，导出 `src/lexical.rs:L239-L244` 所用的词字符、小写映射和希腊大写 Sigma 的上下文条件。沿用上一步的 `work`。生成器与编译期 Forma 生成步骤相互独立。日常构建使用已提交的 TS 数据，无需 Rust。
+
+```bash
+rustc --edition 2021 -O scripts/fixtures/lexical-unicode.rs -o "$work/unicode"
+"$work/unicode" > "$work/lexical-unicode.ts"
+cmp "$work/lexical-unicode.ts" packages/service-memory/src/generated/lexical-unicode.ts
+"$work/unicode" --audit > "$work/words"
+node --input-type=module - "$work/words" <<'JS'
+import { readFileSync } from "node:fs"
+import { tokenize } from "./packages/service-memory/src/lexical.ts"
+const words = new Map(readFileSync(process.argv[2], "utf8").trimEnd().split("\n").map(line => {
+  const space = line.indexOf(" ")
+  return [Number(line.slice(0, space)), line.slice(space + 1)]
+}))
+let checked = 0
+let hostMisses = 0
+for (let n = 0; n <= 0x10ffff; n++) {
+  if (n >= 0xd800 && n <= 0xdfff) continue
+  const c = String.fromCodePoint(n)
+  const probe = words.has(n) ? [c, c+"Σ", "A"+c+"Σ", "AΣ"+c, "AΣ"+c+"A"].join(" ") : c
+  if (tokenize(probe).join(" ") !== (words.get(n) ?? "")) throw new Error("U+" + n.toString(16))
+  if (words.has(n) && !/[\p{Alphabetic}\p{Number}_]/u.test(c)) hostMisses++
+  checked++
+}
+console.log({ checked, wordScalars: words.size, hostMisses })
+JS
+```
+
+核对全部 1112064 个标量。对 161940 个有效词字符，另查单字符小写和前后各两种 Sigma 上下文。Node 26.15.0 内建字符类少识别 12833 个码点。`hostMisses` 仅描述 JS 引擎，TS 与 Rust 的偏差会直接抛错。
+
+## 可选的 IDF 对数诊断
+
+在同一 Bash 会话继续运行。示例单独计算 `src/lexical.rs:L194-L196` 的 `f32` 表达式，输出对数输入及 Rust 结果的位模式。分别比较 TS 实现与直接对 `Math.log` 舍入的结果。这个诊断只覆盖对数步骤，整条查询的真值仍由上游搜索生成。
+
+```bash
+CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+  --frozen --locked --no-default-features --example lexical -- --idf > "$work/inputs"
+node --input-type=module - "$work/inputs" <<'JS'
+import { readFileSync } from "node:fs"
+import { idfLog } from "./packages/service-memory/src/idf-log.ts"
+const bits = new DataView(new ArrayBuffer(4))
+const lines = readFileSync(process.argv[2], "utf8").trim().split("\n")
+let aligned = 0
+let direct = 0
+for (const line of lines) {
+  const [input, expected] = line.split(" ").map(Number)
+  bits.setUint32(0, input)
+  const x = bits.getFloat32(0)
+  bits.setFloat32(0, idfLog(x))
+  if (bits.getUint32(0) !== expected) aligned++
+  bits.setFloat32(0, Math.log(x))
+  if (bits.getUint32(0) !== expected) direct++
+}
+console.log({ total: lines.length, alignedMismatches: aligned, directMismatches: direct })
+JS
+```

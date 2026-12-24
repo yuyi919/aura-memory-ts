@@ -10,10 +10,11 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs"
-import { createRequire } from "node:module"
+import { createRequire, isBuiltin } from "node:module"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
+import { build } from "vite-plus"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
 const stage = mkdtempSync(join(tmpdir(), "workspace library consumer-"))
@@ -32,7 +33,13 @@ function stageLibrary(folder, internalModule) {
     new RegExp(`\\./${internalModule}\\.mjs`),
   )
   // Resolve declared third-party packages without linking workspace source.
-  for (const name of Object.keys(pkg.dependencies ?? {})) {
+  for (const [name, spec] of Object.entries(pkg.dependencies ?? {})) {
+    if (spec === "workspace:*") {
+      // Resolve only the artifact already staged by the consumer.
+      const entry = join(stage, "node_modules", name)
+      assert.equal(JSON.parse(readFileSync(join(entry, "package.json"), "utf8")).name, name)
+      continue
+    }
     const link = join(dest, "node_modules", name)
     mkdirSync(dirname(link), { recursive: true })
     symlinkSync(realpathSync(join(source, "node_modules", name)), link, "junction")
@@ -43,6 +50,7 @@ function stageLibrary(folder, internalModule) {
 try {
   const contract = stageLibrary("contract", "todo")
   const shared = stageLibrary("shared", "label")
+  const memory = stageLibrary("service-memory", "client")
   const runtime = join(stage, "consumer.mjs")
   const types = join(stage, "consumer.mts")
   writeFileSync(
@@ -53,6 +61,18 @@ try {
     import { normalizeLabel } from ${shared}
     assert.equal(normalizeLabel("  Ada  "), "Ada")
     assert.ok(contract.create && contract.list)
+    import { Bm25Memory, createMemory } from ${memory}
+    const client = createMemory(Bm25Memory)
+    try {
+      const request = { namespace: "lab", query: "aurora", at: 0, limit: 1 }
+      await client.remember({ namespace: "lab", id: "m1", content: "aurora lights" })
+      const [hit] = await client.recall(request)
+      assert.equal(hit.record.id, "m1")
+      assert.equal(hit.score, 0.28768211603164673)
+      assert.equal((await client.contextCapsule(request, 30)).entries[0].content, "aurora lights")
+    } finally {
+      await client.close()
+    }
   `,
   )
   writeFileSync(
@@ -66,16 +86,74 @@ try {
     const normalized: string = normalizeLabel(response.title)
     // @ts-expect-error the declaration must describe a string result
     const wrong: number = normalizeLabel(normalized)
+    import { Bm25Memory, createMemory, type MemoryRecord, type Capsule } from ${memory}
+    const client = createMemory(Bm25Memory)
+    const record: MemoryRecord = await client.remember({ id: "m1", namespace: "lab", content: "aurora lights" })
+    const request = { namespace: record.namespace, query: "aurora", at: 0, limit: 1 }
+    const capsule: Capsule = await client.contextCapsule(request, 30)
+    // @ts-expect-error namespace is required
+    await client.remember({ id: "m1", content: "not scoped" })
+    // @ts-expect-error omitted fields cannot be set to undefined
+    await client.remember({ ...record, validUntil: undefined })
+    // @ts-expect-error the projection is read-only
+    capsule.entries.push({ id: "m2", content: "changed", estimatedTokens: 18, truncated: false })
+    await client.close()
   `,
   )
   execFileSync(process.execPath, [runtime], { cwd: stage, stdio: "inherit" })
-  const tsc = createRequire(import.meta.url).resolve("ts-compiler/bin/tsc")
-  execFileSync(
-    process.execPath,
-    [tsc, "--noEmit", "--strict", "--module", "NodeNext", "--target", "ES2023", types],
-    { cwd: stage, stdio: "inherit" },
+  const flags = [
+    "--noEmit",
+    "--strict",
+    "--module",
+    "NodeNext",
+    "--target",
+    "ES2023",
+    "--exactOptionalPropertyTypes",
+    "--verbatimModuleSyntax",
+    "--noUncheckedIndexedAccess",
+    "--skipLibCheck",
+    "false",
+    types,
+  ]
+  for (const tsc of [
+    createRequire(import.meta.url).resolve("ts-compiler/bin/tsc"),
+    join(root, "node_modules/typescript/bin/tsc"),
+  ]) {
+    execFileSync(process.execPath, [tsc, ...flags], { cwd: stage, stdio: "inherit" })
+  }
+  cpSync(join(root, "packages/service-memory/demo.mjs"), join(stage, "demo.mjs"))
+  // Include both adapters even when the bundler drops the unused layer from the demo.
+  writeFileSync(
+    join(stage, "index.html"),
+    `<script type="module" src="./demo.mjs"></script>
+    <script type="module">
+      import { Bm25Memory, createMemory } from ${memory}
+      await createMemory(Bm25Memory).close()
+    </script>`,
   )
-  console.log("Generated public exports, split ESM modules and declarations work without src")
+  const browser = await build({
+    root: stage,
+    configFile: false,
+    build: { target: "es2023", write: false },
+    plugins: [
+      {
+        name: "reject-node-builtins",
+        enforce: "pre",
+        resolveId(id) {
+          if (isBuiltin(id)) throw new Error("Node builtin in browser consumer: " + id)
+        },
+      },
+    ],
+  })
+  // A minifier can emit Unicode identifiers that the target JS engine cannot parse.
+  const chunks = [browser]
+    .flat()
+    .flatMap((result) => result.output.filter((item) => item.type === "chunk"))
+  assert.ok(chunks.length > 0)
+  for (const { code } of chunks) {
+    execFileSync(process.execPath, ["--check", "--input-type=module"], { input: code, cwd: stage })
+  }
+  console.log("Isolated ESM, declarations and browser build passed without workspace sources")
 } finally {
   rmSync(stage, { recursive: true, force: true })
 }

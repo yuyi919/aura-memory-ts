@@ -3,7 +3,7 @@ id: doc-1
 title: Aura-Memory Pure TS Rewrite Roadmap and Source Position Manifest
 type: specification
 created_date: '2026-12-19T21:27:51Z'
-updated_date: '2026-12-24T12:57:05Z'
+updated_date: '2026-12-24T13:50:02Z'
 ---
 # Aura-Memory Pure TypeScript Rewrite Roadmap & Source Position Manifest
 
@@ -15,33 +15,43 @@ updated_date: '2026-12-24T12:57:05Z'
   - `SELECTIVE` (Facades / Context Contracts / Optional Logic): **14 files** (33,073 LOC)
   - `DROP` (Security / Perf / Custom Storage Engine / Server / Bindings): **31 files** (19,808 LOC)
 
-## 1. Anti-Drift Anchoring Rules (防静默偏移铁律)
+## 1. Delivery and verification (ADR 0006)
 
-1. **Pinned source**. Use `// @aura-source src/lexical.rs:L122-L232` as the format for each ported module, function (including non-exported helpers), method, exported declaration (including types and constants) and replacement adapter. Use the actual file and inclusive range at the pinned SHA above. Repeat for disjoint ranges. For generated code, keep mappings on the authored TS facade and verify coverage against the spec. Never edit generated files.
-2. **Zero Silent Drops**: All 89 files in `src/` are accounted for in Section 3. Any scope change requires updating the relevant Backlog ADR (`decision-1`..`decision-4`).
-3. **Phased Gating**: Each phase ends with a mandatory Confirmation & Review Gate (`TASK-1.3`, `TASK-2.5`, `TASK-3.5`, `TASK-4.4`, `TASK-5.5`, `TASK-6.4`) blocking the next phase via `--dep`.
-4. **Runtime boundary**. Target Node 26 and browsers with pure TS, compatible JS/TS libraries and Effect v4. Keep native add-ons, Rust/WASM bindings and custom storage engines out of the runtime.
-5. **Golden Fixtures**. Starting with `TASK-2.3`, use `fixtures/golden/phase-<N>/<module>.json` with the full upstream SHA, source range and original Rust expectations. Compare at every implementation gate. ADR 0005 allows reviewed computational differences for the first working flow. Record inputs, versions, outputs, impact and replacement conditions. Unknown drift, broken invariants and unmet explicit parity criteria still block acceptance of the affected work.
+The file matrix tracks the retained responsibilities and their full-feature destinations. It does not force one TS file or package per Rust file. Start with a working vertical slice and expand it as the corresponding behavior becomes observable. Scope changes must remain traceable.
+
+1. **Source**. Mark each ported module, key rule and library replacement with the applicable inclusive ranges at the pinned SHA, for example `// @aura-source src/lexical.rs:L122-L232`. Shared ranges can cover helpers. Keep the mapping for generated code on the authored facade or spec. Never edit generated output.
+2. **Evidence**. Lock counterexamples before fixing isolation or behavior. Generate small JSON fixtures directly from the pinned Rust version for implemented rules. Keep original values in `fixtures/golden/phase-<N>/<module>.json` and record intentional differences in the relevant ADR. Fail on unknown drift or broken invariants. Specific parity commitments remain in their original tasks.
+3. **Review**. Use a feature branch and PR. The development lead records alternatives, final rationale, evidence and rollback conditions for material choices in a new ADR. Keep independent High review for subtle choices. User sign-off on delivery remains required at `TASK-2.5` and the subsequent stage gates. No extra manual stop between model and storage.
+4. **Runtime**. Node 26 and browser, pure TS with compatible JS/TS libraries. No native add-ons, Rust or WASM bindings or custom persistence engine.
+
+### Delivery order
+
+- **First slice (TASK-2)**. One neutral `packages/service-memory` package covers `remember → recall → contextCapsule`. Scope is a minimal record with validity, scoped in-memory storage, lexical recall and estimated-budget packing. Keep service contracts local to the single Forma module until another package needs to share them. Expose no implementation objects from third-party libraries. See ADR 0007.
+- **Retrieval and storage**. Build on the first slice with TASK-3.1–3.4. Map the remaining Level, Record and signal types and public API as their algorithms land. Prioritize durable adapters as a separate slice when needed. TASK-6.3 retains full integration and snapshot acceptance. Do not equate the Map demo with persistence.
+- **Evolution and belief**. TASK-4.1–4.3 cover state transitions, consequence and outcome semantics, guarded provenance and the offline claim classifier. Further cognition follows in TASK-5.
+- **Audit and assembly**. TASK-6 retains evidence, full packing, versioning and runtime acceptance, including deferred tenant, identity, anchor and receipt contracts. No unimplemented responsibility is signed off by the first slice.
 
 ## 2. Effect v4 Three-Axis Context & Off-the-Shelf Storage Architecture
 
-Phase 1 defines exactly three Effect v4 `Context.Service` contracts. Keep the domain portable and provide implementations through `Layer` at the host boundary.
+The three permitted service axes are introduced on first use. Phase 1 uses Storage and Algorithm. It requires no LLM service or network connection. Keep the domain portable and provide implementations through `Layer` at the host boundary.
 
 | Context Axis | `Context.Service` Contracts | Default / Production `Layer` Strategy | Explicit Non-Goals |
 |---|---|---|---|
-| **1. `Storage`** (存储) | Single coarse-grained `Storage` (`Context.Service`) covering records, derived cognitive state, and snapshots | Node 26 built-in `node:sqlite`, browser IndexedDB and a `Map`-backed `InMemoryStorageLayer` for tests. Phase 1 covers the schema and in-memory layer. Production adapters follow in `TASK-6.3`. | Replace the six storage implementations marked `Replaced` below. Preserve the required domain operations in one service. |
+| **1. `Storage`** (存储) | Single coarse-grained `Storage` (`Context.Service`) covering records, derived cognitive state, and snapshots | Node 26 built-in `node:sqlite`, browser IndexedDB and a `Map`-backed `InMemoryStorage` layer for tests and local use. Phase 1 covers the in-memory record projection. Production adapters and full schema are tracked by `TASK-6.3`. | Replace the six storage implementations marked `Replaced` below. Preserve the required domain operations in one service. |
 | **2. `Algorithm`** (算法提供者) | Single coarse-grained `Algorithm` (`Context.Service`) grouping BM25, MinHash, SDR, RRF/rerank, belief/concept/causal/policy, and deterministic hash/clock | Deterministic `DefaultAlgorithmLayer` with source-mapped JS/TS primitives or verified custom TS. Apply ADR 0005 when comparing adapters. | No Rust, no WASM, no premature micro-Context fragmentation |
 | **3. `LLM`** (LLM 接入) | Single coarse-grained `LLM` (`Context.Service`) grouping optional embedding overlay (`embedding.rs`), claim certainty hook (`certainty.rs`), and future enhancer hook | Default **`DefaultNoopLlmLayer`** (no-op embeddings + rule-based claim fallback) so core runs 100% offline/deterministic; swap in AI SDK / OpenAI / local model `Layer` at host entrypoint | Core recall, belief, causal, policy, and packing MUST work with zero LLM/embedding calls |
 
-### Package boundaries (ADR 0004)
+### Target package boundaries (ADR 0004, refined by ADR 0006)
 
 - `packages/contract` owns shared models, service tags, schemas and typed errors. `packages/shared` owns platform-neutral utilities. Neither imports implementations.
-- `packages/service-memory` orchestrates via the three contracts. `packages/service-algorithm` holds pure calculations. Provide the default offline LLM fallback through a separate Layer. Services never import sibling services or Node infrastructure. Only single-module Forma has been validated. Keep its source in `spec/` and its generated TS in `src/generated/`.
+- `packages/service-memory` starts with Storage, Algorithm and pure TS calculations. Extract `packages/service-algorithm` when a separate package is justified. Provide the default offline LLM fallback through a separate layer when needed. Services never import sibling services or Node infrastructure. Only single-module Forma has been validated. Keep its source in `spec/` and its generated TS in `src/generated/`.
 - `apps/server` assembles implementations and owns Node resources. A separate Node adapter belongs in `packages/infra-*-node`. `apps/web` consumes only shared contracts and utilities. The browser storage target does not authorize importing service packages into the Playground.
 
 ## 3. Complete 89-File Classification Matrix
 
-The 58 retained rows identify **planned primary TS paths**, including public facades for generated contracts. Create packages only with real implementations. Split mixed responsibilities at the boundaries above. For example, `record.rs` maps to the Phase 1 contract, while activation and decay belong in the Phase 3 algorithm layer. Map additional destinations and source ranges in their tasks. The 31 `DROP` rows comprise 25 exclusions and six storage replacements.
+The phase and task labels below and in the symbol index preserve the original inventory for traceability. For current scheduling and acceptance use section 1 and the active tasks. Completion of TASK-2.1 or TASK-2.2 covers only the first-slice projection.
+
+The 58 retained rows identify **planned primary TS paths for the expanded system**, including public facades for generated contracts. Create packages only with real implementations. Split mixed responsibilities at the boundaries above. For example, `record.rs` starts with identity, partition, content and validity in `packages/service-memory`. Extract shared contracts when consumers need them. Activation and decay remain in the Phase 3 algorithm layer. Map additional destinations and source ranges in their tasks. The 31 `DROP` rows comprise 25 exclusions and six storage replacements.
 
 | Source File | LOC | Disposition | Phase / Task | Target TS Path | Rationale |
 |---|---:|---|---|---|---|
@@ -137,7 +147,7 @@ The 58 retained rows identify **planned primary TS paths**, including public fac
 
 ## 4. Fixed-Position Symbol Anchor Index (PORT & SELECTIVE Files)
 
-Gate 0 verified 803 one-based symbol starts at `teolex2020/aura-memory@739081e6d9c5ed3b1411f97ac27ea663be36e29f`. Check exact end lines and semantics before porting. The notes below defer 641 additional symbols across 21 files, including 84 in Phase 1.
+Gate 0 verified 803 one-based symbol starts at `teolex2020/aura-memory@739081e6d9c5ed3b1411f97ac27ea663be36e29f`. Check exact end lines and semantics before porting. The notes below defer 641 additional symbols across 21 files, including 84 in the original Phase 1 inventory. Review these when their functionality is implemented.
 
 ### `src/anchors.rs` (129 LOC) -> `packages/contract/src/model/anchors.ts` [SELECTIVE | Phase 1 (TASK-2.1)]
 - `src/anchors.rs:L5` — `pub struct AnchorData`

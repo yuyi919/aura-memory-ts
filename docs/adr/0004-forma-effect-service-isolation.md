@@ -33,7 +33,7 @@
 
 ### 2. 分层与单向依赖边界（与 `decision-4` 三轴架构对齐）
 
-保持 `apps/*` 与 `packages/*` 两层工作区布局，顶层严格维持 `backlog/decisions/decision-4` 的三个粗粒度 `Context.Service`（`Storage` / `Algorithm` / `LLM`），不在前期拆碎为大量细粒度 Context，仅在真实路线切换（如接入 WARM VSA）时再按需细分：
+[ADR 0006](0006-vertical-delivery.md) 补充了拆包时机。保留 `Storage`、`Algorithm`、`LLM` 三个方向，按使用需求建立服务。首轮在 [`service-memory`](../../packages/service-memory/README.md) 内定义前两项和局部类型。LLM 待出现模型调用时引入。下图描述出现跨包共享需求后的目标布局。
 
 ```text
 apps/web ──────────┐
@@ -52,7 +52,7 @@ apps/server ───────┼──> packages/shared（纯工具与通用
 
 - **唯一真相源**：使用 Forma 的子包将业务流程规格集中在 `spec/`（`.forma.md` / `.lisp`），由 `forma check` 与代码生成产出至 `src/generated/`。
 - **防双倍上下文污染**：`src/generated/**` 标记为只读生成物，已纳入 `vite.config.ts` 的 `fmt.ignorePatterns`，并从 Agent 检索范围排除；Agent 仅阅读与修改 `spec/`，不手改 `src/generated/`。
-- **显式门面导出**：子包仅维护极薄的 `src/host.ts`（将纯 TS 算法或 I/O 包装为 `Layer`）和 `src/index.ts`（显式标注类型的导出门面，规避 `TS2742` 与内部生成文件泄漏），继续沿用 `vp pack`（`unbundle: true`、`dts: true`、`exports: { enabled: true }`）。`scripts/smoke-packages.mjs` 验证 `contract` 和 `shared` 的无源码消费。试验包需另跑 `pnpm --dir packages/service-forma-spike run smoke`。
+- **显式门面导出**：子包用手写 TS 将算法或宿主适配器包装为 `Layer`，由 `src/index.ts` 显式导出稳定的公开接口，继续沿用 `vp pack`（`unbundle: true`、`dts: true`、`exports: { enabled: true }`）。`scripts/smoke-packages.mjs` 验证 `contract`、`shared` 和 `service-memory` 的无源码消费。试验包需另跑 `pnpm --dir packages/service-forma-spike run smoke`。
 
 ### 4. pnpm 12 单实例 Effect 锁定与 AST 门禁扩展
 
@@ -61,11 +61,11 @@ apps/server ───────┼──> packages/shared（纯工具与通用
 `tests/workspace.test.ts` 覆盖以下隔离规则：
 
 1. `packages/service-*` 禁止导入其他 `packages/service-*`。
-2. `apps/web` 源码禁止直接导入 `packages/service-*` 与 `packages/infra-*-node`。
+2. `apps/web`、`packages/contract`、`packages/shared` 禁止导入 `packages/service-*` 与 `packages/infra-*-node`。
 3. 对工作区运行时依赖 `dependencies.effect`，测试要求版本声明为 `catalog:`。
 4. `isBuiltin` 白名单默认限于 `apps/server` 与 `packages/infra-*-node`。
 
-**待补的隔离检查**。在 `6691a1c` 的隔离副本中，给 `service-algorithm` 声明 `workspace:*` 并通过 `infra-storage-node` 的公开入口间接引入 `node:sqlite`，`pnpm exec vp test run tests/workspace.test.ts` 仍通过 5 项测试。直接导入 `node:sqlite` 则被拒绝。`TASK-2.2` 负责将前一种路径加入反例。
+**公开入口隔离反例**。在 `6691a1c` 的隔离副本中，给 `service-algorithm` 声明 `workspace:*` 并通过 `infra-storage-node` 的公开入口间接引入 `node:sqlite`，`pnpm exec vp test run tests/workspace.test.ts` 仍通过 5 项测试。直接导入 `node:sqlite` 则被拒绝。`TASK-2.3` 已在 `tests/workspace.test.ts` 补上公开入口反例，服务、协议包与共享工具均禁止引入 Node 基础设施。
 
 ### 非目标
 

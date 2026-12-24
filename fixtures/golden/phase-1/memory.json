@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "entries": [],
+        "estimatedTokens": 0,
+        "ids": ["000000000001"],
+        "omittedCount": 1,
+        "scores": [0.28768211603164673]
+      },
+      "input": {
+        "content": "aurora 夜色中沿着海岸向北走，越过灯塔后停在观测台等待星光出现🌌记下时间。",
+        "id": "000000000001",
+        "namespace": "observatory",
+        "query": "aurora",
+        "tokenBudget": 24
+      },
+      "name": "below-entry-threshold"
+    },
+    {
+      "expected": {
+        "entries": [
+          {
+            "content": "aurora 夜色中沿着海岸向北走，越过灯塔后停在观测台等待星光出现🌌…",
+            "estimatedTokens": 25,
+            "id": "000000000001"
+          }
+        ],
+        "estimatedTokens": 25,
+        "ids": ["000000000001"],
+        "omittedCount": 0,
+        "scores": [0.28768211603164673]
+      },
+      "input": {
+        "content": "aurora 夜色中沿着海岸向北走，越过灯塔后停在观测台等待星光出现🌌记下时间。",
+        "id": "000000000001",
+        "namespace": "observatory",
+        "query": "aurora",
+        "tokenBudget": 25
+      },
+      "name": "truncate-after-non-bmp"
+    },
+    {
+      "expected": {
+        "entries": [
+          {
+            "content": "aurora 夜色中沿着海岸向北走，越过灯塔后停在观测台等待星光出现🌌记下时间。",
+            "estimatedTokens": 26,
+            "id": "000000000001"
+          }
+        ],
+        "estimatedTokens": 26,
+        "ids": ["000000000001"],
+        "omittedCount": 0,
+        "scores": [0.28768211603164673]
+      },
+      "input": {
+        "content": "aurora 夜色中沿着海岸向北走，越过灯塔后停在观测台等待星光出现🌌记下时间。",
+        "id": "000000000001",
+        "namespace": "observatory",
+        "query": "aurora",
+        "tokenBudget": 26
+      },
+      "name": "exact-fit"
+    }
+  ],
+  "ranking": {
+    "expected": {
+      "ids": ["000000000001", "000000000002"],
+      "scores": [0.22920429706573486, 0.2197849452495575]
+    },
+    "input": {
+      "namespace": "observatory",
+      "query": "aurora",
+      "records": [
+        {
+          "content": "aurora",
+          "id": "000000000001"
+        },
+        {
+          "content": "aurora aurora bay",
+          "id": "000000000002"
+        }
+      ]
+    },
+    "sourceAnchor": "src/lexical.rs:L122-L232"
+  },
+  "schemaVersion": 1,
+  "sourceAnchor": "src/context_capsule.rs:L292-L333",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@aura-memory/service-memory",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "dist",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "generate": "forma check spec/memory.lisp && node generate.mjs",
+    "check:generated": "forma check spec/memory.lisp && node generate.mjs --check"
+  },
+  "dependencies": {
+    "@aura-memory/shared": "workspace:*",
+    "effect": "catalog:",
+    "minisearch": "7.3.0"
+  },
+  "devDependencies": {
+    "@forma-language/forma": "0.22.0"
+  }
+}

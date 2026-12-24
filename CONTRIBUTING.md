@@ -12,8 +12,9 @@ pnpm run verify
 - `test` 运行 Vitest 测试，并校验包的配置、依赖方向、循环、公开入口与 Node/共享源码边界。
 - `build` 通过 `vp run -r build:unit` 按工作区依赖先构建共享包，再构建应用。浏览器用 `vp build`、Node 应用用 `vp pack`；共享包统一使用自身 Vite 配置中的 `pack`，默认 `unbundle: true` 并生成声明。
 - `exports.enabled: true` 由 pack 更新清单；增删公开入口只改 `pack.entry`，重新 pack 后提交机器生成的清单差异。局部更新用 `pnpm run build:packages`。CI 复跑并检查清单无漂移，不手填产物路径。
-- `test:packages` 覆盖 `contract` 和 `shared`。构建后另用 `pnpm --dir packages/service-forma-spike run smoke` 验证 [Forma 单模块试验](packages/service-forma-spike/README.md)的独立消费。
+- `test:packages` 覆盖 `contract`、`shared` 和 [`service-memory`](packages/service-memory/README.md)，并把记忆示例与两种检索 Layer 打包成浏览器入口，检查压缩后脚本能否解析。构建后另用 `pnpm --dir packages/service-forma-spike run smoke` 验证 [Forma 单模块试验](packages/service-forma-spike/README.md)的独立消费。
 - 共享包验证用隔离 Node 和 TypeScript 消费者从生成清单导入，仅复制包清单和 `dist`，另链接声明的第三方运行时依赖，不链接工作区源码。验证 JS 拆分、公开入口和声明都有效。
 - `test:production` 把两份制品复制到无工作区、无依赖目录的临时位置，用真实 Node 进程验证 HTML、JS/CSS MIME、HTTP 正反例和关闭。
 - `.gitattributes` 在 Windows 检出时也保留文本 LF；不复写 Vite+ 已有的 LF 默认值。LF 文件提交前保持 `pnpm exec vp fmt --check` 通过。
+- 记忆规格在 `packages/service-memory/spec/memory.lisp`。修改后运行 `pnpm --dir packages/service-memory run generate`，一并提交生成结果。不要手改 `src/generated/`。每次构建检查 Forma 生成物漂移。词法 Unicode 数据按 [Rust 复核步骤](scripts/fixtures/README.md)独立生成和比对。重大技术选择按 [ADR 模板](docs/adr/0000-template.md)记录候选、最终理由、证据与回退条件。
 - 维护工作区流程时先读仓内 [Vite+ Skill](.agents/skills/vite-plus-workflow/SKILL.md)。确认 `vp` 的内置命令与命名任务，以及命令实际运行的包目录。

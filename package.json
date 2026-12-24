@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vp run dev:stack",
+    "demo:memory": "vp run @aura-memory/service-memory#build:unit && node packages/service-memory/demo.mjs",
     "build": "vp run build:workspace",
     "start": "node apps/server/dist/server.mjs",
     "test:production": "node scripts/smoke-production.mjs",

@@ -4,15 +4,16 @@
 
 ## 1. 上游源码行号锚点语法（`decision-2`）
 
-上游固定在 `teolex2020/aura-memory@739081e6d9c5ed3b1411f97ac27ea663be36e29f`。每个移植模块、函数（含未导出的辅助函数）、方法、导出声明（含类型、常量）和替代上游行为的库适配器都必须标明源码范围。使用相对上游仓库根目录的路径和从 1 开始、包含两端的行号。下例对应 [Level 枚举](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/levels.rs#L19-L29)的数值。
+上游固定在 `teolex2020/aura-memory@739081e6d9c5ed3b1411f97ac27ea663be36e29f`。按 [ADR 0006](adr/0006-vertical-delivery.md)，每个移植模块、关键规则和替代上游行为的库适配器都要标明源码范围。允许同一段范围覆盖多个相关声明或辅助函数。使用相对上游仓库根目录的路径和从 1 开始、包含两端的行号。下例对应 [Level 枚举](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/levels.rs#L19-L29)的数值。
 
 ```ts
 // @aura-source src/levels.rs:L19-L29
 export type LevelValue = 1 | 2 | 3 | 4
 ```
 
-- 注释放在声明正上方。对应多段上游代码时逐行连续标注。Forma 生成的声明在手写 TS 门面逐项映射并对照 `spec/` 核验，不手改 `src/generated/`。
-- 现有 `node scripts/check-anchors.mjs` 只检查指定算法目录内部分导出声明的注释格式，无目标时跳过。它尚不能核验提交、文件、行号或类型导出。TASK-2.3 负责补齐校验和反例，并接入 `pnpm run verify`。
+- 实际标记为 `@aura-source`，早期讨论中的 `@upstream` 不参与校验。注释放在模块开头或相应规则上方，多段范围分行标注。Forma 生成代码在手写 TS 门面映射并对照 `spec/` 核验。生成物只能通过生成命令更新。
+- `node scripts/check-anchors.mjs` 扫描 `packages/{algorithm,service-algorithm,service-memory}/src` 中的手写 `.ts` 和 `.mts`，跳过生成目录和 `index` 出口。用固定提交的清单链接与行数检查路径和范围，核对 `memory.json` 与 `lexical.json` 的提交与锚点。新增移植包时一并扩展扫描范围。`pnpm run verify` 包含空扫描、缺标、错误路径、倒置和越界反例。
+- 离线检查可判断范围是否合法。由开发者和独立审查者另行对照固定源码确认范围对应的语义、替代点以及遗漏的关键规则。
 
 ## 2. Golden Fixtures 契约（`decision-2`）
 
@@ -33,8 +34,8 @@ export type LevelValue = 1 | 2 | 3 | 4
 }
 ```
 
-- 浮点比较必须显式声明 `tolerance`。64 位整数或哈希值用十进制或 `0x` 十六进制字符串表示，避免超过 `2^53 - 1` 后失真。
-- 从 Phase 1 的示例夹具起，每次实现门禁分别报告契约断言和 Rust 对照结果。[ADR 0005](adr/0005-algorithm-library-adoption-boundaries.md) 允许首个闭环存在经复核的计算差异，另记输入、算法或包版本、配置、原值、实测值、影响和替换条件。保留原始期望。未知偏移、违反不变量或未满足明确的一致性要求时，对应任务保持开放。
+- 浮点近似比较必须显式声明 `tolerance`。首轮 [Rust 夹具](../scripts/fixtures/README.md)保留原始数值，[纯 TS 回归](../packages/service-memory/tests/golden.test.ts)逐项严格比较得分与顺序。[对照测试](../packages/service-memory/tests/minisearch.test.ts)单独校验 MiniSearch 结果与 [ADR 0007](adr/0007-memory-slice-runtime.md) 已记录的偏差。64 位整数或哈希值用十进制或 `0x` 十六进制字符串表示，避免超过 `2^53 - 1` 后失真。
+- 从 Phase 1 的实跑夹具起，每次实现门禁分别报告契约断言和 Rust 对照结果。[ADR 0005](adr/0005-algorithm-library-adoption-boundaries.md) 允许首个闭环存在经复核的计算差异，另记输入、算法或包版本、配置、原值、实测值、影响和替换条件。保留原始期望。未知偏移、违反不变量或未满足明确的一致性要求时，对应任务保持开放。
 
 ## 3. 纯算法包跨运行时红线（`decision-1`）
 
