@@ -47,4 +47,6 @@ createMemory() 或调用方提供的 Effect Layer
 
 [ADR 0021](adr/0021-associative-tags.md) 允许时态实例显式启用共享标签建边。标签热度按实例计数，连接仅在同域生成。默认关闭。
 
+[ADR 0022](adr/0022-minhash-pair-inspection.md) 为单域快照提供只读的 MinHash 近似配对。它与在线检索复用签名，不执行删除或合并。
+
 `packages/service-forma-spike` 保留最小兼容性试验。跨包 Forma 生成尚待实测。

@@ -407,3 +407,20 @@ for example in associative associative-page; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 2 MinHash 全量配对
+
+沿用本页开头的 `work` 和固定提交。[导出器](ngram-pairs.rs)使用真实 `NGramIndex::new(None, ring)`，重放增删与成员检查，记录 `query`、`jaccard` 和 `find_similar_pairs`。只对无序配对的端点及行按 UTF-8 排序，保留每条真实分数，查询不重排。两个多邻居样本分别在至多 256 个新建的 Rust 词环中要求实际观察到两种展开次序，再将与该输入次序相同的实例传给索引。展开文本与最终结果一并断言。
+
+```bash
+cp scripts/fixtures/ngram-pairs.rs "$work/examples/"
+for run in 1 2; do
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example ngram-pairs \
+    > "$work/$run.json"
+done
+cmp "$work/1.json" "$work/2.json"
+fixture=fixtures/golden/phase-2/ngram-pairs.json
+pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+cmp "$work/formatted.json" "$fixture"
+```

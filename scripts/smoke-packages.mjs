@@ -71,11 +71,14 @@ try {
     import { Effect, Layer, Option } from "effect"
     import { Bm25Algorithm, createMemory, InMemoryStorage, LLM, Storage, withEmbeddings, makeMultiSignalAlgorithm } from ${memory}
     import { sqliteStorage } from ${sqlite}
-    import { makeStructuralGraph } from ${memory}
+    import { findSimilarMemoryPairs, makeStructuralGraph } from ${memory}
     const scoped = [
       {record:{id:"p",namespace:"lab",content:"x",tags:["user-profile","route"]}},
       {record:{id:"m",namespace:"lab",content:"x"},familyRelation:"family.sister"},
     ]
+    const pairs = findSimilarMemoryPairs("lab", scoped.map(({record}) => record),1)
+    assert.deepEqual(pairs,[{left:"m",right:"p",score:1}])
+    assert.throws(()=>findSimilarMemoryPairs("other",scoped.map(({record})=>record),1))
     const family = makeStructuralGraph("lab",scoped)
     assert.equal(family.relations[0].weight,Math.fround(0.95))
     const familyMemory = createMemory(Layer.merge(InMemoryStorage,makeMultiSignalAlgorithm({nodes:family.nodes,expandConnections:true})))
@@ -221,8 +224,14 @@ try {
     import { sqliteStorage } from ${sqlite}
     await createMemory(Layer.merge(sqliteStorage("file.sqlite", { pushdown: false }), Bm25Algorithm)).close()
     import { makeTemporalMemory, recallAt, recallAsOf, memoryActivity, type MemoryActivity } from ${memory}
-    import { makeStructuralGraph, type StructuralGraph, type StructuralRecord } from ${memory}
+    import { makeStructuralGraph, type StructuralGraph, type StructuralRecord, findSimilarMemoryPairs, type SimilarMemoryPair, type SynonymPair } from ${memory}
     const hostRecords: readonly StructuralRecord[] = [{record:{id:"p",namespace:"lab",content:"x"},projectId:"plan"}]
+    const synonyms: readonly SynonymPair[] = [{left:"start",right:"begin"}]
+    const pairs: readonly SimilarMemoryPair[] = findSimilarMemoryPairs("lab",hostRecords.map(x=>x.record),0.85,synonyms)
+    // @ts-expect-error a threshold is a number
+    findSimilarMemoryPairs("lab",[],"1")
+    // @ts-expect-error each alias needs both endpoints
+    findSimilarMemoryPairs("lab",[],1,[{left:"start"}])
     const snapshot: StructuralGraph = makeStructuralGraph("lab",hostRecords)
     const connected: MultiSignalOptions = { nodes:snapshot.nodes,expandConnections:true }
     // @ts-expect-error structural metadata is never part of an ordinary external write
@@ -331,10 +340,11 @@ try {
     join(stage, "index.html"),
     `<script type="module" src="./demo.mjs"></script>
     <script type="module">
-      import { MiniSearchMemory, MultiSignalMemory, createMemory, DefaultNoopLlmLayer, InMemoryStorage, withEmbeddings, makeTemporalMemory, recallAsOf, recallProvenanceRanked, memoryWriteStamp, makeStructuralGraph, makeRecallSession, cleanupStaleSessions } from ${memory}
+      import { MiniSearchMemory, MultiSignalMemory, createMemory, DefaultNoopLlmLayer, InMemoryStorage, withEmbeddings, makeTemporalMemory, recallAsOf, recallProvenanceRanked, memoryWriteStamp, findSimilarMemoryPairs, makeStructuralGraph, makeRecallSession, cleanupStaleSessions } from ${memory}
       await createMemory(MiniSearchMemory).close()
       await createMemory(MultiSignalMemory).close()
       import { Layer, Effect } from "effect"
+      findSimilarMemoryPairs("lab",[{namespace:"lab",id:"p",content:"start"}],1,[{left:"start",right:"begin"}])
       const {nodes} = makeStructuralGraph("lab",[])
       const layer = makeTemporalMemory({nodes,write:{channel:"voice"},associateByTags:true}).pipe(Layer.provide(DefaultNoopLlmLayer))
       await Effect.runPromise(memoryWriteStamp("lab","worker").pipe(Effect.provide(layer)))

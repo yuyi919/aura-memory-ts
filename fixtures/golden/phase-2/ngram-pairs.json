@@ -1,0 +1,1114 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "expanded": "fast train quick rapid",
+        "hits": [
+          {
+            "id": "a",
+            "score": 1.0
+          },
+          {
+            "id": "z",
+            "score": 1.0
+          },
+          {
+            "id": "c",
+            "score": 0.7109375
+          },
+          {
+            "id": "b",
+            "score": 0.484375
+          }
+        ],
+        "pairs": [
+          {
+            "left": "a",
+            "right": "z",
+            "score": 1.0
+          }
+        ],
+        "similarity": 1.0,
+        "trace": [
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 1
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 2
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 3
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 4
+          }
+        ]
+      },
+      "input": {
+        "limit": 4,
+        "probe": {
+          "left": "a",
+          "right": "z"
+        },
+        "query": "fast train",
+        "steps": [
+          {
+            "id": "a",
+            "op": "add",
+            "text": "fast train"
+          },
+          {
+            "id": "z",
+            "op": "add",
+            "text": "fast train quick rapid"
+          },
+          {
+            "id": "c",
+            "op": "add",
+            "text": "fast train rapid quick"
+          },
+          {
+            "id": "b",
+            "op": "add",
+            "text": "Quick train"
+          }
+        ],
+        "synonyms": [
+          {
+            "left": "fast",
+            "right": "quick"
+          },
+          {
+            "left": "fast",
+            "right": "rapid"
+          }
+        ],
+        "threshold": 1.0
+      },
+      "name": "two-neighbors-quick-first"
+    },
+    {
+      "expected": {
+        "expanded": "fast train rapid quick",
+        "hits": [
+          {
+            "id": "c",
+            "score": 1.0
+          },
+          {
+            "id": "a",
+            "score": 1.0
+          },
+          {
+            "id": "z",
+            "score": 0.7109375
+          },
+          {
+            "id": "b",
+            "score": 0.4453125
+          }
+        ],
+        "pairs": [
+          {
+            "left": "a",
+            "right": "c",
+            "score": 1.0
+          }
+        ],
+        "similarity": 0.7109375,
+        "trace": [
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 1
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 2
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 3
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 4
+          }
+        ]
+      },
+      "input": {
+        "limit": 4,
+        "probe": {
+          "left": "a",
+          "right": "z"
+        },
+        "query": "fast train",
+        "steps": [
+          {
+            "id": "a",
+            "op": "add",
+            "text": "fast train"
+          },
+          {
+            "id": "z",
+            "op": "add",
+            "text": "fast train quick rapid"
+          },
+          {
+            "id": "c",
+            "op": "add",
+            "text": "fast train rapid quick"
+          },
+          {
+            "id": "b",
+            "op": "add",
+            "text": "Quick train"
+          }
+        ],
+        "synonyms": [
+          {
+            "left": "fast",
+            "right": "rapid"
+          },
+          {
+            "left": "fast",
+            "right": "quick"
+          }
+        ],
+        "threshold": 1.0
+      },
+      "name": "two-neighbors-rapid-first"
+    },
+    {
+      "expected": {
+        "expanded": "a",
+        "hits": [],
+        "pairs": [],
+        "similarity": 0.0,
+        "trace": [
+          {
+            "contains": false,
+            "isEmpty": true,
+            "len": 0
+          }
+        ]
+      },
+      "input": {
+        "limit": 3,
+        "probe": {
+          "left": "missing",
+          "right": "other"
+        },
+        "query": "a",
+        "steps": [
+          {
+            "id": "missing",
+            "op": "remove"
+          }
+        ],
+        "synonyms": [],
+        "threshold": 0.0
+      },
+      "name": "empty"
+    },
+    {
+      "expected": {
+        "expanded": "🌌!",
+        "hits": [],
+        "pairs": [],
+        "similarity": 0.0,
+        "trace": [
+          {
+            "contains": false,
+            "isEmpty": true,
+            "len": 0
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 1
+          },
+          {
+            "contains": false,
+            "isEmpty": false,
+            "len": 1
+          }
+        ]
+      },
+      "input": {
+        "limit": 2,
+        "probe": {
+          "left": "ok",
+          "right": "skip"
+        },
+        "query": "🌌!",
+        "steps": [
+          {
+            "id": "skip",
+            "op": "add",
+            "text": "🌌!_"
+          },
+          {
+            "id": "ok",
+            "op": "add",
+            "text": "你"
+          },
+          {
+            "id": "skip",
+            "op": "remove"
+          }
+        ],
+        "synonyms": [],
+        "threshold": 0.0
+      },
+      "name": "unindexed-punctuation"
+    },
+    {
+      "expected": {
+        "expanded": "É",
+        "hits": [
+          {
+            "id": "y",
+            "score": 1.0
+          },
+          {
+            "id": "x",
+            "score": 1.0
+          }
+        ],
+        "pairs": [
+          {
+            "left": "a",
+            "right": "ab",
+            "score": 0.0
+          },
+          {
+            "left": "a",
+            "right": "x",
+            "score": 0.0
+          },
+          {
+            "left": "a",
+            "right": "y",
+            "score": 0.0
+          },
+          {
+            "left": "ab",
+            "right": "x",
+            "score": 0.0
+          },
+          {
+            "left": "ab",
+            "right": "y",
+            "score": 0.0
+          },
+          {
+            "left": "x",
+            "right": "y",
+            "score": 1.0
+          }
+        ],
+        "similarity": 0.0,
+        "trace": [
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 1
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 2
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 3
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 4
+          },
+          {
+            "contains": false,
+            "isEmpty": false,
+            "len": 4
+          }
+        ]
+      },
+      "input": {
+        "limit": 3,
+        "probe": {
+          "left": "a",
+          "right": "ab"
+        },
+        "query": "É",
+        "steps": [
+          {
+            "id": "y",
+            "op": "add",
+            "text": "É"
+          },
+          {
+            "id": "x",
+            "op": "add",
+            "text": "é"
+          },
+          {
+            "id": "ab",
+            "op": "add",
+            "text": "AB"
+          },
+          {
+            "id": "a",
+            "op": "add",
+            "text": "a"
+          },
+          {
+            "id": "skip",
+            "op": "add",
+            "text": "?!"
+          }
+        ],
+        "synonyms": [],
+        "threshold": 0.0
+      },
+      "name": "zero-includes-disjoint"
+    },
+    {
+      "expected": {
+        "expanded": "check the seals before launching",
+        "hits": [
+          {
+            "id": "draft",
+            "score": 0.671875
+          },
+          {
+            "id": "plural",
+            "score": 0.671875
+          },
+          {
+            "id": "final",
+            "score": 0.625
+          }
+        ],
+        "pairs": [
+          {
+            "left": "draft",
+            "right": "final",
+            "score": 0.7109375
+          },
+          {
+            "left": "draft",
+            "right": "plural",
+            "score": 1.0
+          },
+          {
+            "left": "final",
+            "right": "plural",
+            "score": 0.7109375
+          }
+        ],
+        "similarity": 0.7109375,
+        "trace": [
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 1
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 2
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 3
+          }
+        ]
+      },
+      "input": {
+        "limit": 3,
+        "probe": {
+          "left": "draft",
+          "right": "final"
+        },
+        "query": "check the seals before launching",
+        "steps": [
+          {
+            "id": "draft",
+            "op": "add",
+            "text": "Check the seals before launching the weather balloon."
+          },
+          {
+            "id": "final",
+            "op": "add",
+            "text": "Check the seals before launching the research balloon."
+          },
+          {
+            "id": "plural",
+            "op": "add",
+            "text": "Check the seals before launching the weather balloons."
+          }
+        ],
+        "synonyms": [],
+        "threshold": 0.7109375
+      },
+      "name": "equal-score"
+    },
+    {
+      "expected": {
+        "expanded": "check the seals before launching",
+        "hits": [
+          {
+            "id": "draft",
+            "score": 0.671875
+          },
+          {
+            "id": "plural",
+            "score": 0.671875
+          },
+          {
+            "id": "final",
+            "score": 0.625
+          }
+        ],
+        "pairs": [
+          {
+            "left": "draft",
+            "right": "plural",
+            "score": 1.0
+          }
+        ],
+        "similarity": 0.7109375,
+        "trace": [
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 1
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 2
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 3
+          }
+        ]
+      },
+      "input": {
+        "limit": 3,
+        "probe": {
+          "left": "draft",
+          "right": "final"
+        },
+        "query": "check the seals before launching",
+        "steps": [
+          {
+            "id": "draft",
+            "op": "add",
+            "text": "Check the seals before launching the weather balloon."
+          },
+          {
+            "id": "final",
+            "op": "add",
+            "text": "Check the seals before launching the research balloon."
+          },
+          {
+            "id": "plural",
+            "op": "add",
+            "text": "Check the seals before launching the weather balloons."
+          }
+        ],
+        "synonyms": [],
+        "threshold": 0.7109375596046448
+      },
+      "name": "one-f32-above"
+    },
+    {
+      "expected": {
+        "expanded": "check the seals before launching",
+        "hits": [
+          {
+            "id": "draft",
+            "score": 0.671875
+          },
+          {
+            "id": "plural",
+            "score": 0.671875
+          },
+          {
+            "id": "final",
+            "score": 0.625
+          }
+        ],
+        "pairs": [
+          {
+            "left": "draft",
+            "right": "final",
+            "score": 0.7109375
+          },
+          {
+            "left": "draft",
+            "right": "plural",
+            "score": 1.0
+          },
+          {
+            "left": "final",
+            "right": "plural",
+            "score": 0.7109375
+          }
+        ],
+        "similarity": 0.7109375,
+        "trace": [
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 1
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 2
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 3
+          }
+        ]
+      },
+      "input": {
+        "limit": 3,
+        "probe": {
+          "left": "draft",
+          "right": "final"
+        },
+        "query": "check the seals before launching",
+        "steps": [
+          {
+            "id": "plural",
+            "op": "add",
+            "text": "Check the seals before launching the weather balloons."
+          },
+          {
+            "id": "final",
+            "op": "add",
+            "text": "Check the seals before launching the research balloon."
+          },
+          {
+            "id": "draft",
+            "op": "add",
+            "text": "Check the seals before launching the weather balloon."
+          }
+        ],
+        "synonyms": [],
+        "threshold": 0.7109375
+      },
+      "name": "reverse-rebuild"
+    },
+    {
+      "expected": {
+        "expanded": "你好 AΣ́B A.Σ",
+        "hits": [
+          {
+            "id": "词",
+            "score": 1.0
+          },
+          {
+            "id": "",
+            "score": 1.0
+          },
+          {
+            "id": "𐀀",
+            "score": 1.0
+          },
+          {
+            "id": "旧",
+            "score": 0.6015625
+          }
+        ],
+        "pairs": [
+          {
+            "left": "词",
+            "right": "",
+            "score": 1.0
+          },
+          {
+            "left": "词",
+            "right": "𐀀",
+            "score": 1.0
+          },
+          {
+            "left": "",
+            "right": "𐀀",
+            "score": 1.0
+          }
+        ],
+        "similarity": 0.6015625,
+        "trace": [
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 1
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 2
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 3
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 4
+          }
+        ]
+      },
+      "input": {
+        "limit": 4,
+        "probe": {
+          "left": "词",
+          "right": "旧"
+        },
+        "query": "你好 AΣ́B A.Σ",
+        "steps": [
+          {
+            "id": "𐀀",
+            "op": "add",
+            "text": "你好🌌AΣ́B A.Σ"
+          },
+          {
+            "id": "",
+            "op": "add",
+            "text": "你好🌌AΣ́B A.Σ"
+          },
+          {
+            "id": "词",
+            "op": "add",
+            "text": "你好 aσ b a ς"
+          },
+          {
+            "id": "旧",
+            "op": "add",
+            "text": "你好 aς b a σ"
+          }
+        ],
+        "synonyms": [],
+        "threshold": 1.0
+      },
+      "name": "unicode-and-utf8-ties"
+    },
+    {
+      "expected": {
+        "expanded": "yellow tulips",
+        "hits": [
+          {
+            "id": "old",
+            "score": 1.0
+          }
+        ],
+        "pairs": [
+          {
+            "left": "change",
+            "right": "new",
+            "score": 1.0
+          },
+          {
+            "left": "change",
+            "right": "old",
+            "score": 0.0
+          },
+          {
+            "left": "new",
+            "right": "old",
+            "score": 0.0
+          }
+        ],
+        "similarity": 1.0,
+        "trace": [
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 1
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 2
+          },
+          {
+            "contains": false,
+            "isEmpty": false,
+            "len": 1
+          },
+          {
+            "contains": false,
+            "isEmpty": false,
+            "len": 1
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 2
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 3
+          }
+        ]
+      },
+      "input": {
+        "limit": 3,
+        "probe": {
+          "left": "change",
+          "right": "new"
+        },
+        "query": "yellow tulips",
+        "steps": [
+          {
+            "id": "old",
+            "op": "add",
+            "text": "yellow tulips"
+          },
+          {
+            "id": "change",
+            "op": "add",
+            "text": "yellow tulips"
+          },
+          {
+            "id": "change",
+            "op": "remove"
+          },
+          {
+            "id": "change",
+            "op": "remove"
+          },
+          {
+            "id": "new",
+            "op": "add",
+            "text": "蓝色鸢尾花"
+          },
+          {
+            "id": "change",
+            "op": "add",
+            "text": "蓝色鸢尾花"
+          }
+        ],
+        "synonyms": [],
+        "threshold": 0.0
+      },
+      "name": "remove-and-readd"
+    },
+    {
+      "expected": {
+        "expanded": "one",
+        "hits": [],
+        "pairs": [],
+        "similarity": 0.0,
+        "trace": [
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 1
+          },
+          {
+            "contains": false,
+            "isEmpty": true,
+            "len": 0
+          }
+        ]
+      },
+      "input": {
+        "limit": 2,
+        "probe": {
+          "left": "solo",
+          "right": "solo"
+        },
+        "query": "one",
+        "steps": [
+          {
+            "id": "solo",
+            "op": "add",
+            "text": "one"
+          },
+          {
+            "id": "solo",
+            "op": "remove"
+          }
+        ],
+        "synonyms": [],
+        "threshold": 0.0
+      },
+      "name": "remove-last"
+    },
+    {
+      "expected": {
+        "expanded": "FAST train quick",
+        "hits": [
+          {
+            "id": "z",
+            "score": 1.0
+          },
+          {
+            "id": "a",
+            "score": 1.0
+          },
+          {
+            "id": "b",
+            "score": 0.53125
+          },
+          {
+            "id": "c",
+            "score": 0.171875
+          },
+          {
+            "id": "d",
+            "score": 0.171875
+          }
+        ],
+        "pairs": [
+          {
+            "left": "a",
+            "right": "z",
+            "score": 1.0
+          },
+          {
+            "left": "c",
+            "right": "d",
+            "score": 1.0
+          }
+        ],
+        "similarity": 1.0,
+        "trace": [
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 1
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 2
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 3
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 4
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 5
+          }
+        ]
+      },
+      "input": {
+        "limit": 5,
+        "probe": {
+          "left": "a",
+          "right": "z"
+        },
+        "query": "FAST train",
+        "steps": [
+          {
+            "id": "a",
+            "op": "add",
+            "text": "fast train"
+          },
+          {
+            "id": "z",
+            "op": "add",
+            "text": "fast train quick"
+          },
+          {
+            "id": "b",
+            "op": "add",
+            "text": "Quick train"
+          },
+          {
+            "id": "c",
+            "op": "add",
+            "text": "quick café"
+          },
+          {
+            "id": "d",
+            "op": "add",
+            "text": "quick café fast coffee"
+          }
+        ],
+        "synonyms": [
+          {
+            "left": "FAST",
+            "right": "Quick"
+          },
+          {
+            "left": "café",
+            "right": "COFFEE"
+          }
+        ],
+        "threshold": 1.0
+      },
+      "name": "original-tie-key"
+    },
+    {
+      "expected": {
+        "expanded": "QUICK café fast coffee",
+        "hits": [
+          {
+            "id": "c",
+            "score": 1.0
+          },
+          {
+            "id": "d",
+            "score": 1.0
+          },
+          {
+            "id": "b",
+            "score": 0.2890625
+          },
+          {
+            "id": "z",
+            "score": 0.171875
+          }
+        ],
+        "pairs": [
+          {
+            "left": "a",
+            "right": "b",
+            "score": 0.53125
+          },
+          {
+            "left": "a",
+            "right": "z",
+            "score": 1.0
+          },
+          {
+            "left": "b",
+            "right": "c",
+            "score": 0.2890625
+          },
+          {
+            "left": "b",
+            "right": "d",
+            "score": 0.2890625
+          },
+          {
+            "left": "b",
+            "right": "z",
+            "score": 0.53125
+          },
+          {
+            "left": "c",
+            "right": "d",
+            "score": 1.0
+          }
+        ],
+        "similarity": 0.2890625,
+        "trace": [
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 1
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 2
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 3
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 4
+          },
+          {
+            "contains": true,
+            "isEmpty": false,
+            "len": 5
+          }
+        ]
+      },
+      "input": {
+        "limit": 4,
+        "probe": {
+          "left": "b",
+          "right": "c"
+        },
+        "query": "QUICK café",
+        "steps": [
+          {
+            "id": "a",
+            "op": "add",
+            "text": "fast train"
+          },
+          {
+            "id": "z",
+            "op": "add",
+            "text": "fast train quick"
+          },
+          {
+            "id": "b",
+            "op": "add",
+            "text": "Quick train"
+          },
+          {
+            "id": "c",
+            "op": "add",
+            "text": "quick café"
+          },
+          {
+            "id": "d",
+            "op": "add",
+            "text": "quick café fast coffee"
+          }
+        ],
+        "synonyms": [
+          {
+            "left": "FAST",
+            "right": "Quick"
+          },
+          {
+            "left": "café",
+            "right": "COFFEE"
+          }
+        ],
+        "threshold": 0.25
+      },
+      "name": "reverse-synonyms"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/ngram.rs:L10-L251",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

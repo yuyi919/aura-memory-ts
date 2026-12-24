@@ -255,6 +255,19 @@ export const ProjectDigest = Schema.Struct({
 });
 export type ProjectDigest = typeof ProjectDigest.Type;
 
+export const SynonymPair = Schema.Struct({
+  left: Schema.String,
+  right: Schema.String,
+});
+export type SynonymPair = typeof SynonymPair.Type;
+
+export const SimilarMemoryPair = Schema.Struct({
+  left: Schema.String,
+  right: Schema.String,
+  score: Schema.Number.check(Schema.isFinite()),
+});
+export type SimilarMemoryPair = typeof SimilarMemoryPair.Type;
+
 export const EmbedKind = Schema.Literals(["document", "query"]);
 export type EmbedKind = typeof EmbedKind.Type;
 

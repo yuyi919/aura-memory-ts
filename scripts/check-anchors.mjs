@@ -50,6 +50,7 @@ for (const name of [
   "phase-2/canonical.json",
   "phase-2/synonym.json",
   "phase-2/ngram.json",
+  "phase-2/ngram-pairs.json",
   "phase-2/sdr.json",
   "phase-2/multisignal.json",
   "phase-2/tags.json",
