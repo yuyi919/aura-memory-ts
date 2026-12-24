@@ -100,6 +100,35 @@ try {
 
 `withEmbeddings("family", options)` 接受相同配置。图在创建 Layer 时复制，宿主负责可信关系、访问权限和 ID 稳定性。更换图时需重新装配，已有的内存实例和向量不会转移。配置不写入数据库，也不能通过 `remember` 传入。启用 `Storage.search` 时只按存储页排名。见 [ADR 0014](../../docs/adr/0014-recall-expansion.md)。
 
+## 按来源与时效评分
+
+在上面的 `options` 中增加 `trust: {}` 并由可信宿主提供每个节点的 `provenance`。也可以单独启用评分，不开图扩散。以下配置把模型生成的消息标为 `generated`，对来源 `worker` 指定权威系数。
+
+```ts
+import { makeMultiSignalAlgorithm } from "@aura-memory/service-memory"
+
+const algorithm = makeMultiSignalAlgorithm({
+  trust: { sourceAuthority: new Map([["worker", 0.75]]) },
+  nodes: [
+    {
+      id: "report",
+      namespace: "lab",
+      provenance: {
+        sourceType: "generated",
+        source: "worker",
+        channel: "reports",
+        trustScore: 0.5,
+        timestamp: "2026-01-02T03:04:05Z",
+      },
+    },
+  ],
+})
+```
+
+- 只在宿主控制的配置中声明来源。默认 `sourceType` 是 `recorded`，非一手内容须明确标记。`trustScore` 接受 [0, 1] 内的有限数。模型转述用 `relayedByModel: true`，`claimCertainty` 为 `hearsay` 或 `speculative` 时按上游降低来源等级。未启用 `trust` 却传入 `provenance` 会抛出 `RangeError`。返回的记录不携带评分配置。
+- 评分读取 Effect 系统时钟。查询 `at` 只确定当前可见记录。`timestamp` 省略时才读 `createdAt`，两者均为 RFC 3339 文本。缺失或无效按 14 天前计。`recencyBoostMax` 默认 0.2，`recencyHalfLifeDays` 默认 7，时效加成按整小时线性递减。配置在创建 Layer 时复制。
+- 四路各自检查同主题、同来源类型和渠道的重复项。当副本超过两条且一手记录参与竞争时，可让出候选位，并在最终排序前折减超额项。向量只参与后续融合和评分。使用 `Storage.search` 的宿主仍负责完整排名。详见 [ADR 0015](../../docs/adr/0015-recall-trust.md)。
+
 ## 显式启用向量召回
 
 `withEmbeddings(mode)` 接收 `Storage` 和 `LLM` 两个 Layer 提供的服务。下面的固定向量只演示注入。返回 `Option.none()` 表示本次不能提供向量。离线可直接用 `DefaultNoopLlmLayer` 替换 `model`。

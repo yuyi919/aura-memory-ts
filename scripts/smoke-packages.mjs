@@ -97,6 +97,20 @@ try {
     } finally {
       await linked.close()
     }
+    const trust = makeMultiSignalAlgorithm({
+      trust:{},nodes:[{id:"from-model",namespace:"lab",provenance:{
+        source:"agent-interactive",sourceType:"generated",trustScore:0.5,
+      }}],
+    })
+    const weighted = createMemory(Layer.merge(InMemoryStorage,trust))
+    try {
+      await weighted.remember({id:"from-model",namespace:"lab",content:"x",tags:["route"]})
+      const [hit] = await weighted.recall({namespace:"lab",query:"route",at:1,limit:1})
+      assert.equal(hit.score,Math.fround(0.4))
+      assert.ok(!("provenance" in hit.record))
+    } finally {
+      await weighted.close()
+    }
     const disk = createMemory(Layer.merge(sqliteStorage("memory.sqlite"), Bm25Algorithm))
     try {
       if (process.argv[2] === "seed") {
@@ -149,13 +163,17 @@ try {
     // @ts-expect-error the declaration must describe a string result
     const wrong: number = normalizeLabel(normalized)
     import { Effect, Layer, Option } from "effect"
-    import { Bm25Algorithm, createMemory, Storage, InMemoryStorage, LLM, withEmbeddings, DefaultNoopLlmLayer, type MemoryRecord, type Capsule, type FusionMode, type MultiSignalOptions, makeMultiSignalAlgorithm } from ${memory}
+    import { Bm25Algorithm, createMemory, Storage, InMemoryStorage, LLM, withEmbeddings, DefaultNoopLlmLayer, type MemoryRecord, type Capsule, type FusionMode, type MultiSignalOptions, type TrustSettings, type RecallProvenance, makeMultiSignalAlgorithm } from ${memory}
     import { sqliteStorage } from ${sqlite}
     await createMemory(Layer.merge(sqliteStorage("file.sqlite", { pushdown: false }), Bm25Algorithm)).close()
+    const settings: TrustSettings = { sourceAuthority: new Map([["worker",0.85]]) }
+    const provenance: RecallProvenance = { source:"worker",sourceType:"generated",trustScore:0.5 }
     const graph: MultiSignalOptions = {
-      expandConnections: true, nodes: [{id:"a",namespace:"lab",connections:[{id:"b",weight:1}]}],
+      trust:settings, expandConnections:true, nodes:[{id:"a",namespace:"lab",provenance,connections:[{id:"b",weight:1}]}],
     }
     await createMemory(Layer.merge(InMemoryStorage,makeMultiSignalAlgorithm(graph))).close()
+    // @ts-expect-error provenance is only valid in trusted Layer configuration
+    const forgedRecord:MemoryRecord = {id:"a",namespace:"lab",content:"x",provenance}
     // @ts-expect-error an unscoped graph node is not valid
     makeMultiSignalAlgorithm({ nodes: [{id:"a"}] })
     const mode: FusionMode = "embedding_only"

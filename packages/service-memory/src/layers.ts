@@ -1,4 +1,4 @@
-import { Effect, Layer } from "effect"
+import { Clock, Effect, Layer } from "effect"
 import { Storage } from "./storage.ts"
 import { pack } from "./algorithm.ts"
 import { createBm25Ranker } from "./bm25.ts"
@@ -72,12 +72,25 @@ function rankingLayer(acquire: () => Rank) {
 export const Bm25Algorithm = /* @__PURE__ */ rankingLayer(createBm25Ranker)
 export const MiniSearchAlgorithm = /* @__PURE__ */ rankingLayer(() => rankMiniSearch)
 
-// @aura-source src/recall.rs:L1661-L1705
+// @aura-source src/recall.rs:L824-L841
+// System time is independent of the query's business-time visibility.
+export function rankAtClock(
+  plan: ReturnType<typeof prepareRecall>,
+  rank: (nowUnix?: number) => readonly Hit[],
+) {
+  return plan?.guard
+    ? Effect.flatMap(Clock.currentTimeMillis, (ms) => tryRank(() => rank(Math.max(0, ms) / 1000)))
+    : tryRank(() => rank())
+}
+
+// @aura-source src/recall.rs:L1661-L1716
 export function makeMultiSignalAlgorithm(options?: MultiSignalOptions) {
   const plan = prepareRecall(options)
-  return rankingLayer(() => {
+  return Layer.sync(AuraAlgorithm, () => {
     const search = createMultiSignalSearch(plan)
-    return (records, request) => search(records, request).ranked
+    return rankingService((records, request) =>
+      rankAtClock(plan, (now) => search(records, request, "equal", undefined, now).ranked),
+    )
   })
 }
 export const MultiSignalAlgorithm = /* @__PURE__ */ makeMultiSignalAlgorithm()

@@ -1,0 +1,544 @@
+{
+  "cases": [
+    {
+      "expected": [
+        ["a", "generated", 1.0],
+        ["a-1", "generated", 1.0],
+        ["a-2", "generated", 1.0],
+        ["a-3", "generated", 1.0],
+        ["other", "recorded", 1.0],
+        ["foreign", "recorded", 1.0]
+      ],
+      "input": [
+        {
+          "id": "a",
+          "repeat": 4,
+          "sourceType": "generated",
+          "tags": ["x"]
+        },
+        {
+          "id": "other",
+          "tags": ["X"]
+        },
+        {
+          "id": "foreign",
+          "namespace": "other",
+          "tags": ["x"]
+        }
+      ],
+      "name": "no-first-hand-on-topic"
+    },
+    {
+      "expected": [
+        ["low", "retrieved", 0.03125],
+        ["fact", "recorded", 0.009999999776482582],
+        ["high", "retrieved", 0.75],
+        ["third", "retrieved", 0.125],
+        ["second", "retrieved", 0.5]
+      ],
+      "input": [
+        {
+          "id": "low",
+          "score": 0.125,
+          "sourceType": "retrieved"
+        },
+        {
+          "id": "fact",
+          "score": 0.01
+        },
+        {
+          "id": "high",
+          "score": 0.75,
+          "sourceType": "retrieved"
+        },
+        {
+          "id": "third",
+          "score": 0.25,
+          "sourceType": "retrieved"
+        },
+        {
+          "id": "second",
+          "score": 0.5,
+          "sourceType": "retrieved"
+        }
+      ],
+      "name": "competition-and-score-order"
+    },
+    {
+      "expected": [
+        ["fact", "recorded", 1.0],
+        ["a", "retrieved", 0.875],
+        ["b", "inferred", 0.75],
+        ["c", "inferred", 0.3125],
+        ["d", "inferred", 0.125],
+        ["e", "inferred", 1.0],
+        ["f", "generated", 1.0],
+        ["g", "inferred", 1.0],
+        ["h", "custom", 1.0],
+        ["i", "inferred", 1.0],
+        ["j", "recorded", 1.0],
+        ["k", "", 1.0]
+      ],
+      "input": [
+        {
+          "claimCertainty": "hedged",
+          "id": "fact",
+          "relayedByModel": false
+        },
+        {
+          "id": "a",
+          "relayedByModel": true,
+          "score": 0.875
+        },
+        {
+          "claimCertainty": "hearsay",
+          "id": "b",
+          "score": 0.75
+        },
+        {
+          "claimCertainty": "speculative",
+          "id": "c",
+          "score": 0.625
+        },
+        {
+          "claimCertainty": "hearsay",
+          "id": "d",
+          "relayedByModel": true,
+          "score": 0.5
+        },
+        {
+          "claimCertainty": "speculative",
+          "id": "e",
+          "sourceType": "retrieved"
+        },
+        {
+          "claimCertainty": "hearsay",
+          "id": "f",
+          "relayedByModel": true,
+          "sourceType": "generated"
+        },
+        {
+          "id": "g",
+          "relayedByModel": true,
+          "sourceType": "inferred"
+        },
+        {
+          "id": "h",
+          "relayedByModel": true,
+          "sourceType": "custom"
+        },
+        {
+          "claimCertainty": "hearsay",
+          "id": "i",
+          "sourceType": "custom"
+        },
+        {
+          "claimCertainty": "Hearsay",
+          "id": "j",
+          "sourceType": "recorded"
+        },
+        {
+          "claimCertainty": "asserted",
+          "id": "k",
+          "sourceType": ""
+        }
+      ],
+      "name": "effective-label-original-group"
+    },
+    {
+      "expected": [
+        ["fact", "recorded", 1.0],
+        ["a", "retrieved", 1.0],
+        ["a-1", "retrieved", 1.0],
+        ["a-2", "retrieved", 0.5],
+        ["b", "retrieved", 1.0],
+        ["b-1", "retrieved", 1.0],
+        ["b-2", "retrieved", 0.5],
+        ["b-3", "retrieved", 0.25],
+        ["c", "inferred", 1.0],
+        ["c-1", "inferred", 1.0],
+        ["c-2", "inferred", 0.5],
+        ["d", "retrieved", 1.0],
+        ["d-1", "retrieved", 1.0],
+        ["e", "retrieved", 0.25]
+      ],
+      "input": [
+        {
+          "id": "fact"
+        },
+        {
+          "channel": "desk",
+          "id": "a",
+          "repeat": 3,
+          "sourceType": "retrieved"
+        },
+        {
+          "channel": "Desk",
+          "id": "b",
+          "repeat": 4,
+          "sourceType": "retrieved"
+        },
+        {
+          "channel": "desk",
+          "id": "c",
+          "repeat": 3,
+          "sourceType": "inferred"
+        },
+        {
+          "id": "d",
+          "repeat": 2,
+          "sourceType": "retrieved"
+        },
+        {
+          "channel": "",
+          "id": "e",
+          "score": 0.5,
+          "sourceType": "retrieved"
+        }
+      ],
+      "name": "independent-groups"
+    },
+    {
+      "expected": [
+        ["fact", "recorded", 1.0],
+        ["a", "generated", 1.0],
+        ["b", "generated", 1.0],
+        ["c", "generated", 0.375],
+        ["d", "generated", 0.25],
+        ["d-1", "generated", 0.25],
+        ["d-2", "generated", 0.25]
+      ],
+      "input": [
+        {
+          "id": "fact",
+          "tags": [",,𐀀"]
+        },
+        {
+          "id": "a",
+          "sourceType": "generated",
+          "tags": ["𐀀", "", ""]
+        },
+        {
+          "id": "b",
+          "sourceType": "generated",
+          "tags": ["", "𐀀", ""]
+        },
+        {
+          "id": "c",
+          "score": 0.75,
+          "sourceType": "generated",
+          "tags": [",,𐀀"]
+        },
+        {
+          "id": "d",
+          "repeat": 3,
+          "score": 0.25,
+          "sourceType": "generated",
+          "tags": ["", "𐀀"]
+        }
+      ],
+      "name": "raw-tags-utf8-order-and-duplicates"
+    },
+    {
+      "expected": [
+        ["fact", "recorded", 1.0],
+        ["a", "external|desk", 1.0],
+        ["a-1", "external|desk", 1.0],
+        ["b", "external", 0.375]
+      ],
+      "input": [
+        {
+          "id": "fact"
+        },
+        {
+          "channel": "east",
+          "id": "a",
+          "repeat": 2,
+          "sourceType": "external|desk"
+        },
+        {
+          "channel": "desk|east",
+          "id": "b",
+          "score": 0.75,
+          "sourceType": "external"
+        }
+      ],
+      "name": "literal-group-delimiters"
+    },
+    {
+      "expected": [
+        ["fact", "recorded", 1.0],
+        ["a", "retrieved", 0.5],
+        ["b", "retrieved", 0.25],
+        ["c", "retrieved", 1.0],
+        ["d", "retrieved", 1.0]
+      ],
+      "input": [
+        {
+          "id": "fact"
+        },
+        {
+          "content": "alpha",
+          "id": "a",
+          "sourceType": "retrieved"
+        },
+        {
+          "content": "风",
+          "id": "b",
+          "sourceType": "retrieved"
+        },
+        {
+          "content": "🚂",
+          "id": "c",
+          "sourceType": "retrieved"
+        },
+        {
+          "content": "north",
+          "id": "d",
+          "sourceType": "retrieved"
+        }
+      ],
+      "name": "same-score-content-key"
+    },
+    {
+      "expected": [
+        ["fact", "recorded", 1.0],
+        ["z", "generated", 1.0],
+        ["y", "generated", 1.0],
+        ["x", "generated", 0.5],
+        ["a", "generated", 0.25]
+      ],
+      "input": [
+        {
+          "id": "fact"
+        },
+        {
+          "content": "echo",
+          "id": "z",
+          "sourceType": "generated"
+        },
+        {
+          "content": "echo",
+          "id": "y",
+          "sourceType": "generated"
+        },
+        {
+          "content": "echo",
+          "id": "x",
+          "sourceType": "generated"
+        },
+        {
+          "content": "echo",
+          "id": "a",
+          "sourceType": "generated"
+        }
+      ],
+      "name": "same-score-and-key-stable"
+    },
+    {
+      "expected": [
+        ["fact", "recorded", 1.0],
+        ["a", "inferred", 1.0],
+        ["a-1", "inferred", 1.0],
+        ["b", "inferred", 2.802596928649634e-45],
+        ["c", "inferred", 0.0]
+      ],
+      "input": [
+        {
+          "id": "fact"
+        },
+        {
+          "id": "a",
+          "repeat": 2,
+          "sourceType": "inferred"
+        },
+        {
+          "id": "b",
+          "score": 4.203895392974451e-45,
+          "sourceType": "inferred"
+        },
+        {
+          "id": "c",
+          "score": 2.802596928649634e-45,
+          "sourceType": "inferred"
+        }
+      ],
+      "name": "subnormal-rounding"
+    },
+    {
+      "expected": [
+        ["fact", "recorded", 1.0],
+        ["copy", "generated", 4.0],
+        ["copy-1", "generated", 4.0],
+        ["copy-2", "generated", 2.0],
+        ["copy-3", "generated", 1.0],
+        ["copy-4", "generated", 0.5],
+        ["copy-5", "generated", 0.25],
+        ["copy-6", "generated", 0.125],
+        ["copy-7", "generated", 0.0625],
+        ["copy-8", "generated", 0.03125],
+        ["copy-9", "generated", 0.015625],
+        ["copy-10", "generated", 0.0078125],
+        ["copy-11", "generated", 0.00390625],
+        ["copy-12", "generated", 0.001953125],
+        ["copy-13", "generated", 0.0009765625],
+        ["copy-14", "generated", 0.00048828125],
+        ["copy-15", "generated", 0.000244140625],
+        ["copy-16", "generated", 0.0001220703125],
+        ["copy-17", "generated", 0.00006103515625],
+        ["copy-18", "generated", 0.000030517578125],
+        ["copy-19", "generated", 0.0000152587890625],
+        ["copy-20", "generated", 7.62939453125e-6],
+        ["copy-21", "generated", 3.814697265625e-6],
+        ["copy-22", "generated", 1.9073486328125e-6],
+        ["copy-23", "generated", 9.5367431640625e-7],
+        ["copy-24", "generated", 4.76837158203125e-7],
+        ["copy-25", "generated", 2.384185791015625e-7],
+        ["copy-26", "generated", 1.1920928955078125e-7],
+        ["copy-27", "generated", 5.960464477539063e-8],
+        ["copy-28", "generated", 2.9802322387695312e-8],
+        ["copy-29", "generated", 1.4901161193847656e-8],
+        ["copy-30", "generated", 7.450580596923828e-9],
+        ["copy-31", "generated", 3.725290298461914e-9],
+        ["copy-32", "generated", 1.862645149230957e-9],
+        ["copy-33", "generated", 9.313225746154785e-10],
+        ["copy-34", "generated", 4.656612873077393e-10],
+        ["copy-35", "generated", 2.3283064365386963e-10],
+        ["copy-36", "generated", 1.1641532182693481e-10],
+        ["copy-37", "generated", 5.820766091346741e-11],
+        ["copy-38", "generated", 2.9103830456733704e-11],
+        ["copy-39", "generated", 1.4551915228366852e-11],
+        ["copy-40", "generated", 7.275957614183426e-12],
+        ["copy-41", "generated", 3.637978807091713e-12],
+        ["copy-42", "generated", 1.8189894035458565e-12],
+        ["copy-43", "generated", 9.094947017729282e-13],
+        ["copy-44", "generated", 4.547473508864641e-13],
+        ["copy-45", "generated", 2.2737367544323206e-13],
+        ["copy-46", "generated", 1.1368683772161603e-13],
+        ["copy-47", "generated", 5.684341886080802e-14],
+        ["copy-48", "generated", 2.842170943040401e-14],
+        ["copy-49", "generated", 1.4210854715202004e-14],
+        ["copy-50", "generated", 7.105427357601002e-15],
+        ["copy-51", "generated", 3.552713678800501e-15],
+        ["copy-52", "generated", 1.7763568394002505e-15],
+        ["copy-53", "generated", 8.881784197001252e-16],
+        ["copy-54", "generated", 4.440892098500626e-16],
+        ["copy-55", "generated", 2.220446049250313e-16],
+        ["copy-56", "generated", 1.1102230246251565e-16],
+        ["copy-57", "generated", 5.551115123125783e-17],
+        ["copy-58", "generated", 2.7755575615628914e-17],
+        ["copy-59", "generated", 1.3877787807814457e-17],
+        ["copy-60", "generated", 6.938893903907228e-18],
+        ["copy-61", "generated", 3.469446951953614e-18],
+        ["copy-62", "generated", 1.734723475976807e-18],
+        ["copy-63", "generated", 8.673617379884035e-19],
+        ["copy-64", "generated", 4.336808689942018e-19],
+        ["copy-65", "generated", 2.168404344971009e-19],
+        ["copy-66", "generated", 1.0842021724855044e-19],
+        ["copy-67", "generated", 5.421010862427522e-20],
+        ["copy-68", "generated", 2.710505431213761e-20],
+        ["copy-69", "generated", 1.3552527156068805e-20],
+        ["copy-70", "generated", 6.776263578034403e-21],
+        ["copy-71", "generated", 3.3881317890172014e-21],
+        ["copy-72", "generated", 1.6940658945086007e-21],
+        ["copy-73", "generated", 8.470329472543003e-22],
+        ["copy-74", "generated", 4.235164736271502e-22],
+        ["copy-75", "generated", 2.117582368135751e-22],
+        ["copy-76", "generated", 1.0587911840678754e-22],
+        ["copy-77", "generated", 5.293955920339377e-23],
+        ["copy-78", "generated", 2.6469779601696886e-23],
+        ["copy-79", "generated", 1.3234889800848443e-23],
+        ["copy-80", "generated", 6.617444900424222e-24],
+        ["copy-81", "generated", 3.308722450212111e-24],
+        ["copy-82", "generated", 1.6543612251060553e-24],
+        ["copy-83", "generated", 8.271806125530277e-25],
+        ["copy-84", "generated", 4.1359030627651384e-25],
+        ["copy-85", "generated", 2.0679515313825692e-25],
+        ["copy-86", "generated", 1.0339757656912846e-25],
+        ["copy-87", "generated", 5.169878828456423e-26],
+        ["copy-88", "generated", 2.5849394142282115e-26],
+        ["copy-89", "generated", 1.2924697071141057e-26],
+        ["copy-90", "generated", 6.462348535570529e-27],
+        ["copy-91", "generated", 3.2311742677852644e-27],
+        ["copy-92", "generated", 1.6155871338926322e-27],
+        ["copy-93", "generated", 8.077935669463161e-28],
+        ["copy-94", "generated", 4.0389678347315804e-28],
+        ["copy-95", "generated", 2.0194839173657902e-28],
+        ["copy-96", "generated", 1.0097419586828951e-28],
+        ["copy-97", "generated", 5.048709793414476e-29],
+        ["copy-98", "generated", 2.524354896707238e-29],
+        ["copy-99", "generated", 1.262177448353619e-29],
+        ["copy-100", "generated", 6.310887241768095e-30],
+        ["copy-101", "generated", 3.1554436208840472e-30],
+        ["copy-102", "generated", 1.5777218104420236e-30],
+        ["copy-103", "generated", 7.888609052210118e-31],
+        ["copy-104", "generated", 3.944304526105059e-31],
+        ["copy-105", "generated", 1.9721522630525295e-31],
+        ["copy-106", "generated", 9.860761315262648e-32],
+        ["copy-107", "generated", 4.930380657631324e-32],
+        ["copy-108", "generated", 2.465190328815662e-32],
+        ["copy-109", "generated", 1.232595164407831e-32],
+        ["copy-110", "generated", 6.162975822039155e-33],
+        ["copy-111", "generated", 3.0814879110195774e-33],
+        ["copy-112", "generated", 1.5407439555097887e-33],
+        ["copy-113", "generated", 7.703719777548943e-34],
+        ["copy-114", "generated", 3.851859888774472e-34],
+        ["copy-115", "generated", 1.925929944387236e-34],
+        ["copy-116", "generated", 9.62964972193618e-35],
+        ["copy-117", "generated", 4.81482486096809e-35],
+        ["copy-118", "generated", 2.407412430484045e-35],
+        ["copy-119", "generated", 1.2037062152420224e-35],
+        ["copy-120", "generated", 6.018531076210112e-36],
+        ["copy-121", "generated", 3.009265538105056e-36],
+        ["copy-122", "generated", 1.504632769052528e-36],
+        ["copy-123", "generated", 7.52316384526264e-37],
+        ["copy-124", "generated", 3.76158192263132e-37],
+        ["copy-125", "generated", 1.88079096131566e-37],
+        ["copy-126", "generated", 9.4039548065783e-38],
+        ["copy-127", "generated", 4.70197740328915e-38],
+        ["copy-128", "generated", 2.350988701644575e-38],
+        ["copy-129", "generated", 1.1754943508222875e-38],
+        ["copy-130", "generated", 5.877471754111438e-39],
+        ["copy-131", "generated", 2.938735877055719e-39],
+        ["copy-132", "generated", 1.4693679385278594e-39],
+        ["copy-133", "generated", 7.346839692639297e-40],
+        ["copy-134", "generated", 3.6734198463196485e-40],
+        ["copy-135", "generated", 1.8367099231598242e-40],
+        ["copy-136", "generated", 9.183549615799121e-41],
+        ["copy-137", "generated", 4.591774807899561e-41],
+        ["copy-138", "generated", 2.2958874039497803e-41],
+        ["copy-139", "generated", 1.1479437019748901e-41],
+        ["copy-140", "generated", 5.739718509874451e-42],
+        ["copy-141", "generated", 2.8698592549372254e-42],
+        ["copy-142", "generated", 1.4349296274686127e-42],
+        ["copy-143", "generated", 7.174648137343064e-43],
+        ["copy-144", "generated", 3.587324068671532e-43],
+        ["copy-145", "generated", 1.793662034335766e-43],
+        ["copy-146", "generated", 8.96831017167883e-44],
+        ["copy-147", "generated", 4.484155085839415e-44],
+        ["copy-148", "generated", 2.2420775429197073e-44],
+        ["copy-149", "generated", 1.1210387714598537e-44],
+        ["copy-150", "generated", 5.605193857299268e-45],
+        ["copy-151", "generated", 0.0],
+        ["copy-152", "generated", 0.0],
+        ["copy-153", "generated", 0.0],
+        ["copy-154", "generated", 0.0]
+      ],
+      "input": [
+        {
+          "id": "fact"
+        },
+        {
+          "id": "copy",
+          "repeat": 155,
+          "score": 4,
+          "sourceType": "generated"
+        }
+      ],
+      "name": "long-run"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/recall.rs:L771-L813",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

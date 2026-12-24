@@ -1,0 +1,1334 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "bm25": [["beacon-0", 1.7117167711257935]],
+        "embedding": [],
+        "ngram": [["beacon-0", 1.0]],
+        "ranked": [["beacon-0", 0.3633398711681366]],
+        "sdr": [["beacon-0", 1.0]],
+        "tags": [["beacon-0", 0.5]]
+      },
+      "input": {
+        "expandConnections": false,
+        "limit": 1,
+        "mode": "equal",
+        "query": "beacon",
+        "vector": false
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["beacon-0", 1.7117167711257935],
+          ["beacon-1", 1.7117167711257935]
+        ],
+        "embedding": [],
+        "ngram": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0]
+        ],
+        "ranked": [
+          ["beacon-1", 0.4772757887840271],
+          ["beacon-0", 0.3633398711681366]
+        ],
+        "sdr": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0]
+        ],
+        "tags": [
+          ["beacon-0", 0.5],
+          ["beacon-1", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": false,
+        "limit": 2,
+        "mode": "equal",
+        "query": "beacon",
+        "vector": false
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["beacon-0", 1.7117167711257935],
+          ["beacon-1", 1.7117167711257935],
+          ["beacon-5", 1.7117167711257935]
+        ],
+        "embedding": [],
+        "ngram": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "ranked": [
+          ["beacon-5", 0.9643810391426086],
+          ["beacon-1", 0.4772757887840271],
+          ["beacon-0", 0.3633398711681366]
+        ],
+        "sdr": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "tags": [
+          ["beacon-0", 0.5],
+          ["beacon-1", 0.5],
+          ["beacon-5", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": false,
+        "limit": 3,
+        "mode": "equal",
+        "query": "beacon",
+        "vector": false
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["beacon-0", 1.7117167711257935],
+          ["beacon-1", 1.7117167711257935],
+          ["beacon-2", 1.7117167711257935],
+          ["beacon-5", 1.7117167711257935]
+        ],
+        "embedding": [],
+        "ngram": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-2", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "ranked": [
+          ["beacon-5", 0.9493125677108765],
+          ["beacon-1", 0.4772757887840271],
+          ["beacon-2", 0.46970003843307495],
+          ["beacon-0", 0.1816699355840683]
+        ],
+        "sdr": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-2", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "tags": [
+          ["beacon-0", 0.5],
+          ["beacon-1", 0.5],
+          ["beacon-2", 0.5],
+          ["beacon-5", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": false,
+        "limit": 4,
+        "mode": "equal",
+        "query": "beacon",
+        "vector": false
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["beacon-0", 1.7117167711257935],
+          ["beacon-1", 1.7117167711257935],
+          ["beacon-2", 1.7117167711257935],
+          ["beacon-3", 1.7117167711257935],
+          ["beacon-4", 1.7117167711257935],
+          ["beacon-5", 1.7117167711257935]
+        ],
+        "embedding": [],
+        "ngram": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-2", 1.0],
+          ["beacon-3", 1.0],
+          ["beacon-4", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "ranked": [
+          ["beacon-5", 0.9205455183982849],
+          ["beacon-1", 0.4772757887840271],
+          ["beacon-2", 0.46970003843307495],
+          ["beacon-3", 0.23118047416210175],
+          ["beacon-4", 0.1138119250535965],
+          ["beacon-0", 0.045417483896017075]
+        ],
+        "sdr": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-2", 1.0],
+          ["beacon-3", 1.0],
+          ["beacon-4", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "tags": [
+          ["beacon-0", 0.5],
+          ["beacon-1", 0.5],
+          ["beacon-2", 0.5],
+          ["beacon-3", 0.5],
+          ["beacon-4", 0.5],
+          ["beacon-5", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": false,
+        "limit": 6,
+        "mode": "equal",
+        "query": "beacon",
+        "vector": false
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["beacon-0", 1.7117167711257935],
+          ["beacon-1", 1.7117167711257935],
+          ["beacon-2", 1.7117167711257935],
+          ["beacon-3", 1.7117167711257935],
+          ["beacon-4", 1.7117167711257935],
+          ["beacon-5", 1.7117167711257935]
+        ],
+        "embedding": [],
+        "ngram": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-2", 1.0],
+          ["beacon-3", 1.0],
+          ["beacon-4", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "ranked": [
+          ["beacon-5", 0.9205455183982849],
+          ["beacon-1", 0.4772757887840271],
+          ["beacon-2", 0.46970003843307495],
+          ["log", 0.3113856017589569],
+          ["root", 0.3078972101211548],
+          ["beacon-3", 0.23118047416210175],
+          ["hearsay-4", 0.22013045847415924],
+          ["beacon-4", 0.1138119250535965],
+          ["hearsay-0", 0.10242537409067154]
+        ],
+        "sdr": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-2", 1.0],
+          ["beacon-3", 1.0],
+          ["beacon-4", 1.0],
+          ["beacon-5", 1.0],
+          ["hearsay-0", 0.0059523810632526875],
+          ["hearsay-1", 0.0059523810632526875],
+          ["hearsay-4", 0.0059523810632526875]
+        ],
+        "tags": [
+          ["beacon-0", 0.5],
+          ["beacon-1", 0.5],
+          ["beacon-2", 0.5],
+          ["beacon-3", 0.5],
+          ["beacon-4", 0.5],
+          ["beacon-5", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": true,
+        "limit": 9,
+        "mode": "equal",
+        "query": "beacon",
+        "vector": false
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["relay-0", 1.8787708282470703],
+          ["relay-1", 1.8787708282470703],
+          ["relay-4", 1.8787708282470703]
+        ],
+        "embedding": [],
+        "ngram": [
+          ["relay-0", 1.0],
+          ["relay-1", 1.0],
+          ["relay-4", 1.0]
+        ],
+        "ranked": [
+          ["relay-4", 0.9643810391426086],
+          ["relay-0", 0.7320000529289246],
+          ["relay-1", 0.72019362449646]
+        ],
+        "sdr": [
+          ["relay-0", 1.0],
+          ["relay-1", 1.0],
+          ["relay-4", 1.0]
+        ],
+        "tags": [
+          ["relay-0", 0.5],
+          ["relay-1", 0.5],
+          ["relay-4", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": false,
+        "limit": 3,
+        "mode": "equal",
+        "query": "relay",
+        "vector": false
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["hearsay-0", 1.8787708282470703],
+          ["hearsay-1", 1.8787708282470703],
+          ["hearsay-4", 1.8787708282470703]
+        ],
+        "embedding": [],
+        "ngram": [
+          ["hearsay-0", 1.0],
+          ["hearsay-1", 1.0],
+          ["hearsay-4", 1.0]
+        ],
+        "ranked": [
+          ["hearsay-4", 0.9643810391426086],
+          ["hearsay-0", 0.44999998807907104],
+          ["hearsay-1", 0.44274193048477173]
+        ],
+        "sdr": [
+          ["hearsay-0", 1.0],
+          ["hearsay-1", 1.0],
+          ["hearsay-4", 1.0]
+        ],
+        "tags": [
+          ["hearsay-0", 0.5],
+          ["hearsay-1", 0.5],
+          ["hearsay-4", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": false,
+        "limit": 3,
+        "mode": "equal",
+        "query": "hearsay",
+        "vector": false
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["isolated-0", 1.7117167711257935],
+          ["isolated-1", 1.7117167711257935],
+          ["isolated-2", 1.7117167711257935]
+        ],
+        "embedding": [],
+        "ngram": [
+          ["isolated-0", 1.0],
+          ["isolated-1", 1.0],
+          ["isolated-2", 1.0]
+        ],
+        "ranked": [
+          ["isolated-0", 0.4850999712944031],
+          ["isolated-1", 0.4772757887840271],
+          ["isolated-2", 0.46970003843307495]
+        ],
+        "sdr": [
+          ["isolated-0", 1.0],
+          ["isolated-1", 1.0],
+          ["isolated-2", 1.0]
+        ],
+        "tags": [
+          ["isolated-0", 0.5],
+          ["isolated-1", 0.5],
+          ["isolated-2", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": false,
+        "limit": 3,
+        "mode": "equal",
+        "query": "isolated",
+        "vector": false
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["isolated-0", 1.7117167711257935],
+          ["isolated-1", 1.7117167711257935],
+          ["isolated-2", 1.7117167711257935],
+          ["isolated-3", 1.7117167711257935],
+          ["isolated-4", 1.7117167711257935],
+          ["other", 1.7117167711257935]
+        ],
+        "embedding": [],
+        "ngram": [
+          ["isolated-0", 1.0],
+          ["isolated-1", 1.0],
+          ["isolated-2", 1.0],
+          ["isolated-3", 1.0],
+          ["isolated-4", 1.0],
+          ["other", 1.0]
+        ],
+        "ranked": [
+          ["other", 0.6904091238975525],
+          ["isolated-0", 0.4850999712944031],
+          ["isolated-1", 0.4772757887840271],
+          ["isolated-2", 0.46970003843307495],
+          ["isolated-3", 0.4623609483242035],
+          ["isolated-4", 0.455247700214386]
+        ],
+        "sdr": [
+          ["isolated-0", 1.0],
+          ["isolated-1", 1.0],
+          ["isolated-2", 1.0],
+          ["isolated-3", 1.0],
+          ["isolated-4", 1.0],
+          ["other", 1.0]
+        ],
+        "tags": [
+          ["isolated-0", 0.5],
+          ["isolated-1", 0.5],
+          ["isolated-2", 0.5],
+          ["isolated-3", 0.5],
+          ["isolated-4", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": false,
+        "limit": 6,
+        "mode": "equal",
+        "query": "isolated",
+        "vector": false
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["overflow-0", 1.2321436405181885],
+          ["overflow-1", 1.2321436405181885],
+          ["overflow-2", 1.2321436405181885]
+        ],
+        "embedding": [],
+        "ngram": [
+          ["overflow-0", 1.0],
+          ["overflow-1", 1.0],
+          ["overflow-2", 1.0]
+        ],
+        "ranked": [
+          ["overflow-0", 0.4850999712944031],
+          ["overflow-1", 0.4772757887840271],
+          ["overflow-2", 0.46970003843307495]
+        ],
+        "sdr": [
+          ["overflow-0", 1.0],
+          ["overflow-1", 1.0],
+          ["overflow-2", 1.0]
+        ],
+        "tags": [
+          ["overflow-0", 0.5],
+          ["overflow-1", 0.5],
+          ["overflow-2", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": false,
+        "limit": 3,
+        "mode": "equal",
+        "query": "overflow",
+        "vector": false
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["overflow-0", 1.2321436405181885],
+          ["overflow-1", 1.2321436405181885],
+          ["overflow-2", 1.2321436405181885],
+          ["overflow-9", 1.2321436405181885]
+        ],
+        "embedding": [],
+        "ngram": [
+          ["overflow-0", 1.0],
+          ["overflow-1", 1.0],
+          ["overflow-2", 1.0],
+          ["overflow-9", 1.0]
+        ],
+        "ranked": [
+          ["overflow-9", 0.9493125677108765],
+          ["overflow-0", 0.4850999712944031],
+          ["overflow-1", 0.4772757887840271],
+          ["overflow-2", 0.23485001921653748]
+        ],
+        "sdr": [
+          ["overflow-0", 1.0],
+          ["overflow-1", 1.0],
+          ["overflow-2", 1.0],
+          ["overflow-9", 1.0]
+        ],
+        "tags": [
+          ["overflow-0", 0.5],
+          ["overflow-1", 0.5],
+          ["overflow-2", 0.5],
+          ["overflow-9", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": false,
+        "limit": 4,
+        "mode": "equal",
+        "query": "overflow",
+        "vector": false
+      }
+    },
+    {
+      "expected": {
+        "bm25": [],
+        "embedding": [],
+        "ngram": [],
+        "ranked": [
+          ["hearsay-4", 0.934707760810852],
+          ["hearsay-0", 0.44999998807907104],
+          ["hearsay-1", 0.44274193048477173],
+          ["beacon-5", 0.4278591573238373],
+          ["overflow-9", 0.40504002571105957],
+          ["beacon-1", 0.2208290994167328],
+          ["hearsay-2", 0.21785716712474823],
+          ["beacon-2", 0.2175816297531128],
+          ["overflow-0", 0.2054937481880188],
+          ["overflow-1", 0.20267876982688904],
+          ["log", 0.1438979059457779],
+          ["root", 0.14228583872318268],
+          ["hearsay-3", 0.10722656548023224],
+          ["beacon-3", 0.10721413791179657],
+          ["overflow-2", 0.09996993094682693]
+        ],
+        "sdr": [
+          ["hearsay-0", 0.006896551698446274],
+          ["hearsay-1", 0.006896551698446274],
+          ["hearsay-2", 0.006896551698446274],
+          ["hearsay-3", 0.006896551698446274],
+          ["hearsay-4", 0.006896551698446274]
+        ],
+        "tags": [
+          ["hearsay-0", 0.5],
+          ["hearsay-1", 0.5],
+          ["hearsay-2", 0.5],
+          ["hearsay-3", 0.5],
+          ["hearsay-4", 0.5],
+          ["beacon-0", 0.5],
+          ["beacon-1", 0.5],
+          ["beacon-2", 0.5],
+          ["beacon-3", 0.5],
+          ["beacon-4", 0.5],
+          ["beacon-5", 0.5],
+          ["overflow-0", 0.5],
+          ["overflow-1", 0.5],
+          ["overflow-2", 0.5],
+          ["overflow-9", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": true,
+        "limit": 15,
+        "mode": "equal",
+        "query": "topic",
+        "vector": false
+      }
+    },
+    {
+      "expected": {
+        "bm25": [["local", 3.178053855895996]],
+        "embedding": [],
+        "ngram": [["local", 1.0]],
+        "ranked": [
+          ["local", 0.4232863187789917],
+          ["log", 0.15703144669532776],
+          ["hearsay-0", 0.11068548262119293],
+          ["hearsay-1", 0.10892858356237411],
+          ["root", 0.09621787816286087]
+        ],
+        "sdr": [
+          ["local", 1.0],
+          ["hearsay-0", 0.005235602147877216],
+          ["hearsay-1", 0.005235602147877216],
+          ["hearsay-2", 0.005235602147877216],
+          ["hearsay-4", 0.005235602147877216]
+        ],
+        "tags": [
+          ["root", 1.0],
+          ["local", 1.0],
+          ["log", 1.0]
+        ]
+      },
+      "input": {
+        "expandConnections": false,
+        "limit": 5,
+        "mode": "equal",
+        "query": "archive",
+        "vector": false
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["relay-0", 1.8787708282470703],
+          ["relay-1", 1.8787708282470703],
+          ["relay-2", 1.8787708282470703],
+          ["relay-3", 1.8787708282470703],
+          ["relay-4", 1.8787708282470703],
+          ["beacon-0", 1.7117167711257935]
+        ],
+        "embedding": [],
+        "ngram": [
+          ["beacon-0", 0.3828125],
+          ["beacon-1", 0.3828125],
+          ["beacon-2", 0.3828125],
+          ["beacon-3", 0.3828125],
+          ["beacon-4", 0.3828125],
+          ["beacon-5", 0.3828125]
+        ],
+        "ranked": [
+          ["beacon-5", 0.6904091238975525],
+          ["beacon-1", 0.35795682668685913],
+          ["beacon-0", 0.35645848512649536],
+          ["log", 0.3054881691932678],
+          ["root", 0.3020658493041992],
+          ["beacon-2", 0.1761375069618225]
+        ],
+        "sdr": [
+          ["beacon-0", 0.34597155451774597],
+          ["beacon-1", 0.34597155451774597],
+          ["beacon-2", 0.34597155451774597],
+          ["beacon-3", 0.34597155451774597],
+          ["beacon-4", 0.34597155451774597],
+          ["beacon-5", 0.34597155451774597]
+        ],
+        "tags": [
+          ["beacon-0", 0.3333333432674408],
+          ["beacon-1", 0.3333333432674408],
+          ["beacon-2", 0.3333333432674408],
+          ["beacon-3", 0.3333333432674408],
+          ["beacon-4", 0.3333333432674408],
+          ["beacon-5", 0.3333333432674408]
+        ]
+      },
+      "input": {
+        "expandConnections": true,
+        "limit": 6,
+        "mode": "equal",
+        "query": "beacon relay",
+        "vector": false
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["beacon-0", 1.7117167711257935],
+          ["beacon-1", 1.7117167711257935],
+          ["beacon-5", 1.7117167711257935]
+        ],
+        "embedding": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-2", 1.0]
+        ],
+        "ngram": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "ranked": [
+          ["beacon-5", 0.771504819393158],
+          ["beacon-1", 0.4772757589817047],
+          ["beacon-0", 0.3633398413658142]
+        ],
+        "sdr": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "tags": [
+          ["beacon-0", 0.5],
+          ["beacon-1", 0.5],
+          ["beacon-5", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": true,
+        "limit": 3,
+        "mode": "equal",
+        "query": "beacon",
+        "vector": true
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["beacon-0", 1.7117167711257935],
+          ["beacon-1", 1.7117167711257935],
+          ["beacon-5", 1.7117167711257935]
+        ],
+        "embedding": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-2", 1.0]
+        ],
+        "ngram": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "ranked": [
+          ["beacon-1", 0.4772757887840271],
+          ["beacon-0", 0.3633398711681366],
+          ["log", 0.3113856017589569]
+        ],
+        "sdr": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "tags": [
+          ["beacon-0", 0.5],
+          ["beacon-1", 0.5],
+          ["beacon-5", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": true,
+        "limit": 3,
+        "mode": "family",
+        "query": "beacon",
+        "vector": true
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["beacon-0", 1.7117167711257935],
+          ["beacon-1", 1.7117167711257935],
+          ["beacon-5", 1.7117167711257935]
+        ],
+        "embedding": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-2", 1.0]
+        ],
+        "ngram": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "ranked": [
+          ["beacon-1", 0.4772757887840271],
+          ["beacon-0", 0.3633398711681366],
+          ["log", 0.3113856017589569]
+        ],
+        "sdr": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "tags": [
+          ["beacon-0", 0.5],
+          ["beacon-1", 0.5],
+          ["beacon-5", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": true,
+        "limit": 3,
+        "mode": "bm25_embedding",
+        "query": "beacon",
+        "vector": true
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          ["beacon-0", 1.7117167711257935],
+          ["beacon-1", 1.7117167711257935],
+          ["beacon-5", 1.7117167711257935]
+        ],
+        "embedding": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-2", 1.0]
+        ],
+        "ngram": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "ranked": [
+          ["beacon-1", 0.4772757887840271],
+          ["beacon-2", 0.46970003843307495],
+          ["beacon-0", 0.3633398711681366]
+        ],
+        "sdr": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "tags": [
+          ["beacon-0", 0.5],
+          ["beacon-1", 0.5],
+          ["beacon-5", 0.5]
+        ]
+      },
+      "input": {
+        "expandConnections": false,
+        "limit": 3,
+        "mode": "embedding_only",
+        "query": "beacon",
+        "vector": true
+      }
+    },
+    {
+      "expected": {
+        "bm25": [],
+        "embedding": [
+          ["beacon-0", 1.0],
+          ["beacon-1", 1.0],
+          ["beacon-2", 1.0],
+          ["beacon-3", 1.0],
+          ["beacon-4", 1.0],
+          ["beacon-5", 1.0]
+        ],
+        "ngram": [],
+        "ranked": [
+          ["beacon-5", 0.9205455183982849],
+          ["beacon-1", 0.4772757887840271],
+          ["beacon-2", 0.46970003843307495],
+          ["log", 0.3113856017589569],
+          ["root", 0.3078972101211548],
+          ["beacon-3", 0.23118047416210175],
+          ["beacon-4", 0.1138119250535965]
+        ],
+        "sdr": [],
+        "tags": []
+      },
+      "input": {
+        "expandConnections": true,
+        "limit": 7,
+        "mode": "embedding_only",
+        "query": "🪐",
+        "vector": true
+      }
+    },
+    {
+      "expected": {
+        "bm25": [],
+        "embedding": [],
+        "ngram": [],
+        "ranked": [],
+        "sdr": [],
+        "tags": []
+      },
+      "input": {
+        "expandConnections": false,
+        "limit": 3,
+        "mode": "equal",
+        "query": "🪐",
+        "vector": false
+      }
+    }
+  ],
+  "documents": [
+    {
+      "content": "beacon",
+      "id": "beacon-0",
+      "tags": ["beacon", "topic"]
+    },
+    {
+      "content": "beacon",
+      "id": "beacon-1",
+      "tags": ["beacon", "topic"]
+    },
+    {
+      "content": "beacon",
+      "id": "beacon-2",
+      "tags": ["beacon", "topic"]
+    },
+    {
+      "content": "beacon",
+      "id": "beacon-3",
+      "tags": ["beacon", "topic"]
+    },
+    {
+      "content": "beacon",
+      "id": "beacon-4",
+      "tags": ["beacon", "topic"]
+    },
+    {
+      "content": "beacon",
+      "id": "beacon-5",
+      "tags": ["topic", "beacon"]
+    },
+    {
+      "content": "relay",
+      "id": "relay-0",
+      "tags": ["relay", "topic"]
+    },
+    {
+      "content": "relay",
+      "id": "relay-1",
+      "tags": ["relay", "topic"]
+    },
+    {
+      "content": "relay",
+      "id": "relay-2",
+      "tags": ["relay", "topic"]
+    },
+    {
+      "content": "relay",
+      "id": "relay-3",
+      "tags": ["relay", "topic"]
+    },
+    {
+      "content": "relay",
+      "id": "relay-4",
+      "tags": ["topic", "relay"]
+    },
+    {
+      "content": "isolated",
+      "id": "isolated-0",
+      "tags": ["isolated", "topic"]
+    },
+    {
+      "content": "isolated",
+      "id": "isolated-1",
+      "tags": ["isolated", "topic"]
+    },
+    {
+      "content": "isolated",
+      "id": "isolated-2",
+      "tags": ["isolated", "topic"]
+    },
+    {
+      "content": "isolated",
+      "id": "isolated-3",
+      "tags": ["isolated", "topic"]
+    },
+    {
+      "content": "isolated",
+      "id": "isolated-4",
+      "tags": ["isolated", "topic"]
+    },
+    {
+      "content": "overflow",
+      "id": "overflow-0",
+      "tags": ["overflow", "topic"]
+    },
+    {
+      "content": "overflow",
+      "id": "overflow-1",
+      "tags": ["overflow", "topic"]
+    },
+    {
+      "content": "overflow",
+      "id": "overflow-2",
+      "tags": ["overflow", "topic"]
+    },
+    {
+      "content": "overflow",
+      "id": "overflow-3",
+      "tags": ["overflow", "topic"]
+    },
+    {
+      "content": "overflow",
+      "id": "overflow-4",
+      "tags": ["overflow", "topic"]
+    },
+    {
+      "content": "overflow",
+      "id": "overflow-5",
+      "tags": ["overflow", "topic"]
+    },
+    {
+      "content": "overflow",
+      "id": "overflow-6",
+      "tags": ["overflow", "topic"]
+    },
+    {
+      "content": "overflow",
+      "id": "overflow-7",
+      "tags": ["overflow", "topic"]
+    },
+    {
+      "content": "overflow",
+      "id": "overflow-8",
+      "tags": ["overflow", "topic"]
+    },
+    {
+      "content": "overflow",
+      "id": "overflow-9",
+      "tags": ["topic", "overflow"]
+    },
+    {
+      "content": "hearsay",
+      "id": "hearsay-0",
+      "tags": ["hearsay", "topic"]
+    },
+    {
+      "content": "hearsay",
+      "id": "hearsay-1",
+      "tags": ["hearsay", "topic"]
+    },
+    {
+      "content": "hearsay",
+      "id": "hearsay-2",
+      "tags": ["hearsay", "topic"]
+    },
+    {
+      "content": "hearsay",
+      "id": "hearsay-3",
+      "tags": ["hearsay", "topic"]
+    },
+    {
+      "content": "hearsay",
+      "id": "hearsay-4",
+      "tags": ["topic", "hearsay"]
+    },
+    {
+      "content": "spectrum",
+      "id": "root",
+      "tags": ["archive"]
+    },
+    {
+      "content": "altitude",
+      "id": "log",
+      "tags": ["archive"]
+    },
+    {
+      "content": "isolated",
+      "id": "other",
+      "tags": ["other"]
+    },
+    {
+      "content": "archive",
+      "id": "local",
+      "tags": ["archive"]
+    }
+  ],
+  "namespace": "lab",
+  "nodes": [
+    {
+      "causedById": "root",
+      "connections": [
+        {
+          "id": "log",
+          "weight": 0.8
+        }
+      ],
+      "id": "beacon-0",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      },
+      "strength": 0.749
+    },
+    {
+      "id": "beacon-1",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "beacon-2",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "beacon-3",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "beacon-4",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "beacon-5",
+      "provenance": {
+        "channel": "user",
+        "source": "user-confirmed",
+        "sourceType": "recorded",
+        "trustScore": 0.83
+      }
+    },
+    {
+      "id": "relay-0",
+      "provenance": {
+        "channel": "user",
+        "relayedByModel": true,
+        "source": "user-telegram",
+        "sourceType": "recorded",
+        "trustScore": 0.61
+      }
+    },
+    {
+      "id": "relay-1",
+      "provenance": {
+        "channel": "user",
+        "relayedByModel": true,
+        "source": "user-telegram",
+        "sourceType": "recorded",
+        "trustScore": 0.61
+      }
+    },
+    {
+      "id": "relay-2",
+      "provenance": {
+        "channel": "user",
+        "relayedByModel": true,
+        "source": "user-telegram",
+        "sourceType": "recorded",
+        "trustScore": 0.61
+      }
+    },
+    {
+      "id": "relay-3",
+      "provenance": {
+        "channel": "user",
+        "relayedByModel": true,
+        "source": "user-telegram",
+        "sourceType": "recorded",
+        "trustScore": 0.61
+      }
+    },
+    {
+      "id": "relay-4",
+      "provenance": {
+        "channel": "user",
+        "source": "user-confirmed",
+        "sourceType": "recorded",
+        "trustScore": 0.83
+      }
+    },
+    {
+      "id": "isolated-0",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "isolated-1",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "isolated-2",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "isolated-3",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "isolated-4",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "overflow-0",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "overflow-1",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "overflow-2",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "overflow-3",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "overflow-4",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "overflow-5",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "overflow-6",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "overflow-7",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "overflow-8",
+      "provenance": {
+        "channel": "feed",
+        "source": "agent-worker",
+        "sourceType": "retrieved",
+        "trustScore": 0.77
+      }
+    },
+    {
+      "id": "overflow-9",
+      "provenance": {
+        "channel": "user",
+        "source": "user-confirmed",
+        "sourceType": "recorded",
+        "trustScore": 0.83
+      }
+    },
+    {
+      "id": "hearsay-0",
+      "provenance": {
+        "claimCertainty": "hearsay",
+        "source": "system",
+        "sourceType": "recorded"
+      }
+    },
+    {
+      "id": "hearsay-1",
+      "provenance": {
+        "claimCertainty": "hearsay",
+        "source": "system",
+        "sourceType": "recorded"
+      }
+    },
+    {
+      "id": "hearsay-2",
+      "provenance": {
+        "claimCertainty": "hearsay",
+        "source": "system",
+        "sourceType": "recorded"
+      }
+    },
+    {
+      "id": "hearsay-3",
+      "provenance": {
+        "claimCertainty": "hearsay",
+        "source": "system",
+        "sourceType": "recorded"
+      }
+    },
+    {
+      "id": "hearsay-4",
+      "provenance": {
+        "channel": "user",
+        "source": "user-confirmed",
+        "sourceType": "recorded",
+        "trustScore": 0.83
+      }
+    },
+    {
+      "id": "root",
+      "provenance": {
+        "source": "agent-inference",
+        "sourceType": "inferred",
+        "timestamp": "9999-10-01T00:00:00Z",
+        "trustScore": 0.66
+      },
+      "strength": 0.81
+    },
+    {
+      "id": "log",
+      "provenance": {
+        "createdAt": "1971-01-01T00:00:00Z",
+        "source": "system",
+        "sourceType": "generated",
+        "trustScore": 0.901
+      }
+    },
+    {
+      "id": "other",
+      "provenance": {
+        "channel": "user",
+        "source": "user-confirmed",
+        "sourceType": "recorded",
+        "trustScore": 0.83
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/recall.rs:L1600-L1717",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
