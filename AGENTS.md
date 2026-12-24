@@ -30,6 +30,7 @@
 - Web 用 `vp build`，Node 应用用 `vp pack`；共享包统一用自身配置的 `pack`，默认 `unbundle: true`。用 `exports.enabled` 生成出口，只在 `pack.entry` 维护公开入口，不手改产物路径。
 - 从干净检出或变更构建、入口时，交接前运行 `pnpm run verify`。单独改包出口可先跑 `pnpm run build:packages`，核对并提交预期的生成清单差异。修复先写可复现的失败用例；构建变更用隔离的实际产物验收。
 - 多 Agent 使用独立 worktree，不碰别人未提交的修改；不在本文件记动态任务或进度。只使用合成数据，不写凭据；未经授权不推送主分支、不部署、不发布。
+- 创建或更新 PR 时，将 `pnpm --silent run status:port` 生成的 Markdown 快照原样放在描述顶部。统计口径见[重写规范](docs/REWRITE_STANDARDS.md)。
 - 交接说明改动、实际运行的验证及结果、未验证项。架构改动附候选、实证和回滚条件。
 
 <!--VITE PLUS START-->

@@ -11,6 +11,8 @@ pnpm run demo:memory
 
 演示会在两个分区中写入同一 ID。查询 `observatory` 只命中该分区的正文，预算 25 时末尾为 `🌌…`。关闭实例后记录释放。评分与 Rust 的已知差异见 [ADR 0007](docs/adr/0007-memory-slice-runtime.md)。
 
+运行 `pnpm run status:port` 查看按 Phase 分组的[移植进度](docs/REWRITE_STANDARDS.md)。追加 `--files` 可展开每个保留文件的状态。
+
 ## 工作区
 
 浏览器应用仍运行 Todo 示例，使用 Effect 4 内置 UI 和 oRPC v2 调用 Node 服务。另保留独立的 [Forma 单模块试验](packages/service-forma-spike/README.md)。
