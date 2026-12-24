@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:55Z'
-updated_date: '2026-12-24T18:52:54Z'
+updated_date: '2026-12-24T19:04:24Z'
 labels:
   - phase-2
   - rrf
@@ -41,7 +41,7 @@ ordinal: 15000
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 支持 equal / family / embedding_only / bm25_embedding 四种 RRF 模式与可选 EmbeddingProvider 叠加
-- [ ] #2 graph_walk 2 跳扩散（damping=0.6, max=30）与 causal_walk 3 跳遍历严格遵守阈值约束
+- [x] #2 graph_walk 2 跳扩散（damping=0.6, max=30）与 causal_walk 3 跳遍历严格遵守阈值约束
 - [ ] #3 effective_trust 精确实现整小时 floor(age_hours)、source_authority、source_type_factor 与不可信重复衰减 0.5^surplus
 - [ ] #4 recall_as_of 严格只读不触发激活，recall_at 按系统时间截断
 <!-- AC:END -->
@@ -61,4 +61,6 @@ ordinal: 15000
 
 <!-- SECTION:NOTES:BEGIN -->
 TASK-3.9 与 TASK-3.10 已对齐原始标签和可选向量叠加的四种融合策略。AC1 按信任调整前的融合次序、分数及模式回退验收，图扩散、信任时效、激活与历史读仍开放。
+
+TASK-3.11 已核两跳与三跳扩展，按记录强度过滤并排序。AC2 通过，来源时效、重复降权、历史读与激活留在后续切片。
 <!-- SECTION:NOTES:END -->
