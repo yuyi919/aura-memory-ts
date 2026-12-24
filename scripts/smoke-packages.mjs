@@ -68,9 +68,19 @@ try {
     import { normalizeLabel } from ${shared}
     assert.equal(normalizeLabel("  Ada  "), "Ada")
     assert.ok(contract.create && contract.list)
-    import { Effect, Layer } from "effect"
-    import { Bm25Algorithm, createMemory, Storage } from ${memory}
+    import { Effect, Layer, Option } from "effect"
+    import { Bm25Algorithm, createMemory, InMemoryStorage, LLM, Storage, withEmbeddings } from ${memory}
     import { sqliteStorage } from ${sqlite}
+    const model = Layer.succeed(LLM, { embed: () => Effect.succeed(Option.some([1, 0])) })
+    const live = withEmbeddings("family").pipe(Layer.provide(Layer.merge(InMemoryStorage, model)))
+    const enhanced = createMemory(live)
+    try {
+      await enhanced.remember({ namespace: "lab", id: "e", content: "x" })
+      const [hit] = await enhanced.recall({ namespace: "lab", query: "🪐", at: 0, limit: 1 })
+      assert.deepEqual([hit.record.id, hit.score], ["e", 1])
+    } finally {
+      await enhanced.close()
+    }
     const disk = createMemory(Layer.merge(sqliteStorage("memory.sqlite"), Bm25Algorithm))
     try {
       if (process.argv[2] === "seed") {
@@ -122,10 +132,19 @@ try {
     const normalized: string = normalizeLabel(response.title)
     // @ts-expect-error the declaration must describe a string result
     const wrong: number = normalizeLabel(normalized)
-    import { Effect, Layer } from "effect"
-    import { Bm25Algorithm, createMemory, Storage, type MemoryRecord, type Capsule } from ${memory}
+    import { Effect, Layer, Option } from "effect"
+    import { Bm25Algorithm, createMemory, Storage, InMemoryStorage, LLM, withEmbeddings, DefaultNoopLlmLayer, type MemoryRecord, type Capsule, type FusionMode } from ${memory}
     import { sqliteStorage } from ${sqlite}
     await createMemory(Layer.merge(sqliteStorage("file.sqlite", { pushdown: false }), Bm25Algorithm)).close()
+    const mode: FusionMode = "embedding_only"
+    const provider = Layer.succeed(LLM, { embed: (_text, kind) =>
+      Effect.succeed(kind === "document" ? Option.some([1]) : Option.none()) })
+    await createMemory(withEmbeddings(mode).pipe(Layer.provide(Layer.merge(InMemoryStorage, provider)))).close()
+    await createMemory(withEmbeddings().pipe(Layer.provide(Layer.merge(InMemoryStorage, DefaultNoopLlmLayer)))).close()
+    // @ts-expect-error an embedding layer still needs an LLM provider
+    createMemory(withEmbeddings().pipe(Layer.provide(InMemoryStorage)))
+    // @ts-expect-error unknown RRF mode
+    withEmbeddings("guess")
     // @ts-expect-error the SQLite adapter requires an explicit database path
     sqliteStorage()
     const client = createMemory()
@@ -183,9 +202,11 @@ try {
     join(stage, "index.html"),
     `<script type="module" src="./demo.mjs"></script>
     <script type="module">
-      import { MiniSearchMemory, MultiSignalMemory, createMemory } from ${memory}
+      import { MiniSearchMemory, MultiSignalMemory, createMemory, DefaultNoopLlmLayer, InMemoryStorage, withEmbeddings } from ${memory}
       await createMemory(MiniSearchMemory).close()
       await createMemory(MultiSignalMemory).close()
+      import { Layer } from "effect"
+      await createMemory(withEmbeddings().pipe(Layer.provide(Layer.merge(InMemoryStorage, DefaultNoopLlmLayer)))).close()
     </script>`,
   )
   const browser = await build({

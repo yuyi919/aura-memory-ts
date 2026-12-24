@@ -1,4 +1,4 @@
-import { Context, Effect, Schema } from "effect";
+import { Context, Effect, Option, Schema } from "effect";
 
 export const MemoryRecord = Schema.Struct({
   id: Schema.String,
@@ -41,6 +41,13 @@ export const Capsule = Schema.Struct({
 });
 export type Capsule = typeof Capsule.Type;
 
+export const EmbedKind = Schema.Literals(["document", "query"]);
+export type EmbedKind = typeof EmbedKind.Type;
+
+export class EmbeddingError extends Schema.TaggedError<EmbeddingError>()("EmbeddingError", {
+  reason: Schema.String,
+}) {}
+
 export class StorageError extends Schema.TaggedError<StorageError>()("StorageError", {
   reason: Schema.String,
 }) {}
@@ -48,6 +55,13 @@ export class StorageError extends Schema.TaggedError<StorageError>()("StorageErr
 export class AlgorithmError extends Schema.TaggedError<AlgorithmError>()("AlgorithmError", {
   reason: Schema.String,
 }) {}
+
+export class AuraLLM extends Context.Service<
+  AuraLLM,
+  {
+    readonly embed: (arg0: string, arg1: EmbedKind) => Effect.Effect<Option.Option<ReadonlyArray<number>>, EmbeddingError>;
+  }
+>()("AuraLLM") {}
 
 export class AuraWriter extends Context.Service<
   AuraWriter,

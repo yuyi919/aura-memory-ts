@@ -19,7 +19,7 @@ apps/server┘
 
 - [源码清单](../backlog/docs/plans/doc-1%20-%20Aura-Memory-Pure-TS-Rewrite-Roadmap-and-Source-Position-Manifest.md)按文件分类。89 个 Rust 源文件中，44 个完整移植，14 个选择性移植，31 个不移植原实现。后者包括 6 个由现成存储方案接管的文件。清单中的 TS 路径为规划主落点，随实际功能建包。
 - [ADR 0004](adr/0004-forma-effect-service-isolation.md) 确立 Forma 编排、纯 TS 算法和宿主 I/O 的分工。[ADR 0006](adr/0006-vertical-delivery.md) 约定按真实调用方提取共享契约。`Storage`、`Algorithm`、`LLM` 是三个可扩展方向，按使用时机引入。跨包契约归 `packages/contract`，应用的宿主资源由 `apps/server` 统一装配。
-- [`packages/service-memory`](../packages/service-memory/README.md) 是平台中立的独立包。单个 Forma 模块描述局部记录、服务和流程。手写门面先验证输入，默认在同一运行时装配 `Storage` 和 `Algorithm`。没有外部模型调用。`apps/web` 继续只消费公开协议与纯工具，浏览器兼容性由独立消费者验证。
+- [`packages/service-memory`](../packages/service-memory/README.md) 是平台中立的独立包。单个 Forma 模块描述局部记录、服务和流程。手写门面先验证输入，默认在同一运行时装配 `Storage` 和 `Algorithm`。默认不调用外部模型。[ADR 0013](adr/0013-optional-embedding-fusion.md) 允许在同包内显式注入 `LLM`，把可选向量与四路候选融合。`apps/web` 继续只消费公开协议与纯工具，浏览器兼容性由独立消费者验证。
 - `pnpm run demo:memory` 先构建服务，再运行包根的 [demo.mjs](../packages/service-memory/demo.mjs)。宿主只从 `@aura-memory/service-memory` 公开入口导入并负责打印、关闭。核心与生成代码在 `src/` 内，相对导入不能越出该目录。示例、测试和构建配置都不能被核心反向引用。见[导入检查](../tests/workspace.test.ts)。
 - [ADR 0005](adr/0005-algorithm-library-adoption-boundaries.md) 规定按契约复用算法库。[ADR 0007](adr/0007-memory-slice-runtime.md) 选择内存 Map、可切换的词法检索 Layer 与 Unicode 标量估算。[ADR 0008](adr/0008-lexical-default-and-storage-search.md) 将测试和运行时统一为纯 TS BM25，平局键复用 `shared` 的 UTF-8 编码。MiniSearch 由调用方显式选择。浏览器持久化预留 IndexedDB。
 - [ADR 0009](adr/0009-node-sqlite-fts5.md) 将 `node:sqlite` 与 FTS5 放入 [`packages/infra-storage-node`](../packages/infra-storage-node/README.md)。它只通过记忆服务的公开入口提供 `Storage`。Node 调用方负责提供路径、组合 Layer 和关闭客户端，浏览器与平台中立核心均不依赖此包。持久层只保存记忆记录及词法倒排，宿主可关闭下推重用核心排名。

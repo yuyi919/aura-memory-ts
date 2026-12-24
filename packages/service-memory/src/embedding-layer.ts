@@ -1,0 +1,86 @@
+// @aura-source src/embedding.rs:L15-L27
+import { Cause, Context, Effect, Exit, Layer, Option } from "effect"
+import { EmbeddingIndex } from "./embedding.ts"
+import type { FusionMode } from "./fusion.ts"
+import { AuraAlgorithm, AuraLLM, type EmbedKind } from "./generated/memory.ts"
+import { rankingService, snapshotRecord, tryRank } from "./layers.ts"
+import { isVisible } from "./lexical.ts"
+import { createMultiSignalSearch } from "./multisignal.ts"
+import { Storage } from "./storage.ts"
+
+export const DefaultNoopLlmLayer = /* @__PURE__ */ Layer.succeed(AuraLLM, {
+  embed: () => Effect.succeed(Option.none()),
+})
+
+// @aura-source src/aura.rs:L6207-L6244
+// Only the optional provider may degrade to no signal. Never suppress an interruption
+// or include private input or provider error details in diagnostics.
+function embed(provider: typeof AuraLLM.Service, text: string, kind: EmbedKind) {
+  return Effect.suspend(() => provider.embed(text, kind)).pipe(
+    Effect.map((value): readonly number[] | undefined => {
+      const result = Option.getOrUndefined(value)
+      if (!Array.isArray(result)) return
+      // Copy only own entries. Array.slice would turn inherited values into real coordinates.
+      const copy: number[] = []
+      const length = result.length
+      for (let i = 0; i < length; i++) {
+        if (!Object.hasOwn(result, i)) return
+        const entry: unknown = result[i]
+        if (typeof entry !== "number") return
+        copy.push(entry)
+      }
+      return copy
+    }),
+    Effect.catchCause((cause) =>
+      Cause.hasInterrupts(cause)
+        ? Effect.interrupt
+        : Effect.as(Effect.logWarning("Optional memory embedding unavailable"), undefined),
+    ),
+  )
+}
+
+// @aura-source src/aura.rs:L1992-L2001
+// @aura-source src/aura.rs:L6278-L6289
+// @aura-source src/recall.rs:L1684-L1705
+/** Supply Storage and LLM once. No embeddings are read from disk or backfilled. */
+export function withEmbeddings(mode: FusionMode = "equal") {
+  return Layer.effectContext(
+    Effect.gen(function* () {
+      const base = yield* Storage
+      const llm = yield* AuraLLM
+      const index = new EmbeddingIndex()
+      const search = createMultiSignalSearch()
+      // A pushed page owns its ranking. Do not send either documents or queries to a provider.
+      const storage = base.search
+        ? base
+        : Storage.of({
+            read: (namespace) => base.read(namespace),
+            save: (record) =>
+              Effect.flatMap(base.save(record), (row) => {
+                const saved = snapshotRecord(row)
+                return Effect.acquireUseRelease(
+                  Effect.sync(() => index.reserve(saved)),
+                  () => embed(llm, saved.content, "document"),
+                  (publish, exit) =>
+                    Effect.sync(() => publish(Exit.isSuccess(exit) ? exit.value : undefined)),
+                ).pipe(Effect.as(saved))
+              }),
+          })
+      const algorithm = rankingService((records, request) =>
+        Effect.gen(function* () {
+          const active = yield* tryRank(() =>
+            index.hasVisible(records.filter((r) => isVisible(r, request))),
+          )
+          const vector = active ? yield* embed(llm, request.query, "query") : undefined
+          return yield* tryRank(
+            () =>
+              search(records, request, mode, (visible) =>
+                vector ? index.search(visible, vector, request.limit) : [],
+              ).fused,
+          )
+        }),
+      )
+      return Context.make(Storage, storage).pipe(Context.add(AuraAlgorithm, algorithm))
+    }),
+  )
+}

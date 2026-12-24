@@ -1,0 +1,430 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "accepted": [],
+        "hits": []
+      },
+      "input": {
+        "limit": 3,
+        "query": [1.0, 0.0],
+        "writes": []
+      },
+      "name": "empty-store"
+    },
+    {
+      "expected": {
+        "accepted": [true, true, true, true, true, true],
+        "hits": [
+          {
+            "id": "f",
+            "score": 1.0
+          },
+          {
+            "id": "d",
+            "score": 0.9938837289810181
+          },
+          {
+            "id": "e",
+            "score": 0.7071067690849304
+          }
+        ]
+      },
+      "input": {
+        "limit": 6,
+        "query": [1.0, 0.0],
+        "writes": [
+          {
+            "content": "west",
+            "id": "a",
+            "vector": [-1.0, 0.0]
+          },
+          {
+            "content": "north",
+            "id": "b",
+            "vector": [0.0, 1.0]
+          },
+          {
+            "content": "zero",
+            "id": "c",
+            "vector": [0.0, 0.0]
+          },
+          {
+            "content": "incline",
+            "id": "d",
+            "vector": [0.9, 0.1]
+          },
+          {
+            "content": "diagonal",
+            "id": "e",
+            "vector": [1.0, 1.0]
+          },
+          {
+            "content": "east",
+            "id": "f",
+            "vector": [1.0, 0.0]
+          }
+        ]
+      },
+      "name": "positive-only"
+    },
+    {
+      "expected": {
+        "accepted": [true, true],
+        "hits": [
+          {
+            "id": "",
+            "score": 1.0
+          }
+        ]
+      },
+      "input": {
+        "limit": 1,
+        "query": [1.0, 0.0],
+        "writes": [
+          {
+            "content": "y",
+            "id": "𐀀",
+            "vector": [1.0, 0.0]
+          },
+          {
+            "content": "x",
+            "id": "",
+            "vector": [1.0, 0.0]
+          }
+        ]
+      },
+      "name": "utf8-id-cutoff"
+    },
+    {
+      "expected": {
+        "accepted": [true, true],
+        "hits": [
+          {
+            "id": "a",
+            "score": 1.0
+          },
+          {
+            "id": "b",
+            "score": 1.0
+          }
+        ]
+      },
+      "input": {
+        "limit": 2,
+        "query": [1.0, 0.0],
+        "writes": [
+          {
+            "content": "exact",
+            "id": "b",
+            "vector": [1.0, 0.0]
+          },
+          {
+            "content": "near",
+            "id": "a",
+            "vector": [1.0, 0.0001]
+          }
+        ]
+      },
+      "name": "rounded-tie"
+    },
+    {
+      "expected": {
+        "accepted": [true],
+        "hits": [
+          {
+            "id": "a",
+            "score": 1.0000001192092896
+          }
+        ]
+      },
+      "input": {
+        "limit": 1,
+        "query": [1.0, 1.0],
+        "writes": [
+          {
+            "content": "diagonal",
+            "id": "a",
+            "vector": [1.0, 1.0]
+          }
+        ]
+      },
+      "name": "rounded-norms"
+    },
+    {
+      "expected": {
+        "accepted": [true, true],
+        "hits": [
+          {
+            "id": "b",
+            "score": 2.4333495218797907e-8
+          }
+        ]
+      },
+      "input": {
+        "limit": 2,
+        "query": [1.0, 1.0, 1.0],
+        "writes": [
+          {
+            "content": "lost",
+            "id": "a",
+            "vector": [16777216.0, 1.0, -16777216.0]
+          },
+          {
+            "content": "kept",
+            "id": "b",
+            "vector": [16777216.0, -16777216.0, 1.0]
+          }
+        ]
+      },
+      "name": "cancellation"
+    },
+    {
+      "expected": {
+        "accepted": [true, true, true],
+        "hits": [
+          {
+            "id": "c",
+            "score": 0.7073918581008911
+          },
+          {
+            "id": "b",
+            "score": 0.31046628952026367
+          }
+        ]
+      },
+      "input": {
+        "limit": 2,
+        "query": [0.93, 0.12, 0.06, -0.15],
+        "writes": [
+          {
+            "content": "first",
+            "id": "a",
+            "vector": [0.51, -0.21, 0.42, 1.63]
+          },
+          {
+            "content": "second",
+            "id": "b",
+            "vector": [0.12, 0.34, 0.56, -0.78]
+          },
+          {
+            "content": "third",
+            "id": "c",
+            "vector": [0.8, -0.5, 0.4, 0.1]
+          }
+        ]
+      },
+      "name": "mixed-signs"
+    },
+    {
+      "expected": {
+        "accepted": [false, false, true, false, false, false],
+        "hits": [
+          {
+            "id": "a",
+            "score": 1.0
+          }
+        ]
+      },
+      "input": {
+        "limit": 2,
+        "query": [1.0, 0.0],
+        "writes": [
+          {
+            "content": "empty",
+            "id": "a",
+            "vector": []
+          },
+          {
+            "content": "overflow",
+            "id": "a",
+            "vector": [1e40]
+          },
+          {
+            "content": "east",
+            "id": "a",
+            "vector": [1.0, 0.0]
+          },
+          {
+            "content": "wrong",
+            "id": "a",
+            "vector": [0.0, 0.0, 1.0]
+          },
+          {
+            "content": "invalid",
+            "id": "a",
+            "vector": [1.0, 1e40]
+          },
+          {
+            "content": "wrong",
+            "id": "b",
+            "vector": [1.0]
+          }
+        ]
+      },
+      "name": "rejected-writes"
+    },
+    {
+      "expected": {
+        "accepted": [true, true],
+        "hits": [
+          {
+            "id": "a",
+            "score": 1.0
+          }
+        ]
+      },
+      "input": {
+        "limit": 1,
+        "query": [1.0, 0.0],
+        "writes": [
+          {
+            "content": "west",
+            "id": "a",
+            "vector": [-1.0, 0.0]
+          },
+          {
+            "content": "east",
+            "id": "a",
+            "vector": [1.0, 0.0]
+          }
+        ]
+      },
+      "name": "replacement"
+    },
+    {
+      "expected": {
+        "accepted": [true, true],
+        "hits": []
+      },
+      "input": {
+        "limit": 2,
+        "query": [1.0, 0.0],
+        "writes": [
+          {
+            "content": "huge",
+            "id": "a",
+            "vector": [1e30, 0.0]
+          },
+          {
+            "content": "tiny",
+            "id": "b",
+            "vector": [1e-30, 0.0]
+          }
+        ]
+      },
+      "name": "extreme-norms"
+    },
+    {
+      "expected": {
+        "accepted": [true],
+        "hits": []
+      },
+      "input": {
+        "limit": 1,
+        "query": [1e30, 0.0],
+        "writes": [
+          {
+            "content": "huge",
+            "id": "a",
+            "vector": [1e30, 0.0]
+          }
+        ]
+      },
+      "name": "overflow-dot"
+    },
+    {
+      "expected": {
+        "accepted": [true],
+        "hits": []
+      },
+      "input": {
+        "limit": 1,
+        "query": [0.0, 0.0],
+        "writes": [
+          {
+            "content": "east",
+            "id": "a",
+            "vector": [1.0, 0.0]
+          }
+        ]
+      },
+      "name": "zero-norm"
+    },
+    {
+      "expected": {
+        "accepted": [true],
+        "hits": []
+      },
+      "input": {
+        "limit": 1,
+        "query": [],
+        "writes": [
+          {
+            "content": "east",
+            "id": "a",
+            "vector": [1.0, 0.0]
+          }
+        ]
+      },
+      "name": "empty-query"
+    },
+    {
+      "expected": {
+        "accepted": [true],
+        "hits": []
+      },
+      "input": {
+        "limit": 1,
+        "query": [1.0],
+        "writes": [
+          {
+            "content": "east",
+            "id": "a",
+            "vector": [1.0, 0.0]
+          }
+        ]
+      },
+      "name": "wrong-dimension"
+    },
+    {
+      "expected": {
+        "accepted": [true],
+        "hits": []
+      },
+      "input": {
+        "limit": 1,
+        "query": [1e40, 0.0],
+        "writes": [
+          {
+            "content": "east",
+            "id": "a",
+            "vector": [1.0, 0.0]
+          }
+        ]
+      },
+      "name": "overflow-query"
+    },
+    {
+      "expected": {
+        "accepted": [true],
+        "hits": []
+      },
+      "input": {
+        "limit": 0,
+        "query": [1.0, 0.0],
+        "writes": [
+          {
+            "content": "east",
+            "id": "a",
+            "vector": [1.0, 0.0]
+          }
+        ]
+      },
+      "name": "zero-limit"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/embedding.rs:L328-L350",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

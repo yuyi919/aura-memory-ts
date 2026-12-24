@@ -33,7 +33,7 @@
 
 ### 2. 分层与单向依赖边界（与 `decision-4` 三轴架构对齐）
 
-[ADR 0006](0006-vertical-delivery.md) 补充了拆包时机。保留 `Storage`、`Algorithm`、`LLM` 三个方向，按使用需求建立服务。首轮在 [`service-memory`](../../packages/service-memory/README.md) 内定义前两项和局部类型。LLM 待出现模型调用时引入。下图描述出现跨包共享需求后的目标布局。
+[ADR 0006](0006-vertical-delivery.md) 补充了拆包时机。保留 `Storage`、`Algorithm`、`LLM` 三个方向，按使用需求建立服务。首轮在 [`service-memory`](../../packages/service-memory/README.md) 内定义前两项和局部类型。[ADR 0013](0013-optional-embedding-fusion.md) 在出现可选向量调用时引入了 `LLM`。下图描述出现跨包共享需求后的目标布局。
 
 ```text
 apps/web ──────────┐

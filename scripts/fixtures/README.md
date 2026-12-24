@@ -206,3 +206,25 @@ done
 ```
 
 [四路回归](../../packages/service-memory/tests/tags.test.ts)同时检查各路、融合结果与外部写入。10 组写入包括 50 与 51 个重复标签、4 种保留值、大小写变体、空串和 NUL。18 组查询含同分截断、U+0085、U+FEFF 和空路。无外部模型或联网调用。
+
+## Phase 2 可选向量和四种融合模式
+
+[向量原语](embedding.rs)将原始数值转为 `f32` 后调用 `EmbeddingStore::insert/query`。[钩子](embedding-hook.rs)在临时库装配原生 `Embedder`，调用 `store_temporal` 和 `recall_as_of`，记录调用次序、已提交正文及命中正文。[融合](fusion.rs)复用四路候选收集，读取相同文档的确定性向量，按上游 `FUSION_MODES` 遍历 `fusion_lists` 与 `rrf_fuse`，保留所有中间列表。另有 4 组固定候选输入单独测试空路与全长合并。
+
+```bash
+mkdir -p "$work/examples/signals"
+cp scripts/fixtures/signals/mod.rs "$work/examples/signals/"
+for example in embedding embedding-hook fusion; do
+  cp "scripts/fixtures/$example.rs" "$work/examples/"
+  for run in 1 2; do
+    CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+      --frozen --locked --no-default-features --example "$example" > "$work/$example-$run.json"
+  done
+  cmp "$work/$example-1.json" "$work/$example-2.json"
+  fixture="fixtures/golden/phase-2/$example.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$example-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```
+
+[融合断言](../../packages/service-memory/tests/fusion.test.ts)从原始向量重新计算候选，核对分数后再参与排名。[公开入口](../../packages/service-memory/tests/embedding-layer.test.ts)从写入到胶囊使用相同模型输入。38 组输入包括 16 组原语、8 组回调、10 组查询和 4 组固定列表。后两类各跑 4 种模式，共 80 次对照。

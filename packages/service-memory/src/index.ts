@@ -8,6 +8,9 @@ export {
 } from "./model.ts"
 export {
   AlgorithmError,
+  AuraLLM as LLM,
+  EmbeddingError,
+  type EmbedKind,
   StorageError,
   type Capsule,
   type CapsuleEntry,
@@ -28,3 +31,5 @@ export {
   MultiSignalMemory,
 } from "./layers.ts"
 export { createMemory } from "./client.ts"
+export { DefaultNoopLlmLayer, withEmbeddings } from "./embedding-layer.ts"
+export type { FusionMode } from "./fusion.ts"

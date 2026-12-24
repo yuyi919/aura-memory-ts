@@ -5,9 +5,13 @@
 (type CapsuleEntry {:id String :content String :estimatedTokens Int :truncated Bool})
 (type Capsule {:namespace String :tokenBudget Int :estimatedTokens Int
                :entries (List CapsuleEntry) :omittedCount Int})
+(type EmbedKind (Union :document :query))
+(error EmbeddingError {:reason String})
 (error StorageError {:reason String})
 (error AlgorithmError {:reason String})
 
+(service AuraLLM
+  (: embed (-> String EmbedKind (Effect (Option (List Float)) [EmbeddingError]))))
 (service AuraWriter
   (: save (-> MemoryRecord (Effect MemoryRecord [StorageError]))))
 (service AuraLexical
@@ -27,4 +31,4 @@
   (let [hits (recall request)]
     (AuraAlgorithm.pack hits request.namespace budget)))
 
-(export MemoryRecord RecallQuery Hit CapsuleEntry Capsule StorageError AlgorithmError AuraWriter AuraLexical AuraAlgorithm remember recall contextCapsule)
+(export MemoryRecord RecallQuery Hit CapsuleEntry Capsule StorageError AlgorithmError EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraAlgorithm remember recall contextCapsule)

@@ -1,33 +1,12 @@
 import { createBm25Ranker, topHits } from "./bm25.ts"
 import type { Hit, MemoryRecord, RecallQuery } from "./generated/memory.ts"
+import { fuseSignals, type FusionMode } from "./fusion.ts"
 import { InvertedIndex } from "./inverted-index.ts"
 import { isVisible, lowercase } from "./lexical.ts"
 import { NgramIndex } from "./ngram.ts"
 import { SdrEncoder } from "./sdr.ts"
 
-// @aura-source src/recall.rs:L29-L29
-// @aura-source src/recall.rs:L310-L323
-// @aura-source src/recall.rs:L353-L398
-const k = 60
 const f32 = Math.fround
-function fuse(lists: readonly (readonly Hit[])[], limit: number): readonly Hit[] {
-  const active = lists.filter((list) => list.length > 0)
-  if (!active.length) return []
-  const scores = new Map<string, Hit>()
-  for (const list of active) {
-    for (const [rank, { record }] of list.entries()) {
-      const contribution = f32(1 / (k + rank + 1))
-      const score = f32((scores.get(record.id)?.score ?? 0) + contribution)
-      scores.set(record.id, { record, score })
-    }
-  }
-  const maximum = f32(active.length / (k + 1))
-  const normalized = Array.from(scores.values(), ({ record, score }) => ({
-    record,
-    score: f32(score / maximum),
-  }))
-  return topHits(normalized, limit)
-}
 
 // @aura-source src/aura.rs:L1934-L1943
 // @aura-source src/recall.rs:L215-L269
@@ -114,13 +93,19 @@ function buildIndex(rows: readonly MemoryRecord[]) {
 export function createMultiSignalSearch() {
   const rankBm25 = createBm25Ranker()
   let index: ReturnType<typeof buildIndex> | undefined
-  return (records: readonly MemoryRecord[], request: RecallQuery) => {
+  return (
+    records: readonly MemoryRecord[],
+    request: RecallQuery,
+    mode: FusionMode = "equal",
+    collectEmbedding?: (visible: readonly MemoryRecord[]) => readonly Hit[],
+  ) => {
     const visible = records.filter((record) => isVisible(record, request))
     if (!index?.matches(visible)) index = buildIndex(visible)
     const { sdr, ngram } = index.collect(visible, request)
     const bm25 = rankBm25(visible, request)
     const tags = collectTags(visible, request)
-    const fused = fuse([sdr, bm25, ngram, tags], request.limit)
-    return { sdr, bm25, ngram, tags, fused }
+    const signals = { sdr, bm25, ngram, tags }
+    const embedding = collectEmbedding?.(visible) ?? []
+    return { ...signals, ...fuseSignals(signals, embedding, mode, request.limit) }
   }
 }
