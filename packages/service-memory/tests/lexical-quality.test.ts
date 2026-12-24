@@ -29,6 +29,7 @@ test("the frozen labels point to real documents and cover each query exactly onc
 
 test("packed BM25 matches Rust exactly, then both adapters are assessed against independent labels", async () => {
   const { documents, queries, bm25, mini, changed } = await compare()
+  expect(await replay(undefined)).toEqual(bm25.rows)
   expect([documents, queries]).toEqual([40, 21])
   expect([golden.namespace, golden.limit]).toEqual(["lab", 3])
   expect(

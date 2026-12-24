@@ -1,6 +1,6 @@
 import { expect, test } from "vite-plus/test"
 import fixture from "../../../fixtures/golden/phase-1/memory.json" with { type: "json" }
-import { Bm25Memory, createMemory } from "../src/index.ts"
+import { createMemory } from "../src/index.ts"
 
 test("the Rust fixture keeps all three budget boundaries", () => {
   expect(fixture.schemaVersion).toBe(1)
@@ -9,7 +9,7 @@ test("the Rust fixture keeps all three budget boundaries", () => {
 
 for (const { name, input, expected } of fixture.cases) {
   test("replays upstream " + name, async () => {
-    const memory = createMemory(Bm25Memory)
+    const memory = createMemory()
     try {
       const { id, namespace, content, query, tokenBudget } = input
       const request = { namespace, query, at: 1_700_000_000, limit: 1 }
@@ -40,7 +40,7 @@ for (const { name, input, expected } of fixture.cases) {
 test("Rust order determines the selected capsule when limit is one", async () => {
   const { input, expected } = fixture.ranking
   const { namespace, query, records } = input
-  const memory = createMemory(Bm25Memory)
+  const memory = createMemory()
   try {
     for (const item of records) await memory.remember({ namespace, ...item })
     const request = { namespace, query, at: 1_700_000_000, limit: 2 }

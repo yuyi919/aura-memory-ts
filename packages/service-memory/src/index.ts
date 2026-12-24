@@ -13,7 +13,8 @@ export {
   type CapsuleEntry,
   type Hit,
 } from "./generated/memory.ts"
-export { AuraStorage as Storage, AuraAlgorithm as Algorithm } from "./generated/memory.ts"
+export { Storage } from "./storage.ts"
+export { AuraAlgorithm as Algorithm } from "./generated/memory.ts"
 export { remember, recall, contextCapsule } from "./api.ts"
 export {
   InMemoryStorage,
@@ -22,5 +23,6 @@ export {
   Bm25Algorithm,
   Bm25Memory,
   MiniSearchAlgorithm,
+  MiniSearchMemory,
 } from "./layers.ts"
 export { createMemory } from "./client.ts"

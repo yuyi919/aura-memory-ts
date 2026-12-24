@@ -2,6 +2,8 @@
 
 状态：采纳
 
+> [ADR 0008](0008-lexical-default-and-storage-search.md) 已更新默认实现和存储查询边界。本文保留首轮选择和当时的实测数据。
+
 ## 背景与约束
 
 [ADR 0006](0006-vertical-delivery.md) 要求首轮能从真实写入得到可追溯、有预算上限的上下文。以 `3530c8f` 为工作区基线。目标是小型本地集合、Node 26 与浏览器共用，不预设数据库、模型服务或原生扩展。对照上游 `teolex2020/aura-memory@739081e6d9c5ed3b1411f97ac27ea663be36e29f`。
@@ -50,7 +52,7 @@
 | 两条中的 `aurora`          | 0.22920429706573486（第一） | 0.30007089555671695（第二） | 两条的分数都未平分                         |
 | 同组的 `aurora aurora bay` | 0.2197849452495575（第二）  | 0.3216822869870348（第一）  | `limit=1` 时进入胶囊的正文发生改变         |
 
-保留 [ADR 0005](0005-algorithm-library-adoption-boundaries.md) 的拒绝条件。多文档相关性评估、默认运行时选择以及 TASK-3.1 的规范化投影和同义词留待后续。
+保留 [ADR 0005](0005-algorithm-library-adoption-boundaries.md) 的拒绝条件。多文档相关性评估和默认运行时选择见 [ADR 0008](0008-lexical-default-and-storage-search.md)。TASK-3.1 的规范化投影和同义词留待后续。
 
 ## 回滚与复查条件
 

@@ -5,7 +5,7 @@ const sourceId = "spec/memory.lisp"
 // The CLI validates the whole module. The single-program emitter rejects export forms.
 const program = (await readFile(sourceId, "utf8")).trimEnd()
 const exportsForm =
-  "(export MemoryRecord RecallQuery Hit CapsuleEntry Capsule StorageError AlgorithmError AuraStorage AuraAlgorithm remember recall contextCapsule)"
+  "(export MemoryRecord RecallQuery Hit CapsuleEntry Capsule StorageError AlgorithmError AuraWriter AuraLexical AuraAlgorithm remember recall contextCapsule)"
 if (!program.endsWith(exportsForm)) throw new Error("Unexpected memory module exports")
 const result = generateEffectProgram(program.slice(0, -exportsForm.length), { sourceId })
 if (!result.ok || !result.code) throw new Error(JSON.stringify(result.diagnostics))

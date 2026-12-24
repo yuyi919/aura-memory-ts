@@ -1,7 +1,12 @@
 import { Layer } from "effect"
 import { expect, test } from "vite-plus/test"
 import fixture from "../../../fixtures/golden/phase-1/memory.json" with { type: "json" }
-import { createMemory, InMemoryStorage, MiniSearchAlgorithm } from "../src/index.ts"
+import {
+  createMemory,
+  InMemoryStorage,
+  MiniSearchAlgorithm,
+  MiniSearchMemory,
+} from "../src/index.ts"
 
 // ADR 0007 tracks MiniSearch 7.3.0 independently. Never apply this tolerance to Rust.
 const tolerance = 5e-13
@@ -41,8 +46,8 @@ test("MiniSearch reverses the Rust ranking and changes which record fits a one-h
   }
 })
 
-test("the existing runtime default preserves scoped MiniSearch and exact identifiers", async () => {
-  const client = createMemory()
+test("explicit MiniSearchMemory preserves the old runtime ranking and exact identifiers", async () => {
+  const client = createMemory(MiniSearchMemory)
   try {
     const { input, expected } = fixture.ranking
     const { namespace, query, records } = input

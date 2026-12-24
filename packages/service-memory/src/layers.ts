@@ -1,11 +1,11 @@
 import { Effect, Layer } from "effect"
+import { Storage } from "./storage.ts"
 import { pack } from "./algorithm.ts"
 import { rankBm25 } from "./bm25.ts"
 import { rankMiniSearch } from "./minisearch.ts"
 import {
   AlgorithmError,
   AuraAlgorithm,
-  AuraStorage,
   StorageError,
   type MemoryRecord,
   type Hit,
@@ -14,9 +14,9 @@ import {
 
 // @aura-source src/record.rs:L214-L252
 // The caller supplies identity. One map per acquisition keeps runtimes independent.
-export const InMemoryStorage = Layer.sync(AuraStorage, () => {
+export const InMemoryStorage = Layer.sync(Storage, () => {
   const namespaces = new Map<string, Map<string, MemoryRecord>>()
-  return AuraStorage.of({
+  return Storage.of({
     save: (record) =>
       Effect.suspend(() => {
         const rows = namespaces.get(record.namespace) ?? new Map<string, MemoryRecord>()
@@ -53,7 +53,7 @@ function lexicalLayer(
 export const Bm25Algorithm = /* @__PURE__ */ lexicalLayer(rankBm25)
 export const MiniSearchAlgorithm = /* @__PURE__ */ lexicalLayer(rankMiniSearch)
 
-// Keep the public default stable. Regression tests opt into the Rust reference layer.
-export const LexicalAlgorithm = MiniSearchAlgorithm
-export const MemoryLive = Layer.merge(InMemoryStorage, LexicalAlgorithm)
+export const LexicalAlgorithm = Bm25Algorithm
 export const Bm25Memory = /* @__PURE__ */ Layer.merge(InMemoryStorage, Bm25Algorithm)
+export const MemoryLive = Bm25Memory
+export const MiniSearchMemory = /* @__PURE__ */ Layer.merge(InMemoryStorage, MiniSearchAlgorithm)
