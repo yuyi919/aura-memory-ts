@@ -1,11 +1,11 @@
 ---
 id: TASK-8
 title: 接入 Node SQLite 持久化与 FTS5 词法下推
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-24T17:34:57Z'
-updated_date: '2026-12-24T17:46:26Z'
+updated_date: '2026-12-24T18:08:54Z'
 labels:
   - node
   - sqlite
@@ -36,7 +36,7 @@ ordinal: 38000
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 独立 High 审查、双平台 CI、PR 进度快照和用户签收。
+- [x] #1 独立 High 审查、双平台 CI、PR 进度快照和用户签收。
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -49,4 +49,12 @@ ordinal: 38000
 
 <!-- SECTION:NOTES:BEGIN -->
 Linux Node 26.15、pnpm peers check、verify 13/13、98 项测试通过，含独立进程重启与 COMMIT 回滚。High 复核发现 file: URI 使写入丢失、畸形路径别名和 UTF-16 库平局顺序偏差。先锁定两项失败测试再修复，重建后独立重放三进程、300 组隔离对照和 21 题通过。禁用下推用纯 TS BM25 时 53 条分数及胶囊一致；FTS5 分数均不同，q08 截到 2 时成员改变。保留 In Progress 等双平台 CI 及用户签收。
+
+用户已签收 PR #3（2568475）。独立 High 审查通过，Ubuntu 与 Windows 验证成功，进度快照及相对链接已复核。与另一分支组合验证 113 项通过。https://github.com/yuyi919/aura-memory-ts/actions/runs/51637696112
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+新增限域 FTS5 与 SQLite Storage，独立复审并验证回滚与重启。关闭下推时 53 个原始分数及命中顺序和 TS 回退一致。FTS5 分差与 q08 同分次序见 ADR 0009。 用户授权合并 PR #3，本任务已签收。
+<!-- SECTION:FINAL_SUMMARY:END -->
