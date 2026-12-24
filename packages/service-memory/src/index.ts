@@ -13,13 +13,24 @@ export {
   type EmbedKind,
   StorageError,
   type MemoryActivity,
+  type StructuredQuery,
+  type ProvenanceKind,
+  type ProvenanceHit,
   type Capsule,
   type CapsuleEntry,
   type Hit,
 } from "./generated/memory.ts"
 export { Storage } from "./storage.ts"
 export { AuraAlgorithm as Algorithm } from "./generated/memory.ts"
-export { remember, recall, recallAsOf, recallAt, memoryActivity, contextCapsule } from "./api.ts"
+export {
+  remember,
+  recall,
+  recallAsOf,
+  recallAt,
+  recallProvenanceRanked,
+  memoryActivity,
+  contextCapsule,
+} from "./api.ts"
 export {
   InMemoryStorage,
   LexicalAlgorithm,
@@ -38,3 +49,5 @@ export type { FusionMode } from "./fusion.ts"
 export type { MultiSignalOptions, RecallNode, RecallProvenance } from "./expansion.ts"
 export type { TrustSettings } from "./trust.ts"
 export { makeTemporalMemory } from "./temporal.ts"
+export { SourceCredibility } from "./credibility.ts"
+export { makeProvenanceRanker } from "./provenance.ts"

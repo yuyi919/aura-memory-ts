@@ -292,3 +292,25 @@ for example in temporal activation; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 2 域名信誉与证据重排
+
+沿用开头的固定提交和 `work`。[域名与来源](credibility.rs)直接调用上游的 `SourceCredibility`、`ProvenanceKind` 和 `effective_credibility`。将覆盖表按键排序，评分、记录标签与分行规则均由 Rust 产生。
+
+[原页与调整页](credibility-page.rs)在每组临时库中调用 `store` 或 `capture_consequence`，读回实际正文、标签和来源。再以相同参数依次调用 `recall_structured` 和 `recall_provenance_ranked`。无会话，第二次调用复用原始页面。生成端逐个核实两页的 ID 集与基准分，只用固定别名替换随机 ID。公开请求均传 K，`candidateLimit` 记录结构化管线的内部候选数。关闭扩散、时效加成和向量，设置最低强度 0。
+
+```bash
+for example in credibility credibility-page; do
+  cp "scripts/fixtures/$example.rs" "$work/examples/"
+  for run in 1 2; do
+    CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+      --frozen --locked --no-default-features --example "$example" \
+      > "$work/$run.json" 2> "$work/$run.log" || { cat "$work/$run.log"; exit 1; }
+    if grep -F 'failed to close on drop' "$work/$run.log"; then exit 1; fi
+  done
+  cmp "$work/1.json" "$work/2.json"
+  fixture="fixtures/golden/phase-2/$example.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```

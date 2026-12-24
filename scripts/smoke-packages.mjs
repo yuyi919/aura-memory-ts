@@ -71,6 +71,8 @@ try {
     import { Effect, Layer, Option } from "effect"
     import { Bm25Algorithm, createMemory, InMemoryStorage, LLM, Storage, withEmbeddings, makeMultiSignalAlgorithm } from ${memory}
     import { sqliteStorage } from ${sqlite}
+    import { SourceCredibility, makeProvenanceRanker, recallProvenanceRanked } from ${memory}
+    assert.equal(new SourceCredibility().getScore("github.com"),Math.fround(0.7))
     import { makeTemporalMemory, remember, recallAt, recallAsOf, memoryActivity, DefaultNoopLlmLayer } from ${memory}
     await Effect.runPromise(Effect.gen(function*(){
       const request = {namespace:"lab",query:"quartz",at:-1,limit:1}
@@ -79,8 +81,14 @@ try {
       assert.equal((yield* recallAsOf(request))[0].record.id,"past")
       const before = Option.getOrThrow(yield* memoryActivity("lab","past"))
       assert.equal(before.activationCount,0)
-      yield* recallAt({...request,at:before.createdAt})
+      const page = yield* recallAt({...request,at:before.createdAt})
+      assert.equal(makeProvenanceRanker()(page)[0].kind,"external_source")
       assert.equal(Option.getOrThrow(yield* memoryActivity("lab","past")).activationCount,1)
+      const [hit] = yield* recallProvenanceRanked({namespace:"lab",query:"quartz",limit:1})
+      assert.equal(hit.kind,"external_source")
+      assert.equal(hit.record.id,"past")
+      assert.equal(hit.baseScore,hit.score)
+      assert.equal(Option.getOrThrow(yield* memoryActivity("lab","past")).activationCount,2)
     }).pipe(Effect.provide(makeTemporalMemory().pipe(Layer.provide(DefaultNoopLlmLayer)))))
     const model = Layer.succeed(LLM, { embed: () => Effect.succeed(Option.some([1, 0])) })
     const live = withEmbeddings("family").pipe(Layer.provide(Layer.merge(InMemoryStorage, model)))
@@ -178,10 +186,15 @@ try {
     import { sqliteStorage } from ${sqlite}
     await createMemory(Layer.merge(sqliteStorage("file.sqlite", { pushdown: false }), Bm25Algorithm)).close()
     import { makeTemporalMemory, recallAt, recallAsOf, memoryActivity, type MemoryActivity } from ${memory}
+    import { recallProvenanceRanked, type ProvenanceHit, type StructuredQuery } from ${memory}
     const historical = makeTemporalMemory().pipe(Layer.provide(DefaultNoopLlmLayer))
     const historyQuery = {namespace:"lab",query:"quartz",at:42,limit:1}
     await Effect.runPromise(recallAt(historyQuery).pipe(Effect.provide(historical)))
     await Effect.runPromise(recallAsOf(historyQuery).pipe(Effect.provide(historical)))
+    const current: StructuredQuery = {namespace:"lab",query:"quartz",limit:1}
+    const ranked: readonly ProvenanceHit[] = await Effect.runPromise(recallProvenanceRanked(current).pipe(Effect.provide(historical)))
+    // @ts-expect-error structured recall gets the current time from the host
+    recallProvenanceRanked({...current,at:0})
     const activity: Option.Option<MemoryActivity> = await Effect.runPromise(memoryActivity("lab","past").pipe(Effect.provide(historical)))
     // @ts-expect-error a regular storage has no system creation clock
     await Effect.runPromise(recallAt(historyQuery).pipe(Effect.provide(InMemoryStorage)))
@@ -261,11 +274,12 @@ try {
     join(stage, "index.html"),
     `<script type="module" src="./demo.mjs"></script>
     <script type="module">
-      import { MiniSearchMemory, MultiSignalMemory, createMemory, DefaultNoopLlmLayer, InMemoryStorage, withEmbeddings, makeTemporalMemory, recallAsOf } from ${memory}
+      import { MiniSearchMemory, MultiSignalMemory, createMemory, DefaultNoopLlmLayer, InMemoryStorage, withEmbeddings, makeTemporalMemory, recallAsOf, recallProvenanceRanked } from ${memory}
       await createMemory(MiniSearchMemory).close()
       await createMemory(MultiSignalMemory).close()
       import { Layer, Effect } from "effect"
       const layer = makeTemporalMemory().pipe(Layer.provide(DefaultNoopLlmLayer))
+      await Effect.runPromise(recallProvenanceRanked({namespace:"lab",query:"quartz",limit:1}).pipe(Effect.provide(layer)))
       await Effect.runPromise(recallAsOf({namespace:"lab",query:"quartz",at:42,limit:1}).pipe(Effect.provide(layer)))
       await createMemory(withEmbeddings().pipe(Layer.provide(Layer.merge(InMemoryStorage, DefaultNoopLlmLayer)))).close()
     </script>`,

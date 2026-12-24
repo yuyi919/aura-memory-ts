@@ -73,11 +73,15 @@ export const decodeSearchHits = Schema.decodeUnknownSync(
 )
 
 // @aura-source src/lexical.rs:L109-L134
-const querySchema = Spec.RecallQuery.check(
-  Schema.makeFilter(
-    ({ namespace, query }) =>
-      (hasText(namespace) && hasText(query)) || "Expected nonblank namespace and query",
-  ),
+function validQuery({ namespace, query }: Spec.StructuredQuery) {
+  return (hasText(namespace) && hasText(query)) || "Expected nonblank namespace and query"
+}
+const querySchema = Spec.RecallQuery.check(Schema.makeFilter(validQuery))
+
+// @aura-source src/aura.rs:L3002-L3047
+export const decodeStructuredQuery = decoder(
+  Spec.StructuredQuery.check(Schema.makeFilter(validQuery)),
+  "Expected a namespace, query and limit from 1 to 100",
 )
 export type RecallQuery = Spec.RecallQuery
 const queryError = "Expected a namespace, query, finite at and limit from 1 to 100"
