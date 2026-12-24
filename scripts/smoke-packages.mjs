@@ -51,6 +51,12 @@ try {
   const contract = stageLibrary("contract", "todo")
   const shared = stageLibrary("shared", "label")
   const memory = stageLibrary("service-memory", "client")
+  // A consumer composing a storage Layer imports the same Effect as the memory package.
+  symlinkSync(
+    realpathSync(join(root, "packages/service-memory/node_modules/effect")),
+    join(stage, "node_modules/effect"),
+    "junction",
+  )
   const runtime = join(stage, "consumer.mjs")
   const types = join(stage, "consumer.mts")
   writeFileSync(
@@ -61,8 +67,9 @@ try {
     import { normalizeLabel } from ${shared}
     assert.equal(normalizeLabel("  Ada  "), "Ada")
     assert.ok(contract.create && contract.list)
-    import { Bm25Memory, createMemory } from ${memory}
-    const client = createMemory(Bm25Memory)
+    import { Effect, Layer } from "effect"
+    import { Bm25Algorithm, createMemory, Storage } from ${memory}
+    const client = createMemory()
     try {
       const request = { namespace: "lab", query: "aurora", at: 0, limit: 1 }
       await client.remember({ namespace: "lab", id: "m1", content: "aurora lights" })
@@ -72,6 +79,20 @@ try {
       assert.equal((await client.contextCapsule(request, 30)).entries[0].content, "aurora lights")
     } finally {
       await client.close()
+    }
+    const store = Layer.succeed(Storage, {
+      save: Effect.succeed,
+      search: ({ namespace }) => Effect.succeed([
+        { record: { id: "pushed", namespace, content: "aurora" }, score: 42 },
+      ]),
+    })
+    const direct = createMemory(Layer.merge(store, Bm25Algorithm))
+    try {
+      const request = { namespace: "lab", query: "aurora", at: 0, limit: 1 }
+      assert.equal((await direct.recall(request))[0].score, 42)
+      assert.equal((await direct.contextCapsule(request, 25)).entries[0].id, "pushed")
+    } finally {
+      await direct.close()
     }
   `,
   )
@@ -86,8 +107,15 @@ try {
     const normalized: string = normalizeLabel(response.title)
     // @ts-expect-error the declaration must describe a string result
     const wrong: number = normalizeLabel(normalized)
-    import { Bm25Memory, createMemory, type MemoryRecord, type Capsule } from ${memory}
-    const client = createMemory(Bm25Memory)
+    import { Effect, Layer } from "effect"
+    import { Bm25Algorithm, createMemory, Storage, type MemoryRecord, type Capsule } from ${memory}
+    const client = createMemory()
+    const store = Layer.succeed(Storage, { save: Effect.succeed, search: () => Effect.succeed([]) })
+    await createMemory(Layer.merge(store, Bm25Algorithm)).close()
+    // @ts-expect-error provide a namespace read or a direct search
+    Storage.of({ save: Effect.succeed })
+    // @ts-expect-error direct queries must return an Effect, including empty results
+    Storage.of({ save: Effect.succeed, search: () => [] })
     const record: MemoryRecord = await client.remember({ id: "m1", namespace: "lab", content: "aurora lights" })
     const request = { namespace: record.namespace, query: "aurora", at: 0, limit: 1 }
     const capsule: Capsule = await client.contextCapsule(request, 30)
@@ -127,8 +155,8 @@ try {
     join(stage, "index.html"),
     `<script type="module" src="./demo.mjs"></script>
     <script type="module">
-      import { Bm25Memory, createMemory } from ${memory}
-      await createMemory(Bm25Memory).close()
+      import { MiniSearchMemory, createMemory } from ${memory}
+      await createMemory(MiniSearchMemory).close()
     </script>`,
   )
   const browser = await build({

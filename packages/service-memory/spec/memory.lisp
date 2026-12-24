@@ -8,24 +8,23 @@
 (error StorageError {:reason String})
 (error AlgorithmError {:reason String})
 
-(service AuraStorage
-  (: save (-> MemoryRecord (Effect MemoryRecord [StorageError])))
-  (: read (-> String (Effect (List MemoryRecord) [StorageError]))))
+(service AuraWriter
+  (: save (-> MemoryRecord (Effect MemoryRecord [StorageError]))))
+(service AuraLexical
+  (: search (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError]))))
 (service AuraAlgorithm
   (: rank (-> (List MemoryRecord) RecallQuery (Effect (List Hit) [AlgorithmError])))
   (: pack (-> (List Hit) String Int (Effect Capsule [AlgorithmError]))))
 
-(: remember (-> MemoryRecord (Effect MemoryRecord [StorageError] [AuraStorage.save])))
-(define remember [record] (AuraStorage.save record))
+(: remember (-> MemoryRecord (Effect MemoryRecord [StorageError] [AuraWriter.save])))
+(define remember [record] (AuraWriter.save record))
 
-(: recall (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError] [AuraStorage.read AuraAlgorithm.rank])))
-(define recall [request]
-  (let [records (AuraStorage.read request.namespace)]
-    (AuraAlgorithm.rank records request)))
+(: recall (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError] [AuraLexical.search])))
+(define recall [request] (AuraLexical.search request))
 
-(: contextCapsule (-> RecallQuery Int (Effect Capsule [StorageError AlgorithmError] [AuraStorage.read AuraAlgorithm.rank AuraAlgorithm.pack])))
+(: contextCapsule (-> RecallQuery Int (Effect Capsule [StorageError AlgorithmError] [AuraLexical.search AuraAlgorithm.pack])))
 (define contextCapsule [request budget]
   (let [hits (recall request)]
     (AuraAlgorithm.pack hits request.namespace budget)))
 
-(export MemoryRecord RecallQuery Hit CapsuleEntry Capsule StorageError AlgorithmError AuraStorage AuraAlgorithm remember recall contextCapsule)
+(export MemoryRecord RecallQuery Hit CapsuleEntry Capsule StorageError AlgorithmError AuraWriter AuraLexical AuraAlgorithm remember recall contextCapsule)

@@ -48,13 +48,19 @@ export class AlgorithmError extends Schema.TaggedError<AlgorithmError>()("Algori
   reason: Schema.String,
 }) {}
 
-export class AuraStorage extends Context.Service<
-  AuraStorage,
+export class AuraWriter extends Context.Service<
+  AuraWriter,
   {
     readonly save: (arg0: MemoryRecord) => Effect.Effect<MemoryRecord, StorageError>;
-    readonly read: (arg0: string) => Effect.Effect<ReadonlyArray<MemoryRecord>, StorageError>;
   }
->()("AuraStorage") {}
+>()("AuraWriter") {}
+
+export class AuraLexical extends Context.Service<
+  AuraLexical,
+  {
+    readonly search: (arg0: RecallQuery) => Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError>;
+  }
+>()("AuraLexical") {}
 
 export class AuraAlgorithm extends Context.Service<
   AuraAlgorithm,
@@ -66,26 +72,24 @@ export class AuraAlgorithm extends Context.Service<
 
 export const remember = (
   record: MemoryRecord,
-): Effect.Effect<MemoryRecord, StorageError, AuraStorage> =>
+): Effect.Effect<MemoryRecord, StorageError, AuraWriter> =>
   Effect.gen(function* () {
-    const auraStorage = yield* AuraStorage;
-    return yield* auraStorage.save(record);
+    const auraWriter = yield* AuraWriter;
+    return yield* auraWriter.save(record);
   });
 
 export const recall = (
   request: RecallQuery,
-): Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError, AuraAlgorithm | AuraStorage> =>
+): Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError, AuraLexical> =>
   Effect.gen(function* () {
-    const auraAlgorithm = yield* AuraAlgorithm;
-    const auraStorage = yield* AuraStorage;
-    const records = yield* auraStorage.read(request.namespace);
-    return yield* auraAlgorithm.rank(records, request);
+    const auraLexical = yield* AuraLexical;
+    return yield* auraLexical.search(request);
   });
 
 export const contextCapsule = (
   request: RecallQuery,
   budget: number,
-): Effect.Effect<Capsule, StorageError | AlgorithmError, AuraAlgorithm | AuraStorage> =>
+): Effect.Effect<Capsule, StorageError | AlgorithmError, AuraAlgorithm | AuraLexical> =>
   Effect.gen(function* () {
     const auraAlgorithm = yield* AuraAlgorithm;
     const hits = yield* recall(request);

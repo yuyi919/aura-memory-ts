@@ -9,7 +9,11 @@ pnpm install --frozen-lockfile
 pnpm run demo:memory
 ```
 
-演示会在两个分区中写入同一 ID。查询 `observatory` 只命中该分区的正文，预算 25 时末尾为 `🌌…`。关闭实例后记录释放。评分与 Rust 的已知差异见 [ADR 0007](docs/adr/0007-memory-slice-runtime.md)。
+演示会在两个分区中写入同一 ID。查询 `observatory` 只命中该分区的正文，预算 25 时末尾为 `🌌…`。关闭实例后记录释放。测试和运行时都默认使用纯 TS BM25。需要旧排名时，显式使用 `createMemory(MiniSearchMemory)`。
+
+运行 `pnpm run eval:lexical` 比较两套 Layer 在[多文档题集](fixtures/evaluation/README.md)上的命中、顺序与胶囊差异。选型和存储下推边界见 [ADR 0008](docs/adr/0008-lexical-default-and-storage-search.md)。
+
+运行 `pnpm run status:port` 查看按 Phase 分组的[移植进度](docs/REWRITE_STANDARDS.md)。追加 `--files` 可展开每个保留文件的状态。
 
 ## 工作区
 

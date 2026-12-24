@@ -21,13 +21,14 @@ apps/server┘
 - [ADR 0004](adr/0004-forma-effect-service-isolation.md) 确立 Forma 编排、纯 TS 算法和宿主 I/O 的分工。[ADR 0006](adr/0006-vertical-delivery.md) 约定按真实调用方提取共享契约。`Storage`、`Algorithm`、`LLM` 是三个可扩展方向，按使用时机引入。跨包契约归 `packages/contract`，应用的宿主资源由 `apps/server` 统一装配。
 - [`packages/service-memory`](../packages/service-memory/README.md) 是平台中立的独立包。单个 Forma 模块描述局部记录、服务和流程。手写门面先验证输入，默认在同一运行时装配 `Storage` 和 `Algorithm`。没有外部模型调用。`apps/web` 继续只消费公开协议与纯工具，浏览器兼容性由独立消费者验证。
 - `pnpm run demo:memory` 先构建服务，再运行包根的 [demo.mjs](../packages/service-memory/demo.mjs)。宿主只从 `@aura-memory/service-memory` 公开入口导入并负责打印、关闭。核心与生成代码在 `src/` 内，相对导入不能越出该目录。示例、测试和构建配置都不能被核心反向引用。见[导入检查](../tests/workspace.test.ts)。
-- [ADR 0005](adr/0005-algorithm-library-adoption-boundaries.md) 规定按契约复用算法库。[ADR 0007](adr/0007-memory-slice-runtime.md) 选择内存 Map、可切换的词法检索 Layer 与 Unicode 标量估算。测试默认对照纯 TS BM25，平局键复用 `shared` 的 UTF-8 编码。无参运行时保留 MiniSearch。持久化预留 Node 26 内置 `node:sqlite` 与浏览器 IndexedDB，纯算法和 Web 禁止直接或间接导入 Node 基础设施。
+- [ADR 0005](adr/0005-algorithm-library-adoption-boundaries.md) 规定按契约复用算法库。[ADR 0007](adr/0007-memory-slice-runtime.md) 选择内存 Map、可切换的词法检索 Layer 与 Unicode 标量估算。[ADR 0008](adr/0008-lexical-default-and-storage-search.md) 将测试和运行时统一为纯 TS BM25，平局键复用 `shared` 的 UTF-8 编码。MiniSearch 由调用方显式选择。持久化阶段再评估 Node 26 内置 `node:sqlite` 与 FTS5，浏览器预留 IndexedDB。纯算法和 Web 禁止直接或间接导入 Node 基础设施。
 
 ```text
 createMemory() 或调用方提供的 Effect Layer
   └─> 公开门面校验 → Forma 编排
        ├─> remember → Storage.save
-       ├─> recall → Storage.read → Algorithm.rank
+       ├─> recall → 词法查询 ┬─> Storage.search（提供时直接返回命中）
+       │                     └─> Storage.read → Algorithm.rank（无 search 时）
        └─> contextCapsule → recall → Algorithm.pack
 ```
 

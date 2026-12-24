@@ -12,8 +12,22 @@ export type LevelValue = 1 | 2 | 3 | 4
 ```
 
 - 实际标记为 `@aura-source`，早期讨论中的 `@upstream` 不参与校验。注释放在模块开头或相应规则上方，多段范围分行标注。Forma 生成代码在手写 TS 门面映射并对照 `spec/` 核验。生成物只能通过生成命令更新。
-- `node scripts/check-anchors.mjs` 扫描 `packages/{algorithm,service-algorithm,service-memory}/src` 中的手写 `.ts` 和 `.mts`，跳过生成目录和 `index` 出口。用固定提交的清单链接与行数检查路径和范围，核对 `memory.json` 与 `lexical.json` 的提交与锚点。新增移植包时一并扩展扫描范围。`pnpm run verify` 包含空扫描、缺标、错误路径、倒置和越界反例。
+- `node scripts/check-anchors.mjs` 扫描 `packages/{algorithm,service-algorithm,service-memory}/src` 中的手写 `.ts` 和 `.mts`，跳过生成目录和 `index` 出口。用固定提交的清单链接与行数检查路径和范围，核对 `memory.json`、`lexical.json` 和 `lexical-quality.json` 的提交与锚点。新增移植包时一并扩展扫描范围。`pnpm run verify` 包含空扫描、缺标、错误路径、倒置和越界反例。
 - 离线检查可判断范围是否合法。由开发者和独立审查者另行对照固定源码确认范围对应的语义、替代点以及遗漏的关键规则。
+
+### 文件级移植快照
+
+`pnpm run status:port` 复用锚点校验和 doc-1 的 89 行清单，仅汇总 44 个 PORT 和 14 个 SELECTIVE。未安装依赖时可直接运行 `node scripts/check-anchors.mjs --status`。`pnpm run status:port --files` 列出每个文件的状态与跨阶段归属。以清单首个 Phase 计数，后续 Phase 只作标注。创建或更新 PR 时，将 `pnpm --silent run status:port` 输出原样放在描述开头。
+
+| 状态           | 依据                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------ |
+| `todo`         | 扫描范围内尚无对应的源码锚点。                                                             |
+| `partial/temp` | 已有合法锚点。部分实现、库适配、只覆盖部分规则的 Golden 验证均在此列。                     |
+| `aligned`      | 纯 TS 实现已覆盖清单要求的完整保留范围，回归逐项重放上游真值，通过复核后在测试中明确标记。 |
+
+要声明完整对齐，在 `tests/` 或 `packages/*/tests/` 的 `.test.ts` 文件首行写 `// @aura-aligned src/文件名.rs`，下一行用默认导入引用对应的 Golden JSON。脚本核对实现锚点、固定提交、主锚点归属、夹具版本和非空样本。语义完整性由审查确认，实际断言由 `pnpm run verify` 执行。新增移植包时同步扩展源码扫描范围，保持文件统计可见。
+
+例如 `lexical.rs` 已在当前单域查询上精确重放 Rust。增量维护和独立 `local_stats` 仍有缺口，因此整文件归为 `partial/temp`。这份快照与按用户可用能力签收的任务进度分别记录。
 
 ## 2. Golden Fixtures 契约（`decision-2`）
 

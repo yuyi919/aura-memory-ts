@@ -1,10 +1,11 @@
 ---
 id: TASK-3
 title: 'Phase 2: 零嵌入四路召回、RRF 融合、图扩散与信任时效打分'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-19T21:27:54Z'
-updated_date: '2026-12-24T12:51:57Z'
+updated_date: '2026-12-24T16:46:53Z'
 labels:
   - phase-2
   - retrieval
@@ -37,3 +38,9 @@ ordinal: 11000
 <!-- DOD:BEGIN -->
 - [ ] #1 所有 Phase 2 子任务与门禁 TASK-3.5 完成且测试全绿
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+先完成用户指定的多文档词法比较与默认 Layer 选择，再按签收结果推进后续索引与融合。原有 TASK-3.1 的 local_stats、规范化投影和同义词环等保持独立验收，TASK-3.5 阶段门禁保留。
+<!-- SECTION:PLAN:END -->

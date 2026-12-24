@@ -1,0 +1,313 @@
+{
+  "documents": [
+    {
+      "id": "m01",
+      "content": "Atlas incident review. One payment produced two receipts because our webhook worker sent the email before it recorded success. A crash in between let the same event send a second receipt on retry. The ledger shows one charge. Customer support checked both attachments before we closed the incident. They showed the same amount, the same invoice number and the same transaction time."
+    },
+    {
+      "id": "m02",
+      "content": "K2 离线写到一半闪退了。重开同一个工作区，进「我的 → 本机草稿」，点原来的标题就能接着写。"
+    },
+    {
+      "id": "m03",
+      "content": "Atlas billing sandbox has a throttle switch in the webhook inspector. Use it to simulate HTTP 429 and check the timestamps of subsequent deliveries in the event log."
+    },
+    {
+      "id": "m04",
+      "content": "Mac CI went green after I removed ~/Library/Caches/Orbit on the runner and rebuilt once with cache writes disabled. The next normal build repopulated the cache."
+    },
+    {
+      "id": "m05",
+      "content": "客服回访：客户双击销售报表 café.csv 看到乱码。在 Excel 里从「数据」选「从文本/CSV」，文件原始格式选 UTF-8 再导入，店名就对了。"
+    },
+    {
+      "id": "m06",
+      "content": "本周五夜班换给林夏了，我替她接周日白班。值班表已更新。"
+    },
+    {
+      "id": "m07",
+      "content": "Ledger DB restore order from the Monday drill. Load accounts before invoices and invoices before receipts. Keep the workers stopped until all three counts match the backup manifest."
+    },
+    {
+      "id": "m08",
+      "content": "Mina's PR review preference is a small diff with a short screen recording for UI changes. She likes comments in the pull request so the next reviewer can see the discussion."
+    },
+    {
+      "id": "m09",
+      "content": "Atlas fix for duplicate receipts. The email queue now rejects a second enqueue with the same webhook event_id. Previously a worker crash after sending mail meant redelivery would send it again."
+    },
+    {
+      "id": "m10",
+      "content": "K2 的离线草稿从最后一次编辑起保留 14 天，只存在写作时用的那台手机上。"
+    },
+    {
+      "id": "m11",
+      "content": "Mac build recovery notes. Clear the Orbit cache on the CI host, then do a single clean build with writes off before enabling them again."
+    },
+    {
+      "id": "m12",
+      "content": "导出工具加了「兼容 Excel」开关。遇到 café.csv 这类文件打开乱码，让客户勾上它重新导出，文件头会带 UTF-8 BOM。"
+    },
+    {
+      "id": "m13",
+      "content": "Friday night pager swap confirmed for this week. Lin Xia (林夏) has the primary phone from 20:00 through Saturday at 08:00."
+    },
+    {
+      "id": "m14",
+      "content": "账本库恢复手册写得很清楚，先导入账户，再导入发票，最后才是收据。新同事练习时每导完一张表就停下来核对行数。"
+    },
+    {
+      "id": "m15",
+      "content": "Support attached both copies of the Atlas receipt to the incident. The provider log shows two deliveries of the same payment event a minute apart, with matching event_id values but different delivery IDs."
+    },
+    {
+      "id": "m16",
+      "content": "K2 crash recovery on mobile. Open the original workspace on that phone, then pick the unfinished entry under Me → Local drafts. Going straight to the online editor starts a blank page."
+    },
+    {
+      "id": "m17",
+      "content": "The failing Mac CI jobs all restored an Orbit cache from the old Intel runner. Its native modules won't load on arm64. Compare the architecture line near the start of the build log. We caught it when the same commit passed on a fresh laptop but failed on every runner that reused the archive. The first error was in the image preview build, well before the UI tests started."
+    },
+    {
+      "id": "m18",
+      "content": "复现 café.csv 的问题时保留一份原件。十六进制查看器里店名的 UTF-8 字节是对的，乱码只在 Excel 自动识别编码时出现。"
+    },
+    {
+      "id": "m19",
+      "content": "本周五夜班的主值班人可以在排班页选「本周 → 生产 → 夜间」核实。导出的 PDF 没有同步临时换班。"
+    },
+    {
+      "id": "m20",
+      "content": "Ledger restore rehearsal R7 failed in the invoices step. The importer checks the account foreign key on every invoice even during a bulk load."
+    },
+    {
+      "id": "m21",
+      "content": "Mina asked us to keep UI pull requests small and attach a quick demo video. For review feedback she prefers inline comments over chat."
+    },
+    {
+      "id": "m22",
+      "content": "Avatar still stale after upload? Purge the public thumbnail URL in the CDN dashboard. The original and the thumbnail have separate cache entries, and only the thumbnail appears in the team list."
+    },
+    {
+      "id": "m23",
+      "content": "For Atlas receipt emails our idempotency key is event_id from the webhook body. A single payment_id can have more than one legitimate event, including a refund."
+    },
+    {
+      "id": "m24",
+      "content": "K2 测试机上把系统日期往后调可以测出草稿的保留天数。记下最后编辑日期，每调一天就重启应用检查草稿还在不在，启动时才会触发清理。"
+    },
+    {
+      "id": "m25",
+      "content": "Jo owns CI cache policy for both Linux and Mac. Ask her to sign off before changing retention or the shared key format."
+    },
+    {
+      "id": "m26",
+      "content": "For the café sales CSV, the separator is always a comma regardless of machine locale. Fields containing commas are quoted."
+    },
+    {
+      "id": "m27",
+      "content": "Pager handoff checklist for the incoming primary. Read the open incidents, transfer the production schedule, then send a test page and acknowledge it on the duty phone before the outgoing engineer leaves."
+    },
+    {
+      "id": "m28",
+      "content": "Ledger backup retention is 35 days for daily snapshots. The first snapshot of each month stays for one year."
+    },
+    {
+      "id": "m29",
+      "content": "Mina posted a sample UI PR in the design channel with her review comments and an example recording. She also pinned her office hours calendar there."
+    },
+    {
+      "id": "m30",
+      "content": "团队列表里换了头像还显示旧图，去 CDN 控制台刷新头像缩略图的网址。原图刷新过也要单独操作这一步。"
+    },
+    {
+      "id": "m31",
+      "content": "The URL to check for a stale avatar is the src of the team list image. Copy it with the size parameter intact or you'll be looking at another cache entry."
+    },
+    {
+      "id": "m32",
+      "content": "Chat webhook retry rule from the notifications team. On a 429 response wait 60 seconds, retry once, then drop the alert into the failed queue."
+    },
+    {
+      "id": "m33",
+      "content": "To find the CI cache approver, open the Build Tools directory and look under Storage. The general infrastructure rotation only handles runner outages."
+    },
+    {
+      "id": "m34",
+      "content": "Café sales export test fixture includes a shop named ‘North, Pier’. Use the raw header row to check the delimiter since the quoted shop name contains punctuation."
+    },
+    {
+      "id": "m35",
+      "content": "交接值班手机时，测试呼叫入口藏在 Pager 的设备页里。接班人要在手机上确认收到，网页上的发送成功只代表请求已提交。"
+    },
+    {
+      "id": "m36",
+      "content": "Ledger snapshot expiry is visible in the backup console under Lifecycle. Check the monthly archive tab too when looking for an older copy."
+    },
+    {
+      "id": "m37",
+      "content": "Atlas billing webhook deliveries honor Retry-After on HTTP 429. When the header is missing the sender waits five minutes before the next attempt."
+    },
+    {
+      "id": "m38",
+      "content": "K2 会议室投屏要把桌下的 USB-C 线接到笔记本，再用遥控器切到 HDMI 2。"
+    },
+    {
+      "id": "m39",
+      "content": "Mina holds design office hours on Tuesdays from 14:00 to 15:00 Tokyo time. No booking needed."
+    },
+    {
+      "id": "m40",
+      "content": "Avatar upload limit is 2 MiB per image. The profile editor accepts PNG and JPEG."
+    }
+  ],
+  "queries": [
+    {
+      "id": "q01",
+      "query": "why duplicate Atlas receipts",
+      "intent": "找出 Atlas 同一笔付款发了两封收据邮件的故障原因。",
+      "direct": ["m01", "m09"],
+      "supporting": ["m15"]
+    },
+    {
+      "id": "q02",
+      "query": "receipt idempotency key",
+      "intent": "确认收据邮件入队时用哪个字段去重。",
+      "direct": ["m09", "m23"],
+      "supporting": ["m15"]
+    },
+    {
+      "id": "q03",
+      "query": "Atlas webhook 429 retry",
+      "intent": "确认账单回调被限流后要等多久才会重试。",
+      "direct": ["m37"],
+      "supporting": ["m03"]
+    },
+    {
+      "id": "q04",
+      "query": "K2 闪退后怎么找回草稿",
+      "intent": "找回手机应用崩溃前未写完的离线内容。",
+      "direct": ["m02", "m16"],
+      "supporting": ["m10"]
+    },
+    {
+      "id": "q05",
+      "query": "离线草稿保留多久",
+      "intent": "查清手机本机草稿从何时起算、多久过期。",
+      "direct": ["m10"],
+      "supporting": ["m24"]
+    },
+    {
+      "id": "q06",
+      "query": "K2 投屏",
+      "intent": "查会议室的投屏接线方式和输入源。",
+      "direct": ["m38"],
+      "supporting": []
+    },
+    {
+      "id": "q07",
+      "query": "fix Mac CI cache",
+      "intent": "找出能让 Mac 构建从损坏的缓存中恢复的操作步骤。",
+      "direct": ["m04", "m11"],
+      "supporting": ["m17"]
+    },
+    {
+      "id": "q08",
+      "query": "CI cache owner",
+      "intent": "确认修改构建缓存策略需要谁批准。",
+      "direct": ["m25"],
+      "supporting": ["m33"]
+    },
+    {
+      "id": "q09",
+      "query": "arm64 native modules",
+      "intent": "解释原生模块为何在新架构的构建机上加载失败。",
+      "direct": ["m17"],
+      "supporting": []
+    },
+    {
+      "id": "q10",
+      "query": "café.csv 乱码",
+      "intent": "找出用 Excel 正确打开销售导出文件的可行办法。",
+      "direct": ["m05", "m12"],
+      "supporting": ["m18"]
+    },
+    {
+      "id": "q11",
+      "query": "café sales CSV separator",
+      "intent": "确认解析咖啡店销售导出文件该用什么列分隔符。",
+      "direct": ["m26"],
+      "supporting": ["m34"]
+    },
+    {
+      "id": "q12",
+      "query": "本周五谁值夜班",
+      "intent": "确认临时换班之后周五夜间的主值班人。",
+      "direct": ["m06", "m13"],
+      "supporting": ["m19"]
+    },
+    {
+      "id": "q13",
+      "query": "pager handoff checklist",
+      "intent": "查接班人完成生产值班交接前需要逐一做哪些事。",
+      "direct": ["m27"],
+      "supporting": ["m35"]
+    },
+    {
+      "id": "q14",
+      "query": "ledger DB restore order",
+      "intent": "确定恢复账本库时三个表的完整导入顺序。",
+      "direct": ["m07", "m14"],
+      "supporting": ["m20"]
+    },
+    {
+      "id": "q15",
+      "query": "ledger backup retention",
+      "intent": "查账本日备份和月备份各自保存多长时间。",
+      "direct": ["m28"],
+      "supporting": ["m36"]
+    },
+    {
+      "id": "q16",
+      "query": "R7",
+      "intent": "回忆编号为 R7 的那次演练在哪个步骤失败。",
+      "direct": ["m20"],
+      "supporting": []
+    },
+    {
+      "id": "q17",
+      "query": "Mina UI PR review",
+      "intent": "查 Mina 对界面改动的送审材料和反馈方式有什么偏好。",
+      "direct": ["m08", "m21"],
+      "supporting": ["m29"]
+    },
+    {
+      "id": "q18",
+      "query": "Mina office hours",
+      "intent": "确认什么时候能直接去找 Mina 咨询设计问题。",
+      "direct": ["m39"],
+      "supporting": ["m29"]
+    },
+    {
+      "id": "q19",
+      "query": "purge stale avatar",
+      "intent": "查团队列表头像没更新时具体要刷新哪个缓存、在哪里刷新。",
+      "direct": ["m22", "m30"],
+      "supporting": ["m31"]
+    },
+    {
+      "id": "q20",
+      "query": "avatar size limit",
+      "intent": "查上传头像允许的最大文件大小。",
+      "direct": ["m40"],
+      "supporting": []
+    },
+    {
+      "id": "q21",
+      "query": "chat webhook retry 429",
+      "intent": "查聊天告警回调遇到限流时的等待时间和重试次数。",
+      "direct": ["m32"],
+      "supporting": []
+    }
+  ]
+}

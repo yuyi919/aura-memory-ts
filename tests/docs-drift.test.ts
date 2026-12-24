@@ -12,6 +12,7 @@ const CORE_DOC_FILES = [
   "docs/TASKS.md",
   "packages/service-memory/README.md",
   "scripts/fixtures/README.md",
+  "fixtures/evaluation/README.md",
   "docs/REWRITE_STANDARDS.md",
   ".agents/skills/README.md",
   ".agents/skills/backlog-workflow/SKILL.md",

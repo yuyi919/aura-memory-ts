@@ -1,41 +1,57 @@
 import { globSync, readFileSync } from "node:fs"
-import { resolve } from "node:path"
+import { dirname, relative, resolve } from "node:path"
 
 const commit = "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
 const root = resolve(import.meta.dirname, "..")
-const [manifest] = globSync("backlog/docs/plans/doc-1 - *.md", { cwd: root })
-const lengths = new Map()
+const manifests = globSync("backlog/docs/plans/doc-1 - *.md", { cwd: root })
+if (manifests.length !== 1) throw new Error("Expected exactly one doc-1 manifest")
+const [manifest] = manifests
+const sources = new Map()
 for (const line of readFileSync(resolve(root, manifest), "utf8").split(/\r?\n/)) {
-  const match = /^\| \[`(src\/[\w./-]+\.rs)`\]\(([^)]+)\) \| (\d+) \|/.exec(line)
+  const match =
+    /^\| \[`(src\/[\w./-]+\.rs)`\]\(([^)]+)\) \| (\d+) \| \*\*(\w+)\*\* \| ([^|]+) \|/.exec(line)
   if (!match) continue
-  const [, file, url, length] = match
+  const [, file, url, length, kind, schedule] = match
   if (url !== "https://github.com/teolex2020/aura-memory/blob/" + commit + "/" + file) {
     throw new Error("Unexpected source URL for " + file)
   }
-  lengths.set(file, Number(length))
+  const phases =
+    kind === "DROP"
+      ? []
+      : schedule.split(" + ").map((part) => /^(Phase [1-5]) \(TASK-\d+\.\d+\)$/.exec(part)?.[1])
+  if (sources.has(file) || phases.includes(undefined) || new Set(phases).size !== phases.length) {
+    throw new Error("Duplicate source or invalid phase in doc-1: " + file)
+  }
+  sources.set(file, { file, length: Number(length), kind, phases, status: "todo" })
 }
 
-function validRange(anchor) {
+const all = [...sources.values()]
+const count = (kind) => all.filter((source) => source.kind === kind).length
+const ports = count("PORT")
+const selective = count("SELECTIVE")
+if (all.length !== 89 || ports !== 44 || selective !== 14 || count("DROP") !== 31) {
+  throw new Error("Unexpected doc-1 inventory for " + commit)
+}
+const retained = all.filter((source) => source.kind !== "DROP")
+
+function sourceOf(anchor) {
   const match = /^(src\/[\w./-]+\.rs):L([1-9]\d*)-L([1-9]\d*)$/.exec(anchor)
-  return match && Number(match[2]) <= Number(match[3]) && Number(match[3]) <= lengths.get(match[1])
+  if (!match) return
+  const source = sources.get(match[1])
+  if (Number(match[2]) <= Number(match[3]) && Number(match[3]) <= source?.length) return source
 }
 
 const failures = []
-function golden(name) {
-  return JSON.parse(readFileSync(resolve(root, "fixtures/golden/phase-1", name), "utf8"))
-}
-
-const memory = golden("memory.json")
-const lexical = golden("lexical.json")
-for (const [name, fixture, extra] of [
-  ["memory.json", memory, memory.ranking?.sourceAnchor],
-  ["lexical.json", lexical, lexical.tieAnchor],
+for (const name of [
+  "phase-1/memory.json",
+  "phase-1/lexical.json",
+  "phase-2/lexical-quality.json",
 ]) {
-  if (
-    fixture.upstreamCommit !== commit ||
-    !validRange(fixture.sourceAnchor) ||
-    !validRange(extra)
-  ) {
+  const fixture = JSON.parse(readFileSync(resolve(root, "fixtures/golden", name), "utf8"))
+  const anchors = [fixture.sourceAnchor]
+  if (name === "phase-1/memory.json") anchors.push(fixture.ranking?.sourceAnchor)
+  if (name === "phase-1/lexical.json") anchors.push(fixture.tieAnchor)
+  if (fixture.upstreamCommit !== commit || anchors.some((anchor) => !sourceOf(anchor))) {
     failures.push(name + ": invalid upstream commit or source anchor")
   }
 }
@@ -50,15 +66,84 @@ for (const file of targets) {
   for (const [i, line] of lines.entries()) {
     if (!line.includes("@aura-source")) continue
     const range = /^\s*\/\/\s*@aura-source\s+(\S+)\s*$/.exec(line)?.[1]
-    if (!validRange(range)) failures.push(file + ":" + (i + 1) + " invalid @aura-source")
+    const source = sourceOf(range)
+    if (source) source.status = "partial/temp"
+    else failures.push(file + ":" + (i + 1) + " invalid @aura-source")
     found = true
   }
   if (!found) failures.push(file + ": missing @aura-source")
 }
+
+// Only an explicit full-port declaration above a matching Golden import can promote a file.
+// The test suite checks equality. This offline report only validates the evidence trail.
+for (const file of globSync("{packages/*/tests,tests}/**/*.test.ts")) {
+  // A header cannot occur inside a commented-out block or a test string.
+  const [line, statement] = readFileSync(file, "utf8").trimStart().split(/\r?\n/, 2)
+  if (!/^\/\/\s*@aura-aligned\b/.test(line)) continue
+  const name = /^\s*\/\/\s*@aura-aligned\s+(\S+)\s*$/.exec(line)?.[1]
+  const source = sources.get(name)
+  const path = /^\s*import\s+\w+\s+from\s+["'](.+\.json)["']/.exec(statement)?.[1]
+  const fixture = path && relative(root, resolve(dirname(file), path)).replaceAll("\\", "/")
+  if (
+    !source ||
+    source.kind === "DROP" ||
+    source.status === "todo" ||
+    !fixture ||
+    !/^fixtures\/golden\/phase-\d+\/[\w-]+\.json$/.test(fixture)
+  ) {
+    failures.push(file + ": invalid @aura-aligned or missing Golden import")
+    continue
+  }
+  const data = JSON.parse(readFileSync(resolve(root, fixture), "utf8"))
+  if (
+    data.schemaVersion !== 1 ||
+    data.upstreamCommit !== commit ||
+    sourceOf(data.sourceAnchor) !== source ||
+    !Array.isArray(data.cases) ||
+    !data.cases.length ||
+    !data.cases.every((item) => item?.input !== undefined && item?.expected !== undefined)
+  ) {
+    failures.push(fixture + ": missing or mismatched Rust evidence for " + name)
+  } else source.status = "aligned"
+}
+
 if (failures.length) {
   console.error(failures.join("\n"))
   process.exit(1)
 }
-console.log(
-  "check-anchors: verified " + targets.length + " file(s) against " + lengths.size + " sources",
-)
+
+function printStatus() {
+  console.log(
+    `### 移植进度 · ${retained.length} 个文件（${ports} PORT + ${selective} SELECTIVE）\n`,
+  )
+  console.log("| 阶段 | aligned | partial/temp | todo | 已有实现或替代 |")
+  console.log("| --- | ---: | ---: | ---: | --- |")
+  const groups = Map.groupBy(retained, (source) => source.phases[0])
+  const phases = [...groups.keys()].sort((a, b) => a.localeCompare(b))
+  for (const phase of [...phases, "合计"]) {
+    const rows = groups.get(phase) ?? retained
+    const counts = ["aligned", "partial/temp", "todo"].map(
+      (status) => rows.filter((s) => s.status === status).length,
+    )
+    const active = rows.filter((s) => s.status !== "todo").map((s) => "`" + s.file.slice(4) + "`")
+    const names = phase === "合计" ? "" : active.join("、")
+    console.log("| " + [phase, ...counts, names || "—"].join(" | ") + " |")
+  }
+  console.log(
+    "\n按 doc-1 首个 Phase 归组，跨阶段文件只计一次。aligned 仅计完整对齐且有 Rust 样本的文件。",
+  )
+  if (!process.argv.includes("--files")) return
+  for (const phase of phases) {
+    console.log(`\n#### ${phase}\n`)
+    for (const row of groups.get(phase)) {
+      const later = row.phases.slice(1).join("、")
+      console.log(
+        `- \`${row.file}\` · ${row.kind} · ${row.status}${later ? " · 另含 " + later : ""}`,
+      )
+    }
+  }
+}
+
+if (process.argv.includes("--status")) printStatus()
+else
+  console.log(`check-anchors: verified ${targets.length} file(s) against ${sources.size} sources`)

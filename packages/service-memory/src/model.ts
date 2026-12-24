@@ -34,6 +34,12 @@ const record = Spec.MemoryRecord.check(
 export type MemoryRecord = Spec.MemoryRecord
 export const decodeRecord = decoder(record, "Invalid record, text or validity interval")
 
+// @aura-source src/lexical.rs:L218-L232
+export const decodeSearchHits = Schema.decodeUnknownSync(
+  Schema.Array(Schema.Struct({ record, score: Schema.Finite })),
+  { onExcessProperty: "error" },
+)
+
 // @aura-source src/lexical.rs:L109-L134
 const querySchema = Spec.RecallQuery.check(
   Schema.makeFilter(
