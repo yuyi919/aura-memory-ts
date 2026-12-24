@@ -47,12 +47,12 @@ const hits = await Effect.runPromise(program.pipe(Effect.provide(MiniSearchMemor
 
 ## 替换存储
 
-`createMemory(Layer.merge(storage, Bm25Algorithm))` 可接收自定义 `Storage` Layer。`save` 必填，另提供以下至少一个方法。
+`createMemory(Layer.merge(storage, Bm25Algorithm))` 可接收自定义 `Storage` Layer。`save` 必填，另提供以下至少一个方法。所有方法都必须返回 Effect。适配器负责用 `Effect.try` 或 `Effect.tryPromise` 把驱动异常映射为 `StorageError`。
 
-| 能力              | 约定                                                                                                                                                                                 |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `read(namespace)` | 旧适配器继续可用。未提供 `search` 时才读取记录，由已选算法筛选、排名。有效且有词的重复 ID 会触发 `AlgorithmError`。                                                                  |
-| `search(query)`   | 接收完整 `RecallQuery`，直接返回有序的 `readonly Hit[]`，可省略 `read`。过滤命名空间和有效期后再取前 K，分数有限且从高到低，同分由适配器稳定排序。空命中直接返回，存储错误原样传递。 |
+| 能力              | 约定                                                                                                                                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `read(namespace)` | 旧适配器继续可用。未提供 `search` 时才读取记录，由已选算法筛选、排名。有效且有词的重复 ID 会触发 `AlgorithmError`。                                                                                                      |
+| `search(query)`   | 接收完整 `RecallQuery`，返回 `Effect.Effect<readonly Hit[], StorageError>`，可省略 `read`。过滤命名空间和有效期后再取前 K，分数有限且从高到低，同分由适配器稳定排序。空命中返回 `Effect.succeed([])`，存储错误原样传递。 |
 
 两者都有时调用 `search`。原来直接访问服务对象的代码要先判断 `read` 是否存在。服务校验返回页的形状、可见性、唯一 ID、分数方向和条数，异常页整页报 `StorageError`。上层不重新排序。检索完整性和匹配语义由适配器负责。`contextCapsule` 复用该查询并按原顺序打包。见[替身测试](tests/retrieval.test.ts)和[原有错误路径](tests/services.test.ts)。本包没有持久化实现。
 

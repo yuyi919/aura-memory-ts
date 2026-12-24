@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-24T16:46:54Z'
-updated_date: '2026-12-24T17:11:18Z'
+updated_date: '2026-12-24T17:13:32Z'
 labels:
   - phase-2
   - lexical
@@ -13,6 +13,8 @@ labels:
 milestone: m-0
 dependencies:
   - TASK-3.6
+references:
+  - https://github.com/yuyi919/aura-memory-ts/pull/2
 documentation:
   - docs/adr/0007-memory-slice-runtime.md
   - docs/adr/0008-lexical-default-and-storage-search.md
@@ -34,7 +36,7 @@ ordinal: 37000
 <!-- AC:BEGIN -->
 - [x] #1 基于冻结的对照和可复现证据明确选择。核对上游兼容、行为差异、质量与成本，记录放弃的方案及边界。
 - [x] #2 默认客户端、Effect 入口和常规回归指向同一实现，保留另一路和原始 Rust 验证，提供迁移示例。
-- [ ] #3 公开产物和浏览器行为已验证，文档与任务同步，PR 顶部附进度快照。
+- [x] #3 公开产物和浏览器行为已验证，文档与任务同步，PR 顶部附进度快照。
 - [x] #4 召回和胶囊经同一查询契约，替身验证支持下推时绕开全读和内存打分，未支持时走核心默认。记录 Node 持久化后续选项，本轮不实现 SQLite。
 <!-- AC:END -->
 
@@ -57,4 +59,6 @@ ordinal: 37000
 无参客户端、MemoryLive 和 LexicalAlgorithm 统一使用纯 TS BM25。MiniSearchMemory 保留旧分数与排序。将 Forma 召回换为完整词法查询，Storage 可提供 save + search 或原有 save + read，前者不需要读取所有记录。零命中、错误和非法页均不回退。ADR 0008 说明开启条件、旧代码迁移和未来 FTS5 分数方向。
 
 切换前 9 个反例失败，包括原始样本顺序反转、无 read 的存储不可用。修复后另锁定适配器改写查询、字段读取异常和行数变化。独立 High 在重建产物上复测通过。pnpm run verify 12/12（20 文件、84 项），pnpm peers check、Forma 生成校验及 demo 通过。Chromium 156 与 Node 26 实跑 41 组原始查询精确对齐，21 个多文档查询两适配器的各自命中及胶囊 ID 跨端一致。未实现生产存储与中文分词。
+
+PR #2 首版 79f0e57 顶部与 pnpm --silent run status:port 逐字一致，GitHub 渲染的 6 个仓库链接已核对。PR 运行 51631931302 与推送运行 51631836604 的 Ubuntu、Windows 均绿。最终独立 High 复核无阻塞项，已澄清适配器应返回 Effect，增加直接返回数组的类型反例。末次本地 verify 12/12、84 项通过。最终检查以 PR 最新提交为准，保留 In Progress 等待用户签收和合并。
 <!-- SECTION:NOTES:END -->

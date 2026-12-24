@@ -114,6 +114,8 @@ try {
     await createMemory(Layer.merge(store, Bm25Algorithm)).close()
     // @ts-expect-error provide a namespace read or a direct search
     Storage.of({ save: Effect.succeed })
+    // @ts-expect-error direct queries must return an Effect, including empty results
+    Storage.of({ save: Effect.succeed, search: () => [] })
     const record: MemoryRecord = await client.remember({ id: "m1", namespace: "lab", content: "aurora lights" })
     const request = { namespace: record.namespace, query: "aurora", at: 0, limit: 1 }
     const capsule: Capsule = await client.contextCapsule(request, 30)
