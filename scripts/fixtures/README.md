@@ -260,7 +260,9 @@ for example in trust guard trust-pipeline; do
   cp "scripts/fixtures/$example.rs" "$work/examples/"
   for run in 1 2; do
     CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
-      --frozen --locked --no-default-features --example "$example" > "$work/$run.json"
+      --frozen --locked --no-default-features --example "$example" \
+      > "$work/$run.json" 2> "$work/$run.log" || { cat "$work/$run.log"; exit 1; }
+    if grep -F 'failed to close on drop' "$work/$run.log"; then exit 1; fi
   done
   cmp "$work/1.json" "$work/2.json"
   fixture="fixtures/golden/phase-2/$example.json"

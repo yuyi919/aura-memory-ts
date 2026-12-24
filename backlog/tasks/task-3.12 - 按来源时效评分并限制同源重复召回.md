@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-24T19:06:42Z'
-updated_date: '2026-12-24T19:18:10Z'
+updated_date: '2026-12-24T19:19:07Z'
 labels:
   - phase-2
   - recall
@@ -56,6 +56,8 @@ ordinal: 43000
 
 <!-- SECTION:NOTES:BEGIN -->
 固定 Rust 739081e6 双跑等同。42 组评分、36 个时间戳、10 组来源及 21 组查询全部在 Node 26 和 Chromium 156 严格相等。候选用 trace 核对，最终结果以含重复衰减的普通管线为准。High 独立复核捕获公开直调时不可枚举字段丢失，锁定反例并修复，复审通过。pnpm peers check、verify 13/13、287 项测试及隔离包通过。
+
+发布复查修正 Rust 样本的清理次序。保留 Corpus 整体，先关存储再移除临时目录。重放 multisignal、tags、fusion、expansion、trust-pipeline 五份夹具，关闭错误归零且既有期望未变。
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

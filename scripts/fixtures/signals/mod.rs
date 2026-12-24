@@ -87,48 +87,40 @@ pub fn index(data: &Value) -> Corpus {
 }
 
 pub fn collect(data: &Value, limit: usize) -> Vec<Value> {
-    let Corpus {
-        storage,
-        postings,
-        encoder,
-        lsh,
-        records,
-        tags,
-        lexical,
-        _dir,
-    } = index(data);
+    // Keep the struct intact. Its storage must close before _dir is removed.
+    let corpus = index(data);
     let mut cases = vec![];
     let ns = &["lab"];
     for row in data["queries"].as_array().unwrap() {
         let query = row["query"].as_str().unwrap();
         let sdr = collect_sdr(
-            &encoder,
-            &postings,
-            &storage,
+            &corpus.encoder,
+            &corpus.postings,
+            &corpus.storage,
             &HashMap::new(),
-            &records,
+            &corpus.records,
             query,
             limit,
             ns,
         );
-        let bm25 = collect_bm25(&lexical, &records, query, limit, ns);
-        let ngram = collect_ngram(&lsh, &records, query, limit, ns);
-        let tag_ranked = collect_tags(&tags, &records, query, limit, ns);
+        let bm25 = collect_bm25(&corpus.lexical, &corpus.records, query, limit, ns);
+        let ngram = collect_ngram(&corpus.lsh, &corpus.records, query, limit, ns);
+        let tag_ranked = collect_tags(&corpus.tags, &corpus.records, query, limit, ns);
         let position = (!bm25.is_empty()).then_some(usize::from(!sdr.is_empty()));
         let lists = fusion_lists(
-            &records,
+            &corpus.records,
             vec![sdr.clone(), bm25.clone(), ngram.clone(), tag_ranked.clone()],
             position,
             None,
             "equal",
         );
-        let fused: Vec<_> = rrf_fuse(&records, &lists, 0., limit, ns)
+        let fused: Vec<_> = rrf_fuse(&corpus.records, &lists, 0., limit, ns)
             .into_iter()
             .map(|(score, record)| json!({"id":record.id,"score":score}))
             .collect();
         let mut expected = json!({"sdr":results(&sdr),"bm25":results(&bm25),"ngram":results(&ngram),"fused":fused});
         // Keep the original three-way baseline unchanged for corpora without tags.
-        if !tags.is_empty() {
+        if !corpus.tags.is_empty() {
             expected["tags"] = json!(results(&tag_ranked));
         }
         cases.push(json!({"input":{"id":row["id"],"query":query}, "expected": expected}));
