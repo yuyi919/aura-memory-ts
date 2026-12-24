@@ -1,5 +1,5 @@
 ---
-updated_date: '2026-12-24T12:54:41Z'
+updated_date: '2026-12-24T13:29:21Z'
 id: decision-3
 title: Adopt Off-the-Shelf Storage Backend Instead of Custom Binary Store
 date: '2026-12-19T21:27:52Z'
@@ -20,7 +20,7 @@ Replace the six custom storage implementations marked Replaced in doc-1. Use one
 ## Consequences
 
 <!-- SECTION:CONSEQUENCES:BEGIN -->
-Phase 1 defines the minimal schema, transaction boundaries and in-memory layer for records, derived cognitive state and snapshots. Production adapters follow in TASK-6.3. Confirm each host’s isolation, transactions and migrations separately. In-memory tests cannot establish durability.
+Phase 1 defines an in-memory record projection with namespace isolation (ADR 0007). Add schema and transaction requirements with the corresponding features. TASK-6.3 retains production adapters, cognitive state and snapshot integration. Confirm each host’s isolation, transactions and migrations separately. In-memory tests cannot establish durability.
 <!-- SECTION:CONSEQUENCES:END -->
 
 ## Alternatives

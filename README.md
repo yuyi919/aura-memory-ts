@@ -2,15 +2,29 @@
 
 本仓库按[固定源码清单](docs/plans/aura-memory-rewrite-roadmap.md)将 Aura Memory 重写为可在 Node 26 和浏览器使用的纯 TypeScript 核心。重写范围、分包边界与验收要求见[架构](docs/ARCHITECTURE.md)和[重写规范](docs/REWRITE_STANDARDS.md)。
 
-当前可运行的是 Todo 脚手架与独立的 [Forma 单模块试验](packages/service-forma-spike/README.md)。记忆写入、召回和上下文胶囊的业务闭环仍待实现。Todo 示例使用 Effect 4 的内置 UI 和 oRPC v2，通过共享契约调用 Node 服务；开发走 Vite 代理，生产由 Node 同源提供页面、静态资源和 API。
+[记忆服务](packages/service-memory/README.md)支持内存写入、同一命名空间内的词法召回和按估算预算打包。运行下列命令查看完整流程。示例使用合成数据，无需模型或数据库。
 
-| 工作区                         | 负责什么                        | 制品                             |
-| ------------------------------ | ------------------------------- | -------------------------------- |
-| `apps/web`                     | 浏览器 UI、HTTP 调用与失败状态  | `vp build` → `dist/`             |
-| `apps/server`                  | Node HTTP API 与静态资源服务    | `vp pack` → `dist/server.mjs`    |
-| `packages/contract`            | 共享路径、类型、运行时 DTO 解码 | `vp pack` + `unbundle` → `dist/` |
-| `packages/shared`              | 与宿主无关的纯函数              | `vp pack` + `unbundle` → `dist/` |
-| `packages/service-forma-spike` | 单模块编排、生成校验与独立消费  | `vp pack` + `unbundle` → `dist/` |
+```sh
+pnpm install --frozen-lockfile
+pnpm run demo:memory
+```
+
+演示会在两个分区中写入同一 ID。查询 `observatory` 只命中该分区的正文，预算 25 时末尾为 `🌌…`。关闭实例后记录释放。评分与 Rust 的已知差异见 [ADR 0007](docs/adr/0007-memory-slice-runtime.md)。
+
+## 工作区
+
+浏览器应用仍运行 Todo 示例，使用 Effect 4 内置 UI 和 oRPC v2 调用 Node 服务。另保留独立的 [Forma 单模块试验](packages/service-forma-spike/README.md)。
+
+| 工作区                         | 负责什么                             | 制品                             |
+| ------------------------------ | ------------------------------------ | -------------------------------- |
+| `apps/web`                     | 浏览器 UI、HTTP 调用与失败状态       | `vp build` → `dist/`             |
+| `apps/server`                  | Node HTTP API 与静态资源服务         | `vp pack` → `dist/server.mjs`    |
+| `packages/contract`            | 共享路径、类型、运行时 DTO 解码      | `vp pack` + `unbundle` → `dist/` |
+| `packages/shared`              | 与宿主无关的纯函数                   | `vp pack` + `unbundle` → `dist/` |
+| `packages/service-memory`      | 可替换的内存存储、词法检索、胶囊编排 | `vp pack` + `unbundle` → `dist/` |
+| `packages/service-forma-spike` | 单模块编排、生成校验与独立消费       | `vp pack` + `unbundle` → `dist/` |
+
+## 运行 Todo 示例
 
 使用 `.node-version` 固定的 Node 26 和 `package.json` 固定的 pnpm。
 

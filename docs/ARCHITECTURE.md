@@ -18,6 +18,16 @@ apps/server┘
 ## Aura Memory 重写边界
 
 - [源码清单](../backlog/docs/plans/doc-1%20-%20Aura-Memory-Pure-TS-Rewrite-Roadmap-and-Source-Position-Manifest.md)按文件分类。89 个 Rust 源文件中，44 个完整移植，14 个选择性移植，31 个不移植原实现。后者包括 6 个由现成存储方案接管的文件。清单中的 TS 路径为规划主落点，随实际功能建包。
-- 按 [ADR 0004](adr/0004-forma-effect-service-isolation.md)，`packages/contract` 定义 `Storage`、`Algorithm`、`LLM` 三个顶层 `Context.Service`。服务包之间通过契约协作，只依赖工作区内的 `contract` 与 `shared`。`apps/server` 统一装配 `Layer`。单模块 Forma 验证限于 `packages/service-forma-spike`，跨包生成待验证。
-- `Storage` 的目标是 Node 26 内置 `node:sqlite`、浏览器 IndexedDB 和测试用内存 Map。宿主适配层持有 I/O。纯算法包和 Web 不得直接或间接引入 Node 基础设施。Phase 1 验证最小存储契约与内存层，生产持久化留到 Phase 5。
-- 算法库选型与复核条件见已采纳的 [ADR 0005](adr/0005-algorithm-library-adoption-boundaries.md)，首个闭环优先采用经验证更简单的方案，记录计算差异、领域约束和后续替换条件。
+- [ADR 0004](adr/0004-forma-effect-service-isolation.md) 确立 Forma 编排、纯 TS 算法和宿主 I/O 的分工。[ADR 0006](adr/0006-vertical-delivery.md) 约定按真实调用方提取共享契约。`Storage`、`Algorithm`、`LLM` 是三个可扩展方向，按使用时机引入。跨包契约归 `packages/contract`，应用的宿主资源由 `apps/server` 统一装配。
+- [`packages/service-memory`](../packages/service-memory/README.md) 是平台中立的独立包。单个 Forma 模块描述局部记录、服务和流程。手写门面先验证输入，默认在同一运行时装配 `Storage` 和 `Algorithm`。没有外部模型调用。`apps/web` 继续只消费公开协议与纯工具，浏览器兼容性由独立消费者验证。
+- [ADR 0005](adr/0005-algorithm-library-adoption-boundaries.md) 规定按契约复用算法库。[ADR 0007](adr/0007-memory-slice-runtime.md) 选择内存 Map、按请求创建的 MiniSearch 索引与 Unicode 标量估算。持久化预留 Node 26 内置 `node:sqlite` 与浏览器 IndexedDB，纯算法和 Web 禁止直接或间接导入 Node 基础设施。
+
+```text
+createMemory() 或调用方提供的 Effect Layer
+  └─> 公开门面校验 → Forma 编排
+       ├─> remember → Storage.save
+       ├─> recall → Storage.read → Algorithm.rank
+       └─> contextCapsule → recall → Algorithm.pack
+```
+
+`packages/service-forma-spike` 保留最小兼容性试验。跨包 Forma 生成尚待实测。

@@ -10,10 +10,11 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs"
-import { createRequire } from "node:module"
+import { createRequire, isBuiltin } from "node:module"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
+import { build } from "vite-plus"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
 const stage = mkdtempSync(join(tmpdir(), "workspace library consumer-"))
@@ -43,6 +44,7 @@ function stageLibrary(folder, internalModule) {
 try {
   const contract = stageLibrary("contract", "todo")
   const shared = stageLibrary("shared", "label")
+  const memory = stageLibrary("service-memory", "client")
   const runtime = join(stage, "consumer.mjs")
   const types = join(stage, "consumer.mts")
   writeFileSync(
@@ -53,6 +55,16 @@ try {
     import { normalizeLabel } from ${shared}
     assert.equal(normalizeLabel("  Ada  "), "Ada")
     assert.ok(contract.create && contract.list)
+    import { createMemory } from ${memory}
+    const client = createMemory()
+    try {
+      const request = { namespace: "lab", query: "aurora", at: 0, limit: 1 }
+      await client.remember({ namespace: "lab", id: "m1", content: "aurora lights" })
+      assert.equal((await client.recall(request))[0].record.id, "m1")
+      assert.equal((await client.contextCapsule(request, 30)).entries[0].content, "aurora lights")
+    } finally {
+      await client.close()
+    }
   `,
   )
   writeFileSync(
@@ -66,16 +78,58 @@ try {
     const normalized: string = normalizeLabel(response.title)
     // @ts-expect-error the declaration must describe a string result
     const wrong: number = normalizeLabel(normalized)
+    import { createMemory, type MemoryRecord, type Capsule } from ${memory}
+    const client = createMemory()
+    const record: MemoryRecord = await client.remember({ id: "m1", namespace: "lab", content: "aurora lights" })
+    const request = { namespace: record.namespace, query: "aurora", at: 0, limit: 1 }
+    const capsule: Capsule = await client.contextCapsule(request, 30)
+    // @ts-expect-error namespace is required
+    await client.remember({ id: "m1", content: "not scoped" })
+    // @ts-expect-error omitted fields cannot be set to undefined
+    await client.remember({ ...record, validUntil: undefined })
+    // @ts-expect-error the projection is read-only
+    capsule.entries.push({ id: "m2", content: "changed", estimatedTokens: 18, truncated: false })
+    await client.close()
   `,
   )
   execFileSync(process.execPath, [runtime], { cwd: stage, stdio: "inherit" })
-  const tsc = createRequire(import.meta.url).resolve("ts-compiler/bin/tsc")
-  execFileSync(
-    process.execPath,
-    [tsc, "--noEmit", "--strict", "--module", "NodeNext", "--target", "ES2023", types],
-    { cwd: stage, stdio: "inherit" },
-  )
-  console.log("Generated public exports, split ESM modules and declarations work without src")
+  const flags = [
+    "--noEmit",
+    "--strict",
+    "--module",
+    "NodeNext",
+    "--target",
+    "ES2023",
+    "--exactOptionalPropertyTypes",
+    "--verbatimModuleSyntax",
+    "--noUncheckedIndexedAccess",
+    "--skipLibCheck",
+    "false",
+    types,
+  ]
+  for (const tsc of [
+    createRequire(import.meta.url).resolve("ts-compiler/bin/tsc"),
+    join(root, "node_modules/typescript/bin/tsc"),
+  ]) {
+    execFileSync(process.execPath, [tsc, ...flags], { cwd: stage, stdio: "inherit" })
+  }
+  cpSync(join(root, "packages/service-memory/demo.mjs"), join(stage, "demo.mjs"))
+  writeFileSync(join(stage, "index.html"), '<script type="module" src="./demo.mjs"></script>')
+  await build({
+    root: stage,
+    configFile: false,
+    build: { target: "es2023", write: false },
+    plugins: [
+      {
+        name: "reject-node-builtins",
+        enforce: "pre",
+        resolveId(id) {
+          if (isBuiltin(id)) throw new Error("Node builtin in browser consumer: " + id)
+        },
+      },
+    ],
+  })
+  console.log("Isolated ESM, declarations and browser build passed without workspace sources")
 } finally {
   rmSync(stage, { recursive: true, force: true })
 }

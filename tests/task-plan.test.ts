@@ -45,6 +45,7 @@ test("verification expands one workspace build and waits for all preflight tasks
       "apps/server#build:unit",
       "apps/web#build:unit",
       "packages/service-forma-spike#build:unit",
+      "packages/service-memory#build:unit",
       ...libraries,
     ].sort(),
   )

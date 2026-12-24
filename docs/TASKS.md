@@ -1,10 +1,11 @@
 # 工作区任务编排
 
-每个应用和包在各自的 `vite.config.ts` 声明 `build:unit`。Vite Task 按 workspace dependencies 解析 `dependsOn`。只构建 Web 时，先 pack `contract` 和 `shared`，不构建 Server 和独立的 Forma 试验包。
+每个应用和包在各自的 `vite.config.ts` 声明 `build:unit`。Vite Task 按 workspace dependencies 解析 `dependsOn`。只构建 Web 时，先 pack `contract` 和 `shared`，跳过 Server、记忆服务和 Forma 试验包。
 
 ```text
 contract build:unit ─┬─> web build:unit    (vp build)
 shared   build:unit ─┴─> server build:unit (vp pack)
+service-memory      build:unit             (check:generated → vp pack)
 service-forma-spike build:unit             (check:generated → vp pack)
 
 build:workspace  ──> check:workspace ──┐
@@ -12,11 +13,12 @@ build:workspace  ──> check:workspace ──┐
                  └─> smoke:packages ────┘
 ```
 
-全量验证包含五个 `build:unit`。两个应用都等待两个共享库，试验包单独校验生成物并打包。构建结束后，静态检查、测试与共享包消费验证可并行执行。CI 先检查 peer，再运行 `pnpm run verify` 并检查生成的包清单。`smoke:packages` 仅验证 `contract` 与 `shared`，试验包的独立消费需在构建后另跑。
+全量验证包含六个 `build:unit`。两个应用都等待两个共享库，记忆服务与试验包分别校验生成物并打包。构建结束后，静态检查、测试与共享包消费验证可并行执行。CI 先检查 peer，再运行 `pnpm run verify` 并检查生成的包清单。`smoke:packages` 验证 `contract`、`shared`、`service-memory` 的无源码消费和记忆示例的浏览器打包。试验包的独立消费需在构建后另跑。
 
 | 需要什么                 | 命令                                                                               |
 | ------------------------ | ---------------------------------------------------------------------------------- |
 | 完整生产验收             | `pnpm run verify`                                                                  |
+| 构建并运行记忆服务示例   | `pnpm run demo:memory`                                                             |
 | 验证独立 Forma 制品      | `pnpm --dir packages/service-forma-spike run smoke`                                |
 | 只构建 Web 和它需要的库  | `pnpm exec vp run '@aura-memory/web#build:unit'`                                   |
 | 构建 shared 和它的使用方 | `pnpm exec vp run --filter '...{./packages/shared}' --fail-if-no-match build:unit` |
