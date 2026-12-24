@@ -3,7 +3,13 @@ import { Cause, Context, Effect, Exit, Layer, Option } from "effect"
 import { EmbeddingIndex } from "./embedding.ts"
 import { prepareRecall, type MultiSignalOptions } from "./expansion.ts"
 import type { FusionMode } from "./fusion.ts"
-import { AuraAlgorithm, AuraLLM, type EmbedKind } from "./generated/memory.ts"
+import {
+  AuraAlgorithm,
+  AuraLLM,
+  type EmbedKind,
+  type RecallQuery,
+  type MemoryRecord,
+} from "./generated/memory.ts"
 import { rankingService, snapshotRecord, tryRank, rankAtClock } from "./layers.ts"
 import { isVisible } from "./lexical.ts"
 import { createMultiSignalSearch } from "./multisignal.ts"
@@ -43,6 +49,58 @@ function embed(provider: typeof AuraLLM.Service, text: string, kind: EmbedKind) 
 // @aura-source src/aura.rs:L1992-L2001
 // @aura-source src/aura.rs:L6278-L6289
 // @aura-source src/recall.rs:L1684-L1705
+export function attachEmbeddings(
+  base: typeof Storage.Service,
+  llm: typeof AuraLLM.Service,
+  mode: FusionMode,
+  plan: ReturnType<typeof prepareRecall>,
+  historical = false,
+) {
+  const index = new EmbeddingIndex()
+  const search = createMultiSignalSearch(plan, historical)
+  // A pushed page owns its ranking. Do not send either documents or queries to a provider.
+  const storage = base.search
+    ? base
+    : Storage.of({
+        read: (namespace) => base.read(namespace),
+        save: (record) =>
+          Effect.flatMap(base.save(record), (row) => {
+            const saved = snapshotRecord(row)
+            return Effect.acquireUseRelease(
+              Effect.sync(() => index.reserve(saved)),
+              () => embed(llm, saved.content, "document"),
+              (publish, exit) =>
+                Effect.sync(() => publish(Exit.isSuccess(exit) ? exit.value : undefined)),
+            ).pipe(Effect.as(saved))
+          }),
+      })
+  function rank(
+    records: readonly MemoryRecord[],
+    request: RecallQuery,
+    known?: (record: MemoryRecord) => boolean,
+  ) {
+    return Effect.gen(function* () {
+      const active = yield* tryRank(() =>
+        index.hasVisible(records.filter((r) => isVisible(r, request) && (!known || known(r)))),
+      )
+      const vector = active ? yield* embed(llm, request.query, "query") : undefined
+      return yield* rankAtClock(
+        plan,
+        (now) =>
+          search(
+            records,
+            request,
+            mode,
+            (visible) => (vector ? index.search(visible, vector, request.limit) : []),
+            now,
+            known,
+          ).ranked,
+      )
+    })
+  }
+  return { storage, rank, algorithm: rankingService(rank) }
+}
+
 /** Supply Storage and LLM once. No embeddings are read from disk or backfilled. */
 export function withEmbeddings(mode: FusionMode = "equal", options?: MultiSignalOptions) {
   const plan = prepareRecall(options)
@@ -50,43 +108,7 @@ export function withEmbeddings(mode: FusionMode = "equal", options?: MultiSignal
     Effect.gen(function* () {
       const base = yield* Storage
       const llm = yield* AuraLLM
-      const index = new EmbeddingIndex()
-      const search = createMultiSignalSearch(plan)
-      // A pushed page owns its ranking. Do not send either documents or queries to a provider.
-      const storage = base.search
-        ? base
-        : Storage.of({
-            read: (namespace) => base.read(namespace),
-            save: (record) =>
-              Effect.flatMap(base.save(record), (row) => {
-                const saved = snapshotRecord(row)
-                return Effect.acquireUseRelease(
-                  Effect.sync(() => index.reserve(saved)),
-                  () => embed(llm, saved.content, "document"),
-                  (publish, exit) =>
-                    Effect.sync(() => publish(Exit.isSuccess(exit) ? exit.value : undefined)),
-                ).pipe(Effect.as(saved))
-              }),
-          })
-      const algorithm = rankingService((records, request) =>
-        Effect.gen(function* () {
-          const active = yield* tryRank(() =>
-            index.hasVisible(records.filter((r) => isVisible(r, request))),
-          )
-          const vector = active ? yield* embed(llm, request.query, "query") : undefined
-          return yield* rankAtClock(
-            plan,
-            (now) =>
-              search(
-                records,
-                request,
-                mode,
-                (visible) => (vector ? index.search(visible, vector, request.limit) : []),
-                now,
-              ).ranked,
-          )
-        }),
-      )
+      const { storage, algorithm } = attachEmbeddings(base, llm, mode, plan)
       return Context.make(Storage, storage).pipe(Context.add(AuraAlgorithm, algorithm))
     }),
   )

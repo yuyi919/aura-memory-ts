@@ -3,7 +3,7 @@ import * as Spec from "./generated/memory.ts"
 
 // @aura-source src/record.rs:L35-L91
 // Reject lone surrogates. Rust strings only contain Unicode scalar values.
-function hasText(value: string): boolean {
+export function hasText(value: string): boolean {
   return /[^\p{White_Space}\s]/u.test(value) && !/[\ud800-\udfff]/u.test(value)
 }
 
@@ -80,10 +80,22 @@ const querySchema = Spec.RecallQuery.check(
   ),
 )
 export type RecallQuery = Spec.RecallQuery
-export const decodeQuery = decoder(
-  querySchema,
-  "Expected a namespace, query, finite at and limit from 1 to 100",
-)
+const queryError = "Expected a namespace, query, finite at and limit from 1 to 100"
+export const decodeQuery = decoder(querySchema, queryError)
+
+// @aura-source src/aura.rs:L3049-L3163
+// Report the rejected field from the schema, without a second read of a host getter.
+const temporal = Schema.decodeUnknownEffect(querySchema, { onExcessProperty: "error" })
+export function decodeTemporalQuery(input: unknown) {
+  return Effect.mapError(temporal(input), ({ issue }) => {
+    const badTime =
+      issue._tag === "Composite" &&
+      issue.issues.some((child) => child._tag === "Pointer" && child.path[0] === "at")
+    return new InputError({
+      reason: badTime ? "timestamp must be a finite Unix timestamp" : queryError,
+    })
+  })
+}
 
 // @aura-source src/context_capsule.rs:L17-L19
 export const decodeBudget = decoder(

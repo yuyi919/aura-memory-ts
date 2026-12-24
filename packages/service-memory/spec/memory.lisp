@@ -5,6 +5,8 @@
 (type CapsuleEntry {:id String :content String :estimatedTokens Int :truncated Bool})
 (type Capsule {:namespace String :tokenBudget Int :estimatedTokens Int
                :entries (List CapsuleEntry) :omittedCount Int})
+(type MemoryActivity {:createdAt (Float :finite true) :lastActivated (Float :finite true)
+                      :activationCount Int :activationVelocity Float :strength Float})
 (type EmbedKind (Union :document :query))
 (error EmbeddingError {:reason String})
 (error StorageError {:reason String})
@@ -16,6 +18,11 @@
   (: save (-> MemoryRecord (Effect MemoryRecord [StorageError]))))
 (service AuraLexical
   (: search (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError]))))
+(service AuraTimeline
+  (: searchAsOf (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError])))
+  (: searchAt (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError])))
+  (: activate (-> (List Hit) (Effect (List Hit) [StorageError])))
+  (: activity (-> String String (Effect (Option MemoryActivity) [StorageError]))))
 (service AuraAlgorithm
   (: rank (-> (List MemoryRecord) RecallQuery (Effect (List Hit) [AlgorithmError])))
   (: pack (-> (List Hit) String Int (Effect Capsule [AlgorithmError]))))
@@ -26,9 +33,20 @@
 (: recall (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError] [AuraLexical.search])))
 (define recall [request] (AuraLexical.search request))
 
+(: recallAsOf (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError] [AuraTimeline.searchAsOf])))
+(define recallAsOf [request] (AuraTimeline.searchAsOf request))
+
+(: recallAt (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError] [AuraTimeline.searchAt AuraTimeline.activate])))
+(define recallAt [request]
+  (let [hits (AuraTimeline.searchAt request)]
+    (AuraTimeline.activate hits)))
+
+(: memoryActivity (-> String String (Effect (Option MemoryActivity) [StorageError] [AuraTimeline.activity])))
+(define memoryActivity [namespace id] (AuraTimeline.activity namespace id))
+
 (: contextCapsule (-> RecallQuery Int (Effect Capsule [StorageError AlgorithmError] [AuraLexical.search AuraAlgorithm.pack])))
 (define contextCapsule [request budget]
   (let [hits (recall request)]
     (AuraAlgorithm.pack hits request.namespace budget)))
 
-(export MemoryRecord RecallQuery Hit CapsuleEntry Capsule StorageError AlgorithmError EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraAlgorithm remember recall contextCapsule)
+(export MemoryRecord RecallQuery Hit CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraAlgorithm remember recall recallAsOf recallAt memoryActivity contextCapsule)

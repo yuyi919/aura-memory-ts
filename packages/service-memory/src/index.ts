@@ -12,13 +12,14 @@ export {
   EmbeddingError,
   type EmbedKind,
   StorageError,
+  type MemoryActivity,
   type Capsule,
   type CapsuleEntry,
   type Hit,
 } from "./generated/memory.ts"
 export { Storage } from "./storage.ts"
 export { AuraAlgorithm as Algorithm } from "./generated/memory.ts"
-export { remember, recall, contextCapsule } from "./api.ts"
+export { remember, recall, recallAsOf, recallAt, memoryActivity, contextCapsule } from "./api.ts"
 export {
   InMemoryStorage,
   LexicalAlgorithm,
@@ -36,3 +37,4 @@ export { DefaultNoopLlmLayer, withEmbeddings } from "./embedding-layer.ts"
 export type { FusionMode } from "./fusion.ts"
 export type { MultiSignalOptions, RecallNode, RecallProvenance } from "./expansion.ts"
 export type { TrustSettings } from "./trust.ts"
+export { makeTemporalMemory } from "./temporal.ts"

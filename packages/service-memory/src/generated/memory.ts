@@ -41,6 +41,15 @@ export const Capsule = Schema.Struct({
 });
 export type Capsule = typeof Capsule.Type;
 
+export const MemoryActivity = Schema.Struct({
+  createdAt: Schema.Number.check(Schema.isFinite()),
+  lastActivated: Schema.Number.check(Schema.isFinite()),
+  activationCount: Schema.Int,
+  activationVelocity: Schema.Number,
+  strength: Schema.Number,
+});
+export type MemoryActivity = typeof MemoryActivity.Type;
+
 export const EmbedKind = Schema.Literals(["document", "query"]);
 export type EmbedKind = typeof EmbedKind.Type;
 
@@ -77,6 +86,16 @@ export class AuraLexical extends Context.Service<
   }
 >()("AuraLexical") {}
 
+export class AuraTimeline extends Context.Service<
+  AuraTimeline,
+  {
+    readonly searchAsOf: (arg0: RecallQuery) => Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError>;
+    readonly searchAt: (arg0: RecallQuery) => Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError>;
+    readonly activate: (arg0: ReadonlyArray<Hit>) => Effect.Effect<ReadonlyArray<Hit>, StorageError>;
+    readonly activity: (arg0: string, arg1: string) => Effect.Effect<Option.Option<MemoryActivity>, StorageError>;
+  }
+>()("AuraTimeline") {}
+
 export class AuraAlgorithm extends Context.Service<
   AuraAlgorithm,
   {
@@ -99,6 +118,32 @@ export const recall = (
   Effect.gen(function* () {
     const auraLexical = yield* AuraLexical;
     return yield* auraLexical.search(request);
+  });
+
+export const recallAsOf = (
+  request: RecallQuery,
+): Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError, AuraTimeline> =>
+  Effect.gen(function* () {
+    const auraTimeline = yield* AuraTimeline;
+    return yield* auraTimeline.searchAsOf(request);
+  });
+
+export const recallAt = (
+  request: RecallQuery,
+): Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError, AuraTimeline> =>
+  Effect.gen(function* () {
+    const auraTimeline = yield* AuraTimeline;
+    const hits = yield* auraTimeline.searchAt(request);
+    return yield* auraTimeline.activate(hits);
+  });
+
+export const memoryActivity = (
+  namespace: string,
+  id: string,
+): Effect.Effect<Option.Option<MemoryActivity>, StorageError, AuraTimeline> =>
+  Effect.gen(function* () {
+    const auraTimeline = yield* AuraTimeline;
+    return yield* auraTimeline.activity(namespace, id);
   });
 
 export const contextCapsule = (

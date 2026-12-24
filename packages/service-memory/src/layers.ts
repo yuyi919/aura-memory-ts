@@ -16,9 +16,14 @@ import {
 
 // @aura-source src/record.rs:L214-L252
 export function snapshotRecord(record: MemoryRecord): MemoryRecord {
+  const { id, namespace, content, validFrom, validUntil, tags } = record
   return Object.freeze({
-    ...record,
-    ...(record.tags ? { tags: Object.freeze([...record.tags]) } : {}),
+    id,
+    namespace,
+    content,
+    ...(validFrom === undefined ? {} : { validFrom }),
+    ...(validUntil === undefined ? {} : { validUntil }),
+    ...(tags === undefined ? {} : { tags: Object.freeze([...tags]) }),
   })
 }
 
@@ -28,11 +33,13 @@ export const InMemoryStorage = Layer.sync(Storage, () => {
   return Storage.of({
     save: (record) =>
       Effect.suspend(() => {
-        const rows = namespaces.get(record.namespace) ?? new Map<string, MemoryRecord>()
-        if (rows.has(record.id)) return Effect.fail(new StorageError({ reason: "duplicate id" }))
+        // A host may pass getters. Check and store the exact same immutable identity.
         const snapshot = snapshotRecord(record)
-        rows.set(record.id, snapshot)
-        namespaces.set(record.namespace, rows)
+        const { namespace, id } = snapshot
+        const rows = namespaces.get(namespace) ?? new Map<string, MemoryRecord>()
+        if (rows.has(id)) return Effect.fail(new StorageError({ reason: "duplicate id" }))
+        rows.set(id, snapshot)
+        namespaces.set(namespace, rows)
         return Effect.succeed(snapshot)
       }),
     read: (namespace) => Effect.sync(() => Array.from(namespaces.get(namespace)?.values() ?? [])),

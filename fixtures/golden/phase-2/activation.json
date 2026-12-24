@@ -1,0 +1,688 @@
+{
+  "cases": [
+    {
+      "expected": [
+        [
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "a": 0.8100000023841858
+            },
+            "id": "b",
+            "strength": 1.0
+          },
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "b": 0.8100000023841858
+            },
+            "id": "a",
+            "strength": 0.3500000238418579
+          }
+        ]
+      ],
+      "input": {
+        "rankedIds": ["b", "a"],
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {
+              "b": 0.20000000298023224
+            },
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "a",
+            "lastActivated": 1e25,
+            "strength": 0.15000000596046448
+          },
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {
+              "a": 0.800000011920929
+            },
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "b",
+            "lastActivated": 1e25,
+            "strength": 0.9100000262260437
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "higher-ranked-b"
+    },
+    {
+      "expected": [
+        [
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "b": 0.24000000953674316
+            },
+            "id": "a",
+            "strength": 0.3500000238418579
+          },
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "a": 0.24000000953674316
+            },
+            "id": "b",
+            "strength": 1.0
+          }
+        ]
+      ],
+      "input": {
+        "rankedIds": ["a", "b"],
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {
+              "b": 0.20000000298023224
+            },
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "a",
+            "lastActivated": 1e25,
+            "strength": 0.15000000596046448
+          },
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {
+              "a": 0.800000011920929
+            },
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "b",
+            "lastActivated": 1e25,
+            "strength": 0.9100000262260437
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "higher-ranked-a"
+    },
+    {
+      "expected": [
+        [
+          {
+            "activationCount": 8,
+            "activationVelocity": 31.099002838134766,
+            "connections": {
+              "tied": 0.0690000057220459
+            },
+            "id": "negative",
+            "strength": 0.25
+          },
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "negative": 0.0690000057220459
+            },
+            "id": "tied",
+            "strength": 0.48000001907348633
+          }
+        ],
+        [
+          {
+            "activationCount": 9,
+            "activationVelocity": 51.76930236816406,
+            "connections": {
+              "tied": 0.11555001139640808
+            },
+            "id": "negative",
+            "strength": 0.25
+          },
+          {
+            "activationCount": 2,
+            "activationVelocity": 51.000003814697266,
+            "connections": {
+              "negative": 0.11555001139640808
+            },
+            "id": "tied",
+            "strength": 0.6800000071525574
+          }
+        ],
+        [
+          {
+            "activationCount": 10,
+            "activationVelocity": 66.23851013183594,
+            "connections": {
+              "tied": 0.15977251529693604
+            },
+            "id": "negative",
+            "strength": 0.25
+          },
+          {
+            "activationCount": 3,
+            "activationVelocity": 65.70000457763672,
+            "connections": {
+              "negative": 0.15977251529693604
+            },
+            "id": "tied",
+            "strength": 0.8799999952316284
+          }
+        ],
+        [
+          {
+            "activationCount": 11,
+            "activationVelocity": 76.36695861816406,
+            "connections": {
+              "tied": 0.2017838954925537
+            },
+            "id": "negative",
+            "strength": 0.25
+          },
+          {
+            "activationCount": 4,
+            "activationVelocity": 75.99000549316406,
+            "connections": {
+              "negative": 0.2017838954925537
+            },
+            "id": "tied",
+            "strength": 1.0
+          }
+        ]
+      ],
+      "input": {
+        "rankedIds": ["negative", "tied"],
+        "records": [
+          {
+            "activationCount": 7,
+            "activationVelocity": 1.5700000524520874,
+            "connections": {
+              "tied": 0.019999999552965164
+            },
+            "feedbackNegative": 2,
+            "feedbackPositive": 1,
+            "id": "negative",
+            "lastActivated": 1e25,
+            "strength": 0.25
+          },
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {},
+            "feedbackNegative": 1,
+            "feedbackPositive": 1,
+            "id": "tied",
+            "lastActivated": 1e25,
+            "strength": 0.2800000011920929
+          }
+        ],
+        "rounds": 4
+      },
+      "name": "feedback-and-saturation"
+    },
+    {
+      "expected": [
+        [
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "second": 0.05000000074505806,
+              "third": 1.0
+            },
+            "id": "first",
+            "strength": 1.0
+          },
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "first": 0.05000000074505806,
+              "third": 0.05000000074505806
+            },
+            "id": "second",
+            "strength": 1.0
+          },
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "first": 1.0,
+              "second": 0.05000000074505806
+            },
+            "id": "third",
+            "strength": 0.42000001668930054
+          }
+        ],
+        [
+          {
+            "activationCount": 2,
+            "activationVelocity": 51.000003814697266,
+            "connections": {
+              "second": 0.09749999642372131,
+              "third": 1.0
+            },
+            "id": "first",
+            "strength": 1.0
+          },
+          {
+            "activationCount": 2,
+            "activationVelocity": 51.000003814697266,
+            "connections": {
+              "first": 0.09749999642372131,
+              "third": 0.09749999642372131
+            },
+            "id": "second",
+            "strength": 1.0
+          },
+          {
+            "activationCount": 2,
+            "activationVelocity": 51.000003814697266,
+            "connections": {
+              "first": 1.0,
+              "second": 0.09749999642372131
+            },
+            "id": "third",
+            "strength": 0.6200000047683716
+          }
+        ]
+      ],
+      "input": {
+        "rankedIds": ["first", "second", "third"],
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {
+              "third": 1.0
+            },
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "first",
+            "lastActivated": 1e25,
+            "strength": 1.0
+          },
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {
+              "first": 0.8999999761581421
+            },
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "second",
+            "lastActivated": 1e25,
+            "strength": 0.800000011920929
+          },
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {},
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "third",
+            "lastActivated": 1e25,
+            "strength": 0.2199999988079071
+          }
+        ],
+        "rounds": 2
+      },
+      "name": "missing-forward-and-full-edge"
+    },
+    {
+      "expected": [
+        [
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "a": 0.05000000074505806,
+              "b": 0.05000000074505806,
+              "c": 0.05000000074505806,
+              "d": 0.05000000074505806,
+              "e": 0.05000000074505806,
+              "f": 0.05000000074505806,
+              "g": 0.05000000074505806,
+              "h": 0.05000000074505806,
+              "i": 0.05000000074505806,
+              "j": 0.6700000166893005
+            },
+            "id": "k",
+            "strength": 0.699999988079071
+          },
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "b": 0.05000000074505806,
+              "c": 0.05000000074505806,
+              "d": 0.05000000074505806,
+              "e": 0.05000000074505806,
+              "f": 0.05000000074505806,
+              "g": 0.05000000074505806,
+              "h": 0.05000000074505806,
+              "i": 0.05000000074505806,
+              "k": 0.05000000074505806
+            },
+            "id": "a",
+            "strength": 0.699999988079071
+          },
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "a": 0.05000000074505806,
+              "c": 0.05000000074505806,
+              "d": 0.05000000074505806,
+              "e": 0.05000000074505806,
+              "f": 0.05000000074505806,
+              "g": 0.05000000074505806,
+              "h": 0.05000000074505806,
+              "i": 0.05000000074505806,
+              "k": 0.05000000074505806
+            },
+            "id": "b",
+            "strength": 0.699999988079071
+          },
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "a": 0.05000000074505806,
+              "b": 0.05000000074505806,
+              "d": 0.05000000074505806,
+              "e": 0.05000000074505806,
+              "f": 0.05000000074505806,
+              "g": 0.05000000074505806,
+              "h": 0.05000000074505806,
+              "i": 0.05000000074505806,
+              "k": 0.05000000074505806
+            },
+            "id": "c",
+            "strength": 0.699999988079071
+          },
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "a": 0.05000000074505806,
+              "b": 0.05000000074505806,
+              "c": 0.05000000074505806,
+              "e": 0.05000000074505806,
+              "f": 0.05000000074505806,
+              "g": 0.05000000074505806,
+              "h": 0.05000000074505806,
+              "i": 0.05000000074505806,
+              "k": 0.05000000074505806
+            },
+            "id": "d",
+            "strength": 0.699999988079071
+          },
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "a": 0.05000000074505806,
+              "b": 0.05000000074505806,
+              "c": 0.05000000074505806,
+              "d": 0.05000000074505806,
+              "f": 0.05000000074505806,
+              "g": 0.05000000074505806,
+              "h": 0.05000000074505806,
+              "i": 0.05000000074505806,
+              "k": 0.05000000074505806
+            },
+            "id": "e",
+            "strength": 0.699999988079071
+          },
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "a": 0.05000000074505806,
+              "b": 0.05000000074505806,
+              "c": 0.05000000074505806,
+              "d": 0.05000000074505806,
+              "e": 0.05000000074505806,
+              "g": 0.05000000074505806,
+              "h": 0.05000000074505806,
+              "i": 0.05000000074505806,
+              "k": 0.05000000074505806
+            },
+            "id": "f",
+            "strength": 0.699999988079071
+          },
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "a": 0.05000000074505806,
+              "b": 0.05000000074505806,
+              "c": 0.05000000074505806,
+              "d": 0.05000000074505806,
+              "e": 0.05000000074505806,
+              "f": 0.05000000074505806,
+              "h": 0.05000000074505806,
+              "i": 0.05000000074505806,
+              "k": 0.05000000074505806
+            },
+            "id": "g",
+            "strength": 0.699999988079071
+          },
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "a": 0.05000000074505806,
+              "b": 0.05000000074505806,
+              "c": 0.05000000074505806,
+              "d": 0.05000000074505806,
+              "e": 0.05000000074505806,
+              "f": 0.05000000074505806,
+              "g": 0.05000000074505806,
+              "i": 0.05000000074505806,
+              "k": 0.05000000074505806
+            },
+            "id": "h",
+            "strength": 0.699999988079071
+          },
+          {
+            "activationCount": 1,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "a": 0.05000000074505806,
+              "b": 0.05000000074505806,
+              "c": 0.05000000074505806,
+              "d": 0.05000000074505806,
+              "e": 0.05000000074505806,
+              "f": 0.05000000074505806,
+              "g": 0.05000000074505806,
+              "h": 0.05000000074505806,
+              "k": 0.05000000074505806
+            },
+            "id": "i",
+            "strength": 0.699999988079071
+          }
+        ]
+      ],
+      "input": {
+        "rankedIds": ["k", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j"],
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {
+              "k": 0.17000000178813934
+            },
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "j",
+            "lastActivated": 1e25,
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {},
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "i",
+            "lastActivated": 1e25,
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {},
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "h",
+            "lastActivated": 1e25,
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {},
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "g",
+            "lastActivated": 1e25,
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {},
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "f",
+            "lastActivated": 1e25,
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {},
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "e",
+            "lastActivated": 1e25,
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {},
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "d",
+            "lastActivated": 1e25,
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {},
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "c",
+            "lastActivated": 1e25,
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {},
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "b",
+            "lastActivated": 1e25,
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {},
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "a",
+            "lastActivated": 1e25,
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {
+              "j": 0.6700000166893005
+            },
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "k",
+            "lastActivated": 1e25,
+            "strength": 0.5
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "top-ten"
+    },
+    {
+      "expected": [
+        [
+          {
+            "activationCount": 1,
+            "activationVelocity": 2.5920001358484975e-21,
+            "connections": {},
+            "id": "one",
+            "strength": 0.2900000214576721
+          }
+        ]
+      ],
+      "input": {
+        "rankedIds": ["one"],
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {},
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "one",
+            "lastActivated": -1e25,
+            "strength": 0.09000000357627869
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "isolated-uncapped"
+    },
+    {
+      "expected": [[]],
+      "input": {
+        "rankedIds": [],
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "connections": {},
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "unused",
+            "lastActivated": 1e25,
+            "strength": 0.10000000149011612
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "empty"
+    }
+  ],
+  "recordAnchor": "src/record.rs:L327-L356",
+  "schemaVersion": 1,
+  "sourceAnchor": "src/recall.rs:L857-L899",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

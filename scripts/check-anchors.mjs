@@ -59,6 +59,8 @@ for (const name of [
   "phase-2/trust.json",
   "phase-2/guard.json",
   "phase-2/trust-pipeline.json",
+  "phase-2/temporal.json",
+  "phase-2/activation.json",
   "phase-2/embedding.json",
   "phase-2/embedding-hook.json",
   "phase-2/tag-ingress.json",
@@ -67,6 +69,7 @@ for (const name of [
   const anchors = [fixture.sourceAnchor]
   if (name === "phase-1/memory.json") anchors.push(fixture.ranking?.sourceAnchor)
   if (name === "phase-1/lexical.json") anchors.push(fixture.tieAnchor)
+  if (name === "phase-2/activation.json") anchors.push(fixture.recordAnchor)
   if (name === "phase-2/sdr.json") anchors.push(fixture.indexAnchor)
   if (fixture.upstreamCommit !== commit || anchors.some((anchor) => !sourceOf(anchor))) {
     failures.push(name + ": invalid upstream commit or source anchor")

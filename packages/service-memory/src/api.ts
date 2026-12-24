@@ -1,9 +1,12 @@
-import { Effect } from "effect"
+import { Effect, type Option } from "effect"
 import * as program from "./generated/memory.ts"
 import {
   decodeBudget,
   decodeQuery,
   decodeRememberInput,
+  decodeTemporalQuery,
+  hasText,
+  InputError,
   type MemoryRecord,
   type RecallQuery,
 } from "./model.ts"
@@ -30,4 +33,35 @@ export function contextCapsule(input: RecallQuery, tokenBudget: number) {
     const budget = yield* decodeBudget(tokenBudget)
     return yield* withSearch(program.contextCapsule(query, budget))
   })
+}
+
+// @aura-source src/aura.rs:L3049-L3163
+/** Business validity at a Unix second, including later corrections. No activation. */
+export function recallAsOf(input: RecallQuery) {
+  return Effect.flatMap(decodeTemporalQuery(input), program.recallAsOf)
+}
+
+/** System knowledge and business validity at a Unix second. Activates up to ten hits. */
+export function recallAt(input: RecallQuery) {
+  return Effect.flatMap(decodeTemporalQuery(input), program.recallAt)
+}
+
+// @aura-source src/aura.rs:L3165-L3198
+export function memoryActivity(
+  namespace: string,
+  id: string,
+): Effect.Effect<
+  Option.Option<program.MemoryActivity>,
+  InputError | program.StorageError,
+  program.AuraTimeline
+> {
+  if (
+    typeof namespace !== "string" ||
+    typeof id !== "string" ||
+    !hasText(namespace) ||
+    !hasText(id)
+  ) {
+    return Effect.fail(new InputError({ reason: "Expected a namespace and id" }))
+  }
+  return program.memoryActivity(namespace, id)
 }

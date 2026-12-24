@@ -270,3 +270,25 @@ for example in trust guard trust-pipeline; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 2 历史查询与激活
+
+沿用上方固定提交的 `work`。`temporal` 在每组的临时库中调用 `Aura::store_temporal`、`recall_as_of`、`recall_at` 与 `get`。以稳定别名表示随机 ID 和精确写入时点，以字符串表示非有限时间。关闭扩散与时效加成，保留实际信任乘数。`hits` 中的激活次数来自当次返回的记录，`activationCounts` 来自操作后的库内状态。
+
+`activation` 直接调用 `activate_and_strengthen`，不传会话。每轮对比上次的记录副本，保留激活补丁的强度、次数、速度和边权。远期和远古的上次激活时间使速率上限及未封顶速率在墙钟变化时保持稳定。生成器检查实际激活时间落在调用前后两个时刻之间，TS 侧另外注入确定时钟。
+
+```bash
+for example in temporal activation; do
+  cp "scripts/fixtures/$example.rs" "$work/examples/"
+  for run in 1 2; do
+    CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+      --frozen --locked --no-default-features --example "$example" \
+      > "$work/$run.json" 2> "$work/$run.log" || { cat "$work/$run.log"; exit 1; }
+    if grep -F 'failed to close on drop' "$work/$run.log"; then exit 1; fi
+  done
+  cmp "$work/1.json" "$work/2.json"
+  fixture="fixtures/golden/phase-2/$example.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```

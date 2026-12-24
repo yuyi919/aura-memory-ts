@@ -1,3 +1,4 @@
+import { clockAt } from "./clock.ts"
 import { Clock, Effect, Layer, Option } from "effect"
 import { expect, test } from "vite-plus/test"
 import golden from "../../../fixtures/golden/phase-2/trust-pipeline.json" with { type: "json" }
@@ -116,19 +117,6 @@ test("the trace confirms guarded inputs and the ordinary pipeline determines fin
     }
   }
 })
-
-function clockAt(ms: number): Clock.Clock {
-  const nanos = BigInt(ms) * 1_000_000n
-  return {
-    currentTimeMillisUnsafe: () => ms,
-    currentTimeMillis: Effect.succeed(ms),
-    currentTimeNanosUnsafe: () => nanos,
-    currentTimeNanos: Effect.succeed(nanos),
-    monotonicTimeNanosUnsafe: () => nanos,
-    monotonicTimeNanos: Effect.succeed(nanos),
-    sleep: () => Effect.void,
-  }
-}
 
 test("the Effect clock drives trust while the query controls business visibility", () => {
   const record = {
