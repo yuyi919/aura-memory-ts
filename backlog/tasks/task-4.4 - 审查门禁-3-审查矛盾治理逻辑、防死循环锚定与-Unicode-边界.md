@@ -4,6 +4,7 @@ title: '[审查门禁 3] 审查矛盾治理逻辑、防死循环锚定与 Unicod
 status: To Do
 assignee: []
 created_date: '2026-12-19T21:27:57Z'
+updated_date: '2026-12-24T12:57:41Z'
 labels:
   - phase-3
   - review-gate
@@ -28,7 +29,7 @@ ordinal: 21000
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Phase 3 所有 @upstream 行号锚点核验无漂移
+- [ ] #1 Phase 3 所有 `// @aura-source` 行号锚点核验无漂移
 - [ ] #2 奇环矛盾、陈旧规则激活不抬分、Refuted 永不衰减三项关键不变量均经实测通过
 - [ ] #3 用户确认放行 Phase 4 高阶认知浮现实现
 <!-- AC:END -->

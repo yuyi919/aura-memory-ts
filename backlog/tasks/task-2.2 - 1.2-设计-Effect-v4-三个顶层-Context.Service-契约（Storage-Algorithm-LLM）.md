@@ -4,6 +4,7 @@ title: 1.2 设计 Effect v4 三个顶层 Context.Service 契约（Storage / Algo
 status: To Do
 assignee: []
 created_date: '2026-12-19T21:27:53Z'
+updated_date: '2026-12-24T12:51:56Z'
 labels:
   - phase-1
   - effect-context
@@ -38,6 +39,7 @@ ordinal: 7000
 - [ ] #1 初期严格收敛为 Storage / Algorithm / LLM 三个 Effect v4 Context.Service，不产生多余微接口
 - [ ] #2 LLM Context 默认提供零依赖 DefaultNoopLlmLayer（空向量 + 规则分类回退）
 - [ ] #3 api_groups.rs 公开 API 签名前后一致且已剔除 Operator/Crypto 参数
+- [ ] #4 工作区边界测试拒绝纯算法包直接导入 Node 内置模块，或经 workspace:* 公开入口依赖 infra-*-node（含经 contract/shared 的间接路径）。保留 apps/server 合法装配的正例。
 <!-- AC:END -->
 
 ## Definition of Done

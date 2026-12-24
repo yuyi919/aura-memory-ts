@@ -1,5 +1,7 @@
 # 2026-12-22 · 使用 Forma / Effektive 编写 Effect v4 服务的 pnpm 子包隔离调研
 
+> 2026-12-24 复核。下文保留调研时的估算和提案状态。当前范围以[源码清单](../plans/aura-memory-rewrite-roadmap.md)的 44 项完整移植、14 项选择性移植和 31 项排除或替换为准。[ADR 0004](../adr/0004-forma-effect-service-isolation.md) 已采纳单模块 Forma 编排，跨包生成仍待验证。
+
 ## 背景
 
 评估在 `ts-workspace-template`（Node `26.15.0`、`pnpm@12.29.0`、`typescript@7.1.2`、`vite-plus@1.10.0`、Ubuntu + Windows CI）上引入 DSL 编写 Effect 服务的方案。核心动机不是追求人类语法偏好，而是**面向 Multi-Agent 协作压缩上下文体积、降低高信息密度引发的注意力丢失**，同时通过 pnpm monorepo 子包边界将服务实现彼此隔离。

@@ -3,13 +3,13 @@ id: doc-1
 title: Aura-Memory Pure TS Rewrite Roadmap and Source Position Manifest
 type: specification
 created_date: '2026-12-19T21:27:51Z'
-updated_date: '2026-12-19T21:27:51Z'
+updated_date: '2026-12-24T12:57:05Z'
 ---
 # Aura-Memory Pure TypeScript Rewrite Roadmap & Source Position Manifest
 
 - **Upstream Repo**: `https://github.com/teolex2020/aura-memory`
 - **Pinned Commit SHA**: `739081e6d9c5ed3b1411f97ac27ea663be36e29f` (Version `1.65.0`, MIT License)
-- **Status**: Orchestration Baseline (All 32 tasks `To Do`, Pending Gate 0 `TASK-1.3` Human Review)
+- **Status**: Gate 0 scope approved on 2026-12-24 (`TASK-1.3`). Follow the Backlog tasks for live progress. Phase 2 still requires `TASK-2.5` approval.
 - **Total Audited Source Files**: `89` Rust files (`88,340` LOC)
   - `PORT` (Core Algorithms & Models): **44 files** (35,459 LOC)
   - `SELECTIVE` (Facades / Context Contracts / Optional Logic): **14 files** (33,073 LOC)
@@ -17,100 +17,109 @@ updated_date: '2026-12-19T21:27:51Z'
 
 ## 1. Anti-Drift Anchoring Rules (防静默偏移铁律)
 
-1. **Pinned Upstream SHA**: Every TS module and function implementing an Aura algorithm MUST cite `@upstream teolex2020/aura-memory@739081e6d9c5ed3b1411f97ac27ea663be36e29f:<path>:L<start>-L<end>` in JSDoc.
+1. **Pinned source**. Use `// @aura-source src/lexical.rs:L122-L232` as the format for each ported module, function (including non-exported helpers), method, exported declaration (including types and constants) and replacement adapter. Use the actual file and inclusive range at the pinned SHA above. Repeat for disjoint ranges. For generated code, keep mappings on the authored TS facade and verify coverage against the spec. Never edit generated files.
 2. **Zero Silent Drops**: All 89 files in `src/` are accounted for in Section 3. Any scope change requires updating the relevant Backlog ADR (`decision-1`..`decision-4`).
 3. **Phased Gating**: Each phase ends with a mandatory Confirmation & Review Gate (`TASK-1.3`, `TASK-2.5`, `TASK-3.5`, `TASK-4.4`, `TASK-5.5`, `TASK-6.4`) blocking the next phase via `--dep`.
-4. **No Rust / No WASM / No Custom Storage Engine**: 100% pure TypeScript algorithms + Effect v4 `Context.Service` + off-the-shelf storage backend.
+4. **Runtime boundary**. Target Node 26 and browsers with pure TS, compatible JS/TS libraries and Effect v4. Keep native add-ons, Rust/WASM bindings and custom storage engines out of the runtime.
+5. **Golden Fixtures**. Starting with `TASK-2.3`, use `fixtures/golden/phase-<N>/<module>.json` with the full upstream SHA, source range and original Rust expectations. Compare at every implementation gate. ADR 0005 allows reviewed computational differences for the first working flow. Record inputs, versions, outputs, impact and replacement conditions. Unknown drift, broken invariants and unmet explicit parity criteria still block acceptance of the affected work.
 
 ## 2. Effect v4 Three-Axis Context & Off-the-Shelf Storage Architecture
 
-Following `workflow-skills/effect-ts` (Effect v4 `Context.Service` + `Layer`), all runtime dependencies are split from Phase 1 into **three orthogonal Context axes** so the shared core package remains pure and cross-environment:
+Phase 1 defines exactly three Effect v4 `Context.Service` contracts. Keep the domain portable and provide implementations through `Layer` at the host boundary.
 
 | Context Axis | `Context.Service` Contracts | Default / Production `Layer` Strategy | Explicit Non-Goals |
 |---|---|---|---|
-| **1. `Storage`** (存储) | Single coarse-grained `Storage` (`Context.Service`) covering records, derived cognitive state, and snapshots | **Off-the-shelf first**: SQLite (`node:sqlite` / `better-sqlite3` / Drizzle) on Node, IndexedDB/Dexie in Browser, plus `InMemoryStorageLayer` (`Map`) for deterministic tests | **Do NOT** port `storage.rs` / `backend.rs` / `persistence.rs` / `cognitive_store.rs` or pre-split into multiple store Contexts |
-| **2. `Algorithm`** (算法提供者) | Single coarse-grained `Algorithm` (`Context.Service`) grouping BM25, MinHash, SDR, RRF/rerank, belief/concept/causal/policy, and deterministic hash/clock | Pure TypeScript deterministic `DefaultAlgorithmLayer` anchored 1:1 to `aura-memory@739081e6` (defer finer sub-Context splits until a route pivot like `warm` VSA is actually needed) | No Rust, no WASM, no premature micro-Context fragmentation |
+| **1. `Storage`** (存储) | Single coarse-grained `Storage` (`Context.Service`) covering records, derived cognitive state, and snapshots | Node 26 built-in `node:sqlite`, browser IndexedDB and a `Map`-backed `InMemoryStorageLayer` for tests. Phase 1 covers the schema and in-memory layer. Production adapters follow in `TASK-6.3`. | Replace the six storage implementations marked `Replaced` below. Preserve the required domain operations in one service. |
+| **2. `Algorithm`** (算法提供者) | Single coarse-grained `Algorithm` (`Context.Service`) grouping BM25, MinHash, SDR, RRF/rerank, belief/concept/causal/policy, and deterministic hash/clock | Deterministic `DefaultAlgorithmLayer` with source-mapped JS/TS primitives or verified custom TS. Apply ADR 0005 when comparing adapters. | No Rust, no WASM, no premature micro-Context fragmentation |
 | **3. `LLM`** (LLM 接入) | Single coarse-grained `LLM` (`Context.Service`) grouping optional embedding overlay (`embedding.rs`), claim certainty hook (`certainty.rs`), and future enhancer hook | Default **`DefaultNoopLlmLayer`** (no-op embeddings + rule-based claim fallback) so core runs 100% offline/deterministic; swap in AI SDK / OpenAI / local model `Layer` at host entrypoint | Core recall, belief, causal, policy, and packing MUST work with zero LLM/embedding calls |
 
+### Package boundaries (ADR 0004)
+
+- `packages/contract` owns shared models, service tags, schemas and typed errors. `packages/shared` owns platform-neutral utilities. Neither imports implementations.
+- `packages/service-memory` orchestrates via the three contracts. `packages/service-algorithm` holds pure calculations. Provide the default offline LLM fallback through a separate Layer. Services never import sibling services or Node infrastructure. Only single-module Forma has been validated. Keep its source in `spec/` and its generated TS in `src/generated/`.
+- `apps/server` assembles implementations and owns Node resources. A separate Node adapter belongs in `packages/infra-*-node`. `apps/web` consumes only shared contracts and utilities. The browser storage target does not authorize importing service packages into the Playground.
+
 ## 3. Complete 89-File Classification Matrix
+
+The 58 retained rows identify **planned primary TS paths**, including public facades for generated contracts. Create packages only with real implementations. Split mixed responsibilities at the boundaries above. For example, `record.rs` maps to the Phase 1 contract, while activation and decay belong in the Phase 3 algorithm layer. Map additional destinations and source ranges in their tasks. The 31 `DROP` rows comprise 25 exclusions and six storage replacements.
 
 | Source File | LOC | Disposition | Phase / Task | Target TS Path | Rationale |
 |---|---:|---|---|---|---|
 | [`src/acl.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/acl.rs) | 181 | **DROP** | Excluded (Security) | `-` | Access control list enforcement (explicitly excluded) |
-| [`src/anchors.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/anchors.rs) | 129 | **SELECTIVE** | Phase 1 (TASK-2.1) | `packages/aura-core/src/model/anchors.ts` | AnchorData / AnchorManager for core identity anchors |
-| [`src/api_groups.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/api_groups.rs) | 637 | **SELECTIVE** | Phase 1 (TASK-2.2) | `packages/aura-core/src/api/groups.ts` | Public Memory/Explainability/Correction/Analytics API surface (drop Operator infra) |
-| [`src/applicability.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/applicability.rs) | 271 | **PORT** | Phase 5 (TASK-6.1) | `packages/aura-core/src/audit/applicability.ts` | ApplicabilityContext & rule matching |
+| [`src/anchors.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/anchors.rs) | 129 | **SELECTIVE** | Phase 1 (TASK-2.1) | `packages/contract/src/model/anchors.ts` | AnchorData / AnchorManager for core identity anchors |
+| [`src/api_groups.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/api_groups.rs) | 637 | **SELECTIVE** | Phase 1 (TASK-2.2) | `packages/contract/src/api/groups.ts` | Public Memory/Explainability/Correction/Analytics API surface (drop Operator infra) |
+| [`src/applicability.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/applicability.rs) | 271 | **PORT** | Phase 5 (TASK-6.1) | `packages/service-algorithm/src/audit/applicability.ts` | ApplicabilityContext & rule matching |
 | [`src/audit.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/audit.rs) | 768 | **DROP** | Excluded (Security) | `-` | Tamper-evident cryptographic audit journal infra |
-| [`src/audit_graph.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/audit_graph.rs) | 813 | **PORT** | Phase 5 (TASK-6.1) | `packages/aura-core/src/audit/audit-graph.ts` | Bitemporal Evidence & Decision Audit Graph read-model + explain_decision |
-| [`src/aura.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs) | 28160 | **SELECTIVE** | Phase 5 (TASK-6.3) | `packages/aura-core/src/runtime/aura-runtime.ts` | Main Aura Effect orchestrator & ManagedRuntime facade (drop crypto/server/lock/cache) |
-| [`src/aura_state.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura_state.rs) | 173 | **SELECTIVE** | Phase 5 (TASK-6.3) | `packages/aura-core/src/runtime/aura-state.ts` | In-memory AuraConfigState / AuraRuntimeState container |
+| [`src/audit_graph.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/audit_graph.rs) | 813 | **PORT** | Phase 5 (TASK-6.1) | `packages/service-algorithm/src/audit/audit-graph.ts` | Bitemporal Evidence & Decision Audit Graph read-model + explain_decision |
+| [`src/aura.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs) | 28160 | **SELECTIVE** | Phase 5 (TASK-6.3) | `apps/server/src/runtime/aura-runtime.ts` | ManagedRuntime host facade with memory orchestration delegated to service-memory (drop crypto/server/lock/cache) |
+| [`src/aura_state.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura_state.rs) | 173 | **SELECTIVE** | Phase 5 (TASK-6.3) | `apps/server/src/runtime/aura-state.ts` | In-memory AuraConfigState / AuraRuntimeState container |
 | [`src/backend.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/backend.rs) | 467 | **DROP** | Replaced (Storage Context) | `-` | Rust FsBackend disk I/O -> replaced by off-the-shelf Storage Context Layer (TASK-2.4) |
-| [`src/background_brain.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs) | 2084 | **PORT** | Phase 4 (TASK-5.3) | `packages/aura-core/src/maintenance/background-brain.ts` | ArchivalRule, MaintenanceConfig, ReflectionFinding/Digest |
+| [`src/background_brain.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs) | 2084 | **PORT** | Phase 4 (TASK-5.3) | `packages/service-algorithm/src/maintenance/background-brain.ts` | ArchivalRule, MaintenanceConfig, ReflectionFinding/Digest |
 | [`src/backup.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/backup.rs) | 711 | **DROP** | Replaced (Storage Context) | `-` | Custom binary backup manager -> handled by off-the-shelf DB/export |
-| [`src/belief.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs) | 3517 | **PORT** | Phase 3 (TASK-4.3) | `packages/aura-core/src/cognitive/belief.ts` | Hypothesis scoring (valid_from anchor) + BFS 2-coloring bipartite contradiction resolution |
+| [`src/belief.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs) | 3517 | **PORT** | Phase 3 (TASK-4.3) | `packages/service-algorithm/src/cognitive/belief.ts` | Hypothesis scoring (valid_from anchor) + BFS 2-coloring bipartite contradiction resolution |
 | [`src/bin/aura-bridge.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/bin/aura-bridge.rs) | 1135 | **DROP** | Excluded (Binary) | `-` | Rust CLI bridge binary |
 | [`src/bin/aura-dashboard.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/bin/aura-dashboard.rs) | 93 | **DROP** | Excluded (Binary) | `-` | Rust dashboard launcher |
 | [`src/bin/aura-mcp.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/bin/aura-mcp.rs) | 24 | **DROP** | Excluded (Binary) | `-` | Rust MCP binary |
 | [`src/cache.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cache.rs) | 269 | **DROP** | Excluded (Perf) | `-` | Query/format LRU cache optimization |
-| [`src/canonical.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/canonical.rs) | 366 | **PORT** | Phase 2 (TASK-3.1) | `packages/aura-core/src/algorithms/canonical.ts` | CanonicalProjector term normalization |
+| [`src/canonical.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/canonical.rs) | 366 | **PORT** | Phase 2 (TASK-3.1) | `packages/service-algorithm/src/algorithms/canonical.ts` | CanonicalProjector term normalization |
 | [`src/capsule.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/capsule.rs) | 3526 | **DROP** | Excluded (Security/Infra) | `-` | Zstd + Ed25519 signed .aura portable snapshot container |
-| [`src/causal.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs) | 2337 | **PORT** | Phase 4 (TASK-5.2) | `packages/aura-core/src/cognitive/causal.ts` | 7d/24h temporal bucketing, counterfactual ratio, causal_strength |
-| [`src/certainty.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/certainty.rs) | 361 | **PORT** | Phase 3 (TASK-4.2) | `packages/aura-core/src/dynamics/certainty.ts` | Rule-based ClaimClassifier (default fallback inside `LLM` Context) |
+| [`src/causal.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs) | 2337 | **PORT** | Phase 4 (TASK-5.2) | `packages/service-algorithm/src/cognitive/causal.ts` | 7d/24h temporal bucketing, counterfactual ratio, causal_strength |
+| [`src/certainty.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/certainty.rs) | 361 | **PORT** | Phase 3 (TASK-4.2) | `packages/service-llm/src/dynamics/certainty.ts` | Rule-based ClaimClassifier for the default `LLM` fallback Layer |
 | [`src/circuit_breaker.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/circuit_breaker.rs) | 211 | **DROP** | Excluded (Perf/Infra) | `-` | Operational circuit breaker |
 | [`src/cognitive_store.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cognitive_store.rs) | 1063 | **DROP** | Replaced (Storage Context) | `-` | Rust disk/lock cognitive state persistence -> replaced by off-the-shelf `Storage` Context Layer |
-| [`src/concept.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs) | 2816 | **PORT** | Phase 4 (TASK-5.1) | `packages/aura-core/src/cognitive/concept.ts` | Concept clustering, abstraction_score, capped surfacing |
-| [`src/consequence.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/consequence.rs) | 339 | **PORT** | Phase 1 (TASK-2.1) | `packages/aura-core/src/model/consequence.ts` | ConsequenceUnit metadata/tag schema (support/refute/inconclusive) |
-| [`src/consolidation.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/consolidation.rs) | 295 | **PORT** | Phase 3 (TASK-4.1) | `packages/aura-core/src/dynamics/consolidation.ts` | Memory consolidation thresholds & merge logic |
-| [`src/context_capsule.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/context_capsule.rs) | 802 | **PORT** | Phase 5 (TASK-6.2) | `packages/aura-core/src/packing/context-capsule.ts` | Deterministic loss-aware prompt packing, category priorities, SHA-256 hash |
-| [`src/cortex.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cortex.rs) | 270 | **SELECTIVE** | Phase 4 (TASK-5.3) | `packages/aura-core/src/cognitive/cortex.ts` | ActiveCortex / ReflexPayload fast trigger hooks |
-| [`src/credibility.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/credibility.rs) | 552 | **PORT** | Phase 2 (TASK-3.4) | `packages/aura-core/src/algorithms/credibility.ts` | SourceCredibility score lookup & overrides |
+| [`src/concept.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs) | 2816 | **PORT** | Phase 4 (TASK-5.1) | `packages/service-algorithm/src/cognitive/concept.ts` | Concept clustering, abstraction_score, capped surfacing |
+| [`src/consequence.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/consequence.rs) | 339 | **PORT** | Phase 1 (TASK-2.1) | `packages/contract/src/model/consequence.ts` | ConsequenceUnit metadata/tag schema (support/refute/inconclusive) |
+| [`src/consolidation.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/consolidation.rs) | 295 | **PORT** | Phase 3 (TASK-4.1) | `packages/service-algorithm/src/dynamics/consolidation.ts` | Memory consolidation thresholds & merge logic |
+| [`src/context_capsule.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/context_capsule.rs) | 802 | **PORT** | Phase 5 (TASK-6.2) | `packages/service-algorithm/src/packing/context-capsule.ts` | Deterministic loss-aware prompt packing, category priorities, SHA-256 hash |
+| [`src/cortex.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cortex.rs) | 270 | **SELECTIVE** | Phase 4 (TASK-5.3) | `packages/service-algorithm/src/cognitive/cortex.ts` | ActiveCortex / ReflexPayload fast trigger hooks |
+| [`src/credibility.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/credibility.rs) | 552 | **PORT** | Phase 2 (TASK-3.4) | `packages/service-algorithm/src/algorithms/credibility.ts` | SourceCredibility score lookup & overrides |
 | [`src/crypto.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/crypto.rs) | 407 | **DROP** | Excluded (Security) | `-` | ChaCha20-Poly1305 / Argon2id / zeroize encryption |
-| [`src/embedding.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/embedding.rs) | 509 | **SELECTIVE** | Phase 1 (TASK-2.2) | `packages/aura-core/src/contexts/llm-provider.ts` | Effect v4 `LLM` Context: optional embedding hook (default DefaultNoopLlmLayer) |
-| [`src/epistemic_runtime.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/epistemic_runtime.rs) | 891 | **PORT** | Phase 3 (TASK-4.3) | `packages/aura-core/src/cognitive/epistemic-runtime.ts` | BeliefVolatilityBands, ContradictionCluster, Policy summaries |
-| [`src/evidence.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/evidence.rs) | 550 | **PORT** | Phase 5 (TASK-6.1) | `packages/aura-core/src/audit/evidence.ts` | SourceDocument & sha256_hex provenance linking |
-| [`src/executable_judge.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/executable_judge.rs) | 228 | **SELECTIVE** | Phase 5 (TASK-6.1) | `packages/aura-core/src/audit/executable-judge.ts` | WorldFact & evidence-debt closure helpers |
-| [`src/experience.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/experience.rs) | 1001 | **PORT** | Phase 3 (TASK-4.2) | `packages/aura-core/src/dynamics/experience.ts` | Confidence ceilings/bases & confirmation Tanimoto thresholds |
+| [`src/embedding.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/embedding.rs) | 509 | **SELECTIVE** | Phase 1 (TASK-2.2) | `packages/contract/src/contexts/llm-provider.ts` | Effect v4 `LLM` Context: optional embedding hook (default DefaultNoopLlmLayer) |
+| [`src/epistemic_runtime.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/epistemic_runtime.rs) | 891 | **PORT** | Phase 3 (TASK-4.3) | `packages/service-algorithm/src/cognitive/epistemic-runtime.ts` | BeliefVolatilityBands, ContradictionCluster, Policy summaries |
+| [`src/evidence.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/evidence.rs) | 550 | **PORT** | Phase 5 (TASK-6.1) | `packages/service-algorithm/src/audit/evidence.ts` | SourceDocument & sha256_hex provenance linking |
+| [`src/executable_judge.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/executable_judge.rs) | 228 | **SELECTIVE** | Phase 5 (TASK-6.1) | `packages/service-algorithm/src/audit/executable-judge.ts` | WorldFact & evidence-debt closure helpers |
+| [`src/experience.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/experience.rs) | 1001 | **PORT** | Phase 3 (TASK-4.2) | `packages/service-algorithm/src/dynamics/experience.ts` | Confidence ceilings/bases & confirmation Tanimoto thresholds |
 | [`src/federated.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/federated.rs) | 682 | **DROP** | Excluded (Security/Privacy) | `-` | Differential privacy / federated sync |
 | [`src/ffi.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/ffi.rs) | 358 | **DROP** | Excluded (Bindings) | `-` | C FFI bindings |
-| [`src/gates.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/gates.rs) | 38 | **PORT** | Phase 3 (TASK-4.1) | `packages/aura-core/src/dynamics/gates.ts` | GateRegistry churn/false-merge thresholds |
-| [`src/graph.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/graph.rs) | 492 | **PORT** | Phase 2 (TASK-3.4) | `packages/aura-core/src/algorithms/graph.ts` | Connection limits & SessionBuffer co-activation graph helpers |
+| [`src/gates.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/gates.rs) | 38 | **PORT** | Phase 3 (TASK-4.1) | `packages/service-algorithm/src/dynamics/gates.ts` | GateRegistry churn/false-merge thresholds |
+| [`src/graph.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/graph.rs) | 492 | **PORT** | Phase 2 (TASK-3.4) | `packages/service-algorithm/src/algorithms/graph.ts` | Connection limits & SessionBuffer co-activation graph helpers |
 | [`src/guards.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/guards.rs) | 205 | **DROP** | Excluded (Security) | `-` | PII/secret regex auto-protection guards |
-| [`src/identity.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/identity.rs) | 214 | **SELECTIVE** | Phase 1 (TASK-2.1) | `packages/aura-core/src/model/identity.ts` | Profile fields & PersonaTraits model |
-| [`src/index.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/index.rs) | 374 | **PORT** | Phase 2 (TASK-3.3) | `packages/aura-core/src/algorithms/inverted-index.ts` | Sparse inverted posting index for SDR/tags |
-| [`src/ingress.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/ingress.rs) | 132 | **SELECTIVE** | Phase 1 (TASK-2.2) | `packages/aura-core/src/model/ingress.ts` | Source-type trust ranking & reserved tag/metadata guards |
-| [`src/insights.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs) | 1012 | **PORT** | Phase 4 (TASK-5.3) | `packages/aura-core/src/cognitive/insights.ts` | Zero-LLM Phase 0/1/2 insights (decay risks, clusters, hubs, serendipity) |
-| [`src/learner.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs) | 1198 | **SELECTIVE** | Phase 4 (TASK-5.3) | `packages/aura-core/src/cognitive/learner.ts` | LearnedCanonicalMap pair learning (optional batch learner) |
-| [`src/levels.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/levels.rs) | 218 | **PORT** | Phase 1 (TASK-2.1) | `packages/aura-core/src/model/levels.ts` | 4-tier Level enum, decay rates, DNA/core tier predicates |
-| [`src/lexical.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/lexical.rs) | 304 | **PORT** | Phase 2 (TASK-3.1) | `packages/aura-core/src/algorithms/lexical-bm25.ts` | Deterministic BM25 inverted index (k1=1.2, b=0.75, sorted query terms, tie_key) |
-| [`src/lib.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/lib.rs) | 337 | **SELECTIVE** | Phase 5 (TASK-6.3) | `packages/aura-core/src/index.ts` | Public package exports |
-| [`src/maintenance_service.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs) | 1082 | **PORT** | Phase 4 (TASK-5.3) | `packages/aura-core/src/maintenance/maintenance-service.ts` | Deterministic maintenance pipeline (Initial -> Discovery -> PostDiscovery) |
+| [`src/identity.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/identity.rs) | 214 | **SELECTIVE** | Phase 1 (TASK-2.1) | `packages/contract/src/model/identity.ts` | Profile fields & PersonaTraits model |
+| [`src/index.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/index.rs) | 374 | **PORT** | Phase 2 (TASK-3.3) | `packages/service-algorithm/src/algorithms/inverted-index.ts` | Sparse inverted posting index for SDR/tags |
+| [`src/ingress.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/ingress.rs) | 132 | **SELECTIVE** | Phase 1 (TASK-2.2) | `packages/contract/src/model/ingress.ts` | Ingress contracts for reserved tags, metadata and source types. Put runtime rules in pure TS outside the contract. |
+| [`src/insights.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs) | 1012 | **PORT** | Phase 4 (TASK-5.3) | `packages/service-algorithm/src/cognitive/insights.ts` | Zero-LLM Phase 0/1/2 insights (decay risks, clusters, hubs, serendipity) |
+| [`src/learner.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs) | 1198 | **SELECTIVE** | Phase 4 (TASK-5.3) | `packages/service-algorithm/src/cognitive/learner.ts` | LearnedCanonicalMap pair learning (optional batch learner) |
+| [`src/levels.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/levels.rs) | 218 | **PORT** | Phase 1 (TASK-2.1) | `packages/contract/src/model/levels.ts` | 4-tier Level enum, decay rates, DNA/core tier predicates |
+| [`src/lexical.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/lexical.rs) | 304 | **PORT** | Phase 2 (TASK-3.1) | `packages/service-algorithm/src/algorithms/lexical-bm25.ts` | Deterministic BM25 inverted index (k1=1.2, b=0.75, sorted query terms, tie_key) |
+| [`src/lib.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/lib.rs) | 337 | **SELECTIVE** | Phase 5 (TASK-6.3) | `packages/service-memory/src/index.ts` | Public package exports |
+| [`src/maintenance_service.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs) | 1082 | **PORT** | Phase 4 (TASK-5.3) | `packages/service-memory/src/maintenance/maintenance-service.ts` | Deterministic maintenance pipeline (Initial -> Discovery -> PostDiscovery) |
 | [`src/mcp.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/mcp.rs) | 1544 | **DROP** | Excluded (Server/MCP) | `-` | Rust MCP server handlers |
 | [`src/memory.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/memory.rs) | 2600 | **DROP** | Excluded (Legacy) | `-` | Legacy AuraMemory encrypted wrapper |
-| [`src/neighbor_mass.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/neighbor_mass.rs) | 276 | **PORT** | Phase 4 (TASK-5.2) | `packages/aura-core/src/cognitive/neighbor-mass.ts` | NeighborMassFootprint bit-vector neighborhood overlap |
+| [`src/neighbor_mass.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/neighbor_mass.rs) | 276 | **PORT** | Phase 4 (TASK-5.2) | `packages/service-algorithm/src/cognitive/neighbor-mass.ts` | NeighborMassFootprint bit-vector neighborhood overlap |
 | [`src/neuromorphic.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/neuromorphic.rs) | 620 | **DROP** | Excluded (Hardware) | `-` | SpiNNaker neuromorphic hardware spike exporter |
-| [`src/ngram.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/ngram.rs) | 342 | **PORT** | Phase 2 (TASK-3.2) | `packages/aura-core/src/algorithms/ngram-minhash.ts` | MinHash LSH char-trigram index (128 hashes mod 2^31-1, BigInt) |
-| [`src/outcome.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/outcome.rs) | 119 | **PORT** | Phase 1 (TASK-2.1) | `packages/aura-core/src/model/outcome.ts` | Outcome enum and metadata parsing |
-| [`src/outcome_receipt.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/outcome_receipt.rs) | 530 | **PORT** | Phase 1 (TASK-2.1) | `packages/aura-core/src/model/outcome-receipt.ts` | Structured outcome receipt schema & candidate limits |
+| [`src/ngram.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/ngram.rs) | 342 | **PORT** | Phase 2 (TASK-3.2) | `packages/service-algorithm/src/algorithms/ngram-minhash.ts` | MinHash LSH over UTF-8 byte trigrams (128 hashes mod 2^31-1, BigInt) |
+| [`src/outcome.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/outcome.rs) | 119 | **PORT** | Phase 1 (TASK-2.1) | `packages/contract/src/model/outcome.ts` | Outcome enum and metadata parsing |
+| [`src/outcome_receipt.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/outcome_receipt.rs) | 530 | **PORT** | Phase 1 (TASK-2.1) | `packages/contract/src/model/outcome-receipt.ts` | Structured outcome receipt schema & candidate limits |
 | [`src/persistence.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/persistence.rs) | 144 | **DROP** | Replaced (Storage Context) | `-` | Rust custom encrypted persistence codec -> replaced by off-the-shelf Storage Context |
 | [`src/persistence_contract.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/persistence_contract.rs) | 38 | **DROP** | Replaced (Storage Context) | `-` | Custom binary disk schema manifest -> replaced by standard DB migrations |
-| [`src/policy.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs) | 2331 | **PORT** | Phase 4 (TASK-5.3) | `packages/aura-core/src/cognitive/policy.ts` | Causal-to-PolicyActionKind mapping, deterministic templates, risk_score |
+| [`src/policy.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs) | 2331 | **PORT** | Phase 4 (TASK-5.3) | `packages/service-algorithm/src/cognitive/policy.ts` | Causal-to-PolicyActionKind mapping, deterministic templates, risk_score |
 | [`src/rbac.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/rbac.rs) | 658 | **DROP** | Excluded (Security) | `-` | Role-based access control |
-| [`src/recall.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs) | 3926 | **PORT** | Phase 2 (TASK-3.4) + Phase 4 (TASK-5.4) | `packages/aura-core/src/algorithms/recall-pipeline.ts` | 4-signal RRF (k=60), 2-hop graph_walk, causal_walk, trust recency, 4-layer bounded rerank |
-| [`src/recall_service.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall_service.rs) | 319 | **PORT** | Phase 2 (TASK-3.4) | `packages/aura-core/src/algorithms/recall-service.ts` | RecallPipelineView / RecallRerankView orchestration (drop cache glue) |
-| [`src/record.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs) | 1221 | **PORT** | Phase 1 (TASK-2.1) + Phase 3 (TASK-4.1) | `packages/aura-core/src/model/record.ts` | Unified Record model, RouteStateClass, validity intervals, activation/decay/promotion gates |
-| [`src/relation.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/relation.rs) | 262 | **PORT** | Phase 2 (TASK-3.4) | `packages/aura-core/src/algorithms/relation.ts` | StructuralRelation / RelationEdge weights |
-| [`src/research.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/research.rs) | 358 | **SELECTIVE** | Phase 5 (TASK-6.1) | `packages/aura-core/src/cognitive/research.ts` | ResearchProject / ResearchFinding tracker |
-| [`src/retention.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/retention.rs) | 31 | **PORT** | Phase 3 (TASK-4.1) | `packages/aura-core/src/dynamics/retention.ts` | RetentionPolicy active rules |
-| [`src/retrieval_episode.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/retrieval_episode.rs) | 804 | **PORT** | Phase 5 (TASK-6.1) | `packages/aura-core/src/audit/retrieval-episode.ts` | MemoryRoute & retrieval episode tracing |
-| [`src/salience.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/salience.rs) | 379 | **PORT** | Phase 3 (TASK-4.2) | `packages/aura-core/src/dynamics/salience.ts` | SalienceScorer: regex intensity + Shannon word entropy + resonance Psi |
+| [`src/recall.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs) | 3926 | **PORT** | Phase 2 (TASK-3.4) + Phase 4 (TASK-5.4) | `packages/service-algorithm/src/algorithms/recall-pipeline.ts` | 4-signal RRF (k=60), 2-hop graph_walk, causal_walk, trust recency, 4-layer bounded rerank |
+| [`src/recall_service.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall_service.rs) | 319 | **PORT** | Phase 2 (TASK-3.4) | `packages/service-memory/src/recall/recall-service.ts` | RecallPipelineView / RecallRerankView orchestration (drop cache glue) |
+| [`src/record.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs) | 1221 | **PORT** | Phase 1 (TASK-2.1) + Phase 3 (TASK-4.1) | `packages/contract/src/model/record.ts` | Unified Record model, RouteStateClass, validity intervals, activation/decay/promotion gates |
+| [`src/relation.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/relation.rs) | 262 | **PORT** | Phase 2 (TASK-3.4) | `packages/service-algorithm/src/algorithms/relation.ts` | StructuralRelation / RelationEdge weights |
+| [`src/research.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/research.rs) | 358 | **SELECTIVE** | Phase 5 (TASK-6.1) | `packages/service-algorithm/src/cognitive/research.ts` | ResearchProject / ResearchFinding tracker |
+| [`src/retention.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/retention.rs) | 31 | **PORT** | Phase 3 (TASK-4.1) | `packages/service-algorithm/src/dynamics/retention.ts` | RetentionPolicy active rules |
+| [`src/retrieval_episode.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/retrieval_episode.rs) | 804 | **PORT** | Phase 5 (TASK-6.1) | `packages/service-algorithm/src/audit/retrieval-episode.ts` | MemoryRoute & retrieval episode tracing |
+| [`src/salience.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/salience.rs) | 379 | **PORT** | Phase 3 (TASK-4.2) | `packages/service-algorithm/src/dynamics/salience.ts` | SalienceScorer: regex intensity + Shannon word entropy + resonance Psi |
 | [`src/scheduler.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/scheduler.rs) | 87 | **DROP** | Excluded (Infra) | `-` | Rust thread-based background scheduler |
-| [`src/sdr.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/sdr.rs) | 817 | **PORT** | Phase 2 (TASK-3.3) | `packages/aura-core/src/algorithms/sdr.ts` | 65K-bit SDR sparse binary encoder (quad/tri/bi-gram, SplitMix64 cap, Tanimoto) |
+| [`src/sdr.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/sdr.rs) | 817 | **PORT** | Phase 2 (TASK-3.3) | `packages/service-algorithm/src/algorithms/sdr.ts` | 65K-bit SDR sparse binary encoder (quad/tri/bi-gram, SplitMix64 cap, Tanimoto) |
 | [`src/security.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/security.rs) | 292 | **DROP** | Excluded (Security) | `-` | SecurityProfile enforcement |
-| [`src/semantic/concepts.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/concepts.rs) | 392 | **PORT** | Phase 4 (TASK-5.1) | `packages/aura-core/src/semantic/concepts.ts` | ConceptGraph chain expansion |
-| [`src/semantic/mod.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/mod.rs) | 203 | **PORT** | Phase 4 (TASK-5.1) | `packages/aura-core/src/semantic/index.ts` | SemanticConfig module root |
-| [`src/semantic/synonym.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/synonym.rs) | 300 | **PORT** | Phase 4 (TASK-5.1) | `packages/aura-core/src/semantic/synonym.ts` | SynonymExpander groups |
-| [`src/semantic/temporal.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/temporal.rs) | 338 | **PORT** | Phase 4 (TASK-5.1) | `packages/aura-core/src/semantic/temporal.ts` | TemporalResolver relative date range parsing |
-| [`src/semantic_learner.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic_learner.rs) | 112 | **SELECTIVE** | Phase 4 (TASK-5.3) | `packages/aura-core/src/cognitive/semantic-learner.ts` | SemanticLearnerEngine wrapper |
+| [`src/semantic/concepts.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/concepts.rs) | 392 | **PORT** | Phase 4 (TASK-5.1) | `packages/service-algorithm/src/semantic/concepts.ts` | ConceptGraph chain expansion |
+| [`src/semantic/mod.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/mod.rs) | 203 | **PORT** | Phase 4 (TASK-5.1) | `packages/service-algorithm/src/semantic/index.ts` | SemanticConfig module root |
+| [`src/semantic/synonym.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/synonym.rs) | 300 | **PORT** | Phase 4 (TASK-5.1) | `packages/service-algorithm/src/semantic/synonym.ts` | SynonymExpander groups |
+| [`src/semantic/temporal.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/temporal.rs) | 338 | **PORT** | Phase 4 (TASK-5.1) | `packages/service-algorithm/src/semantic/temporal.ts` | TemporalResolver relative date range parsing |
+| [`src/semantic_learner.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic_learner.rs) | 112 | **SELECTIVE** | Phase 4 (TASK-5.3) | `packages/service-algorithm/src/cognitive/semantic-learner.ts` | SemanticLearnerEngine wrapper |
 | [`src/server.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/server.rs) | 299 | **DROP** | Excluded (Server) | `-` | Axum HTTP server |
 | [`src/server/dto.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/server/dto.rs) | 336 | **DROP** | Excluded (Server) | `-` | HTTP DTOs |
 | [`src/server/handlers.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/server/handlers.rs) | 979 | **DROP** | Excluded (Server) | `-` | HTTP route handlers |
@@ -118,26 +127,26 @@ Following `workflow-skills/effect-ts` (Effect v4 `Context.Service` + `Layer`), a
 | [`src/server/state.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/server/state.rs) | 56 | **DROP** | Excluded (Server) | `-` | HTTP server state |
 | [`src/startup_validation.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/startup_validation.rs) | 23 | **DROP** | Excluded (Infra) | `-` | Disk startup validation |
 | [`src/storage.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/storage.rs) | 1813 | **DROP** | Replaced (Storage Context) | `-` | Custom binary/mmap disk storage engine -> replaced by off-the-shelf Storage Context Layer (TASK-2.4) |
-| [`src/synonym.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/synonym.rs) | 162 | **PORT** | Phase 2 (TASK-3.1) | `packages/aura-core/src/algorithms/synonym-ring.ts` | SynonymRing pair/group lexical expansion |
+| [`src/synonym.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/synonym.rs) | 162 | **PORT** | Phase 2 (TASK-3.1) | `packages/service-algorithm/src/algorithms/synonym-ring.ts` | SynonymRing pair/group lexical expansion |
 | [`src/telemetry.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/telemetry.rs) | 56 | **DROP** | Excluded (Perf/Infra) | `-` | OpenTelemetry / Prometheus metrics |
-| [`src/tenant.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/tenant.rs) | 616 | **SELECTIVE** | Phase 1 (TASK-2.1) | `packages/aura-core/src/model/tenant.ts` | Namespace/tenant config & quotas (strip encryption requirement flags) |
-| [`src/topology.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/topology.rs) | 884 | **PORT** | Phase 4 (TASK-5.2) | `packages/aura-core/src/cognitive/topology.ts` | NodeId/Edge topology graph & weight caps |
-| [`src/trust.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/trust.rs) | 430 | **PORT** | Phase 2 (TASK-3.4) | `packages/aura-core/src/algorithms/trust.ts` | TagTaxonomy, TrustConfig, floored whole-hour recency & authority weighting |
-| [`src/types.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/types.rs) | 65 | **PORT** | Phase 1 (TASK-2.1) | `packages/aura-core/src/model/types.ts` | Core Pulse/Flux/AuraSynapse value types |
-| [`src/versioning.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/versioning.rs) | 813 | **PORT** | Phase 5 (TASK-6.3) | `packages/aura-core/src/versioning/snapshot.ts` | Snapshot/Branch/VersionDiff deterministic history |
+| [`src/tenant.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/tenant.rs) | 616 | **SELECTIVE** | Phase 1 (TASK-2.1) | `packages/contract/src/model/tenant.ts` | Namespace/tenant config & quotas (strip encryption requirement flags) |
+| [`src/topology.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/topology.rs) | 884 | **PORT** | Phase 4 (TASK-5.2) | `packages/service-algorithm/src/cognitive/topology.ts` | NodeId/Edge topology graph & weight caps |
+| [`src/trust.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/trust.rs) | 430 | **PORT** | Phase 2 (TASK-3.4) | `packages/service-algorithm/src/algorithms/trust.ts` | TagTaxonomy, TrustConfig, floored whole-hour recency & authority weighting |
+| [`src/types.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/types.rs) | 65 | **PORT** | Phase 1 (TASK-2.1) | `packages/contract/src/model/types.ts` | Core Pulse/Flux/AuraSynapse value types |
+| [`src/versioning.rs`](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/versioning.rs) | 813 | **PORT** | Phase 5 (TASK-6.3) | `packages/service-algorithm/src/versioning/snapshot.ts` | Snapshot/Branch/VersionDiff deterministic history |
 
 ## 4. Fixed-Position Symbol Anchor Index (PORT & SELECTIVE Files)
 
-Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@739081e6d9c5ed3b1411f97ac27ea663be36e29f`.
+Gate 0 verified 803 one-based symbol starts at `teolex2020/aura-memory@739081e6d9c5ed3b1411f97ac27ea663be36e29f`. Check exact end lines and semantics before porting. The notes below defer 641 additional symbols across 21 files, including 84 in Phase 1.
 
-### `src/anchors.rs` (129 LOC) -> `packages/aura-core/src/model/anchors.ts` [SELECTIVE | Phase 1 (TASK-2.1)]
+### `src/anchors.rs` (129 LOC) -> `packages/contract/src/model/anchors.ts` [SELECTIVE | Phase 1 (TASK-2.1)]
 - `src/anchors.rs:L5` — `pub struct AnchorData`
 - `src/anchors.rs:L20` — `pub struct AnchorManager`
 - `src/anchors.rs:L33` — `pub fn new`
 - `src/anchors.rs:L42` — `pub fn evaluate_impact`
 - `src/anchors.rs:L74` — `pub fn evaluate_and_pin`
 
-### `src/api_groups.rs` (637 LOC) -> `packages/aura-core/src/api/groups.ts` [SELECTIVE | Phase 1 (TASK-2.2)]
+### `src/api_groups.rs` (637 LOC) -> `packages/contract/src/api/groups.ts` [SELECTIVE | Phase 1 (TASK-2.2)]
 - `src/api_groups.rs:L38` — `pub struct MemoryApi`
 - `src/api_groups.rs:L43` — `pub struct ExplainabilityApi`
 - `src/api_groups.rs:L48` — `pub struct CorrectionApi`
@@ -160,7 +169,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/api_groups.rs:L238` — `pub fn link_audit_entities`
 - *... plus 55 additional symbols in `src/api_groups.rs` (audit in subtask before implementation)*
 
-### `src/applicability.rs` (271 LOC) -> `packages/aura-core/src/audit/applicability.ts` [PORT | Phase 5 (TASK-6.1)]
+### `src/applicability.rs` (271 LOC) -> `packages/service-algorithm/src/audit/applicability.ts` [PORT | Phase 5 (TASK-6.1)]
 - `src/applicability.rs:L19` — `pub const APPLICABILITY_REQUIRE_PREFIX`
 - `src/applicability.rs:L26` — `pub type ApplicabilityContext`
 - `src/applicability.rs:L30` — `pub enum ApplicabilityDecision`
@@ -171,7 +180,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/applicability.rs:L73` — `pub struct ApplicabilityRecallResult`
 - `src/applicability.rs:L80` — `pub fn evaluate_applicability`
 
-### `src/audit_graph.rs` (813 LOC) -> `packages/aura-core/src/audit/audit-graph.ts` [PORT | Phase 5 (TASK-6.1)]
+### `src/audit_graph.rs` (813 LOC) -> `packages/service-algorithm/src/audit/audit-graph.ts` [PORT | Phase 5 (TASK-6.1)]
 - `src/audit_graph.rs:L16` — `pub const AUDIT_ENTITY_ID_KEY`
 - `src/audit_graph.rs:L17` — `pub const AUDIT_ENTITY_KIND_KEY`
 - `src/audit_graph.rs:L18` — `pub const AUDIT_STATUS_EVENTS_KEY`
@@ -194,7 +203,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/audit_graph.rs:L231` — `pub(crate) fn is_visible_at`
 - *... plus 16 additional symbols in `src/audit_graph.rs` (audit in subtask before implementation)*
 
-### `src/aura.rs` (28160 LOC) -> `packages/aura-core/src/runtime/aura-runtime.ts` [SELECTIVE | Phase 5 (TASK-6.3)]
+### `src/aura.rs` (28160 LOC) -> `apps/server/src/runtime/aura-runtime.ts` [SELECTIVE | Phase 5 (TASK-6.3)]
 - `src/aura.rs:L114` — `pub enum PurgeScope`
 - `src/aura.rs:L126` — `pub fn as_str`
 - `src/aura.rs:L163` — `pub struct PurgeReceipt`
@@ -215,7 +224,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/aura.rs:L451` — `pub struct AclRecallResult`
 - *... plus 347 additional symbols in `src/aura.rs` (audit in subtask before implementation)*
 
-### `src/aura_state.rs` (173 LOC) -> `packages/aura-core/src/runtime/aura-state.ts` [SELECTIVE | Phase 5 (TASK-6.3)]
+### `src/aura_state.rs` (173 LOC) -> `apps/server/src/runtime/aura-state.ts` [SELECTIVE | Phase 5 (TASK-6.3)]
 - `src/aura_state.rs:L18` — `pub(crate) struct AuraConfigState`
 - `src/aura_state.rs:L27` — `pub(crate) fn new`
 - `src/aura_state.rs:L38` — `pub(crate) struct AuraRuntimeState`
@@ -227,7 +236,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/aura_state.rs:L160` — `pub(crate) fn plasticity_mode`
 - `src/aura_state.rs:L164` — `pub(crate) fn concept_surface_counters`
 
-### `src/background_brain.rs` (2084 LOC) -> `packages/aura-core/src/maintenance/background-brain.ts` [PORT | Phase 4 (TASK-5.3)]
+### `src/background_brain.rs` (2084 LOC) -> `packages/service-algorithm/src/maintenance/background-brain.ts` [PORT | Phase 4 (TASK-5.3)]
 - `src/background_brain.rs:L25` — `pub struct ArchivalRule`
 - `src/background_brain.rs:L50` — `pub struct CompletedArchivalRule`
 - `src/background_brain.rs:L69` — `pub struct MaintenanceConfig`
@@ -250,7 +259,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/background_brain.rs:L565` — `pub struct ReflectionFinding`
 - *... plus 23 additional symbols in `src/background_brain.rs` (audit in subtask before implementation)*
 
-### `src/belief.rs` (3517 LOC) -> `packages/aura-core/src/cognitive/belief.ts` [PORT | Phase 3 (TASK-4.3)]
+### `src/belief.rs` (3517 LOC) -> `packages/service-algorithm/src/cognitive/belief.ts` [PORT | Phase 3 (TASK-4.3)]
 - `src/belief.rs:L27` — `pub type SdrLookup`
 - `src/belief.rs:L73` — `pub const EMBEDDING_CLAIM_THRESHOLD`
 - `src/belief.rs:L96` — `pub enum CoarseKeyMode`
@@ -273,7 +282,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/belief.rs:L613` — `pub fn with_coarse_key_mode`
 - *... plus 20 additional symbols in `src/belief.rs` (audit in subtask before implementation)*
 
-### `src/canonical.rs` (366 LOC) -> `packages/aura-core/src/algorithms/canonical.ts` [PORT | Phase 2 (TASK-3.1)]
+### `src/canonical.rs` (366 LOC) -> `packages/service-algorithm/src/algorithms/canonical.ts` [PORT | Phase 2 (TASK-3.1)]
 - `src/canonical.rs:L27` — `pub struct CanonicalProjector`
 - `src/canonical.rs:L38` — `pub fn empty`
 - `src/canonical.rs:L49` — `pub fn from_groups`
@@ -289,7 +298,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/canonical.rs:L145` — `pub fn project`
 - `src/canonical.rs:L181` — `pub fn strip_diacritics`
 
-### `src/causal.rs` (2337 LOC) -> `packages/aura-core/src/cognitive/causal.ts` [PORT | Phase 4 (TASK-5.2)]
+### `src/causal.rs` (2337 LOC) -> `packages/service-algorithm/src/cognitive/causal.ts` [PORT | Phase 4 (TASK-5.2)]
 - `src/causal.rs:L63` — `pub enum CausalState`
 - `src/causal.rs:L98` — `pub enum CausalEdgeKind`
 - `src/causal.rs:L114` — `pub fn as_str`
@@ -312,7 +321,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/causal.rs:L1284` — `pub(crate) fn meets_support_gate`
 - *... plus 15 additional symbols in `src/causal.rs` (audit in subtask before implementation)*
 
-### `src/certainty.rs` (361 LOC) -> `packages/aura-core/src/dynamics/certainty.ts` [PORT | Phase 3 (TASK-4.2)]
+### `src/certainty.rs` (361 LOC) -> `packages/service-llm/src/dynamics/certainty.ts` [PORT | Phase 3 (TASK-4.2)]
 - `src/certainty.rs:L21` — `pub type ClaimClassifier`
 - `src/certainty.rs:L24` — `pub fn parse`
 - `src/certainty.rs:L239` — `pub fn classify`
@@ -323,7 +332,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/certainty.rs:L283` — `pub const META_RELAYED_BY_MODEL`
 - `src/certainty.rs:L288` — `pub fn effective_source_type`
 
-### `src/concept.rs` (2816 LOC) -> `packages/aura-core/src/cognitive/concept.ts` [PORT | Phase 4 (TASK-5.1)]
+### `src/concept.rs` (2816 LOC) -> `packages/service-algorithm/src/cognitive/concept.ts` [PORT | Phase 4 (TASK-5.1)]
 - `src/concept.rs:L67` — `pub enum ConceptSimilarityMode`
 - `src/concept.rs:L88` — `pub enum ConceptSeedMode`
 - `src/concept.rs:L108` — `pub enum ConceptPartitionMode`
@@ -346,7 +355,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/concept.rs:L1215` — `pub(crate) fn with_codec`
 - *... plus 9 additional symbols in `src/concept.rs` (audit in subtask before implementation)*
 
-### `src/consequence.rs` (339 LOC) -> `packages/aura-core/src/model/consequence.ts` [PORT | Phase 1 (TASK-2.1)]
+### `src/consequence.rs` (339 LOC) -> `packages/contract/src/model/consequence.ts` [PORT | Phase 1 (TASK-2.1)]
 - `src/consequence.rs:L22` — `pub const CONSEQUENCE_UNIT_TAG`
 - `src/consequence.rs:L23` — `pub const CONSEQUENCE_SUPPORT_TAG`
 - `src/consequence.rs:L24` — `pub const CONSEQUENCE_REFUTE_TAG`
@@ -369,13 +378,13 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/consequence.rs:L127` — `pub fn polarity`
 - *... plus 8 additional symbols in `src/consequence.rs` (audit in subtask before implementation)*
 
-### `src/consolidation.rs` (295 LOC) -> `packages/aura-core/src/dynamics/consolidation.ts` [PORT | Phase 3 (TASK-4.1)]
+### `src/consolidation.rs` (295 LOC) -> `packages/service-algorithm/src/dynamics/consolidation.ts` [PORT | Phase 3 (TASK-4.1)]
 - `src/consolidation.rs:L12` — `pub const CONSOLIDATION_THRESHOLD`
 - `src/consolidation.rs:L14` — `pub const CONSOLIDATION_SOFT_THRESHOLD`
 - `src/consolidation.rs:L18` — `pub struct ConsolidationResult`
 - `src/consolidation.rs:L29` — `pub fn consolidate`
 
-### `src/context_capsule.rs` (802 LOC) -> `packages/aura-core/src/packing/context-capsule.ts` [PORT | Phase 5 (TASK-6.2)]
+### `src/context_capsule.rs` (802 LOC) -> `packages/service-algorithm/src/packing/context-capsule.ts` [PORT | Phase 5 (TASK-6.2)]
 - `src/context_capsule.rs:L23` — `pub enum ContextCategory`
 - `src/context_capsule.rs:L36` — `pub fn as_str`
 - `src/context_capsule.rs:L66` — `pub struct ContextCapsuleEntry`
@@ -387,7 +396,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/context_capsule.rs:L172` — `pub fn build_context_capsule_at`
 - `src/context_capsule.rs:L191` — `pub fn build_compacted_context_capsule_at`
 
-### `src/cortex.rs` (270 LOC) -> `packages/aura-core/src/cognitive/cortex.ts` [SELECTIVE | Phase 4 (TASK-5.3)]
+### `src/cortex.rs` (270 LOC) -> `packages/service-algorithm/src/cognitive/cortex.ts` [SELECTIVE | Phase 4 (TASK-5.3)]
 - `src/cortex.rs:L47` — `pub struct ReflexPayload`
 - `src/cortex.rs:L61` — `pub fn new`
 - `src/cortex.rs:L76` — `pub struct ActiveCortex`
@@ -403,7 +412,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/cortex.rs:L197` — `pub fn stats`
 - `src/cortex.rs:L211` — `pub fn clear`
 
-### `src/credibility.rs` (552 LOC) -> `packages/aura-core/src/algorithms/credibility.ts` [PORT | Phase 2 (TASK-3.4)]
+### `src/credibility.rs` (552 LOC) -> `packages/service-algorithm/src/algorithms/credibility.ts` [PORT | Phase 2 (TASK-3.4)]
 - `src/credibility.rs:L11` — `pub struct SourceCredibility`
 - `src/credibility.rs:L19` — `pub fn new`
 - `src/credibility.rs:L104` — `pub fn get_score`
@@ -417,7 +426,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/credibility.rs:L321` — `pub fn as_str`
 - `src/credibility.rs:L337` — `pub fn effective_credibility`
 
-### `src/embedding.rs` (509 LOC) -> `packages/aura-core/src/contexts/llm-provider.ts` [SELECTIVE | Phase 1 (TASK-2.2)]
+### `src/embedding.rs` (509 LOC) -> `packages/contract/src/contexts/llm-provider.ts` [SELECTIVE | Phase 1 (TASK-2.2)]
 - `src/embedding.rs:L17` — `pub enum EmbedKind`
 - `src/embedding.rs:L25` — `pub trait Embedder`
 - `src/embedding.rs:L39` — `pub struct EmbeddingStore`
@@ -432,7 +441,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/embedding.rs:L329` — `pub fn query`
 - `src/embedding.rs:L353` — `pub fn clear`
 
-### `src/epistemic_runtime.rs` (891 LOC) -> `packages/aura-core/src/cognitive/epistemic-runtime.ts` [PORT | Phase 3 (TASK-4.3)]
+### `src/epistemic_runtime.rs` (891 LOC) -> `packages/service-algorithm/src/cognitive/epistemic-runtime.ts` [PORT | Phase 3 (TASK-4.3)]
 - `src/epistemic_runtime.rs:L24` — `pub struct BeliefVolatilityBands`
 - `src/epistemic_runtime.rs:L32` — `pub struct BeliefInstabilitySummary`
 - `src/epistemic_runtime.rs:L48` — `pub struct ContradictionCluster`
@@ -455,7 +464,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/epistemic_runtime.rs:L526` — `pub fn get_causal_patterns`
 - *... plus 7 additional symbols in `src/epistemic_runtime.rs` (audit in subtask before implementation)*
 
-### `src/evidence.rs` (550 LOC) -> `packages/aura-core/src/audit/evidence.ts` [PORT | Phase 5 (TASK-6.1)]
+### `src/evidence.rs` (550 LOC) -> `packages/service-algorithm/src/audit/evidence.ts` [PORT | Phase 5 (TASK-6.1)]
 - `src/evidence.rs:L12` — `pub fn sha256_hex`
 - `src/evidence.rs:L18` — `pub struct SourceDocument`
 - `src/evidence.rs:L34` — `pub fn from_bytes`
@@ -478,14 +487,14 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/evidence.rs:L244` — `pub enum EvidenceError`
 - *... plus 6 additional symbols in `src/evidence.rs` (audit in subtask before implementation)*
 
-### `src/executable_judge.rs` (228 LOC) -> `packages/aura-core/src/audit/executable-judge.ts` [SELECTIVE | Phase 5 (TASK-6.1)]
+### `src/executable_judge.rs` (228 LOC) -> `packages/service-algorithm/src/audit/executable-judge.ts` [SELECTIVE | Phase 5 (TASK-6.1)]
 - `src/executable_judge.rs:L37` — `pub enum WorldFact`
 - `src/executable_judge.rs:L47` — `pub fn as_str`
 - `src/executable_judge.rs:L73` — `pub fn world_fact_from_output`
 - `src/executable_judge.rs:L116` — `pub fn close_evidence_debt_with_fact`
 - `src/executable_judge.rs:L139` — `pub fn py_world_fact_from_output`
 
-### `src/experience.rs` (1001 LOC) -> `packages/aura-core/src/dynamics/experience.ts` [PORT | Phase 3 (TASK-4.2)]
+### `src/experience.rs` (1001 LOC) -> `packages/service-algorithm/src/dynamics/experience.ts` [PORT | Phase 3 (TASK-4.2)]
 - `src/experience.rs:L21` — `pub const GENERATED_CONFIDENCE_CEILING`
 - `src/experience.rs:L24` — `pub const ASSERTED_BASE_CONFIDENCE`
 - `src/experience.rs:L27` — `pub const HEDGED_BASE_CONFIDENCE`
@@ -508,7 +517,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/experience.rs:L226` — `pub fn full`
 - *... plus 29 additional symbols in `src/experience.rs` (audit in subtask before implementation)*
 
-### `src/gates.rs` (38 LOC) -> `packages/aura-core/src/dynamics/gates.ts` [PORT | Phase 3 (TASK-4.1)]
+### `src/gates.rs` (38 LOC) -> `packages/service-algorithm/src/dynamics/gates.ts` [PORT | Phase 3 (TASK-4.1)]
 - `src/gates.rs:L8` — `pub struct GateRegistry`
 - `src/gates.rs:L11` — `pub const BELIEF_CHURN_SHADOW_MAX`
 - `src/gates.rs:L12` — `pub const BELIEF_CHURN_STABLE_MAX`
@@ -531,7 +540,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/gates.rs:L33` — `pub const SURFACED_CONCEPT_REPLAY_COUNT_DRIFT_MAX`
 - *... plus 3 additional symbols in `src/gates.rs` (audit in subtask before implementation)*
 
-### `src/graph.rs` (492 LOC) -> `packages/aura-core/src/algorithms/graph.ts` [PORT | Phase 2 (TASK-3.4)]
+### `src/graph.rs` (492 LOC) -> `packages/service-algorithm/src/algorithms/graph.ts` [PORT | Phase 2 (TASK-3.4)]
 - `src/graph.rs:L14` — `pub const MAX_CONNECTIONS`
 - `src/graph.rs:L21` — `pub struct SessionBuffer`
 - `src/graph.rs:L34` — `pub fn new`
@@ -545,7 +554,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/graph.rs:L245` — `pub(crate) fn remove_record_in_memory`
 - `src/graph.rs:L296` — `pub fn merge_records`
 
-### `src/identity.rs` (214 LOC) -> `packages/aura-core/src/model/identity.ts` [SELECTIVE | Phase 1 (TASK-2.1)]
+### `src/identity.rs` (214 LOC) -> `packages/contract/src/model/identity.ts` [SELECTIVE | Phase 1 (TASK-2.1)]
 - `src/identity.rs:L13` — `pub const PROFILE_FIELDS`
 - `src/identity.rs:L33` — `pub fn format_profile_content`
 - `src/identity.rs:L56` — `pub struct PersonaTraits`
@@ -554,7 +563,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/identity.rs:L166` — `pub const PERSONA_TAG`
 - `src/identity.rs:L169` — `pub const PROFILE_TAG`
 
-### `src/index.rs` (374 LOC) -> `packages/aura-core/src/algorithms/inverted-index.ts` [PORT | Phase 2 (TASK-3.3)]
+### `src/index.rs` (374 LOC) -> `packages/service-algorithm/src/algorithms/inverted-index.ts` [PORT | Phase 2 (TASK-3.3)]
 - `src/index.rs:L18` — `pub struct InvertedIndex`
 - `src/index.rs:L37` — `pub fn new`
 - `src/index.rs:L48` — `pub(crate) fn with_codec`
@@ -569,7 +578,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/index.rs:L305` — `pub fn load`
 - `src/index.rs:L339` — `pub fn get_stats`
 
-### `src/ingress.rs` (132 LOC) -> `packages/aura-core/src/model/ingress.ts` [SELECTIVE | Phase 1 (TASK-2.2)]
+### `src/ingress.rs` (132 LOC) -> `packages/contract/src/model/ingress.ts` [SELECTIVE | Phase 1 (TASK-2.2)]
 - `src/ingress.rs:L27` — `pub(crate) enum WriteAuthority`
 - `src/ingress.rs:L35` — `pub const PROVENANCE_KEYS`
 - `src/ingress.rs:L38` — `pub const CLAIMED_PREFIX`
@@ -579,7 +588,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/ingress.rs:L80` — `pub fn strip_reserved`
 - `src/ingress.rs:L88` — `pub fn source_type_rank`
 
-### `src/insights.rs` (1012 LOC) -> `packages/aura-core/src/cognitive/insights.ts` [PORT | Phase 4 (TASK-5.3)]
+### `src/insights.rs` (1012 LOC) -> `packages/service-algorithm/src/cognitive/insights.ts` [PORT | Phase 4 (TASK-5.3)]
 - `src/insights.rs:L14` — `pub enum Severity`
 - `src/insights.rs:L23` — `pub enum Phase`
 - `src/insights.rs:L34` — `pub struct Insight`
@@ -593,7 +602,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/insights.rs:L662` — `pub fn detect_preference_patterns`
 - `src/insights.rs:L704` — `pub fn detect_decision_conflicts`
 
-### `src/learner.rs` (1198 LOC) -> `packages/aura-core/src/cognitive/learner.ts` [SELECTIVE | Phase 4 (TASK-5.3)]
+### `src/learner.rs` (1198 LOC) -> `packages/service-algorithm/src/cognitive/learner.ts` [SELECTIVE | Phase 4 (TASK-5.3)]
 - `src/learner.rs:L56` — `pub struct LearnerConfig`
 - `src/learner.rs:L103` — `pub struct LearnedEntry`
 - `src/learner.rs:L120` — `pub enum PairSource`
@@ -616,7 +625,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/learner.rs:L549` — `pub fn save`
 - *... plus 7 additional symbols in `src/learner.rs` (audit in subtask before implementation)*
 
-### `src/levels.rs` (218 LOC) -> `packages/aura-core/src/model/levels.ts` [PORT | Phase 1 (TASK-2.1)]
+### `src/levels.rs` (218 LOC) -> `packages/contract/src/model/levels.ts` [PORT | Phase 1 (TASK-2.1)]
 - `src/levels.rs:L19` — `pub enum Level`
 - `src/levels.rs:L33` — `pub fn decay_rate`
 - `src/levels.rs:L43` — `pub fn to_dna`
@@ -629,7 +638,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/levels.rs:L106` — `pub fn is_cognitive`
 - `src/levels.rs:L111` — `pub fn is_core`
 
-### `src/lexical.rs` (304 LOC) -> `packages/aura-core/src/algorithms/lexical-bm25.ts` [PORT | Phase 2 (TASK-3.1)]
+### `src/lexical.rs` (304 LOC) -> `packages/service-algorithm/src/algorithms/lexical-bm25.ts` [PORT | Phase 2 (TASK-3.1)]
 - `src/lexical.rs:L22` — `pub struct LexicalIndex`
 - `src/lexical.rs:L31` — `pub fn from_records`
 - `src/lexical.rs:L39` — `pub fn add`
@@ -638,7 +647,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/lexical.rs:L122` — `pub fn search_with`
 - `src/lexical.rs:L234` — `pub fn document_count`
 
-### `src/lib.rs` (337 LOC) -> `packages/aura-core/src/index.ts` [SELECTIVE | Phase 5 (TASK-6.3)]
+### `src/lib.rs` (337 LOC) -> `packages/service-memory/src/index.ts` [SELECTIVE | Phase 5 (TASK-6.3)]
 - `src/lib.rs:L63` — `pub struct EncryptionKey`
 - `src/lib.rs:L66` — `pub fn generate`
 - `src/lib.rs:L69` — `pub fn from_password`
@@ -653,7 +662,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/lib.rs:L133` — `pub fn shutdown_telemetry`
 - `src/lib.rs:L232` — `pub const VERSION`
 
-### `src/maintenance_service.rs` (1082 LOC) -> `packages/aura-core/src/maintenance/maintenance-service.ts` [PORT | Phase 4 (TASK-5.3)]
+### `src/maintenance_service.rs` (1082 LOC) -> `packages/service-memory/src/maintenance/maintenance-service.ts` [PORT | Phase 4 (TASK-5.3)]
 - `src/maintenance_service.rs:L36` — `pub(crate) struct InitialMaintenancePhaseResult`
 - `src/maintenance_service.rs:L45` — `pub(crate) struct DiscoveryPhaseResult`
 - `src/maintenance_service.rs:L53` — `pub(crate) struct PostDiscoveryPhaseResult`
@@ -674,7 +683,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/maintenance_service.rs:L983` — `pub(crate) fn push_reflection_summary`
 - `src/maintenance_service.rs:L994` — `pub(crate) fn summarize_reflections`
 
-### `src/neighbor_mass.rs` (276 LOC) -> `packages/aura-core/src/cognitive/neighbor-mass.ts` [PORT | Phase 4 (TASK-5.2)]
+### `src/neighbor_mass.rs` (276 LOC) -> `packages/service-algorithm/src/cognitive/neighbor-mass.ts` [PORT | Phase 4 (TASK-5.2)]
 - `src/neighbor_mass.rs:L47` — `pub const NEIGHBOR_MASS_FOOTPRINT_WORDS`
 - `src/neighbor_mass.rs:L49` — `pub const NEIGHBOR_MASS_HASHES_PER_NEIGHBOR`
 - `src/neighbor_mass.rs:L69` — `pub struct NeighborMassFootprint`
@@ -686,7 +695,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/neighbor_mass.rs:L148` — `pub fn neighbor_mass_role_similarity`
 - `src/neighbor_mass.rs:L159` — `pub fn py_neighbor_mass_role_similarity`
 
-### `src/ngram.rs` (342 LOC) -> `packages/aura-core/src/algorithms/ngram-minhash.ts` [PORT | Phase 2 (TASK-3.2)]
+### `src/ngram.rs` (342 LOC) -> `packages/service-algorithm/src/algorithms/ngram-minhash.ts` [PORT | Phase 2 (TASK-3.2)]
 - `src/ngram.rs:L17` — `pub struct NGramIndex`
 - `src/ngram.rs:L34` — `pub fn new`
 - `src/ngram.rs:L116` — `pub fn add`
@@ -698,7 +707,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/ngram.rs:L243` — `pub fn is_empty`
 - `src/ngram.rs:L248` — `pub fn contains`
 
-### `src/outcome.rs` (119 LOC) -> `packages/aura-core/src/model/outcome.ts` [PORT | Phase 1 (TASK-2.1)]
+### `src/outcome.rs` (119 LOC) -> `packages/contract/src/model/outcome.ts` [PORT | Phase 1 (TASK-2.1)]
 - `src/outcome.rs:L20` — `pub const META_OUTCOME`
 - `src/outcome.rs:L24` — `pub enum Outcome`
 - `src/outcome.rs:L30` — `pub fn as_str`
@@ -707,7 +716,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/outcome.rs:L51` — `pub fn record_signals`
 - `src/outcome.rs:L77` — `pub fn signal_counts`
 
-### `src/outcome_receipt.rs` (530 LOC) -> `packages/aura-core/src/model/outcome-receipt.ts` [PORT | Phase 1 (TASK-2.1)]
+### `src/outcome_receipt.rs` (530 LOC) -> `packages/contract/src/model/outcome-receipt.ts` [PORT | Phase 1 (TASK-2.1)]
 - `src/outcome_receipt.rs:L16` — `pub const OUTCOME_RECEIPT_SCHEMA_V1`
 - `src/outcome_receipt.rs:L17` — `pub const OUTCOME_RECEIPT_SCHEMA_VERSION`
 - `src/outcome_receipt.rs:L18` — `pub const MAX_OUTCOME_CANDIDATES`
@@ -729,7 +738,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/outcome_receipt.rs:L350` — `pub fn verify_integrity`
 - `src/outcome_receipt.rs:L373` — `pub(crate) fn matches_draft`
 
-### `src/policy.rs` (2331 LOC) -> `packages/aura-core/src/cognitive/policy.ts` [PORT | Phase 4 (TASK-5.3)]
+### `src/policy.rs` (2331 LOC) -> `packages/service-algorithm/src/cognitive/policy.ts` [PORT | Phase 4 (TASK-5.3)]
 - `src/policy.rs:L47` — `pub enum PolicyActionKind`
 - `src/policy.rs:L64` — `pub enum PolicyState`
 - `src/policy.rs:L85` — `pub struct PolicyHint`
@@ -751,7 +760,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/policy.rs:L945` — `pub fn surface_policy_hints`
 - `src/policy.rs:L953` — `pub fn surface_policy_hints_filtered`
 
-### `src/recall.rs` (3926 LOC) -> `packages/aura-core/src/algorithms/recall-pipeline.ts` [PORT | Phase 2 (TASK-3.4) + Phase 4 (TASK-5.4)]
+### `src/recall.rs` (3926 LOC) -> `packages/service-algorithm/src/algorithms/recall-pipeline.ts` [PORT | Phase 2 (TASK-3.4) + Phase 4 (TASK-5.4)]
 - `src/recall.rs:L29` — `pub const RRF_K`
 - `src/recall.rs:L39` — `pub const GRAPH_WALK_MAX_HOPS`
 - `src/recall.rs:L40` — `pub const GRAPH_WALK_DAMPING`
@@ -774,7 +783,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/recall.rs:L657` — `pub(crate) fn untrusted_group`
 - *... plus 53 additional symbols in `src/recall.rs` (audit in subtask before implementation)*
 
-### `src/recall_service.rs` (319 LOC) -> `packages/aura-core/src/algorithms/recall-service.ts` [PORT | Phase 2 (TASK-3.4)]
+### `src/recall_service.rs` (319 LOC) -> `packages/service-memory/src/recall/recall-service.ts` [PORT | Phase 2 (TASK-3.4)]
 - `src/recall_service.rs:L26` — `pub(crate) struct RecallPipelineView`
 - `src/recall_service.rs:L41` — `pub(crate) struct RecallRerankView`
 - `src/recall_service.rs:L52` — `pub(crate) struct RecallService`
@@ -789,7 +798,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/recall_service.rs:L294` — `pub(crate) fn rerank_report`
 - `src/recall_service.rs:L302` — `pub(crate) fn recall_temporal`
 
-### `src/record.rs` (1221 LOC) -> `packages/aura-core/src/model/record.ts` [PORT | Phase 1 (TASK-2.1) + Phase 3 (TASK-4.1)]
+### `src/record.rs` (1221 LOC) -> `packages/contract/src/model/record.ts` [PORT | Phase 1 (TASK-2.1) + Phase 3 (TASK-4.1)]
 - `src/record.rs:L21` — `pub enum RouteStateClass`
 - `src/record.rs:L35` — `pub struct Record`
 - `src/record.rs:L140` — `pub const DEFAULT_NAMESPACE`
@@ -812,7 +821,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/record.rs:L388` — `pub fn route_state_class`
 - *... plus 17 additional symbols in `src/record.rs` (audit in subtask before implementation)*
 
-### `src/relation.rs` (262 LOC) -> `packages/aura-core/src/algorithms/relation.ts` [PORT | Phase 2 (TASK-3.4)]
+### `src/relation.rs` (262 LOC) -> `packages/service-algorithm/src/algorithms/relation.ts` [PORT | Phase 2 (TASK-3.4)]
 - `src/relation.rs:L9` — `pub const STRUCTURAL_FAMILY_WEIGHT`
 - `src/relation.rs:L11` — `pub const STRUCTURAL_PROJECT_WEIGHT`
 - `src/relation.rs:L12` — `pub const PROJECT_MEMBERSHIP_RELATION`
@@ -835,7 +844,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/relation.rs:L247` — `pub fn detect_family_relation`
 - *... plus 2 additional symbols in `src/relation.rs` (audit in subtask before implementation)*
 
-### `src/research.rs` (358 LOC) -> `packages/aura-core/src/cognitive/research.ts` [SELECTIVE | Phase 5 (TASK-6.1)]
+### `src/research.rs` (358 LOC) -> `packages/service-algorithm/src/cognitive/research.ts` [SELECTIVE | Phase 5 (TASK-6.1)]
 - `src/research.rs:L17` — `pub enum ResearchStatus`
 - `src/research.rs:L25` — `pub struct ResearchFinding`
 - `src/research.rs:L42` — `pub struct ResearchProject`
@@ -851,11 +860,11 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/research.rs:L251` — `pub fn set_credibility_override`
 - `src/research.rs:L256` — `pub fn get_credibility`
 
-### `src/retention.rs` (31 LOC) -> `packages/aura-core/src/dynamics/retention.ts` [PORT | Phase 3 (TASK-4.1)]
+### `src/retention.rs` (31 LOC) -> `packages/service-algorithm/src/dynamics/retention.ts` [PORT | Phase 3 (TASK-4.1)]
 - `src/retention.rs:L7` — `pub struct RetentionPolicy`
 - `src/retention.rs:L28` — `pub fn is_active`
 
-### `src/retrieval_episode.rs` (804 LOC) -> `packages/aura-core/src/audit/retrieval-episode.ts` [PORT | Phase 5 (TASK-6.1)]
+### `src/retrieval_episode.rs` (804 LOC) -> `packages/service-algorithm/src/audit/retrieval-episode.ts` [PORT | Phase 5 (TASK-6.1)]
 - `src/retrieval_episode.rs:L20` — `pub enum MemoryRoute`
 - `src/retrieval_episode.rs:L27` — `pub fn as_str`
 - `src/retrieval_episode.rs:L35` — `pub fn parse`
@@ -878,7 +887,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/retrieval_episode.rs:L287` — `pub fn opened_evidence`
 - *... plus 3 additional symbols in `src/retrieval_episode.rs` (audit in subtask before implementation)*
 
-### `src/salience.rs` (379 LOC) -> `packages/aura-core/src/dynamics/salience.ts` [PORT | Phase 3 (TASK-4.2)]
+### `src/salience.rs` (379 LOC) -> `packages/service-algorithm/src/dynamics/salience.ts` [PORT | Phase 3 (TASK-4.2)]
 - `src/salience.rs:L17` — `pub struct SalienceScorer`
 - `src/salience.rs:L36` — `pub fn new`
 - `src/salience.rs:L103` — `pub fn with_weights`
@@ -890,7 +899,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/salience.rs:L271` — `pub fn is_safety_critical`
 - `src/salience.rs:L284` — `pub struct SalienceResult`
 
-### `src/sdr.rs` (817 LOC) -> `packages/aura-core/src/algorithms/sdr.ts` [PORT | Phase 2 (TASK-3.3)]
+### `src/sdr.rs` (817 LOC) -> `packages/service-algorithm/src/algorithms/sdr.ts` [PORT | Phase 2 (TASK-3.3)]
 - `src/sdr.rs:L14` — `pub const SDR_ENCODING_VERSION`
 - `src/sdr.rs:L60` — `pub struct SDRInterpreter`
 - `src/sdr.rs:L80` — `pub fn lite`
@@ -913,7 +922,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/sdr.rs:L557` — `pub fn batch_text_to_sdr`
 - *... plus 1 additional symbols in `src/sdr.rs` (audit in subtask before implementation)*
 
-### `src/semantic/concepts.rs` (392 LOC) -> `packages/aura-core/src/semantic/concepts.ts` [PORT | Phase 4 (TASK-5.1)]
+### `src/semantic/concepts.rs` (392 LOC) -> `packages/service-algorithm/src/semantic/concepts.ts` [PORT | Phase 4 (TASK-5.1)]
 - `src/semantic/concepts.rs:L24` — `pub struct ConceptGraph`
 - `src/semantic/concepts.rs:L31` — `pub fn new`
 - `src/semantic/concepts.rs:L40` — `pub fn empty`
@@ -929,7 +938,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/semantic/concepts.rs:L319` — `pub fn len`
 - `src/semantic/concepts.rs:L324` — `pub fn is_empty`
 
-### `src/semantic/mod.rs` (203 LOC) -> `packages/aura-core/src/semantic/index.ts` [PORT | Phase 4 (TASK-5.1)]
+### `src/semantic/mod.rs` (203 LOC) -> `packages/service-algorithm/src/semantic/index.ts` [PORT | Phase 4 (TASK-5.1)]
 - `src/semantic/mod.rs:L26` — `pub struct SemanticConfig`
 - `src/semantic/mod.rs:L55` — `pub struct SemanticEnhancer`
 - `src/semantic/mod.rs:L64` — `pub fn new`
@@ -942,7 +951,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/semantic/mod.rs:L141` — `pub fn add_concept`
 - `src/semantic/mod.rs:L146` — `pub fn config`
 
-### `src/semantic/synonym.rs` (300 LOC) -> `packages/aura-core/src/semantic/synonym.ts` [PORT | Phase 4 (TASK-5.1)]
+### `src/semantic/synonym.rs` (300 LOC) -> `packages/service-algorithm/src/semantic/synonym.ts` [PORT | Phase 4 (TASK-5.1)]
 - `src/semantic/synonym.rs:L16` — `pub struct SynonymExpander`
 - `src/semantic/synonym.rs:L25` — `pub fn new`
 - `src/semantic/synonym.rs:L35` — `pub fn empty`
@@ -955,7 +964,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/semantic/synonym.rs:L236` — `pub fn is_empty`
 - `src/semantic/synonym.rs:L241` — `pub fn words`
 
-### `src/semantic/temporal.rs` (338 LOC) -> `packages/aura-core/src/semantic/temporal.ts` [PORT | Phase 4 (TASK-5.1)]
+### `src/semantic/temporal.rs` (338 LOC) -> `packages/service-algorithm/src/semantic/temporal.ts` [PORT | Phase 4 (TASK-5.1)]
 - `src/semantic/temporal.rs:L20` — `pub struct TemporalResolver`
 - `src/semantic/temporal.rs:L45` — `pub fn new`
 - `src/semantic/temporal.rs:L142` — `pub fn resolve`
@@ -965,7 +974,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/semantic/temporal.rs:L271` — `pub fn len`
 - `src/semantic/temporal.rs:L276` — `pub fn is_empty`
 
-### `src/semantic_learner.rs` (112 LOC) -> `packages/aura-core/src/cognitive/semantic-learner.ts` [SELECTIVE | Phase 4 (TASK-5.3)]
+### `src/semantic_learner.rs` (112 LOC) -> `packages/service-algorithm/src/cognitive/semantic-learner.ts` [SELECTIVE | Phase 4 (TASK-5.3)]
 - `src/semantic_learner.rs:L11` — `pub struct LearnerConfig`
 - `src/semantic_learner.rs:L31` — `pub struct SemanticLearnerEngine`
 - `src/semantic_learner.rs:L41` — `pub fn new`
@@ -973,7 +982,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/semantic_learner.rs:L70` — `pub fn extract_and_inject`
 - `src/semantic_learner.rs:L85` — `pub fn tracked_pairs`
 
-### `src/synonym.rs` (162 LOC) -> `packages/aura-core/src/algorithms/synonym-ring.ts` [PORT | Phase 2 (TASK-3.1)]
+### `src/synonym.rs` (162 LOC) -> `packages/service-algorithm/src/algorithms/synonym-ring.ts` [PORT | Phase 2 (TASK-3.1)]
 - `src/synonym.rs:L12` — `pub struct SynonymRing`
 - `src/synonym.rs:L18` — `pub fn new`
 - `src/synonym.rs:L25` — `pub fn add_pair`
@@ -985,7 +994,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/synonym.rs:L102` — `pub fn is_empty`
 - `src/synonym.rs:L107` — `pub fn contains`
 
-### `src/tenant.rs` (616 LOC) -> `packages/aura-core/src/model/tenant.ts` [SELECTIVE | Phase 1 (TASK-2.1)]
+### `src/tenant.rs` (616 LOC) -> `packages/contract/src/model/tenant.ts` [SELECTIVE | Phase 1 (TASK-2.1)]
 - `src/tenant.rs:L22` — `pub struct TenantConfig`
 - `src/tenant.rs:L43` — `pub fn new`
 - `src/tenant.rs:L62` — `pub fn with_quotas`
@@ -1008,7 +1017,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/tenant.rs:L414` — `pub fn record_store`
 - *... plus 4 additional symbols in `src/tenant.rs` (audit in subtask before implementation)*
 
-### `src/topology.rs` (884 LOC) -> `packages/aura-core/src/cognitive/topology.ts` [PORT | Phase 4 (TASK-5.2)]
+### `src/topology.rs` (884 LOC) -> `packages/service-algorithm/src/cognitive/topology.ts` [PORT | Phase 4 (TASK-5.2)]
 - `src/topology.rs:L53` — `pub type NodeId`
 - `src/topology.rs:L69` — `pub fn node_id_for`
 - `src/topology.rs:L82` — `pub struct Edge`
@@ -1031,7 +1040,7 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/topology.rs:L383` — `pub fn weighted_neighbor_overlap`
 - *... plus 6 additional symbols in `src/topology.rs` (audit in subtask before implementation)*
 
-### `src/trust.rs` (430 LOC) -> `packages/aura-core/src/algorithms/trust.ts` [PORT | Phase 2 (TASK-3.4)]
+### `src/trust.rs` (430 LOC) -> `packages/service-algorithm/src/algorithms/trust.ts` [PORT | Phase 2 (TASK-3.4)]
 - `src/trust.rs:L18` — `pub struct TagTaxonomy`
 - `src/trust.rs:L119` — `pub struct TrustConfig`
 - `src/trust.rs:L179` — `pub struct Provenance`
@@ -1041,13 +1050,13 @@ Exact 1-based line numbers extracted directly from `teolex2020/aura-memory@73908
 - `src/trust.rs:L249` — `pub fn stamp_provenance`
 - `src/trust.rs:L299` — `pub fn compute_effective_trust`
 
-### `src/types.rs` (65 LOC) -> `packages/aura-core/src/model/types.ts` [PORT | Phase 1 (TASK-2.1)]
+### `src/types.rs` (65 LOC) -> `packages/contract/src/model/types.ts` [PORT | Phase 1 (TASK-2.1)]
 - `src/types.rs:L6` — `pub struct Pulse`
 - `src/types.rs:L29` — `pub struct Flux`
 - `src/types.rs:L47` — `pub struct AuraSynapse`
 - `src/types.rs:L56` — `pub fn new`
 
-### `src/versioning.rs` (813 LOC) -> `packages/aura-core/src/versioning/snapshot.ts` [PORT | Phase 5 (TASK-6.3)]
+### `src/versioning.rs` (813 LOC) -> `packages/service-algorithm/src/versioning/snapshot.ts` [PORT | Phase 5 (TASK-6.3)]
 - `src/versioning.rs:L24` — `pub type SnapshotId`
 - `src/versioning.rs:L27` — `pub type SnapshotHash`
 - `src/versioning.rs:L31` — `pub struct Snapshot`

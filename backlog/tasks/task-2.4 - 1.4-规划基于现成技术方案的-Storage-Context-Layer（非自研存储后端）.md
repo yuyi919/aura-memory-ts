@@ -4,6 +4,7 @@ title: 1.4 规划基于现成技术方案的 Storage Context Layer（非自研�
 status: To Do
 assignee: []
 created_date: '2026-12-19T21:27:54Z'
+updated_date: '2026-12-24T12:57:13Z'
 labels:
   - phase-1
   - storage
@@ -23,14 +24,14 @@ ordinal: 9000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-落地 decision-3：拒绝复刻 aura-memory 的自定义二进制/mmap/WAL 存储（storage.rs/backend.rs/persistence.rs/cognitive_store.rs），也拒绝为性能自研存储后端。基于现有成熟 TS 生态（Node 侧 node:sqlite/better-sqlite3 + Drizzle，浏览器侧 IndexedDB/Dexie，单测侧纯内存 Map Layer）设计最小够用的表/集合映射与事务边界，仅满足 Record、双时态元数据、衍生认知状态与 Snapshot 的存取。
+按 decision-3 设计 Node 26 内置 node:sqlite 和浏览器 IndexedDB 的宿主适配边界。定义 Record、双时态元数据、CognitiveState 与 Snapshot 的最小表或集合映射、事务边界和内存测试层。生产适配器由 TASK-6.3 落地。
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 明确选定目标运行环境的现成存储方案（如 SQLite/Drizzle、IndexedDB）与对应 Effect Layer 边界
+- [ ] #1 为 node:sqlite、IndexedDB 和测试用 Map 定义独立的 Storage Layer 边界，共享契约不引用宿主 API 或原生扩展
 - [ ] #2 完成 Record / Snapshot / CognitiveState 的最小表结构映射，零自定义二进制编解码或 WAL
-- [ ] #3 提供纯内存 InMemoryStorageLayer 契约供 Phase 2-4 黄金测试与单元测试零外部依赖运行
+- [ ] #3 提供可运行的 Map 版 InMemoryStorageLayer，供 Phase 2–4 黄金测试与单元测试在无外部服务或数据库的环境中运行。验证真实写入读取、命名空间隔离、空结果和类型化失败路径。
 <!-- AC:END -->
 
 ## Definition of Done

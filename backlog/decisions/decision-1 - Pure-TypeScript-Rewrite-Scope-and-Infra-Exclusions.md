@@ -1,8 +1,9 @@
 ---
+updated_date: '2026-12-24T12:54:40Z'
 id: decision-1
 title: Pure TypeScript Rewrite Scope and Infra Exclusions
 date: '2026-12-19T21:27:51Z'
-status: proposed
+status: accepted
 ---
 ## Context
 
@@ -13,13 +14,13 @@ Rewriting teolex2020/aura-memory (v1.65.0) for TS-only runtimes without Rust or 
 ## Decision
 
 <!-- SECTION:DECISION:BEGIN -->
-Port 45 core algorithmic/cognitive modules and 13 selective facade/adapter modules to pure TypeScript; drop 31 security/crypto/perf/custom-storage/server/binary/FFI modules.
+Follow the 89-file matrix in doc-1 at teolex2020/aura-memory@739081e6d9c5ed3b1411f97ac27ea663be36e29f. Port 44 files (PORT), retain selected responsibilities from 14 (SELECTIVE) and drop 31 implementations (DROP). The latter comprise 25 exclusions and six custom storage replacements under decision-3.
 <!-- SECTION:DECISION:END -->
 
 ## Consequences
 
 <!-- SECTION:CONSEQUENCES:BEGIN -->
-Clean zero-native-dependency TS core runnable in Node and browsers; requires deterministic BigInt math for 64-bit hashes/MinHash and Unicode word-boundary regexes.
+Keep the shared core portable across Node 26 and browsers with no native add-ons or Rust/WASM bindings. Use pure TypeScript and compatible JS/TS libraries behind the agreed contracts (ADR 0004/0005). Preserve deterministic 64-bit arithmetic with BigInt, explicit unsigned wrapping where required, and the documented Unicode and UTF-8 boundaries.
 <!-- SECTION:CONSEQUENCES:END -->
 
 ## Alternatives

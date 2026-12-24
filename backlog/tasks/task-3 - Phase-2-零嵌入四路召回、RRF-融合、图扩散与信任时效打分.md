@@ -4,6 +4,7 @@ title: 'Phase 2: 零嵌入四路召回、RRF 融合、图扩散与信任时效�
 status: To Do
 assignee: []
 created_date: '2026-12-19T21:27:54Z'
+updated_date: '2026-12-24T12:51:57Z'
 labels:
   - phase-2
   - retrieval
@@ -22,7 +23,7 @@ ordinal: 11000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-以 Effect Algorithm Provider Layer 形式实现 aura-memory 确定性检索核心：BM25 词法索引、MinHash LSH 字符 3-gram、65K-bit SDR 稀疏编码、Tag 索引、RRF 融合（k=60）、2 跳图扩散/3 跳因果遍历与信任时效加权。
+以 Effect Algorithm Provider Layer 形式实现 aura-memory 确定性检索核心：BM25 词法索引、MinHash LSH UTF-8 字节 3-gram、65K-bit SDR 稀疏编码、Tag 索引、RRF 融合（k=60）、2 跳图扩散/3 跳因果遍历与信任时效加权。
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

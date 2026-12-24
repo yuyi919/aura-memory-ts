@@ -4,6 +4,7 @@ title: 5.3 实现快照版本控制、现成存储 Layer 落地与 AuraRuntime E
 status: To Do
 assignee: []
 created_date: '2026-12-19T21:27:59Z'
+updated_date: '2026-12-24T12:51:57Z'
 labels:
   - phase-5
   - versioning
@@ -32,7 +33,7 @@ ordinal: 31000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-对照 versioning.rs:L24-L813、aura_state.rs:L18-L173、aura.rs（精选核心业务方法）与 lib.rs，落地在 TASK-2.4 选定的现成存储 Layer（如 SQLite/Drizzle 或 IndexedDB）与 InMemoryStorageLayer，组合Storage / Algorithm / LLM 三个 Effect Layer 并暴露 ManagedRuntime / Promise 友好的 AuraRuntime 宿主入口。
+对照 versioning.rs:L24-L813、aura_state.rs:L18-L173、aura.rs（精选核心业务方法）与 lib.rs，落地按 TASK-2.4 设计的现成存储 Layer（node:sqlite、IndexedDB），复用 InMemoryStorageLayer，在 apps/server 组合 Storage / Algorithm / LLM 三个 Effect Layer 并暴露 ManagedRuntime / Promise 友好的 AuraRuntime 宿主入口。
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

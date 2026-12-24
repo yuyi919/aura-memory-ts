@@ -1,8 +1,9 @@
 ---
+updated_date: '2026-12-24T12:54:41Z'
 id: decision-4
 title: Effect v4 Three-Axis Context Service Architecture (Storage, Algorithm, LLM)
 date: '2026-12-19T21:27:52Z'
-status: proposed
+status: accepted
 ---
 ## Context
 
@@ -19,7 +20,7 @@ Start with strictly three coarse-grained Effect v4 Context.Service definitions: 
 ## Consequences
 
 <!-- SECTION:CONSEQUENCES:BEGIN -->
-Core domain package stays pure and cross-environment; DB and LLM SDK adapters live cleanly in outer Layers provided via ManagedRuntime / Effect.runPromise.
+`packages/contract` owns shared schemas, typed errors and service tags. Keep pure calculations in TypeScript and use Forma within the validated single-module boundary. Services depend on contracts and shared utilities without importing sibling implementations. `apps/server` assembles the Layers, including host I/O, at the composition root (ADR 0004).
 <!-- SECTION:CONSEQUENCES:END -->
 
 ## Alternatives

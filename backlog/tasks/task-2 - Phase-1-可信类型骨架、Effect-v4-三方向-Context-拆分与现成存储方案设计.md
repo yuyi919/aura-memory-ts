@@ -4,7 +4,7 @@ title: 'Phase 1: 可信类型骨架、Effect v4 三方向 Context 拆分与现�
 status: To Do
 assignee: []
 created_date: '2026-12-19T21:27:53Z'
-updated_date: '2026-12-21T06:03:14Z'
+updated_date: '2026-12-24T12:57:40Z'
 labels:
   - phase-1
   - skeleton
@@ -34,7 +34,7 @@ ordinal: 5000
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 核心领域模型类型骨架完成且均带 @upstream file:Lstart-Lend 固定锚点注释
+- [ ] #1 核心领域模型类型骨架完成且均带 `// @aura-source src/<file>.rs:L<start>-L<end>` 固定锚点注释
 - [ ] #2 Effect v4 三方向 Context.Service 与类型化 Error 契约清晰解耦，共享包零平台/DB 耦合
 - [ ] #3 现成存储技术栈 Schema 与 InMemoryStorageLayer 契约通过门禁 TASK-2.5 确认
 <!-- AC:END -->

@@ -10,7 +10,7 @@ description: "在 aura-memory-ts 中使用 @forma-language/forma 编写、检查
 ## 职责红线
 
 - **适合放进 `.lisp`**：`type`（Schema 契约、`Brand`、`Tagged` 联合）、`error`（`Schema.TaggedError`）、`service`（`Context.Service` 接口）、记忆生命周期状态编排（如 `remember` / `recall` / `consolidate` / `forget` / `context_capsule`）以及声明式错误恢复与 `layer` 组合。
-- **禁止放进 `.lisp`**：45 个核心复杂算法（BM25、MinHash-LSH、SDR、RRF、BFS 等）留在纯 TS `Algorithm` 包；数据库、HTTP、文件系统、`Effect.promise` 等 I/O 留在宿主 `Storage` / `LLM` Layer。
+- **禁止放进 `.lisp`**：复杂算法（BM25、MinHash-LSH、SDR、RRF、BFS 等）留在纯 TS `Algorithm` 包；数据库、HTTP、文件系统、`Effect.promise` 等 I/O 留在宿主 `Storage` / `LLM` Layer。
 - **产物边界**：生成的 TypeScript 统一落到 `src/generated/`，对外只通过 `vp pack` 预打包出口暴露；最终 `dist/` 零 Forma 运行时依赖。
 
 ## 编写与检查工作流

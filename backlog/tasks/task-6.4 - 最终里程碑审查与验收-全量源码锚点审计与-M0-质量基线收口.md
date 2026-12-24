@@ -4,6 +4,7 @@ title: '[最终里程碑审查与验收] 全量源码锚点审计与 M0 质量�
 status: To Do
 assignee: []
 created_date: '2026-12-19T21:27:59Z'
+updated_date: '2026-12-24T12:57:42Z'
 labels:
   - phase-5
   - review-gate
@@ -32,7 +33,7 @@ ordinal: 32000
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 89 文件分类清单与所有 PORT/SELECTIVE 模块的 @upstream 固定行号审计通过率 100%
+- [ ] #1 89 文件分类清单与所有 PORT/SELECTIVE 模块的 `// @aura-source` 固定行号审计通过率 100%
 - [ ] #2 质量评估严格门禁全部达标，零 Rust/WASM 依赖且无自研底层存储后端
 - [ ] #3 backlog doctor 0 报错，用户最终签收 M0: Aura-Memory Pure TS Rewrite 里程碑
 <!-- AC:END -->

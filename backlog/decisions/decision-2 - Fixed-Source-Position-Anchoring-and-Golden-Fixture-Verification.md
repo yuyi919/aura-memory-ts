@@ -1,9 +1,9 @@
 ---
-updated_date: '2026-12-22T14:15:34Z'
+updated_date: '2026-12-24T12:57:06Z'
 id: decision-2
 title: Fixed Source-Position Anchoring and Golden Fixture Verification
 date: '2026-12-19T21:27:52Z'
-status: proposed
+status: accepted
 ---
 ## Context
 
@@ -14,7 +14,7 @@ Multi-agent iterative rewrites risk silent semantic drift when agents paraphrase
 ## Decision
 
 <!-- SECTION:DECISION:BEGIN -->
-Pin upstream reference to teolex2020/aura-memory@739081e6d9c5ed3b1411f97ac27ea663be36e29f. Require exact file:Lstart-Lend anchors for each ported module/method and map library adapters to the upstream behavior they replace. Run Golden Fixtures at each Review Gate. For the first working end-to-end flow (ADR 0005), prefer the simplest verified implementation, including existing packages. Exact output parity (including scores, rankings, membership and grouping) is optional unless required by a contract. Keep upstream expected values intact and record intentional differences, downstream impact, and a replacement path.
+Pin upstream reference to teolex2020/aura-memory@739081e6d9c5ed3b1411f97ac27ea663be36e29f. Use `// @aura-source src/<file>.rs:L<start>-L<end>` for each ported module, function (including non-exported helpers), method and exported declaration, including types, constants and adapters. Verify inclusive line ranges against that pinned revision. Keep the full SHA and source range in `fixtures/golden/phase-<N>/<module>.json` and compare original Rust outputs at each implementation gate starting with Phase 1 (TASK-2.3). For the first working end-to-end flow (ADR 0005), prefer the simplest verified implementation, including existing packages. Exact output parity (including scores, rankings, membership and grouping) is optional unless required by a contract. Keep upstream expected values intact and record intentional differences, downstream impact, and a replacement path.
 <!-- SECTION:DECISION:END -->
 
 ## Consequences

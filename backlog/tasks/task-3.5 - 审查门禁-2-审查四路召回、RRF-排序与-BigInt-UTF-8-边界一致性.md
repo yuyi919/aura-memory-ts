@@ -4,6 +4,7 @@ title: '[审查门禁 2] 审查四路召回、RRF 排序与 BigInt/UTF-8 边界�
 status: To Do
 assignee: []
 created_date: '2026-12-19T21:27:55Z'
+updated_date: '2026-12-24T12:57:41Z'
 labels:
   - phase-2
   - review-gate
@@ -28,7 +29,7 @@ ordinal: 16000
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Phase 2 所有模块 @upstream 行号校验通过
+- [ ] #1 Phase 2 所有模块 `// @aura-source` 行号校验通过
 - [ ] #2 命名空间隔离、不可信组上限与只读 recall_as_of 行为验证通过
 - [ ] #3 用户确认放行 Phase 3 动力学与矛盾治理实现
 <!-- AC:END -->

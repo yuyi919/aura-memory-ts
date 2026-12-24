@@ -21,7 +21,7 @@
   浮点容差或 Golden Fixtures 来源时，先核对边界输入和独立源输出。替换算法库也须复核。
 - **纯算法与服务。** 引入 Node、Buffer、DOM，放宽 `tsconfig.base.json` 的可见类型，
   或改变 Storage、Algorithm、LLM 的依赖方向均须裁决。按
-  [ADR 0004](../../../../docs/adr/0004-forma-effect-service-isolation.md)区分拟议的 Forma 编排、
+  [ADR 0004](../../../../docs/adr/0004-forma-effect-service-isolation.md)区分单模块 Forma 编排、
   纯 TS 算法与宿主 Layer。服务相互导入、I/O 泄漏或生成契约变更都需要审查。
 - **协议。** 沿 `packages/contract/src/todo.ts` → `apps/server/src/router.ts` →
   `apps/web/src/client.ts` 核对全空白、120 与 121 长度边界、规范化顺序和 `NOT_FOUND`。

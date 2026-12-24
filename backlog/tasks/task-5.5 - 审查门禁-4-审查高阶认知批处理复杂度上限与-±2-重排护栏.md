@@ -4,6 +4,7 @@ title: '[审查门禁 4] 审查高阶认知批处理复杂度上限与 ±2 重�
 status: To Do
 assignee: []
 created_date: '2026-12-19T21:27:58Z'
+updated_date: '2026-12-24T12:57:42Z'
 labels:
   - phase-4
   - review-gate
@@ -28,7 +29,7 @@ ordinal: 27000
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Phase 4 所有 @upstream 锚点核验无遗漏
+- [ ] #1 Phase 4 所有 `// @aura-source` 锚点核验无遗漏
 - [ ] #2 1000+ 记录压力模拟下维护周期无二次方爆炸且结果可复现
 - [ ] #3 用户确认放行 Phase 5 审计图、上下文打包与 Effect 总装
 <!-- AC:END -->

@@ -1,21 +1,23 @@
 # 工作区任务编排
 
-根工作区通过 Vite Task 编排，不引入第二个任务运行器。四个包各自在自己的 `vite.config.ts` 声明 `build:unit`。应用的对象式 `dependsOn` 从声明的 workspace dependencies 找同名构建任务。只构建 Web 时也会先 pack 两个库，但不会构建 Server；这不是仅靠根命令的运行先后约定。
+每个应用和包在各自的 `vite.config.ts` 声明 `build:unit`。Vite Task 按 workspace dependencies 解析 `dependsOn`。只构建 Web 时，先 pack `contract` 和 `shared`，不构建 Server 和独立的 Forma 试验包。
 
 ```text
 contract build:unit ─┬─> web build:unit    (vp build)
 shared   build:unit ─┴─> server build:unit (vp pack)
+service-forma-spike build:unit             (check:generated → vp pack)
 
 build:workspace  ──> check:workspace ──┐
                  ├─> test:workspace ───┼─> verify:workspace (启动、请求、关闭)
                  └─> smoke:packages ────┘
 ```
 
-第一个图中两个应用都等待两个库。第二个图中构建只跑一次；之后三个先决任务可并行。CI 用套件入口 `pnpm run verify`，另外检查 pack 自动生成的清单无漂移。开发则先完成有限的库准备，再并行运行四个监听；`--parallel` 不是构建的代替。
+全量验证包含五个 `build:unit`。两个应用都等待两个共享库，试验包单独校验生成物并打包。构建结束后，静态检查、测试与共享包消费验证可并行执行。CI 先检查 peer，再运行 `pnpm run verify` 并检查生成的包清单。`smoke:packages` 仅验证 `contract` 与 `shared`，试验包的独立消费需在构建后另跑。
 
 | 需要什么                 | 命令                                                                               |
 | ------------------------ | ---------------------------------------------------------------------------------- |
 | 完整生产验收             | `pnpm run verify`                                                                  |
+| 验证独立 Forma 制品      | `pnpm --dir packages/service-forma-spike run smoke`                                |
 | 只构建 Web 和它需要的库  | `pnpm exec vp run '@aura-memory/web#build:unit'`                                   |
 | 构建 shared 和它的使用方 | `pnpm exec vp run --filter '...{./packages/shared}' --fail-if-no-match build:unit` |
 | 查看完整验证计划         | `pnpm exec vp run --dry-run --json verify:workspace`                               |

@@ -6,7 +6,7 @@
 
 **第一阶段先跑通记忆流程。** 这里指首个可用闭环，不重排路线图的 Phase 1–5。满足当前契约的方案中，现成包接入和维护更简单就直接用，允许计算精度、分数、排序或分组与 Rust 不同。后续可按实际需要换回自研实现，不预设必须重写或最终逐项对齐。
 
-- decision-1 要求 45 个核心模块保持纯 TS、Node 26 与浏览器通用、零原生依赖，不引入 Rust 或 WASM 绑定。纯 JS/TS 库也要检查传递依赖。算法包继承 `lib: ["ES2023"]`、`types: []`，禁止 Node 内置模块、Buffer 和 DOM 全局类型。
+- decision-1 按 44 个完整移植、14 个选择性移植、31 个排除或替换划定范围。共享核心保持纯 TS、Node 26 与浏览器通用、零原生依赖，不引入 Rust 或 WASM 绑定。纯 JS/TS 库也要检查传递依赖。算法包继承 `lib: ["ES2023"]`、`types: []`，禁止 Node 内置模块、Buffer 和 DOM 全局类型。
 - decision-2 以 [doc-1 源码清单](../../backlog/docs/plans/doc-1%20-%20Aura-Memory-Pure-TS-Rewrite-Roadmap-and-Source-Position-Manifest.md) 和固定提交为准。保留源码映射、Golden Fixtures 对照和阶段审查。首个闭环按下文区分允许的差异和阻断项。
 - decision-3 将持久化交给现成数据库的 `Storage` Layer。decision-4 只设 `Storage`、`Algorithm`、`LLM` 三轴。Forma 负责契约、流程与错误编排，确定性算法留在纯 TS，宿主负责 I/O 与资源生命周期。
 
@@ -62,7 +62,7 @@ Graphology 先作为宿主候选。0.26.0 的 `dist/graphology.mjs` 裸导入 `e
 
 按 [ADR 0004](0004-forma-effect-service-isolation.md) 通过 `Algorithm` Layer 替换实现。候选包仅在实现内部使用，`packages/contract` 不暴露库对象。服务子包之间通过契约协作，由 `apps/server` 组合根装配。若 `apps/web` 需要 Sigma.js，只从契约数据重建展示图，不导入服务或 Node 基础设施。禁止把算法写入 Forma 或为每个库新增顶层服务。
 
-遵循[重写工程规范](../REWRITE_STANDARDS.md)，在移植模块、方法及导出声明上方标注完整范围，如 `// @aura-source src/context_capsule.rs:L568-L570`，多段连续标注。UTF-8 使用 `@aura-memory/shared` 的 `encodeUtf8` / `decodeUtf8`。32 位 ID 容器不改变 64 位运算规则，u64 哈希、MinHash 和位图字运算使用 BigInt 与 `& 0xffffffffffffffffn` 显式回绕。
+遵循[重写工程规范](../REWRITE_STANDARDS.md)，在移植模块、函数（含未导出的辅助函数）、方法及导出声明上方标注完整范围，如 `// @aura-source src/context_capsule.rs:L568-L570`，多段连续标注。UTF-8 使用 `@aura-memory/shared` 的 `encodeUtf8` / `decodeUtf8`。32 位 ID 容器不改变 64 位运算规则，u64 哈希、MinHash 和位图字运算使用 BigInt 与 `& 0xffffffffffffffffn` 显式回绕。
 
 本提案不安装依赖、不改锁文件、不新增运行时实现。
 
@@ -95,7 +95,7 @@ Linux x64，`node -v`、`pnpm -v`、`pnpm exec tsc -v`、`pnpm exec vp --version
 
 - Phase 1 / Phase 2 正式引入前，先确认上述差异，再在获准的隔离工作区用固定版本实际安装。复核维护状态、替代品、传递依赖、裸包 ESM 导出、Graphology 的 events 解析与类型 peer，重跑 `pnpm peers check`。验证 TS 7 声明、`vp pack` 的 tsgo 路径、无源码消费、完整浏览器构建与体积增量、Node 和浏览器行为及 Windows CI。上述发布物探针不能证明安装后兼容。
 - 位图与哈希只查阅了 `@jeange/roaring-wasm@0.1.4`、`roaring-wasm@1.1.0`、`xxhash-wasm@1.1.0`、`hash-wasm@4.13.0` 发布说明或声明。未测初始化、吞吐、内存及逐位一致性。MiniSearch 未做数值对跑，未据此断言所有 MinHash 包失维护。
-- 尚未迁移业务或生成 Golden Fixtures。实施时运行 `node scripts/check-anchors.mjs`，在 `fixtures/golden/phase-<N>/<module>.json` 记录 schemaVersion、upstreamCommit、sourceAnchor 与 cases。以固定 Rust 输出核验上述反例、BM25 / RRF 分数及排序、哈希与签名、胶囊内容及摘要。浮点显式声明 tolerance，u64 用十进制或 0x 字符串逐位比较。比较用于报告差异，是否阻断按首个闭环的验收规则判定。运行 `pnpm run verify` 并通过阶段审查。
+- 尚未迁移业务或生成 Golden Fixtures。`node scripts/check-anchors.mjs` 当前无目标时跳过，完整校验由 TASK-2.3 补齐。实施时在 `fixtures/golden/phase-<N>/<module>.json` 记录 schemaVersion、upstreamCommit、sourceAnchor 与 cases。以固定 Rust 输出核验上述反例、BM25 / RRF 分数及排序、哈希与签名、胶囊内容及摘要。浮点显式声明 tolerance，u64 用十进制或 0x 字符串逐位比较。比较用于报告差异，是否阻断按首个闭环的验收规则判定。运行 `pnpm run verify` 并通过阶段审查。
 
 ## 回滚与复查条件
 

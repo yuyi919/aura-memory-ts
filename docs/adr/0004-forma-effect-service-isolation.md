@@ -8,7 +8,7 @@
 
 本仓库面向 `1-human : N-agents` 协作，固定在 Node `26.15.0`、`pnpm@12.29.0`、`typescript@7.1.2`、`vite-plus@1.10.0` 及 Ubuntu + Windows 双平台 CI 上，并沿用 [ADR 0002](0002-packed-shared-packages.md) 的 `vp pack` 预打包 `dist` 契约与 [ADR 0003](0003-effect-ui-orpc.md) 引入的 `effect@4.2.1` + oRPC v2 脚手架。
 
-在纯 TypeScript 中手写 Effect v4 服务编排存在较高的样板噪声（`Context.Service`、`Schema.TaggedError`、`Effect.gen`、显式 `Layer` 签名），会稀释 Coding Agent 的注意力并拉高上下文占用。同时，Aura Memory 的重写核心包含 45 个复杂算法模块（BM25、MinHash-LSH BigInt、65K-bit SDR、RRF、BFS 二分图矛盾消解等），这类计算逻辑不适合重写进 DSL。因此需要明确 **Forma（记忆流程编排与契约）** 与 **纯 TypeScript（复杂算法与宿主 I/O）** 的职责红线，并通过 pnpm monorepo 子包边界将实现彼此隔离。
+在纯 TypeScript 中手写 Effect v4 服务编排存在较高的样板噪声（`Context.Service`、`Schema.TaggedError`、`Effect.gen`、显式 `Layer` 签名），会稀释 Coding Agent 的注意力并拉高上下文占用。同时，Aura Memory 的重写涉及复杂算法（BM25、MinHash-LSH BigInt、65K-bit SDR、RRF、BFS 二分图矛盾消解等），这类计算逻辑不适合重写进 DSL。因此需要明确 **Forma（记忆流程编排与契约）** 与 **纯 TypeScript（复杂算法与宿主 I/O）** 的职责红线，并通过 pnpm monorepo 子包边界将实现彼此隔离。
 
 ## 候选与取舍
 
@@ -28,7 +28,7 @@
   - 记忆生命周期流程编排（写入 → 显著性评估 → 矛盾检测/消解 → 受控晋升门禁 → 四路召回编排 → Loss-Aware 胶囊打包 → 双时态审计记录）以及错误通道归口；
   - 对外 HTTP/RPC 接口契约声明。
 - **纯 TypeScript 负责（复杂算法与宿主 I/O）**：
-  - 45 个核心复杂算法模块（BM25、MinHash-LSH BigInt、65K-bit SDR、RRF 融合、BFS 二分图矛盾消解、概念聚类、时间窗口因果挖掘及所有性能热路径）**严禁重写进 Forma**，保持纯 TS 实现并遵循 `backlog/decisions/decision-2` 的上游源码行号锚定与 Golden Fixtures 校验；
+  - 复杂算法（BM25、MinHash-LSH BigInt、65K-bit SDR、RRF 融合、BFS 二分图矛盾消解、概念聚类、时间窗口因果挖掘及所有性能热路径）**严禁重写进 Forma**，保持纯 TS 实现并遵循 `backlog/decisions/decision-2` 的上游源码行号锚定与 Golden Fixtures 校验；
   - 数据库、IndexedDB、文件系统与外部 LLM SDK 等宿主 I/O 适配均留在纯 TS `Layer` 中，通过三轴服务契约注入 Forma 编排层。
 
 ### 2. 分层与单向依赖边界（与 `decision-4` 三轴架构对齐）
@@ -44,7 +44,7 @@ apps/server ───────┼──> packages/shared（纯工具与通用
 
 - **`packages/contract`**（`platform: "neutral"`）：存放共享 `spec/*.forma.md`（或 `.lisp`）与 `package.json#forma` 清单，导出三轴 `Context.Service` Tag、`Schema` 与 `TaggedError`（并保留现有 Todo/oRPC 契约作为 Playground 预留），零 I/O、零具体实现。
 - **记忆编排与领域服务子包（`packages/service-*`）**：每个子包只负责单一边界（如记忆流程编排、纯 TS `Algorithm` 实现、`LLM` 适配），依赖 `@aura-memory/contract` 与 `@aura-memory/shared`（均用 `workspace:*`），**严禁直接导入其他 `packages/service-*`**；跨服务协作一律通过 `packages/contract` 的 Service Tag 表达，推迟至组合根装配。
-- **宿主基础设施子包（`packages/infra-*`）**：若 Node 侧 `Storage`（如 `node:sqlite` / Drizzle）独立成包，仅允许 `packages/infra-*-node` 使用 Node 内置模块，且禁止被 `apps/web` 或纯算法子包导入。
+- **宿主基础设施子包（`packages/infra-*`）**：若 Node 侧 `Storage`（`node:sqlite`）独立成包，仅允许 `packages/infra-*-node` 使用 Node 内置模块，且禁止被 `apps/web` 或纯算法子包导入。
 - **`apps/server`**（唯一组合根）：持有 Node 平台层、环境配置与 I/O 生命周期，通过 `Layer.provide` / `Layer.provideMerge` / `Layer.mergeAll` 装配 `Storage` / `Algorithm` / `LLM` 与编排服务层。
 - **`apps/web`**：仅消费 `@aura-memory/contract` 与 `@aura-memory/shared`（作为交互式 Playground 预留），严禁依赖或导入任何 `packages/service-*` 或 `packages/infra-*-node`。
 
@@ -52,23 +52,25 @@ apps/server ───────┼──> packages/shared（纯工具与通用
 
 - **唯一真相源**：使用 Forma 的子包将业务流程规格集中在 `spec/`（`.forma.md` / `.lisp`），由 `forma check` 与代码生成产出至 `src/generated/`。
 - **防双倍上下文污染**：`src/generated/**` 标记为只读生成物，已纳入 `vite.config.ts` 的 `fmt.ignorePatterns`，并从 Agent 检索范围排除；Agent 仅阅读与修改 `spec/`，不手改 `src/generated/`。
-- **显式门面导出**：子包仅维护极薄的 `src/host.ts`（将纯 TS 算法或 I/O 包装为 `Layer`）和 `src/index.ts`（显式标注类型的导出门面，规避 `TS2742` 与内部生成文件泄漏），继续沿用 `vp pack`（`unbundle: true`、`dts: true`、`exports: { enabled: true }`）并由 `scripts/smoke-packages.mjs` 验证无 `src` 独立消费。
+- **显式门面导出**：子包仅维护极薄的 `src/host.ts`（将纯 TS 算法或 I/O 包装为 `Layer`）和 `src/index.ts`（显式标注类型的导出门面，规避 `TS2742` 与内部生成文件泄漏），继续沿用 `vp pack`（`unbundle: true`、`dts: true`、`exports: { enabled: true }`）。`scripts/smoke-packages.mjs` 验证 `contract` 和 `shared` 的无源码消费。试验包需另跑 `pnpm --dir packages/service-forma-spike run smoke`。
 
 ### 4. pnpm 12 单实例 Effect 锁定与 AST 门禁扩展
 
-当前仓库已随 [ADR 0003](0003-effect-ui-orpc.md) 在 `pnpm-workspace.yaml` 锁定 `effect: "4.2.1"`（兼容 Forma `^4.1.1`）。Spike 在试验包中将 `@forma-language/forma@0.22.0` 锁为开发依赖，在 `pnpm-workspace.yaml` 使用 `overrides: { "effect@*": "catalog:" }`，避免多实例破坏服务身份。通过 `pnpm peers check` 和 `pnpm exec vp why effect` 核验。将 peer 检查接入 CI 仍是后续工作。
+当前仓库已随 [ADR 0003](0003-effect-ui-orpc.md) 在 `pnpm-workspace.yaml` 锁定 `effect: "4.2.1"`（兼容 Forma `^4.1.1`）。Spike 在试验包中将 `@forma-language/forma@0.22.0` 锁为开发依赖，在 `pnpm-workspace.yaml` 使用 `overrides: { "effect@*": "catalog:" }`，避免多实例破坏服务身份。通过 `pnpm peers check` 和 `pnpm exec vp why effect` 核验。[CI](../../.github/workflows/check.yml) 已在 Ubuntu 和 Windows 上执行 peer 检查。
 
 `tests/workspace.test.ts` 覆盖以下隔离规则：
 
 1. `packages/service-*` 禁止导入其他 `packages/service-*`。
-2. `apps/web` 禁止依赖或导入 `packages/service-*` 与 `packages/infra-*-node`。
-3. 声明 `effect` 的工作区必须使用 `catalog:`，禁止各自锁定离散版本范围。
+2. `apps/web` 源码禁止直接导入 `packages/service-*` 与 `packages/infra-*-node`。
+3. 对工作区运行时依赖 `dependencies.effect`，测试要求版本声明为 `catalog:`。
 4. `isBuiltin` 白名单默认限于 `apps/server` 与 `packages/infra-*-node`。
+
+**待补的隔离检查**。在 `6691a1c` 的隔离副本中，给 `service-algorithm` 声明 `workspace:*` 并通过 `infra-storage-node` 的公开入口间接引入 `node:sqlite`，`pnpm exec vp test run tests/workspace.test.ts` 仍通过 5 项测试。直接导入 `node:sqlite` 则被拒绝。`TASK-2.2` 负责将前一种路径加入反例。
 
 ### 非目标
 
 - 试验包只验证编排与产物消费，不向既有应用引入 Forma 运行时。
-- 不将 45 个核心复杂算法模块重写进 Forma。
+- 不将复杂算法移入 Forma。
 - 不在主 CI 引入 Deno 运行时，也不把 Effektive 纳入跨平台默认工具链。
 
 ## 可重复证据
@@ -76,7 +78,7 @@ apps/server ───────┼──> packages/shared（纯工具与通用
 - **调研记录**：完整工具链版本核实、对比依据与参考链接见 [2026-12-22 调研讨论](../discussions/2026-12-22-forma-effektive-effect-services.md)。
 - **已核实基线**：`packages/*` 采用 `vp pack`（`unbundle: true`、`dts: true`、`exports.enabled: true`）；[ADR 0003](0003-effect-ui-orpc.md) 已验证 `effect@4.2.1` + `@orpc/*` 在 `apps/server/vite.config.ts` 的 `onlyBundle` 独立生产打包与 `scripts/smoke-production.mjs` 可用。
 - **单模块垂直 Spike 已通过**。见[实测报告与复现命令](../../packages/service-forma-spike/README.md)。Linux x64 下，`remember` 通过 Schema 解码、内存 Storage Layer 成功与失败路径、TS 7.1.2 类型检查、`vp pack`、独立消费和工作区验证。六处解析得到同一个 Effect 实例。此次未接入算法或生产存储。
-- **生成限制**。`forma check` 校验完整模块。单程序生成器拒绝顶层 `export`，试验脚本在校验后仅剥离预期的末尾导出声明，再调用 `generateEffectProgram`。构建前检查生成物漂移。该适配仅适用于当前单文件，Windows 和 MCP 尚未实测。
+- **生成限制**。`forma check` 校验完整模块。单程序生成器拒绝顶层 `export`，试验脚本在校验后仅剥离预期的末尾导出声明，再调用 `generateEffectProgram`。构建前检查生成物漂移。该适配仅适用于当前单文件。[Windows 工作区验证](https://github.com/yuyi919/aura-memory-ts/actions/runs/51213136649)已通过。独立 Spike smoke 仅在 Linux 验证，MCP 仍未实测。
 
 ## 回滚与复查条件
 

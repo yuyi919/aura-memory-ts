@@ -4,6 +4,7 @@ title: 1.1 核心领域模型与记忆分层类型骨架
 status: To Do
 assignee: []
 created_date: '2026-12-19T21:27:53Z'
+updated_date: '2026-12-24T12:57:40Z'
 labels:
   - phase-1
   - skeleton
@@ -37,7 +38,7 @@ ordinal: 6000
 <!-- AC:BEGIN -->
 - [ ] #1 所有字段名、枚举值、衰减率与置信度常量与原 Rust 源码逐项对齐
 - [ ] #2 左闭右开有效时间区间 [valid_from, valid_until) 与 NaN/Infinity 校验契约已定义
-- [ ] #3 每个导出的类型/常量均包含 @upstream 固定行号注释
+- [ ] #3 每个导出的类型/常量均包含 `// @aura-source` 固定行号注释
 <!-- AC:END -->
 
 ## Definition of Done
