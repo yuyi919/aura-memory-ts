@@ -32,4 +32,6 @@ createMemory() 或调用方提供的 Effect Layer
        └─> contextCapsule → recall → Algorithm.pack
 ```
 
+[ADR 0010](adr/0010-in-memory-multisignal.md) 允许显式装配 `MultiSignalMemory`。内存 `Algorithm.rank` 在可见记录中收集 SDR、BM25、字节 3-gram 三路候选并按 RRF 融合，保持默认 BM25。实现与索引全部在平台中立的记忆服务内。提供 `Storage.search` 时仍由宿主返回完整页面。
+
 `packages/service-forma-spike` 保留最小兼容性试验。跨包 Forma 生成尚待实测。

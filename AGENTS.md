@@ -19,7 +19,7 @@
 | 子代理分工、升级与独立复核 | [Subagent 调度](.agents/skills/subagent/SKILL.md) |
 | 分诊 GitHub Issue 或审查 PR | [外环检查规则](docs/REVIEW.md) |
 | 预留 Playground、oRPC 与 Schema | [ADR 0003](docs/adr/0003-effect-ui-orpc.md) 与 [本地 Skills](.agents/skills/README.md)（已装 `effect-ts`、`orpc`、`orpc-contract`） |
-| 记忆交付与实现边界 | [ADR 0006](docs/adr/0006-vertical-delivery.md)、[ADR 0007](docs/adr/0007-memory-slice-runtime.md)、[ADR 0008](docs/adr/0008-lexical-default-and-storage-search.md) 和[记忆服务](packages/service-memory/README.md) |
+| 记忆交付与实现边界 | [ADR 0006](docs/adr/0006-vertical-delivery.md)、[ADR 0007](docs/adr/0007-memory-slice-runtime.md)、[ADR 0008](docs/adr/0008-lexical-default-and-storage-search.md)、[ADR 0010](docs/adr/0010-in-memory-multisignal.md) 和[记忆服务](packages/service-memory/README.md) |
 | 记录架构取舍 | 重大选择按 [ADR 模板](docs/adr/0000-template.md)新建记录，列出候选、最终理由、证据与回退条件。探索过程可留在[讨论记录](docs/discussions/README.md) |
 
 下方 Backlog.md 通用说明中的 `backlog` 使用仓库根的 `pnpm --silent dlx backlog.md@1.57.4`；不属于安装或构建步骤。

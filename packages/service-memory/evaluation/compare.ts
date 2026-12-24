@@ -4,6 +4,7 @@ import {
   createMemory,
   InMemoryStorage,
   MiniSearchAlgorithm,
+  MultiSignalMemory,
 } from "@aura-memory/service-memory"
 import corpus from "../../../fixtures/evaluation/lexical-quality.json" with { type: "json" }
 import { scoreTop3 } from "./metrics.ts"
@@ -105,9 +106,9 @@ async function measure(layer: MemoryLayer) {
   }
 }
 
-export async function compare() {
+async function compareAgainst(layer: MemoryLayer) {
   const bm25 = await measure(Bm25Memory)
-  const mini = await measure(miniSearch)
+  const other = await measure(layer)
   const changed: Record<"first" | "members" | "orderOnly" | "capsule", string[]> = {
     first: [],
     members: [],
@@ -115,7 +116,7 @@ export async function compare() {
     capsule: [],
   }
   for (const [i, a] of bm25.rows.entries()) {
-    const b = mini.rows[i]
+    const b = other.rows[i]
     if (!b || a.id !== b.id) throw new Error("Unpaired query")
     if (a.ids[0] !== b.ids[0]) changed.first.push(a.id)
     if (a.ids.length !== b.ids.length || a.ids.some((id) => !b.ids.includes(id)))
@@ -123,5 +124,21 @@ export async function compare() {
     else if (a.ids.some((id, index) => id !== b.ids[index])) changed.orderOnly.push(a.id)
     if (JSON.stringify(a.entries) !== JSON.stringify(b.entries)) changed.capsule.push(a.id)
   }
-  return { documents: corpus.documents.length, queries: corpus.queries.length, bm25, mini, changed }
+  return {
+    documents: corpus.documents.length,
+    queries: corpus.queries.length,
+    bm25,
+    other,
+    changed,
+  }
+}
+
+export async function compare() {
+  const { other, ...report } = await compareAgainst(miniSearch)
+  return { ...report, mini: other }
+}
+
+export async function compareMultiSignal() {
+  const { other, ...report } = await compareAgainst(MultiSignalMemory)
+  return { ...report, multi: other }
 }

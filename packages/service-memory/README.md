@@ -20,9 +20,9 @@ try {
 
 ## 使用边界
 
-- 使用 `MemoryLive`、`Bm25Memory` 或 `MiniSearchMemory` 时，`InMemoryStorage` 为每个客户端分配独立的 Map。每个实例可重复查询。相同命名空间下重复 ID 会收到 `StorageError`，原记录保留。数据只在当前实例中可用，没有持久化。`namespace` 按字符串精确匹配，调用方负责鉴权。
+- 使用 `MemoryLive`、`Bm25Memory`、`MiniSearchMemory` 或 `MultiSignalMemory` 时，`InMemoryStorage` 为每个客户端分配独立的 Map。每个实例可重复查询。相同命名空间下重复 ID 会收到 `StorageError`，原记录保留。数据只在当前实例中可用，没有持久化。`namespace` 按字符串精确匹配，调用方负责鉴权。
 - `id`、`namespace`、`content` 和 `query` 要求有非空白文本。拒绝未配对代理码元和额外字段。`validFrom`、`validUntil` 可省略，显式 `null` 或 `undefined` 会失败。时间均为有限 Unix 秒，`at` 由调用方指定，有效区间左闭右开。
-- `recall` 仅搜索同域有效记录的正文。`limit` 为 1 到 100 的整数。仅匹配完整词，`ERR_AUTH_431` 保持为一个词。连续汉字不自动分词。两种内存实现都按请求重建索引，适用于小集合。
+- `recall` 仅搜索同域有效记录的正文。`limit` 为 1 到 100 的整数。默认 BM25 仅匹配完整词，`ERR_AUTH_431` 保持为一个词。连续汉字不自动分词。BM25 和 MiniSearch 都按请求重建索引，适用于小集合。
 - `contextCapsule` 重新召回，再按得分顺序装入条目。预算为 1 到 32768 的整数，实际估算不会超预算。剩余 24 或更少时停止。`omittedCount` 仅包含本次限量召回中未装入的记录。截断的条目标记 `truncated`，不会改写原文。这是上游标量估算，模型实际消耗可能不同。
 - 非法输入返回 `InputError`，读写失败返回 `StorageError`，排名或打包失败返回 `AlgorithmError`。Promise 调用失败时可按 `_tag` 区分。Effect 调用方可直接组合 `remember`、`recall`、`contextCapsule`，在整段程序外一次性提供 `MemoryLive`，避免逐次提供产生不同的内存实例。
 
@@ -32,7 +32,7 @@ try {
 
 依赖旧分数或排序的调用方改用 `createMemory(MiniSearchMemory)`。它等价于 `createMemory(Layer.merge(InMemoryStorage, MiniSearchAlgorithm))`。MiniSearch 使用宿主 Unicode 数据，平分按 ID 的 UTF-16 码元排序。切换实现会改变阈值和限量时进入胶囊的内容。运行 `pnpm run eval:lexical` 查看[实测差异与局限](../../fixtures/evaluation/README.md)。
 
-只需要一种适配器的浏览器入口可直接装配对应的 Effect Layer。无参客户端可裁掉 MiniSearch。`createMemory(MiniSearchMemory)` 的默认参数仍会保留核心 BM25，体积实测见 [ADR 0008](../../docs/adr/0008-lexical-default-and-storage-search.md)。
+只需要一种适配器的浏览器入口可直接装配对应的 Effect Layer。无参客户端可裁掉 MiniSearch 和多路索引。`createMemory(MiniSearchMemory)` 的默认参数仍会保留核心 BM25，体积实测见 [ADR 0008](../../docs/adr/0008-lexical-default-and-storage-search.md)。
 
 ```ts
 import { Effect } from "effect"
@@ -44,6 +44,12 @@ const program = Effect.gen(function* () {
 })
 const hits = await Effect.runPromise(program.pipe(Effect.provide(MiniSearchMemory)))
 ```
+
+## 可选的多路召回
+
+在上面的客户端示例中一并导入 `MultiSignalMemory`，改用 `createMemory(MultiSignalMemory)`。它等价于 `createMemory(Layer.merge(InMemoryStorage, MultiSignalAlgorithm))`。当记录有共同的字符或字节片段时，即使没有相同的完整词，也可能被召回。多路分数不适用 BM25 的阈值。相似片段和稀疏位碰撞也会带来无关结果。
+
+每个实例只缓存最近一次可见集合的 SDR 和 MinHash 索引。写入、有效期、分区或写入次序改变时，按当前可见 ID、正文及顺序判断是否重建。只在 `Storage` 没有提供 `search` 时运行内存排名。请勿把下推返回的一页当成多路候选全集。见 [ADR 0010](../../docs/adr/0010-in-memory-multisignal.md)，运行 `pnpm run eval:multisignal` 可复测[中文整句及退化样本](../../fixtures/evaluation/README.md)。
 
 ## 替换存储
 
@@ -88,7 +94,46 @@ pnpm exec vp build "$work" --target es2023 --base ./ --outDir "$work/dist"
 pnpm exec vp preview "$work" --outDir "$work/dist"
 ```
 
-复测体积时保持同一份 `demo.mjs` 输入。显式客户端只需导入 `MiniSearchMemory` 并传给 `createMemory`。直接装配 Effect 时，将 `effect` 链接到临时项目的 `node_modules`，像上面的 `Effect.gen` 示例一样用 `yield*` 运行同样的两次写入、召回和胶囊请求，在最外层提供 `MemoryLive` 或 `MiniSearchMemory`。在 `vp build` 后加 `--sourcemap hidden` 可检查实际保留的模块。
+要在浏览器复测三路最终 ID 和每条原始分数，可在上面的临时目录另建入口。先结束上次预览进程，保留 `work` 变量。以下脚本在 Node 和浏览器控制台均应输出 `27`。逐路中间值由[内部测试](tests/multisignal.test.ts)验证。
+
+```bash
+cp fixtures/evaluation/lexical-quality.json "$work/corpus.json"
+cp fixtures/golden/phase-2/multisignal.json "$work/golden.json"
+cat > "$work/check.mjs" <<'JS'
+import { createMemory, MultiSignalMemory } from "@aura-memory/service-memory"
+import corpus from "./corpus.json" with { type: "json" }
+import golden from "./golden.json" with { type: "json" }
+const { namespace, limit, pool } = golden
+let checked = 0
+for (const [rows, cases, k] of [
+  [corpus.documents, golden.cases, limit],
+  [golden.edgeDocuments, golden.edgeCases, limit],
+  [pool.documents, [pool.forward], pool.limit],
+  [pool.documents.toReversed(), [pool.reverse], pool.limit],
+]) {
+  const memory = createMemory(MultiSignalMemory)
+  try {
+    for (const { id, content } of rows) await memory.remember({ namespace, id, content })
+    for (const { input, expected } of cases) {
+      const hits = await memory.recall({ namespace, query: input.query, at: 100, limit: k })
+      const actual = hits.map(({ record, score }) => [record.id, score])
+      const rust = expected.fused.map(({ id, score }) => [id, score])
+      if (JSON.stringify(actual) !== JSON.stringify(rust)) throw Error(input.id)
+      checked++
+    }
+  } finally {
+    await memory.close()
+  }
+}
+console.log(checked)
+JS
+node "$work/check.mjs"
+echo '<!doctype html><meta charset="utf-8"><script type="module" src="./check.mjs"></script>' > "$work/index.html"
+pnpm exec vp build "$work" --target es2023 --base ./ --outDir "$work/dist"
+pnpm exec vp preview "$work" --outDir "$work/dist"
+```
+
+复测体积时恢复第一个示例的 `index.html`，保持同一份 `demo.mjs` 输入。显式客户端只需导入 `MiniSearchMemory` 或 `MultiSignalMemory` 并传给 `createMemory`。直接装配 Effect 时，将 `effect` 链接到临时项目的 `node_modules`，像上面的 `Effect.gen` 示例一样用 `yield*` 运行同样的两次写入、召回和胶囊请求，在最外层提供 `MemoryLive` 或 `MiniSearchMemory`。在 `vp build` 后加 `--sourcemap hidden` 可检查实际保留的模块。
 
 可用上一步的临时目录单独核验 TS 7 的声明边界。下列第一条编译命令按仓库基线通过，第二条复现 Effect 声明缺少宿主类型，第三条提供 DOM 声明后通过。
 

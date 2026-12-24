@@ -38,3 +38,17 @@
 仅在内存里交换这两条的 ID，评分前映射回原文档。两条线此时每题的三项指标完全相同。这是解释已观察差异的事后对照，冻结题集和正式得分不变。运行 `pnpm exec vp test run packages/service-memory/tests/lexical-quality.test.ts` 复核。
 
 [打包后回归](../../packages/service-memory/tests/lexical-quality.test.ts)另用[固定上游实跑结果](../golden/phase-2/lexical-quality.json)验证纯 TS 的 21 组顺序及全部 53 个分数，要求严格相等。生成步骤见[样本说明](../../scripts/fixtures/README.md)。该对照衡量移植偏差，不能替代相关性标注。
+
+## 三路内存召回复测
+
+运行 `pnpm run eval:multisignal`。构建后用 `node packages/service-memory/evaluation/cli.mjs --multisignal --json` 查看明细。沿用同一份 40 条正文、21 个查询、原始标签与评分，重跑无干扰、倒序和隔离三组。只有原始 21 题计入均值。详见 [ADR 0010](../../docs/adr/0010-in-memory-multisignal.md) 和[严格回归](../../packages/service-memory/tests/multisignal-quality.test.ts)。
+
+| 实现                        | 首位直接命中 | Recall@3 | nDCG@3 |
+| --------------------------- | -----------: | -------: | -----: |
+| 纯 TS BM25                  |        15/21 |   0.7222 | 0.7263 |
+| SDR、BM25、MinHash 等权 RRF |        17/21 |   0.8571 | 0.8464 |
+
+- 中文整句 `q05`「离线草稿保留多久」和 `q12`「本周五谁值夜班」从零命中变为首位直答。三路分别找回 `m10`（14 天）和 `m06`（林夏），都进入预算 64 的胶囊。两题各自的第二条 `m35`、`m30` 均无关，也进入了胶囊。
+- 另有 `q04` 和 `q08` 从首位未直答变为直答。`q06`「K2 投屏」从前三全错变为第二条 `m38` 直答，第一条仍然无关。`q07` 的排障步骤被负责人信息挤到第二，`q10` 的修复方法被诊断记录挤到第二。加上 `q01` 少了一条直接答案、`q15` 漏掉一条辅助记录，共 4 题 nDCG@3 下降，7 题上升，10 题不变。
+- 共 6 题首项、9 题前三成员、7 题胶囊有序 ID 变化。另 5 题仅前三顺序变动。事后只排除 `q05` 和 `q12`，其余 19 题两者首位直答同为 15 题，Recall@3 分别为 0.7982 和 0.8860，nDCG@3 为 0.8027 和 0.8579。这项敏感性检查不改变正式得分。
+- 多路可能因稀疏位碰撞或相似片段带回无关记录，归一化分数不能按原 BM25 阈值解释。倒序结果一致只适用于此题集。另测 21 条同文、限量 1，SDR 在候选截断处受写入顺序影响，见 [Rust 样本说明](../../scripts/fixtures/README.md)。

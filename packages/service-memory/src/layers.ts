@@ -3,6 +3,7 @@ import { Storage } from "./storage.ts"
 import { pack } from "./algorithm.ts"
 import { rankBm25 } from "./bm25.ts"
 import { rankMiniSearch } from "./minisearch.ts"
+import { createMultiSignalSearch } from "./multisignal.ts"
 import {
   AlgorithmError,
   AuraAlgorithm,
@@ -32,28 +33,38 @@ export const InMemoryStorage = Layer.sync(Storage, () => {
 
 // @aura-source src/lexical.rs:L122-L232
 // @aura-source src/context_capsule.rs:L292-L333
-function lexicalLayer(
-  rank: (records: readonly MemoryRecord[], request: RecallQuery) => readonly Hit[],
-) {
-  return Layer.succeed(AuraAlgorithm, {
-    rank: (records, request) =>
-      Effect.try({
-        try: () => rank(records, request),
-        catch: () => new AlgorithmError({ reason: "lexical ranking failed" }),
-      }),
-    pack: (hits, namespace, budget) =>
-      Effect.try({
-        try: () => pack(hits, namespace, budget),
-        catch: () => new AlgorithmError({ reason: "capsule packing failed" }),
-      }),
+type Rank = (records: readonly MemoryRecord[], request: RecallQuery) => readonly Hit[]
+
+function rankingLayer(acquire: () => Rank) {
+  return Layer.sync(AuraAlgorithm, () => {
+    const rank = acquire()
+    return AuraAlgorithm.of({
+      rank: (records, request) =>
+        Effect.try({
+          try: () => rank(records, request),
+          catch: () => new AlgorithmError({ reason: "lexical ranking failed" }),
+        }),
+      pack: (hits, namespace, budget) =>
+        Effect.try({
+          try: () => pack(hits, namespace, budget),
+          catch: () => new AlgorithmError({ reason: "capsule packing failed" }),
+        }),
+    })
   })
 }
 
 // Constructing the layers does not acquire resources. Let browser builds omit unused adapters.
-export const Bm25Algorithm = /* @__PURE__ */ lexicalLayer(rankBm25)
-export const MiniSearchAlgorithm = /* @__PURE__ */ lexicalLayer(rankMiniSearch)
+export const Bm25Algorithm = /* @__PURE__ */ rankingLayer(() => rankBm25)
+export const MiniSearchAlgorithm = /* @__PURE__ */ rankingLayer(() => rankMiniSearch)
+
+// @aura-source src/recall.rs:L1661-L1705
+export const MultiSignalAlgorithm = /* @__PURE__ */ rankingLayer(() => {
+  const search = createMultiSignalSearch()
+  return (records, request) => search(records, request).fused
+})
 
 export const LexicalAlgorithm = Bm25Algorithm
 export const Bm25Memory = /* @__PURE__ */ Layer.merge(InMemoryStorage, Bm25Algorithm)
 export const MemoryLive = Bm25Memory
 export const MiniSearchMemory = /* @__PURE__ */ Layer.merge(InMemoryStorage, MiniSearchAlgorithm)
+export const MultiSignalMemory = /* @__PURE__ */ Layer.merge(InMemoryStorage, MultiSignalAlgorithm)
