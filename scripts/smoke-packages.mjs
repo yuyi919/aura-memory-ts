@@ -71,7 +71,7 @@ try {
     import { Effect, Layer, Option } from "effect"
     import { Bm25Algorithm, createMemory, InMemoryStorage, LLM, Storage, withEmbeddings, makeMultiSignalAlgorithm } from ${memory}
     import { sqliteStorage } from ${sqlite}
-    import { findSimilarMemoryPairs, makeStructuralGraph } from ${memory}
+    import { findSimilarMemoryPairs, makeStructuralGraph, makeMaintenanceGraph } from ${memory}
     const scoped = [
       {record:{id:"p",namespace:"lab",content:"x",tags:["user-profile","route"]}},
       {record:{id:"m",namespace:"lab",content:"x"},familyRelation:"family.sister"},
@@ -79,6 +79,17 @@ try {
     const pairs = findSimilarMemoryPairs("lab", scoped.map(({record}) => record),1)
     assert.deepEqual(pairs,[{left:"m",right:"p",score:1}])
     assert.throws(()=>findSimilarMemoryPairs("other",scoped.map(({record})=>record),1))
+    const batches = []
+    const maintenance = makeMaintenanceGraph("lab",scoped.map(({record})=>({
+      record,level:1,sourceType:"recorded",strength:0.5,activationCount:1,connections:[],connectionTypes:[],
+    })),frame=>Effect.sync(()=>{batches.push(frame)}))
+    await Effect.runPromise(maintenance.apply({kind:"merge",keepId:"p",removeId:"m"}))
+    assert.deepEqual(batches[0].deletes,["m"])
+    assert.equal(batches[0].upserts[0].activationCount,2)
+    assert.deepEqual([...maintenance.snapshot().ngram],["p"])
+    await Effect.runPromise(maintenance.apply({kind:"remove",removeId:"p"}))
+    assert.deepEqual(batches[1], {namespace:"lab",upserts:[],deletes:["p"]})
+    assert.equal(maintenance.snapshot().records.length,0)
     const family = makeStructuralGraph("lab",scoped)
     assert.equal(family.relations[0].weight,Math.fround(0.95))
     const familyMemory = createMemory(Layer.merge(InMemoryStorage,makeMultiSignalAlgorithm({nodes:family.nodes,expandConnections:true})))
@@ -232,6 +243,17 @@ try {
     findSimilarMemoryPairs("lab",[],"1")
     // @ts-expect-error each alias needs both endpoints
     findSimilarMemoryPairs("lab",[],1,[{left:"start"}])
+    import { makeMaintenanceGraph, type GraphFrame, type GraphRecord, type GraphSnapshot, type GraphChange } from ${memory}
+    const documents: readonly GraphRecord[] = []
+    const maintenance = makeMaintenanceGraph("lab",documents,(frame:GraphFrame)=>Effect.void)
+    const deletion: GraphChange = {kind:"remove",removeId:"p"}
+    await Effect.runPromise(maintenance.apply(deletion))
+    const currentGraph: GraphSnapshot = maintenance.snapshot()
+    makeMultiSignalAlgorithm({nodes:currentGraph.nodes})
+    // @ts-expect-error a merge requires a survivor
+    maintenance.apply({kind:"merge",removeId:"m"})
+    // @ts-expect-error the journal must return a typed Effect
+    makeMaintenanceGraph("lab",documents,()=>Promise.resolve())
     const snapshot: StructuralGraph = makeStructuralGraph("lab",hostRecords)
     const connected: MultiSignalOptions = { nodes:snapshot.nodes,expandConnections:true }
     // @ts-expect-error structural metadata is never part of an ordinary external write
@@ -340,11 +362,13 @@ try {
     join(stage, "index.html"),
     `<script type="module" src="./demo.mjs"></script>
     <script type="module">
-      import { MiniSearchMemory, MultiSignalMemory, createMemory, DefaultNoopLlmLayer, InMemoryStorage, withEmbeddings, makeTemporalMemory, recallAsOf, recallProvenanceRanked, memoryWriteStamp, findSimilarMemoryPairs, makeStructuralGraph, makeRecallSession, cleanupStaleSessions } from ${memory}
+      import { MiniSearchMemory, MultiSignalMemory, createMemory, DefaultNoopLlmLayer, InMemoryStorage, withEmbeddings, makeTemporalMemory, recallAsOf, recallProvenanceRanked, memoryWriteStamp, findSimilarMemoryPairs, makeMaintenanceGraph, makeStructuralGraph, makeRecallSession, cleanupStaleSessions } from ${memory}
       await createMemory(MiniSearchMemory).close()
       await createMemory(MultiSignalMemory).close()
       import { Layer, Effect } from "effect"
       findSimilarMemoryPairs("lab",[{namespace:"lab",id:"p",content:"start"}],1,[{left:"start",right:"begin"}])
+      const maintenance = makeMaintenanceGraph("lab",[],()=>Effect.void)
+      await Effect.runPromise(maintenance.apply({kind:"remove",removeId:"missing"}))
       const {nodes} = makeStructuralGraph("lab",[])
       const layer = makeTemporalMemory({nodes,write:{channel:"voice"},associateByTags:true}).pipe(Layer.provide(DefaultNoopLlmLayer))
       await Effect.runPromise(memoryWriteStamp("lab","worker").pipe(Effect.provide(layer)))

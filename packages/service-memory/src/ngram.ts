@@ -71,6 +71,10 @@ export class NgramIndex {
   }
 
   // @aura-source src/ngram.rs:L239-L251
+  keys() {
+    return this.entries.keys()
+  }
+
   contains(id: string) {
     return this.entries.has(id)
   }

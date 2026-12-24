@@ -424,3 +424,22 @@ fixture=fixtures/golden/phase-2/ngram-pairs.json
 pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
 cmp "$work/formatted.json" "$fixture"
 ```
+
+## Phase 2 图生命周期
+
+沿用本页开头的固定提交与 `work`。[graph-mutations.rs](graph-mutations.rs)为每个样本新建临时 `CognitiveStore`，写入初始记录，直接调用 `graph::remove_record` 或 `graph::merge_records`。记录操作前后完整相关字段、真实标签桶、别名和 MinHash 成员。关闭写句柄构造实际错误。截取追加的日志帧，检查长度与校验值，核对删除 ID、更新记录及重开结果。记录使用 12 字节 ASCII ID，避免上游单独删除帧截断。日志只在 Rust 取证时使用。
+
+12 组中有两组在 49 条边时传入一个新目标和一个已有目标，要求 256 个实例内同时观察到两种 Rust 遍历顺序。`transferOrder` 来自实际输入映射，输出没有改写。无序集合按键统一展示，标签列表保留原顺序。
+
+```bash
+cp scripts/fixtures/graph-mutations.rs "$work/examples/"
+for run in 1 2; do
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example graph-mutations \
+    > "$work/$run.json"
+done
+cmp "$work/1.json" "$work/2.json"
+fixture=fixtures/golden/phase-2/graph-mutations.json
+pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+cmp "$work/formatted.json" "$fixture"
+```

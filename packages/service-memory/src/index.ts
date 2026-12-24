@@ -18,6 +18,8 @@ export {
   type StructuredQuery,
   type SynonymPair,
   type SimilarMemoryPair,
+  type GraphFrame,
+  type GraphRecord,
   type ProvenanceKind,
   type ProvenanceHit,
   type Capsule,
@@ -62,3 +64,5 @@ export { makeProvenanceRanker } from "./provenance.ts"
 export { findSimilarMemoryPairs } from "./pairs.ts"
 export { makeStructuralGraph, type StructuralGraph } from "./structural.ts"
 export type { StructuralRecord } from "./model.ts"
+
+export { makeMaintenanceGraph, type GraphChange, type GraphSnapshot } from "./maintenance-graph.ts"

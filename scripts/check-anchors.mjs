@@ -69,6 +69,7 @@ for (const name of [
   "phase-2/trust-pipeline.json",
   "phase-2/temporal.json",
   "phase-2/activation.json",
+  "phase-2/graph-mutations.json",
   "phase-2/associative.json",
   "phase-2/associative-page.json",
   "phase-2/session.json",

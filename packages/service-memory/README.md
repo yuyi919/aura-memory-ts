@@ -285,6 +285,38 @@ console.log(pairs) // [{ left: "draft", right: "final", score: 0.7109375 }]
 
 第四个参数可传双向词对，如 `[{ left: "fast", right: "quick" }]`。多邻居按加入顺序展开。修改顺序可能改变结果。混域、重复 ID、无效记录和越界阈值会抛错。即使得分为 1 也可能有信息差异，此函数不会改写、合并或删除任何记录。详见 [ADR 0022](../../docs/adr/0022-minhash-pair-inspection.md)。
 
+## 显式维护单域图
+
+`makeMaintenanceGraph(namespace, records, append)` 接受宿主已授权的**完整单域图**。输入含原记录、级别、强度、激活数、来源类型、出边及关系类型。`auraId` 和 `causedById` 可省略。端点由调用方指定，宿主负责先核实是否可合并或删除。不要自动提交上一节找到的近似对。
+
+```ts
+import { Effect } from "effect"
+import { makeMaintenanceGraph, type GraphFrame } from "@aura-memory/service-memory"
+
+const records = ["draft", "copy"].map((id) => ({
+  record: { namespace: "lab", id, content: "quartz", tags: [id] },
+  sourceType: "recorded",
+  level: 1,
+  activationCount: 1,
+  strength: 0.5,
+  connections: [],
+  connectionTypes: [],
+}))
+const journal: GraphFrame[] = []
+const graph = makeMaintenanceGraph("lab", records, (frame) =>
+  Effect.sync(() => {
+    journal.push(frame)
+  }),
+)
+await Effect.runPromise(graph.apply({ kind: "merge", keepId: "draft", removeId: "copy" }))
+const after = graph.snapshot()
+console.log(after.records[0]?.record.tags, journal[0]?.deletes) // ["draft", "copy"], ["copy"]
+```
+
+示例只保存在内存中。实际 `append` 需按 `namespace` 隔离，同一批的 `upserts` 与 `deletes` 原子写入，一并保留宿主持有的其他元数据，写入失败返回 `StorageError`。每个实例串行写入，回调应能结束，不能等待本实例下次变更。中断不会撤回已经提交的操作。调用前后用 `snapshot()` 读取独立副本。`nodes` 仅提供连接、因果父和强度，授信信息仍需宿主单独配置。既有运行时不会自动更新。
+
+单独删除用 `graph.apply({ kind: "remove", removeId: "copy" })`。它只追加删除标记，重放原始帧可能留下入边。合并会一起提交引用清理，但不会补齐幸存者新增标签的在线倒排。需要按当前记录重建的宿主须明确区分这两种状态。详见 [ADR 0023](../../docs/adr/0023-graph-mutations.md)。
+
 ## 从家庭与项目关系构建节点
 
 `makeStructuralGraph` 只读取宿主提供的同域记录。每个元素包含 `record`，可另带 `familyRelation`、`projectId`。先检查返回的 `relations`、`family` 和 `persons`，再决定是否装配 `nodes`。
