@@ -45,4 +45,6 @@ createMemory() 或调用方提供的 Effect Layer
 
 [ADR 0020](adr/0020-recall-sessions.md) 允许宿主在同一时态实例内显式跟踪会话。每页只登记重排前激活的前十条，结束或主动清理超时会话时仅在域内配对。
 
+[ADR 0021](adr/0021-associative-tags.md) 允许时态实例显式启用共享标签建边。标签热度按实例计数，连接仅在同域生成。默认关闭。
+
 `packages/service-forma-spike` 保留最小兼容性试验。跨包 Forma 生成尚待实测。

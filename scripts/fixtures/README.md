@@ -387,3 +387,23 @@ for example in session session-page session-clock session-expiry; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 2 共享标签自动关联
+
+沿用本页开头的固定提交和 `work`。[原语](associative.rs)直接调用 `graph::auto_connect`，记录新旧两端的类型、`f32` 位模式及返回计数。补足记录总数的无标签行只影响分母。对于竞争最后一个槽位的两个候选，两种输入顺序均要求在 256 次以内实测到两种结果，按首个输入候选选取相应结果。[公开写入](associative-page.rs)通过真实的 `Aura::store`、`get` 和 `recall_as_of` 读取最终图与查询页。短正文避免触发长文本去重。用命名空间及别名替换随机记录 ID，无相等分数。直接页禁用扩散，扩散页使用实际写入生成的图。
+
+```bash
+for example in associative associative-page; do
+  cp "scripts/fixtures/$example.rs" "$work/examples/"
+  for run in 1 2; do
+    CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+      --frozen --locked --no-default-features --example "$example" \
+      > "$work/$run.json" 2> "$work/$run.log" || { cat "$work/$run.log"; exit 1; }
+    if grep -F 'failed to close on drop' "$work/$run.log"; then exit 1; fi
+  done
+  cmp "$work/1.json" "$work/2.json"
+  fixture="fixtures/golden/phase-2/$example.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```

@@ -1,10 +1,11 @@
 import { expect, test } from "vite-plus/test"
 import expiry from "../../../fixtures/golden/phase-2/session-expiry.json" with { type: "json" }
 import golden from "../../../fixtures/golden/phase-2/session.json" with { type: "json" }
-import { SessionTracker, type SessionEdges } from "../src/session.ts"
+import { SessionTracker } from "../src/session.ts"
+import type { GraphEdges } from "../src/association.ts"
 import type { RecallSessionStats } from "../src/index.ts"
 
-type Rows = Map<string, Map<string, SessionEdges>>
+type Rows = Map<string, Map<string, GraphEdges>>
 type Seed = { readonly namespace: string; readonly id: string }
 type Edge = {
   readonly from: string
@@ -17,7 +18,7 @@ function store(records: readonly Seed[], edges: readonly Edge[] = []) {
   const view = new DataView(new ArrayBuffer(4))
   const buckets: Rows = new Map()
   for (const { namespace, id } of records) {
-    const rows = buckets.get(namespace) ?? new Map<string, SessionEdges>()
+    const rows = buckets.get(namespace) ?? new Map<string, GraphEdges>()
     const connections = new Map<string, number>()
     const connectionTypes = new Map<string, string>()
     for (const { from, to, bits, kind } of edges) {

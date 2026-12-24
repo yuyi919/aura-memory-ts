@@ -111,6 +111,14 @@ try {
       assert.deepEqual(Option.getOrThrow(yield* visit.end()),{sessionRecords:1,pairsStrengthened:0})
       assert.ok(Option.isNone(yield* visit.end()))
     }).pipe(Effect.provide(makeTemporalMemory().pipe(Layer.provide(DefaultNoopLlmLayer)))))
+    const auto = makeTemporalMemory({associateByTags:true}).pipe(Layer.provide(DefaultNoopLlmLayer))
+    await Effect.runPromise(Effect.gen(function*(){
+      for (const content of ["quartz","pine"]) {
+        yield* remember({namespace:"lab",id:content,content,tags:["bond"]})
+      }
+      const page = yield* recallAsOf({namespace:"lab",query:"quartz",at:100,limit:2})
+      assert.deepEqual(page.map(hit=>hit.record.id),["quartz","pine"])
+    }).pipe(Effect.provide(auto)))
     const recorded = makeTemporalMemory({write:{channel:"voice",sourceTrust:new Map([["user-voice",0.125]])}})
     await Effect.runPromise(Effect.gen(function*(){
       yield* remember({ namespace:"lab", id:"worker", content:"quartz",tags:["cache","contact"] })
@@ -222,7 +230,9 @@ try {
     import { memoryWriteStamp, type WriteStamp, type WriteSettings, recallProvenanceRanked, type ProvenanceHit, type StructuredQuery } from ${memory}
     const historical = makeTemporalMemory().pipe(Layer.provide(DefaultNoopLlmLayer))
     const write: WriteSettings = {channel:"agent-worker",stableTags:new Set(["active"])}
-    const writeLayer = makeTemporalMemory({write}).pipe(Layer.provide(DefaultNoopLlmLayer))
+    // @ts-expect-error enabling associations requires a boolean
+    makeTemporalMemory({associateByTags:"true"})
+    const writeLayer = makeTemporalMemory({write,associateByTags:true}).pipe(Layer.provide(DefaultNoopLlmLayer))
     const stamp: Option.Option<WriteStamp> = await Effect.runPromise(memoryWriteStamp("lab","worker").pipe(Effect.provide(writeLayer)))
     // @ts-expect-error a write channel must be supplied by the trusted host
     const forgedChannel: MemoryRecord = {namespace:"lab",id:"x",content:"x",channel:"voice"}
@@ -326,7 +336,7 @@ try {
       await createMemory(MultiSignalMemory).close()
       import { Layer, Effect } from "effect"
       const {nodes} = makeStructuralGraph("lab",[])
-      const layer = makeTemporalMemory({nodes,write:{channel:"voice"}}).pipe(Layer.provide(DefaultNoopLlmLayer))
+      const layer = makeTemporalMemory({nodes,write:{channel:"voice"},associateByTags:true}).pipe(Layer.provide(DefaultNoopLlmLayer))
       await Effect.runPromise(memoryWriteStamp("lab","worker").pipe(Effect.provide(layer)))
       const visit = makeRecallSession("browser")
       await Effect.runPromise(Effect.gen(function*(){

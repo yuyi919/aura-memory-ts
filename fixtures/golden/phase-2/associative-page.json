@@ -1,0 +1,525 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "nodes": [
+          {
+            "connections": [
+              {
+                "id": "tree",
+                "type": "associative",
+                "weight": 0.5
+              }
+            ],
+            "id": "stone",
+            "namespace": "lab",
+            "tags": ["bond", "bond", "bond", "Bridge"]
+          },
+          {
+            "connections": [],
+            "id": "stone",
+            "namespace": "archive",
+            "tags": ["bond", "bond", "bond", "Bridge"]
+          },
+          {
+            "connections": [
+              {
+                "id": "stone",
+                "type": "associative",
+                "weight": 0.5
+              }
+            ],
+            "id": "tree",
+            "namespace": "lab",
+            "tags": ["bond", "bond", "bridge"]
+          },
+          {
+            "connections": [],
+            "id": "tree",
+            "namespace": "archive",
+            "tags": ["bridge"]
+          }
+        ],
+        "pages": [
+          {
+            "direct": [
+              {
+                "id": "stone",
+                "score": 0.42499998211860657
+              }
+            ],
+            "expanded": [
+              {
+                "id": "stone",
+                "score": 0.42499998211860657
+              },
+              {
+                "id": "tree",
+                "score": 0.1274999976158142
+              }
+            ]
+          },
+          {
+            "direct": [
+              {
+                "id": "tree",
+                "score": 0.42499998211860657
+              }
+            ],
+            "expanded": [
+              {
+                "id": "tree",
+                "score": 0.42499998211860657
+              },
+              {
+                "id": "stone",
+                "score": 0.1274999976158142
+              }
+            ]
+          },
+          {
+            "direct": [
+              {
+                "id": "stone",
+                "score": 0.42499998211860657
+              }
+            ],
+            "expanded": [
+              {
+                "id": "stone",
+                "score": 0.42499998211860657
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "at": 7000000000.0,
+        "documents": [
+          {
+            "content": "quartz",
+            "id": "stone",
+            "namespace": "lab",
+            "tags": ["bond", "bond", "bond", "Bridge"]
+          },
+          {
+            "content": "quartz",
+            "id": "stone",
+            "namespace": "archive",
+            "tags": ["bond", "bond", "bond", "Bridge"]
+          },
+          {
+            "content": "pine",
+            "id": "tree",
+            "namespace": "lab",
+            "tags": ["bond", "bond", "bridge"]
+          },
+          {
+            "content": "pine",
+            "id": "tree",
+            "namespace": "archive",
+            "tags": ["bridge"]
+          }
+        ],
+        "minStrength": 0.0,
+        "queries": [
+          {
+            "limit": 2,
+            "namespace": "lab",
+            "query": "quartz"
+          },
+          {
+            "limit": 2,
+            "namespace": "lab",
+            "query": "pine"
+          },
+          {
+            "limit": 2,
+            "namespace": "archive",
+            "query": "quartz"
+          }
+        ],
+        "recencyBoostMax": 0.0
+      },
+      "name": "duplicate tags and namespace-local aliases"
+    },
+    {
+      "expected": {
+        "nodes": [
+          {
+            "connections": [
+              {
+                "id": "before",
+                "type": "associative",
+                "weight": 0.5
+              }
+            ],
+            "id": "stone",
+            "namespace": "lab",
+            "tags": ["early", "common", "odd"]
+          },
+          {
+            "connections": [
+              {
+                "id": "boundary",
+                "type": "associative",
+                "weight": 0.3500000238418579
+              }
+            ],
+            "id": "tree",
+            "namespace": "lab",
+            "tags": ["half", "half"]
+          },
+          {
+            "connections": [],
+            "id": "stone",
+            "namespace": "a",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "connections": [],
+            "id": "stone",
+            "namespace": "b",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "connections": [],
+            "id": "stone",
+            "namespace": "c",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "connections": [],
+            "id": "stone",
+            "namespace": "d",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "connections": [],
+            "id": "stone",
+            "namespace": "e",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "connections": [],
+            "id": "stone",
+            "namespace": "f",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "connections": [],
+            "id": "stone",
+            "namespace": "g",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "connections": [],
+            "id": "stone",
+            "namespace": "h",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "connections": [],
+            "id": "stone",
+            "namespace": "i",
+            "tags": ["early", "common"]
+          },
+          {
+            "connections": [],
+            "id": "empty",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "connections": [],
+            "id": "empty",
+            "namespace": "a",
+            "tags": []
+          },
+          {
+            "connections": [],
+            "id": "empty",
+            "namespace": "b",
+            "tags": []
+          },
+          {
+            "connections": [],
+            "id": "empty",
+            "namespace": "c",
+            "tags": []
+          },
+          {
+            "connections": [],
+            "id": "empty",
+            "namespace": "d",
+            "tags": []
+          },
+          {
+            "connections": [],
+            "id": "empty",
+            "namespace": "e",
+            "tags": []
+          },
+          {
+            "connections": [],
+            "id": "empty",
+            "namespace": "f",
+            "tags": []
+          },
+          {
+            "connections": [],
+            "id": "empty",
+            "namespace": "g",
+            "tags": []
+          },
+          {
+            "connections": [
+              {
+                "id": "stone",
+                "type": "associative",
+                "weight": 0.5
+              }
+            ],
+            "id": "before",
+            "namespace": "lab",
+            "tags": ["early", "odd"]
+          },
+          {
+            "connections": [
+              {
+                "id": "tree",
+                "type": "associative",
+                "weight": 0.3500000238418579
+              }
+            ],
+            "id": "boundary",
+            "namespace": "lab",
+            "tags": ["common", "half"]
+          },
+          {
+            "connections": [],
+            "id": "after",
+            "namespace": "lab",
+            "tags": ["odd"]
+          }
+        ],
+        "pages": [
+          {
+            "direct": [
+              {
+                "id": "stone",
+                "score": 0.42499998211860657
+              },
+              {
+                "id": "before",
+                "score": 0.13938172161579132
+              }
+            ],
+            "expanded": [
+              {
+                "id": "stone",
+                "score": 0.42499998211860657
+              },
+              {
+                "id": "before",
+                "score": 0.13938172161579132
+              }
+            ]
+          },
+          {
+            "direct": [
+              {
+                "id": "tree",
+                "score": 0.42499998211860657
+              }
+            ],
+            "expanded": [
+              {
+                "id": "tree",
+                "score": 0.42499998211860657
+              },
+              {
+                "id": "boundary",
+                "score": 0.08925000578165054
+              }
+            ]
+          },
+          {
+            "direct": [
+              {
+                "id": "after",
+                "score": 0.42499998211860657
+              }
+            ],
+            "expanded": [
+              {
+                "id": "after",
+                "score": 0.42499998211860657
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "at": 7000000000.0,
+        "documents": [
+          {
+            "content": "quartz",
+            "id": "stone",
+            "namespace": "lab",
+            "tags": ["early", "common", "odd"]
+          },
+          {
+            "content": "pine",
+            "id": "tree",
+            "namespace": "lab",
+            "tags": ["half", "half"]
+          },
+          {
+            "content": "amber",
+            "id": "stone",
+            "namespace": "a",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "content": "birch",
+            "id": "stone",
+            "namespace": "b",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "content": "cedar",
+            "id": "stone",
+            "namespace": "c",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "content": "delta",
+            "id": "stone",
+            "namespace": "d",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "content": "elm",
+            "id": "stone",
+            "namespace": "e",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "content": "fir",
+            "id": "stone",
+            "namespace": "f",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "content": "grove",
+            "id": "stone",
+            "namespace": "g",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "content": "hazel",
+            "id": "stone",
+            "namespace": "h",
+            "tags": ["early", "common", "half", "odd"]
+          },
+          {
+            "content": "iris",
+            "id": "stone",
+            "namespace": "i",
+            "tags": ["early", "common"]
+          },
+          {
+            "content": "coral",
+            "id": "empty",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "content": "oak",
+            "id": "empty",
+            "namespace": "a",
+            "tags": []
+          },
+          {
+            "content": "olive",
+            "id": "empty",
+            "namespace": "b",
+            "tags": []
+          },
+          {
+            "content": "maple",
+            "id": "empty",
+            "namespace": "c",
+            "tags": []
+          },
+          {
+            "content": "ash",
+            "id": "empty",
+            "namespace": "d",
+            "tags": []
+          },
+          {
+            "content": "rose",
+            "id": "empty",
+            "namespace": "e",
+            "tags": []
+          },
+          {
+            "content": "reed",
+            "id": "empty",
+            "namespace": "f",
+            "tags": []
+          },
+          {
+            "content": "lily",
+            "id": "empty",
+            "namespace": "g",
+            "tags": []
+          },
+          {
+            "content": "brass",
+            "id": "before",
+            "namespace": "lab",
+            "tags": ["early", "odd"]
+          },
+          {
+            "content": "jade",
+            "id": "boundary",
+            "namespace": "lab",
+            "tags": ["common", "half"]
+          },
+          {
+            "content": "wool",
+            "id": "after",
+            "namespace": "lab",
+            "tags": ["odd"]
+          }
+        ],
+        "minStrength": 0.0,
+        "queries": [
+          {
+            "limit": 6,
+            "namespace": "lab",
+            "query": "quartz"
+          },
+          {
+            "limit": 6,
+            "namespace": "lab",
+            "query": "pine"
+          },
+          {
+            "limit": 6,
+            "namespace": "lab",
+            "query": "wool"
+          }
+        ],
+        "recencyBoostMax": 0.0
+      },
+      "name": "global tag sets include the incoming ID before the record count advances"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/aura.rs:L1934-L1974",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

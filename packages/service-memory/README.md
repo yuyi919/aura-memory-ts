@@ -232,6 +232,34 @@ try {
 
 宿主调用 `cleanupStaleSessions()` 会结算当前实例中浮点秒差严格大于 1800 的会话。与 Rust 一样，恰好半小时时可能因舍入已被清理。空页也会刷新最后活动时刻。没有后台定时器，未清理前仍可继续同一会话。单域配对开销随成员数平方增长，请限制会话规模。详见 [ADR 0020](../../docs/adr/0020-recall-sessions.md)。
 
+## 按共享标签自动关联
+
+宿主可显式开启 `associateByTags`。写入按原样标签匹配，在同域生成关联边。`expandConnections` 独立决定读取是否沿边扩散。下例中 `quartz` 只直接匹配第一条，第二条由共同标签 `bond` 带出。
+
+```ts
+import { Effect, Layer } from "effect"
+import {
+  DefaultNoopLlmLayer,
+  makeTemporalMemory,
+  recallAsOf,
+  remember,
+} from "@aura-memory/service-memory"
+
+const memory = makeTemporalMemory({ associateByTags: true }).pipe(
+  Layer.provide(DefaultNoopLlmLayer),
+)
+const page = Effect.gen(function* () {
+  const namespace = "lab"
+  yield* remember({ namespace, id: "stone", content: "quartz", tags: ["bond"] })
+  yield* remember({ namespace, id: "tree", content: "pine", tags: ["bond"] })
+  return yield* recallAsOf({ namespace, query: "quartz", at: 100, limit: 2 })
+})
+const hits = await Effect.runPromise(page.pipe(Effect.provide(memory)))
+console.log(hits.map((hit) => hit.record.id)) // ["stone", "tree"]
+```
+
+默认关闭。新记录的重复标签会重复加权，同一对记录的新关联可覆盖宿主预置的权重。需要固定关系时请保持关闭。一个实例内的所有域共享标签热度统计，其他域的写入可能影响是否建边。宿主应分开装配相互隔离的租户，并控制可写入的标签。自动关联每端最多 50 条，可能产生单向边。详见 [ADR 0021](../../docs/adr/0021-associative-tags.md)。
+
 ## 从家庭与项目关系构建节点
 
 `makeStructuralGraph` 只读取宿主提供的同域记录。每个元素包含 `record`，可另带 `familyRelation`、`projectId`。先检查返回的 `relations`、`family` 和 `persons`，再决定是否装配 `nodes`。
