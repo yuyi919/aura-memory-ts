@@ -39,4 +39,6 @@ createMemory() 或调用方提供的 Effect Layer
 
 [ADR 0017](adr/0017-provenance-credibility.md) 在时态层显式提供来源重排。先按原页激活再调分，已有结果可只读重排。域名信誉独立计算。
 
+[ADR 0018](adr/0018-trusted-write-provenance.md) 允许宿主在时态实例上选配写入渠道。记录与来源同时发布，召回读取写入时保留的两位小数信任值。
+
 `packages/service-forma-spike` 保留最小兼容性试验。跨包 Forma 生成尚待实测。

@@ -10,6 +10,8 @@
                :entries (List CapsuleEntry) :omittedCount Int})
 (type MemoryActivity {:createdAt (Float :finite true) :lastActivated (Float :finite true)
                       :activationCount Int :activationVelocity Float :strength Float})
+(type WriteStamp {:source String :sourceType String :verified Bool :trustScoreText String
+                  :volatility String :timestamp String :channel (Optional String)})
 (type EmbedKind (Union :document :query))
 (error EmbeddingError {:reason String})
 (error StorageError {:reason String})
@@ -28,6 +30,7 @@
   (: searchAsOf (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError])))
   (: searchAt (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError])))
   (: activate (-> (List Hit) (Effect (List Hit) [StorageError])))
+  (: writeStamp (-> String String (Effect (Option WriteStamp) [StorageError])))
   (: activity (-> String String (Effect (Option MemoryActivity) [StorageError]))))
 (service AuraAlgorithm
   (: rank (-> (List MemoryRecord) RecallQuery (Effect (List Hit) [AlgorithmError])))
@@ -56,9 +59,12 @@
 (: memoryActivity (-> String String (Effect (Option MemoryActivity) [StorageError] [AuraTimeline.activity])))
 (define memoryActivity [namespace id] (AuraTimeline.activity namespace id))
 
+(: memoryWriteStamp (-> String String (Effect (Option WriteStamp) [StorageError] [AuraTimeline.writeStamp])))
+(define memoryWriteStamp [scope id] (AuraTimeline.writeStamp scope id))
+
 (: contextCapsule (-> RecallQuery Int (Effect Capsule [StorageError AlgorithmError] [AuraLexical.search AuraAlgorithm.pack])))
 (define contextCapsule [request budget]
   (let [hits (recall request)]
     (AuraAlgorithm.pack hits request.namespace budget)))
 
-(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity contextCapsule)
+(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity WriteStamp EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule)

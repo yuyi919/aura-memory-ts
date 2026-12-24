@@ -18,12 +18,16 @@ import {
   StorageError,
   type MemoryRecord,
   type MemoryActivity,
+  type WriteStamp,
 } from "./generated/memory.ts"
+import { makeWriteStamper, validateWriteEvidence, type WriteSettings } from "./stamp.ts"
 import { rankByProvenance, structuredLimit } from "./provenance.ts"
 import { InMemoryStorage, tryRank } from "./layers.ts"
+import { trustDefaults } from "./trust.ts"
 import { Storage } from "./storage.ts"
 
 type Timed = Activation & {
+  readonly stamp?: WriteStamp
   readonly createdAt: number
   readonly provenance: RecallProvenance
 }
@@ -36,11 +40,13 @@ const startOfYear10000 = 253_402_300_800_000
 const commitMillis = /* @__PURE__ */ Clock.clockWith((clock) =>
   Effect.sync(() => clock.currentTimeMillisUnsafe()),
 )
-const systemTime = /* @__PURE__ */ Effect.flatMap(commitMillis, (ms) =>
+const systemMillis = /* @__PURE__ */ Effect.flatMap(commitMillis, (ms) =>
   Number.isFinite(ms) && ms < startOfYear10000
-    ? Effect.succeed(Math.max(0, ms) / 1000)
+    ? Effect.succeed(Math.max(0, ms))
     : Effect.fail(new StorageError({ reason: "invalid system clock" })),
 )
+
+const systemTime = /* @__PURE__ */ Effect.map(systemMillis, (ms) => ms / 1000)
 
 function snapshot(row: Timed): MemoryActivity {
   const { createdAt, lastActivated, strength, activationCount, activationVelocity } = row
@@ -52,10 +58,22 @@ function snapshot(row: Timed): MemoryActivity {
 // Only wrap the private in-memory operations, never ranking or model calls.
 const commit = Effect.provideService(Scheduler.PreventSchedulerYield, true)
 
+export type TemporalMemoryOptions = MultiSignalOptions & {
+  /** Opt in to channel-derived provenance at write time. */
+  readonly write?: WriteSettings
+}
+
 /** Independent in-memory history. Supply the optional model explicitly, or use DefaultNoopLlmLayer. */
-export function makeTemporalMemory(options: MultiSignalOptions = {}, mode: FusionMode = "family") {
-  const { minStrength = 0.1, expandConnections = true, trust = {}, nodes = [] } = options
-  const config = configureRecall({ minStrength, expandConnections, trust, nodes })
+export function makeTemporalMemory(
+  options: TemporalMemoryOptions = {},
+  mode: FusionMode = trustDefaults.fusionMode,
+) {
+  const { minStrength = 0.1, expandConnections = true, trust = {}, nodes = [], write } = options
+  const stamp = write === undefined ? undefined : makeWriteStamper(write)
+  const config = configureRecall(
+    { minStrength, expandConnections, trust, nodes },
+    stamp && validateWriteEvidence,
+  )
   return Layer.effectContext(
     Effect.gen(function* () {
       const base = yield* Storage
@@ -78,11 +96,14 @@ export function makeTemporalMemory(options: MultiSignalOptions = {}, mode: Fusio
       const timed = Storage.of({
         read,
         save: (record) =>
-          Effect.flatMap(systemTime, (createdAt) =>
+          Effect.flatMap(systemMillis, (millis) =>
             Effect.map(base.save(record), (saved) => {
+              const createdAt = millis / 1000
               const { namespace, id } = saved
               const initial = config.metadata(saved)
               const bucket = states.get(namespace) ?? new Map<string, Timed>()
+              // @aura-source src/aura.rs:L1870-L1885
+              const origin = stamp?.(saved.tags ?? [], initial.provenance, Math.trunc(millis))
               bucket.set(id, {
                 createdAt,
                 lastActivated: createdAt,
@@ -90,11 +111,13 @@ export function makeTemporalMemory(options: MultiSignalOptions = {}, mode: Fusio
                 activationVelocity: 0,
                 strength: initial.strength,
                 connections: initial.connections,
-                provenance: {
-                  source: "agent",
-                  createdAt: new Date(createdAt * 1000).toISOString(),
-                  ...initial.provenance,
-                },
+                ...(origin ?? {
+                  provenance: {
+                    source: "agent",
+                    createdAt: new Date(createdAt * 1000).toISOString(),
+                    ...initial.provenance,
+                  },
+                }),
               })
               states.set(namespace, bucket)
               return saved
@@ -130,6 +153,12 @@ export function makeTemporalMemory(options: MultiSignalOptions = {}, mode: Fusio
         searchAt: (request) =>
           Effect.flatMap(read(request.namespace), (rows) =>
             rank(rows, request, (record) => (lookup(record)?.createdAt ?? Infinity) <= request.at),
+          ),
+        writeStamp: (namespace, id) =>
+          Effect.sync(() =>
+            Option.map(Option.fromNullishOr(states.get(namespace)?.get(id)?.stamp), (row) => ({
+              ...row,
+            })),
           ),
         activity: (namespace, id) =>
           Effect.sync(() =>

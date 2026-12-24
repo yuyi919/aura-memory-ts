@@ -112,7 +112,10 @@ function snapshotProvenance(
 // @aura-source src/recall.rs:L1703-L1716
 // Copy trusted metadata once at configuration time. It cannot create a record,
 // grant access to one or supply stale content in place of the current read.
-export function configureRecall(options: MultiSignalOptions) {
+export function configureRecall(
+  options: MultiSignalOptions,
+  validate?: (evidence: RecallProvenance) => void,
+) {
   const { nodes = [], minStrength = 0, expandConnections = false, trust } = options
   requireArray(nodes)
   if (typeof expandConnections !== "boolean") {
@@ -129,9 +132,11 @@ export function configureRecall(options: MultiSignalOptions) {
     const { namespace, id, causedById, strength: value = 1 } = node
     const bucket = byNamespace.get(key(namespace)) ?? new Map<string, Details>()
     if (bucket.has(key(id))) throw new RangeError("duplicate recall node")
+    const provenance = snapshotProvenance(node.provenance, scoreTrust !== undefined)
+    validate?.(provenance)
     bucket.set(id, {
       strength: strength(value),
-      provenance: snapshotProvenance(node.provenance, scoreTrust !== undefined),
+      provenance,
       connections: connections(node.connections),
       ...(causedById === undefined ? {} : { causedById: key(causedById) }),
     })

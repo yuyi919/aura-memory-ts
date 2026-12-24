@@ -198,6 +198,36 @@ try {
 
 默认按 `family` 融合，开启关系扩散和信任，最低强度为 0.1。`recall` 与 `contextCapsule` 在此装配上仍只读。召回按当前的同域统计量和关系权重计算，事后新增记录可能改变过去时点的分数。命名空间的访问控制由宿主负责。排名后、激活前可以取消。即使单独运行 `recallAt`，在状态已发布、结果尚未送达时仍可能收到中断，已完成的激活不会回滚。重试前可检查 `memoryActivity`。并发时计数无法唯一标识某次调用，避免盲目重试。释放实例后无历史恢复。详见 [ADR 0016](../../docs/adr/0016-temporal-recall.md)。
 
+## 按可信渠道写入
+
+由宿主在装配时指定 `write`。例如语音入口可绑定 `voice`，下例同时演示自定义来源权重和稳定标签优先级。
+
+```ts
+import { Effect, Layer, Option } from "effect"
+import {
+  DefaultNoopLlmLayer,
+  makeTemporalMemory,
+  memoryWriteStamp,
+  remember,
+} from "@aura-memory/service-memory"
+
+const layer = makeTemporalMemory({
+  write: { channel: "voice", sourceTrust: new Map([["user-voice", 0.125]]) },
+}).pipe(Layer.provide(DefaultNoopLlmLayer))
+
+const stamp = await Effect.runPromise(
+  Effect.gen(function* () {
+    yield* remember({ namespace: "lab", id: "p", content: "quartz", tags: ["cache", "contact"] })
+    return Option.getOrThrow(yield* memoryWriteStamp("lab", "p"))
+  }).pipe(Effect.provide(layer)),
+)
+console.log(stamp.source, stamp.trustScoreText, stamp.volatility) // user-voice 0.12 stable
+```
+
+- 省略 `write` 时沿用原有配置，`memoryWriteStamp` 返回 `None`。`write: {}` 启用无渠道写入，类型默认为 `recorded`。显式传 `channel: "agent"` 则默认为 `inferred`。
+- `sourceTrust` 的键使用解析后的来源，按键覆盖默认值。`stableTags` 和 `volatileTags` 分别整组替换默认集合。只认原样标签，稳定优先。
+- 可信节点仍能指定 `sourceType` 与事件 `timestamp`。开启 `write` 后，节点不再允许覆盖 `channel`、`source`、`trustScore` 或 `createdAt`。`remember` 不接受这些字段。门禁和配置均由宿主掌握，`verified` 只是上游按来源前缀推导的标记，不具备认证能力。详见 [ADR 0018](../../docs/adr/0018-trusted-write-provenance.md)。
+
 ## 按证据来源重排
 
 `recallProvenanceRanked` 以当前时间取原始前 K 条，激活其中前十条，再按证据类型调整分数。同分保留原次序。示例中的草稿更接近查询原文，记录报告经调整后排在首位。

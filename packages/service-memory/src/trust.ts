@@ -16,16 +16,35 @@ export type TrustSettings = {
 
 const f32 = Math.fround
 
+// @aura-source src/trust.rs:L151-L163
+export const trustDefaults = Object.freeze({
+  recencyBoostMax: f32(0.2),
+  recencyHalfLifeDays: 7,
+  fusionMode: "family",
+})
+
 // @aura-source src/trust.rs:L316-L324
 // chrono 0.4.45 accepts a space, lowercase t/z and U+2212 in a numeric offset.
 // timestamp() discards subseconds, including the extra second stored at :59.
 const rfc3339 =
-  /^(\d{4})-(\d{2})-(\d{2})[Tt ](\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(?:[Zz]|([+\u2212-])(\d{2}):(\d{2}))$/u
+  /^(\d{4})-(\d{2})-(\d{2})[Tt ](\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?(?:[Zz]|([+\u2212-])(\d{2}):(\d{2}))$/u
 
-export function parseTimestamp(input: string): number | undefined {
+function timestampParts(input: string) {
   const match = rfc3339.exec(input)
   if (!match) return
-  const [, year, month, day, hour, minute, second, sign, zoneHour = "0", zoneMinute = "0"] = match
+  const [
+    ,
+    year,
+    month,
+    day,
+    hour,
+    minute,
+    second,
+    fraction = "",
+    sign,
+    zoneHour = "0",
+    zoneMinute = "0",
+  ] = match
   if (
     Number(hour) > 23 ||
     Number(minute) > 59 ||
@@ -41,11 +60,25 @@ export function parseTimestamp(input: string): number | undefined {
   const midnight = date.setUTCFullYear(Number(year), monthIndex, Number(day))
   if (date.getUTCMonth() !== monthIndex || date.getUTCDate() !== Number(day)) return
   const offset = (sign === "+" ? 1 : -1) * (Number(zoneHour) * 60 + Number(zoneMinute))
-  return (
+  const seconds =
     midnight / 1000 +
     (Number(hour) * 60 + Number(minute) - offset) * 60 +
     Math.min(Number(second), 59)
-  )
+  // chrono represents a leap second as second :59 plus at least 1e9 nanoseconds.
+  const nanos = Number(fraction.slice(0, 9).padEnd(9, "0")) + (second === "60" ? 1e9 : 0)
+  return { seconds, nanos }
+}
+
+export function parseTimestamp(input: string): number | undefined {
+  return timestampParts(input)?.seconds
+}
+
+// @aura-source src/trust.rs:L277-L289
+export function isFutureTimestamp(input: string, millis: number) {
+  const at = timestampParts(input)
+  if (!at) return false
+  const seconds = Math.floor(millis / 1000)
+  return at.seconds === seconds ? at.nanos > (millis - seconds * 1000) * 1e6 : at.seconds > seconds
 }
 
 function weight(value: number) {
@@ -56,7 +89,7 @@ function weight(value: number) {
 }
 
 // @aura-source src/trust.rs:L142-L158
-function authoritySnapshot(overrides?: ReadonlyMap<string, number>) {
+export function authoritySnapshot(overrides?: ReadonlyMap<string, number>) {
   const authority = new Map([
     ["user-telegram", f32(1.2)],
     ["user-desktop", f32(1.2)],
@@ -103,7 +136,11 @@ export function makeTrustScorer(settings: TrustSettings = {}) {
   if (!settings || typeof settings !== "object" || Array.isArray(settings)) {
     throw new RangeError("invalid trust settings")
   }
-  const { sourceAuthority, recencyBoostMax = 0.2, recencyHalfLifeDays = 7 } = settings
+  const {
+    sourceAuthority,
+    recencyBoostMax = trustDefaults.recencyBoostMax,
+    recencyHalfLifeDays = trustDefaults.recencyHalfLifeDays,
+  } = settings
   const authority = authoritySnapshot(sourceAuthority)
   const maxBoost = weight(recencyBoostMax)
   const halfLife = weight(recencyHalfLifeDays)
