@@ -162,3 +162,23 @@ cmp "$work/formatted.json" "$fixture"
 ```
 
 [逐路测试](../../packages/service-memory/tests/multisignal.test.ts)用严格相等检查 21 题的 239 对 ID 和分数。另有四个边界查询和两种写入顺序下的小候选池，均不计入题集指标。[打包回归](../../packages/service-memory/tests/multisignal-quality.test.ts)校验最终命中、跨客户端隔离、下推优先和胶囊。有效时间、非法数据和干扰记录在 TS 层单测。
+
+## Phase 2 词法范围与词典
+
+在本页开头准备的固定提交副本中，直接调用 [LexicalIndex](lexical-scope.rs)、[CanonicalProjector](canonical.rs) 和 [SynonymRing](synonym.rs)。
+
+```bash
+for example in lexical-scope canonical synonym; do
+  cp "scripts/fixtures/$example.rs" "$work/examples/"
+  for run in 1 2; do
+    CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+      --frozen --locked --no-default-features --example "$example" > "$work/$example-$run.json"
+  done
+  cmp "$work/$example-1.json" "$work/$example-2.json"
+  fixture="fixtures/golden/phase-2/$example.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$example-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```
+
+词法样本独立指定建库、更新、可见记录和统计模式。投影样本含折叠表与计数回绕。Rust 同义词展开依赖 `HashSet` 的实例顺序。对同一组 `BIG, large, huge` 最多各构造 256 次，分别取得两种 `BIG` 邻居顺序，采不到即失败。只对无序成员集合做规范化序列化，`iterationOrder` 和 `expand` 保留原值。[回归](../../packages/service-memory/tests/synonym.test.ts)先用原始组比较成员，再用实测顺序重放展开，禁止对展开文本排序。

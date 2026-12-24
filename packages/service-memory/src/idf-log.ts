@@ -34,8 +34,10 @@ export function idfLog(value: number): number {
   const bits = new DataView(new ArrayBuffer(4))
   bits.setFloat32(0, value)
   const input = bits.getUint32(0)
-  if (value < 1 || input >= 0x7f800000) {
-    throw new RangeError("IDF logarithm requires a finite f32 argument of at least 1")
+  // A stale index can make df exceed the supplied record count in local_stats.
+  // The IDF argument may then be below 1, but is still a positive normal f32.
+  if (input < 0x00800000 || input >= 0x7f800000) {
+    throw new RangeError("IDF logarithm requires a positive normal f32 argument")
   }
 
   // x = 2^k * z. Shift the exponent boundary to OFF (0x3f330000 as f32)

@@ -174,3 +174,42 @@ test("unreadable columns and a changed row count fail as storage errors", () => 
     ).toBeInstanceOf(StorageError)
   }
 })
+
+test("a reused BM25 Layer synchronizes reads before scoring, including after a failed snapshot", async () => {
+  let rows = [record]
+  let unavailable = false
+  const store = Layer.succeed(Storage, {
+    save: Effect.succeed,
+    read: () =>
+      unavailable
+        ? Effect.fail(new StorageError({ reason: "temporary read failure" }))
+        : Effect.sync(() => rows),
+  })
+  const memory = createMemory(Layer.merge(store, Bm25Algorithm))
+  try {
+    const baseline = await memory.recall(query)
+    expect(baseline).toEqual([{ record, score: 0.28768211603164673 }])
+    const replacement = { ...record, content: "pear", validUntil: 102 }
+    rows = [replacement, record]
+    await expect(memory.recall(query)).rejects.toMatchObject({ _tag: "AlgorithmError" })
+    rows = [{ ...replacement, namespace: "other" }, record]
+    expect(await memory.recall(query)).toEqual(baseline)
+    rows = [replacement]
+    unavailable = true
+    await expect(memory.recall(query)).rejects.toMatchObject({
+      _tag: "StorageError",
+      reason: "temporary read failure",
+    })
+    unavailable = false
+    expect(await memory.recall(query)).toEqual([])
+    const pear = { ...query, query: "pear", at: 101 }
+    expect((await memory.contextCapsule(pear, 25)).entries[0]?.content).toBe("pear")
+    expect(await memory.recall({ ...pear, at: 102 })).toEqual([])
+    rows = [{ ...record, content: "🌌" }]
+    expect(await memory.recall(query)).toEqual([])
+    rows = [record]
+    expect(await memory.recall(query)).toEqual(baseline)
+  } finally {
+    await memory.close()
+  }
+})
