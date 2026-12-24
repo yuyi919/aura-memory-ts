@@ -13,6 +13,7 @@
 (type WriteStamp {:source String :sourceType String :verified Bool :trustScoreText String
                   :volatility String :timestamp String :channel (Optional String)})
 (type RelationCount (Int :min 0 :max 9007199254740991))
+(type RecallSessionStats {:pairsStrengthened RelationCount :sessionRecords RelationCount})
 (type StructuralRelation {:sourceRecordId String :targetRecordId String :relationType String
                           :weight (Float :finite true) :namespace String :evidenceRecordIds (List String)})
 (type RelationEdge {:sourceRecordId String :targetRecordId String :relationType String
@@ -68,7 +69,9 @@
   (: searchStructured (-> StructuredQuery (Effect (List Hit) [StorageError AlgorithmError])))
   (: searchAsOf (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError])))
   (: searchAt (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError])))
-  (: activate (-> (List Hit) (Effect (List Hit) [StorageError])))
+  (: activate (-> (List Hit) (Option String) (Effect (List Hit) [StorageError])))
+  (: endSession (-> String (Effect (Option RecallSessionStats) [StorageError])))
+  (: cleanupStaleSessions (-> (Effect Unit [StorageError])))
   (: writeStamp (-> String String (Effect (Option WriteStamp) [StorageError])))
   (: activity (-> String String (Effect (Option MemoryActivity) [StorageError]))))
 (service AuraAlgorithm
@@ -84,16 +87,22 @@
 (: recallAsOf (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError] [AuraTimeline.searchAsOf])))
 (define recallAsOf [request] (AuraTimeline.searchAsOf request))
 
-(: recallAt (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError] [AuraTimeline.searchAt AuraTimeline.activate])))
-(define recallAt [request]
+(: recallAt (-> RecallQuery (Option String) (Effect (List Hit) [StorageError AlgorithmError] [AuraTimeline.searchAt AuraTimeline.activate])))
+(define recallAt [request session]
   (let [hits (AuraTimeline.searchAt request)]
-    (AuraTimeline.activate hits)))
+    (AuraTimeline.activate hits session)))
 
-(: recallProvenanceRanked (-> StructuredQuery (Effect (List ProvenanceHit) [StorageError AlgorithmError] [AuraTimeline.searchStructured AuraTimeline.activate AuraProvenance.adjust])))
-(define recallProvenanceRanked [request]
+(: recallProvenanceRanked (-> StructuredQuery (Option String) (Effect (List ProvenanceHit) [StorageError AlgorithmError] [AuraTimeline.searchStructured AuraTimeline.activate AuraProvenance.adjust])))
+(define recallProvenanceRanked [request session]
   (let [hits (AuraTimeline.searchStructured request)]
-    (let [page (AuraTimeline.activate hits)]
+    (let [page (AuraTimeline.activate hits session)]
       (AuraProvenance.adjust page))))
+
+(: endSession (-> String (Effect (Option RecallSessionStats) [StorageError] [AuraTimeline.endSession])))
+(define endSession [session] (AuraTimeline.endSession session))
+
+(: cleanupStaleSessions (-> (Effect Unit [StorageError] [AuraTimeline.cleanupStaleSessions])))
+(define cleanupStaleSessions [] (AuraTimeline.cleanupStaleSessions))
 
 (: memoryActivity (-> String String (Effect (Option MemoryActivity) [StorageError] [AuraTimeline.activity])))
 (define memoryActivity [namespace id] (AuraTimeline.activity namespace id))
@@ -106,4 +115,4 @@
   (let [hits (recall request)]
     (AuraAlgorithm.pack hits request.namespace budget)))
 
-(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity WriteStamp EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule RelationCount StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest)
+(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity WriteStamp EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest)

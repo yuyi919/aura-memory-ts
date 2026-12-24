@@ -88,7 +88,7 @@ try {
     }
     import { memoryWriteStamp, SourceCredibility, makeProvenanceRanker, recallProvenanceRanked } from ${memory}
     assert.equal(new SourceCredibility().getScore("github.com"),Math.fround(0.7))
-    import { makeTemporalMemory, remember, recallAt, recallAsOf, memoryActivity, DefaultNoopLlmLayer } from ${memory}
+    import { makeTemporalMemory, remember, recallAt, recallAsOf, memoryActivity, DefaultNoopLlmLayer, makeRecallSession, cleanupStaleSessions } from ${memory}
     await Effect.runPromise(Effect.gen(function*(){
       const request = {namespace:"lab",query:"quartz",at:-1,limit:1}
       yield* remember({ namespace: "lab", id: "past", content: "quartz" })
@@ -104,6 +104,12 @@ try {
       assert.equal(hit.record.id,"past")
       assert.equal(hit.baseScore,hit.score)
       assert.equal(Option.getOrThrow(yield* memoryActivity("lab","past")).activationCount,2)
+      const visit = makeRecallSession("visit")
+      yield* visit.recallAt({...request,at:before.createdAt})
+      yield* visit.recallProvenanceRanked({namespace:"lab",query:"quartz",limit:1})
+      yield* cleanupStaleSessions()
+      assert.deepEqual(Option.getOrThrow(yield* visit.end()),{sessionRecords:1,pairsStrengthened:0})
+      assert.ok(Option.isNone(yield* visit.end()))
     }).pipe(Effect.provide(makeTemporalMemory().pipe(Layer.provide(DefaultNoopLlmLayer)))))
     const recorded = makeTemporalMemory({write:{channel:"voice",sourceTrust:new Map([["user-voice",0.125]])}})
     await Effect.runPromise(Effect.gen(function*(){
@@ -220,7 +226,16 @@ try {
     const stamp: Option.Option<WriteStamp> = await Effect.runPromise(memoryWriteStamp("lab","worker").pipe(Effect.provide(writeLayer)))
     // @ts-expect-error a write channel must be supplied by the trusted host
     const forgedChannel: MemoryRecord = {namespace:"lab",id:"x",content:"x",channel:"voice"}
+    import { makeRecallSession, cleanupStaleSessions, type RecallSessionStats } from ${memory}
     const historyQuery = {namespace:"lab",query:"quartz",at:42,limit:1}
+    const visit = makeRecallSession("visit")
+    const stats: Option.Option<RecallSessionStats> = await Effect.runPromise(visit.end().pipe(Effect.provide(historical)))
+    await Effect.runPromise(visit.recallAt(historyQuery).pipe(Effect.provide(historical)))
+    await Effect.runPromise(cleanupStaleSessions().pipe(Effect.provide(historical)))
+    // @ts-expect-error sessions require a temporal memory
+    await Effect.runPromise(visit.end().pipe(Effect.provide(InMemoryStorage)))
+    // @ts-expect-error a public query cannot select a host session implicitly
+    recallAt({...historyQuery,sessionId:"untrusted"})
     await Effect.runPromise(recallAt(historyQuery).pipe(Effect.provide(historical)))
     await Effect.runPromise(recallAsOf(historyQuery).pipe(Effect.provide(historical)))
     const current: StructuredQuery = {namespace:"lab",query:"quartz",limit:1}
@@ -306,13 +321,19 @@ try {
     join(stage, "index.html"),
     `<script type="module" src="./demo.mjs"></script>
     <script type="module">
-      import { MiniSearchMemory, MultiSignalMemory, createMemory, DefaultNoopLlmLayer, InMemoryStorage, withEmbeddings, makeTemporalMemory, recallAsOf, recallProvenanceRanked, memoryWriteStamp, makeStructuralGraph } from ${memory}
+      import { MiniSearchMemory, MultiSignalMemory, createMemory, DefaultNoopLlmLayer, InMemoryStorage, withEmbeddings, makeTemporalMemory, recallAsOf, recallProvenanceRanked, memoryWriteStamp, makeStructuralGraph, makeRecallSession, cleanupStaleSessions } from ${memory}
       await createMemory(MiniSearchMemory).close()
       await createMemory(MultiSignalMemory).close()
       import { Layer, Effect } from "effect"
       const {nodes} = makeStructuralGraph("lab",[])
       const layer = makeTemporalMemory({nodes,write:{channel:"voice"}}).pipe(Layer.provide(DefaultNoopLlmLayer))
       await Effect.runPromise(memoryWriteStamp("lab","worker").pipe(Effect.provide(layer)))
+      const visit = makeRecallSession("browser")
+      await Effect.runPromise(Effect.gen(function*(){
+        yield* visit.recallAt({namespace:"lab",query:"quartz",at:42,limit:1})
+        yield* visit.end()
+        yield* cleanupStaleSessions()
+      }).pipe(Effect.provide(layer)))
       await Effect.runPromise(recallProvenanceRanked({namespace:"lab",query:"quartz",limit:1}).pipe(Effect.provide(layer)))
       await Effect.runPromise(recallAsOf({namespace:"lab",query:"quartz",at:42,limit:1}).pipe(Effect.provide(layer)))
       await createMemory(withEmbeddings().pipe(Layer.provide(Layer.merge(InMemoryStorage, DefaultNoopLlmLayer)))).close()

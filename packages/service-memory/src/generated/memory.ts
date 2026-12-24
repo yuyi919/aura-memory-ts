@@ -82,6 +82,12 @@ export type WriteStamp = typeof WriteStamp.Type;
 export const RelationCount = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991));
 export type RelationCount = typeof RelationCount.Type;
 
+export const RecallSessionStats = Schema.Struct({
+  pairsStrengthened: RelationCount,
+  sessionRecords: RelationCount,
+});
+export type RecallSessionStats = typeof RecallSessionStats.Type;
+
 export const StructuralRelation = Schema.Struct({
   sourceRecordId: Schema.String,
   targetRecordId: Schema.String,
@@ -298,7 +304,9 @@ export class AuraTimeline extends Context.Service<
     readonly searchStructured: (arg0: StructuredQuery) => Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError>;
     readonly searchAsOf: (arg0: RecallQuery) => Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError>;
     readonly searchAt: (arg0: RecallQuery) => Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError>;
-    readonly activate: (arg0: ReadonlyArray<Hit>) => Effect.Effect<ReadonlyArray<Hit>, StorageError>;
+    readonly activate: (arg0: ReadonlyArray<Hit>, arg1: Option.Option<string>) => Effect.Effect<ReadonlyArray<Hit>, StorageError>;
+    readonly endSession: (arg0: string) => Effect.Effect<Option.Option<RecallSessionStats>, StorageError>;
+    readonly cleanupStaleSessions: () => Effect.Effect<void, StorageError>;
     readonly writeStamp: (arg0: string, arg1: string) => Effect.Effect<Option.Option<WriteStamp>, StorageError>;
     readonly activity: (arg0: string, arg1: string) => Effect.Effect<Option.Option<MemoryActivity>, StorageError>;
   }
@@ -338,22 +346,38 @@ export const recallAsOf = (
 
 export const recallAt = (
   request: RecallQuery,
+  session: Option.Option<string>,
 ): Effect.Effect<ReadonlyArray<Hit>, StorageError | AlgorithmError, AuraTimeline> =>
   Effect.gen(function* () {
     const auraTimeline = yield* AuraTimeline;
     const hits = yield* auraTimeline.searchAt(request);
-    return yield* auraTimeline.activate(hits);
+    return yield* auraTimeline.activate(hits, session);
   });
 
 export const recallProvenanceRanked = (
   request: StructuredQuery,
+  session: Option.Option<string>,
 ): Effect.Effect<ReadonlyArray<ProvenanceHit>, StorageError | AlgorithmError, AuraProvenance | AuraTimeline> =>
   Effect.gen(function* () {
     const auraProvenance = yield* AuraProvenance;
     const auraTimeline = yield* AuraTimeline;
     const hits = yield* auraTimeline.searchStructured(request);
-    const page = yield* auraTimeline.activate(hits);
+    const page = yield* auraTimeline.activate(hits, session);
     return yield* auraProvenance.adjust(page);
+  });
+
+export const endSession = (
+  session: string,
+): Effect.Effect<Option.Option<RecallSessionStats>, StorageError, AuraTimeline> =>
+  Effect.gen(function* () {
+    const auraTimeline = yield* AuraTimeline;
+    return yield* auraTimeline.endSession(session);
+  });
+
+export const cleanupStaleSessions = (): Effect.Effect<void, StorageError, AuraTimeline> =>
+  Effect.gen(function* () {
+    const auraTimeline = yield* AuraTimeline;
+    return yield* auraTimeline.cleanupStaleSessions();
   });
 
 export const memoryActivity = (

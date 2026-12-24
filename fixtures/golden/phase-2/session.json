@@ -1,0 +1,821 @@
+{
+  "cases": [
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": {}, "types": {} },
+            "b": { "connections": {}, "types": {} }
+          },
+          "stats": {}
+        }
+      ],
+      "input": {
+        "edges": [],
+        "pages": [],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 1,
+        "session": "visit"
+      },
+      "name": "absent"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": {}, "types": {} },
+            "b": { "connections": {}, "types": {} }
+          },
+          "stats": { "pairs_strengthened": 0, "session_records": 0 }
+        }
+      ],
+      "input": {
+        "edges": [],
+        "pages": [{ "ids": [], "namespace": "lab" }],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 1,
+        "session": "visit"
+      },
+      "name": "empty"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": {}, "types": {} },
+            "b": { "connections": {}, "types": {} }
+          },
+          "stats": { "pairs_strengthened": 0, "session_records": 1 }
+        }
+      ],
+      "input": {
+        "edges": [],
+        "pages": [
+          { "ids": ["a", "a"], "namespace": "lab" },
+          { "ids": ["a"], "namespace": "lab" }
+        ],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 1,
+        "session": "visit"
+      },
+      "name": "duplicate"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1028443341 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1028443341 }, "types": { "a": "coactivation" } },
+            "c": { "connections": { "d": 1028443341 }, "types": { "d": "coactivation" } },
+            "d": { "connections": { "c": 1028443341 }, "types": { "c": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 2, "session_records": 5 }
+        }
+      ],
+      "input": {
+        "edges": [],
+        "pages": [
+          { "ids": ["a", "gone"], "namespace": "lab" },
+          { "ids": ["c", "d"], "namespace": "home" },
+          { "ids": ["b", "gone", "b"], "namespace": "lab" }
+        ],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" },
+          { "id": "c", "namespace": "home" },
+          { "id": "d", "namespace": "home" }
+        ],
+        "rounds": 1,
+        "session": "visit"
+      },
+      "name": "missing-and-foreign"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": {
+              "connections": { "b": 1028443341, "c": 1028443341 },
+              "types": { "b": "coactivation", "c": "coactivation" }
+            },
+            "b": {
+              "connections": { "a": 1028443341, "c": 1028443341 },
+              "types": { "a": "coactivation", "c": "coactivation" }
+            },
+            "c": {
+              "connections": { "a": 1028443341, "b": 1028443341 },
+              "types": { "a": "coactivation", "b": "coactivation" }
+            }
+          },
+          "stats": { "pairs_strengthened": 3, "session_records": 3 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": {
+              "connections": { "b": 1036496404, "c": 1036496404 },
+              "types": { "b": "coactivation", "c": "coactivation" }
+            },
+            "b": {
+              "connections": { "a": 1036496404, "c": 1036496404 },
+              "types": { "a": "coactivation", "c": "coactivation" }
+            },
+            "c": {
+              "connections": { "a": 1036496404, "b": 1036496404 },
+              "types": { "a": "coactivation", "b": "coactivation" }
+            }
+          },
+          "stats": { "pairs_strengthened": 3, "session_records": 3 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": {
+              "connections": { "b": 1041370186, "c": 1041370186 },
+              "types": { "b": "coactivation", "c": "coactivation" }
+            },
+            "b": {
+              "connections": { "a": 1041370186, "c": 1041370186 },
+              "types": { "a": "coactivation", "c": "coactivation" }
+            },
+            "c": {
+              "connections": { "a": 1041370186, "b": 1041370186 },
+              "types": { "a": "coactivation", "b": "coactivation" }
+            }
+          },
+          "stats": { "pairs_strengthened": 3, "session_records": 3 }
+        }
+      ],
+      "input": {
+        "edges": [],
+        "pages": [
+          { "ids": ["a", "b"], "namespace": "lab" },
+          { "ids": ["b", "c"], "namespace": "lab" },
+          { "ids": [], "namespace": "lab" }
+        ],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" },
+          { "id": "c", "namespace": "lab" }
+        ],
+        "rounds": 3,
+        "session": "visit"
+      },
+      "name": "three-pages"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1043123405 }, "types": { "b": "family.child" } },
+            "b": { "connections": { "a": 1043123405 }, "types": { "a": "associative" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1045912617 }, "types": { "b": "family.child" } },
+            "b": { "connections": { "a": 1045912617 }, "types": { "a": "associative" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        }
+      ],
+      "input": {
+        "edges": [
+          { "bits": 1040187392, "from": "a", "kind": "family.child", "to": "b" },
+          { "bits": 1040187392, "from": "b", "kind": "associative", "to": "a" }
+        ],
+        "pages": [{ "ids": ["a", "b"], "namespace": "lab" }],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 2,
+        "session": "visit"
+      },
+      "name": "typed-pair"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1061368627 }, "types": { "b": "causal" } },
+            "b": { "connections": { "a": 1061368627 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1061567856 }, "types": { "b": "causal" } },
+            "b": { "connections": { "a": 1061567856 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        }
+      ],
+      "input": {
+        "edges": [
+          { "bits": 1061158912, "from": "a", "kind": "causal", "to": "b" },
+          { "bits": 1061158912, "from": "b", "kind": null, "to": "a" }
+        ],
+        "pages": [{ "ids": ["a", "b"], "namespace": "lab" }],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 2,
+        "session": "visit"
+      },
+      "name": "one-type-only"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1047904912 }, "types": { "b": "causal" } },
+            "b": { "connections": { "a": 1047904912 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        }
+      ],
+      "input": {
+        "edges": [
+          { "bits": 1045220557, "from": "a", "kind": "causal", "to": "b" },
+          { "bits": 1061997773, "from": "b", "kind": null, "to": "a" }
+        ],
+        "pages": [{ "ids": ["a", "b"], "namespace": "lab" }],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 1,
+        "session": "visit"
+      },
+      "name": "asymmetric-a-first"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1062165545 }, "types": { "b": "causal" } },
+            "b": { "connections": { "a": 1062165545 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        }
+      ],
+      "input": {
+        "edges": [
+          { "bits": 1045220557, "from": "a", "kind": "causal", "to": "b" },
+          { "bits": 1061997773, "from": "b", "kind": null, "to": "a" }
+        ],
+        "pages": [{ "ids": ["b", "a"], "namespace": "lab" }],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 1,
+        "session": "visit"
+      },
+      "name": "asymmetric-b-first"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": {
+              "connections": {
+                "b": 1028443341,
+                "prior-0": 1056964608,
+                "prior-1": 1056964608,
+                "prior-10": 1056964608,
+                "prior-11": 1056964608,
+                "prior-12": 1056964608,
+                "prior-13": 1056964608,
+                "prior-14": 1056964608,
+                "prior-15": 1056964608,
+                "prior-16": 1056964608,
+                "prior-17": 1056964608,
+                "prior-18": 1056964608,
+                "prior-19": 1056964608,
+                "prior-2": 1056964608,
+                "prior-20": 1056964608,
+                "prior-21": 1056964608,
+                "prior-22": 1056964608,
+                "prior-23": 1056964608,
+                "prior-24": 1056964608,
+                "prior-25": 1056964608,
+                "prior-26": 1056964608,
+                "prior-27": 1056964608,
+                "prior-28": 1056964608,
+                "prior-29": 1056964608,
+                "prior-3": 1056964608,
+                "prior-30": 1056964608,
+                "prior-31": 1056964608,
+                "prior-32": 1056964608,
+                "prior-33": 1056964608,
+                "prior-34": 1056964608,
+                "prior-35": 1056964608,
+                "prior-36": 1056964608,
+                "prior-37": 1056964608,
+                "prior-38": 1056964608,
+                "prior-39": 1056964608,
+                "prior-4": 1056964608,
+                "prior-40": 1056964608,
+                "prior-41": 1056964608,
+                "prior-42": 1056964608,
+                "prior-43": 1056964608,
+                "prior-44": 1056964608,
+                "prior-45": 1056964608,
+                "prior-46": 1056964608,
+                "prior-47": 1056964608,
+                "prior-48": 1056964608,
+                "prior-49": 1056964608,
+                "prior-5": 1056964608,
+                "prior-6": 1056964608,
+                "prior-7": 1056964608,
+                "prior-8": 1056964608,
+                "prior-9": 1056964608
+              },
+              "types": {
+                "b": "coactivation",
+                "prior-0": "associative",
+                "prior-1": "associative",
+                "prior-10": "associative",
+                "prior-11": "associative",
+                "prior-12": "associative",
+                "prior-13": "associative",
+                "prior-14": "associative",
+                "prior-15": "associative",
+                "prior-16": "associative",
+                "prior-17": "associative",
+                "prior-18": "associative",
+                "prior-19": "associative",
+                "prior-2": "associative",
+                "prior-20": "associative",
+                "prior-21": "associative",
+                "prior-22": "associative",
+                "prior-23": "associative",
+                "prior-24": "associative",
+                "prior-25": "associative",
+                "prior-26": "associative",
+                "prior-27": "associative",
+                "prior-28": "associative",
+                "prior-29": "associative",
+                "prior-3": "associative",
+                "prior-30": "associative",
+                "prior-31": "associative",
+                "prior-32": "associative",
+                "prior-33": "associative",
+                "prior-34": "associative",
+                "prior-35": "associative",
+                "prior-36": "associative",
+                "prior-37": "associative",
+                "prior-38": "associative",
+                "prior-39": "associative",
+                "prior-4": "associative",
+                "prior-40": "associative",
+                "prior-41": "associative",
+                "prior-42": "associative",
+                "prior-43": "associative",
+                "prior-44": "associative",
+                "prior-45": "associative",
+                "prior-46": "associative",
+                "prior-47": "associative",
+                "prior-48": "associative",
+                "prior-49": "associative",
+                "prior-5": "associative",
+                "prior-6": "associative",
+                "prior-7": "associative",
+                "prior-8": "associative",
+                "prior-9": "associative"
+              }
+            },
+            "b": { "connections": { "a": 1028443341 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        }
+      ],
+      "input": {
+        "edges": [
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-0" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-1" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-2" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-3" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-4" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-5" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-6" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-7" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-8" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-9" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-10" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-11" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-12" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-13" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-14" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-15" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-16" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-17" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-18" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-19" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-20" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-21" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-22" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-23" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-24" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-25" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-26" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-27" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-28" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-29" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-30" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-31" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-32" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-33" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-34" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-35" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-36" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-37" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-38" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-39" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-40" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-41" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-42" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-43" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-44" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-45" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-46" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-47" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-48" },
+          { "bits": 1056964608, "from": "a", "kind": "associative", "to": "prior-49" }
+        ],
+        "pages": [{ "ids": ["a", "b"], "namespace": "lab" }],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 1,
+        "session": "visit"
+      },
+      "name": "session-exceeds-auto-limit"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1028443341 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1028443341 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1036496404 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1036496404 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1041370186 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1041370186 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        }
+      ],
+      "input": {
+        "edges": [
+          { "bits": 0, "from": "a", "kind": null, "to": "b" },
+          { "bits": 0, "from": "b", "kind": null, "to": "a" }
+        ],
+        "pages": [{ "ids": ["a", "b"], "namespace": "lab" }],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 3,
+        "session": "visit"
+      },
+      "name": "f32-00000000"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1028443341 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1028443341 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1036496404 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1036496404 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1041370186 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1041370186 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        }
+      ],
+      "input": {
+        "edges": [
+          { "bits": 1, "from": "a", "kind": null, "to": "b" },
+          { "bits": 1, "from": "b", "kind": null, "to": "a" }
+        ],
+        "pages": [{ "ids": ["a", "b"], "namespace": "lab" }],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 3,
+        "session": "visit"
+      },
+      "name": "f32-00000001"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1028443341 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1028443341 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1036496404 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1036496404 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1041370186 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1041370186 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        }
+      ],
+      "input": {
+        "edges": [
+          { "bits": 8388608, "from": "a", "kind": null, "to": "b" },
+          { "bits": 8388608, "from": "b", "kind": null, "to": "a" }
+        ],
+        "pages": [{ "ids": ["a", "b"], "namespace": "lab" }],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 3,
+        "session": "visit"
+      },
+      "name": "f32-00800000"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1041529569 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1041529569 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1044398473 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1044398473 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1047123932 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1047123932 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        }
+      ],
+      "input": {
+        "edges": [
+          { "bits": 1036831949, "from": "a", "kind": null, "to": "b" },
+          { "bits": 1036831949, "from": "b", "kind": null, "to": "a" }
+        ],
+        "pages": [{ "ids": ["a", "b"], "namespace": "lab" }],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 3,
+        "session": "visit"
+      },
+      "name": "f32-3dcccccd"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1057384038 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1057384038 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1057782497 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1057782497 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1058161033 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1058161033 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        }
+      ],
+      "input": {
+        "edges": [
+          { "bits": 1056964607, "from": "a", "kind": null, "to": "b" },
+          { "bits": 1056964607, "from": "b", "kind": null, "to": "a" }
+        ],
+        "pages": [{ "ids": ["a", "b"], "namespace": "lab" }],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 3,
+        "session": "visit"
+      },
+      "name": "f32-3effffff"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1057384038 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1057384038 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1057782497 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1057782497 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1058161033 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1058161033 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        }
+      ],
+      "input": {
+        "edges": [
+          { "bits": 1056964608, "from": "a", "kind": null, "to": "b" },
+          { "bits": 1056964608, "from": "b", "kind": null, "to": "a" }
+        ],
+        "pages": [{ "ids": ["a", "b"], "namespace": "lab" }],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 3,
+        "session": "visit"
+      },
+      "name": "f32-3f000000"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1065353215 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1065353215 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1065353215 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1065353215 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1065353215 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1065353215 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        }
+      ],
+      "input": {
+        "edges": [
+          { "bits": 1065353215, "from": "a", "kind": null, "to": "b" },
+          { "bits": 1065353215, "from": "b", "kind": null, "to": "a" }
+        ],
+        "pages": [{ "ids": ["a", "b"], "namespace": "lab" }],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 3,
+        "session": "visit"
+      },
+      "name": "f32-3f7fffff"
+    },
+    {
+      "expected": [
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1065353216 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1065353216 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1065353216 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1065353216 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        },
+        {
+          "again": {},
+          "rows": {
+            "a": { "connections": { "b": 1065353216 }, "types": { "b": "coactivation" } },
+            "b": { "connections": { "a": 1065353216 }, "types": { "a": "coactivation" } }
+          },
+          "stats": { "pairs_strengthened": 1, "session_records": 2 }
+        }
+      ],
+      "input": {
+        "edges": [
+          { "bits": 1065353216, "from": "a", "kind": null, "to": "b" },
+          { "bits": 1065353216, "from": "b", "kind": null, "to": "a" }
+        ],
+        "pages": [{ "ids": ["a", "b"], "namespace": "lab" }],
+        "records": [
+          { "id": "a", "namespace": "lab" },
+          { "id": "b", "namespace": "lab" }
+        ],
+        "rounds": 3,
+        "session": "visit"
+      },
+      "name": "f32-3f800000"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/graph.rs:L14-L159",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

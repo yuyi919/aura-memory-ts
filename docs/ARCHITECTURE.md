@@ -43,4 +43,6 @@ createMemory() 或调用方提供的 Effect Layer
 
 [ADR 0019](adr/0019-structural-relations.md) 允许可信宿主将同域家庭和项目关系转换为双向节点快照，检查后交给多路召回。普通写入不构建关系。
 
+[ADR 0020](adr/0020-recall-sessions.md) 允许宿主在同一时态实例内显式跟踪会话。每页只登记重排前激活的前十条，结束或主动清理超时会话时仅在域内配对。
+
 `packages/service-forma-spike` 保留最小兼容性试验。跨包 Forma 生成尚待实测。

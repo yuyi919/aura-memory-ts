@@ -1,0 +1,143 @@
+{
+  "cases": [
+    {
+      "expected": { "expired": false, "last": 0.0, "now": 1799.999 },
+      "input": { "elapsedMillis": 1799999, "startMillis": "0" },
+      "name": "start-0-elapsed-1799999"
+    },
+    {
+      "expected": { "expired": false, "last": 0.0, "now": 1800.0 },
+      "input": { "elapsedMillis": 1800000, "startMillis": "0" },
+      "name": "start-0-elapsed-1800000"
+    },
+    {
+      "expected": { "expired": true, "last": 0.0, "now": 1800.001 },
+      "input": { "elapsedMillis": 1800001, "startMillis": "0" },
+      "name": "start-0-elapsed-1800001"
+    },
+    {
+      "expected": { "expired": false, "last": 0.001, "now": 1800.0 },
+      "input": { "elapsedMillis": 1799999, "startMillis": "1" },
+      "name": "start-1-elapsed-1799999"
+    },
+    {
+      "expected": { "expired": false, "last": 0.001, "now": 1800.001 },
+      "input": { "elapsedMillis": 1800000, "startMillis": "1" },
+      "name": "start-1-elapsed-1800000"
+    },
+    {
+      "expected": { "expired": true, "last": 0.001, "now": 1800.002 },
+      "input": { "elapsedMillis": 1800001, "startMillis": "1" },
+      "name": "start-1-elapsed-1800001"
+    },
+    {
+      "expected": { "expired": false, "last": 0.995, "now": 1800.994 },
+      "input": { "elapsedMillis": 1799999, "startMillis": "995" },
+      "name": "start-995-elapsed-1799999"
+    },
+    {
+      "expected": { "expired": false, "last": 0.995, "now": 1800.995 },
+      "input": { "elapsedMillis": 1800000, "startMillis": "995" },
+      "name": "start-995-elapsed-1800000"
+    },
+    {
+      "expected": { "expired": true, "last": 0.995, "now": 1800.996 },
+      "input": { "elapsedMillis": 1800001, "startMillis": "995" },
+      "name": "start-995-elapsed-1800001"
+    },
+    {
+      "expected": { "expired": false, "last": 1.1179999999999999, "now": 1801.117 },
+      "input": { "elapsedMillis": 1799999, "startMillis": "1118" },
+      "name": "start-1118-elapsed-1799999"
+    },
+    {
+      "expected": { "expired": false, "last": 1.1179999999999999, "now": 1801.118 },
+      "input": { "elapsedMillis": 1800000, "startMillis": "1118" },
+      "name": "start-1118-elapsed-1800000"
+    },
+    {
+      "expected": { "expired": true, "last": 1.1179999999999999, "now": 1801.119 },
+      "input": { "elapsedMillis": 1800001, "startMillis": "1118" },
+      "name": "start-1118-elapsed-1800001"
+    },
+    {
+      "expected": { "expired": false, "last": 1.1280000000000001, "now": 1801.127 },
+      "input": { "elapsedMillis": 1799999, "startMillis": "1128" },
+      "name": "start-1128-elapsed-1799999"
+    },
+    {
+      "expected": { "expired": false, "last": 1.1280000000000001, "now": 1801.128 },
+      "input": { "elapsedMillis": 1800000, "startMillis": "1128" },
+      "name": "start-1128-elapsed-1800000"
+    },
+    {
+      "expected": { "expired": true, "last": 1.1280000000000001, "now": 1801.129 },
+      "input": { "elapsedMillis": 1800001, "startMillis": "1128" },
+      "name": "start-1128-elapsed-1800001"
+    },
+    {
+      "expected": { "expired": false, "last": 1000.0, "now": 2799.999 },
+      "input": { "elapsedMillis": 1799999, "startMillis": "1000000" },
+      "name": "start-1000000-elapsed-1799999"
+    },
+    {
+      "expected": { "expired": false, "last": 1000.0, "now": 2800.0 },
+      "input": { "elapsedMillis": 1800000, "startMillis": "1000000" },
+      "name": "start-1000000-elapsed-1800000"
+    },
+    {
+      "expected": { "expired": true, "last": 1000.0, "now": 2800.001 },
+      "input": { "elapsedMillis": 1800001, "startMillis": "1000000" },
+      "name": "start-1000000-elapsed-1800001"
+    },
+    {
+      "expected": { "expired": false, "last": 1000.001, "now": 2800.0 },
+      "input": { "elapsedMillis": 1799999, "startMillis": "1000001" },
+      "name": "start-1000001-elapsed-1799999"
+    },
+    {
+      "expected": { "expired": true, "last": 1000.001, "now": 2800.001 },
+      "input": { "elapsedMillis": 1800000, "startMillis": "1000001" },
+      "name": "start-1000001-elapsed-1800000"
+    },
+    {
+      "expected": { "expired": true, "last": 1000.001, "now": 2800.002 },
+      "input": { "elapsedMillis": 1800001, "startMillis": "1000001" },
+      "name": "start-1000001-elapsed-1800001"
+    },
+    {
+      "expected": { "expired": false, "last": 1700000000.001, "now": 1700001800.0 },
+      "input": { "elapsedMillis": 1799999, "startMillis": "1700000000001" },
+      "name": "start-1700000000001-elapsed-1799999"
+    },
+    {
+      "expected": { "expired": false, "last": 1700000000.001, "now": 1700001800.001 },
+      "input": { "elapsedMillis": 1800000, "startMillis": "1700000000001" },
+      "name": "start-1700000000001-elapsed-1800000"
+    },
+    {
+      "expected": { "expired": true, "last": 1700000000.001, "now": 1700001800.002 },
+      "input": { "elapsedMillis": 1800001, "startMillis": "1700000000001" },
+      "name": "start-1700000000001-elapsed-1800001"
+    },
+    {
+      "expected": { "expired": false, "last": 2147483000.004, "now": 2147484800.003 },
+      "input": { "elapsedMillis": 1799999, "startMillis": "2147483000004" },
+      "name": "start-2147483000004-elapsed-1799999"
+    },
+    {
+      "expected": { "expired": true, "last": 2147483000.004, "now": 2147484800.004 },
+      "input": { "elapsedMillis": 1800000, "startMillis": "2147483000004" },
+      "name": "start-2147483000004-elapsed-1800000"
+    },
+    {
+      "expected": { "expired": true, "last": 2147483000.004, "now": 2147484800.005 },
+      "input": { "elapsedMillis": 1800001, "startMillis": "2147483000004" },
+      "name": "start-2147483000004-elapsed-1800001"
+    }
+  ],
+  "clockAnchor": "src/graph.rs:L407-L412",
+  "schemaVersion": 1,
+  "sourceAnchor": "src/graph.rs:L144-L158",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
