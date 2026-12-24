@@ -3,13 +3,13 @@ id: doc-1
 title: Aura-Memory Pure TS Rewrite Roadmap and Source Position Manifest
 type: specification
 created_date: '2026-12-19T21:27:51Z'
-updated_date: '2026-12-24T13:50:02Z'
+updated_date: '2026-12-24T16:41:47Z'
 ---
 # Aura-Memory Pure TypeScript Rewrite Roadmap & Source Position Manifest
 
 - **Upstream Repo**: `https://github.com/teolex2020/aura-memory`
 - **Pinned Commit SHA**: `739081e6d9c5ed3b1411f97ac27ea663be36e29f` (Version `1.65.0`, MIT License)
-- **Status**: Gate 0 scope approved on 2026-12-24 (`TASK-1.3`). Follow the Backlog tasks for live progress. Phase 2 still requires `TASK-2.5` approval.
+- **Status**: Gate 0 scope approved on 2026-12-24 (`TASK-1.3`). Gate 1 approved on 2026-12-24 (`TASK-2.5`, PR #1). Follow the Backlog tasks for live progress.
 - **Total Audited Source Files**: `89` Rust files (`88,340` LOC)
   - `PORT` (Core Algorithms & Models): **44 files** (35,459 LOC)
   - `SELECTIVE` (Facades / Context Contracts / Optional Logic): **14 files** (33,073 LOC)

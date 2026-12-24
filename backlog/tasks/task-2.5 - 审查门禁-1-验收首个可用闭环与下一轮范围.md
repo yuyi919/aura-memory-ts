@@ -1,11 +1,11 @@
 ---
 id: TASK-2.5
 title: '[审查门禁 1] 验收首个可用闭环与下一轮范围'
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:54Z'
-updated_date: '2026-12-24T16:36:18Z'
+updated_date: '2026-12-24T16:41:48Z'
 labels:
   - phase-1
   - review-gate
@@ -39,12 +39,12 @@ ordinal: 10000
 <!-- AC:BEGIN -->
 - [x] #1 独立审查验证真实写入、召回、胶囊、隔离、失败与预算，交代 Rust 样本和差异范围。
 - [x] #2 检查包出口、双端验证、无原生依赖及三轴边界，提供可运行示例和复查条件。
-- [ ] #3 用户确认本轮结果并同意进入下一轮。
+- [x] #3 用户确认本轮结果并同意进入下一轮。
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 记录审查意见与放行结论至任务 notes
+- [x] #1 记录审查意见与放行结论至任务 notes
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,4 +63,12 @@ ordinal: 10000
 签收前复核完成。TASK-2.6（190802e）提供纯 TS BM25 与保留的 MiniSearch Layer。原始 memory.json 未改，3 组预算和 1 组排名、扩展 16 组查询与 24 个平局键完全一致。Node 26 和 Chromium 156 通过打包入口重放 20 组查询。保留 MiniSearch 的分数与顺序差异测试，默认运行时暂不改。
 
 TASK-2.7（ea7e70c）验证宿主与核心导入方向、来源范围和仓库相对链接。按用户补充保留 skipLibCheck: true。独立 High 复查确认此前发现的问题均已关闭，pnpm peers check 与本地 verify 12/12、67 项测试通过。PR #1 待用户签收，未合并、未启动 TASK-3.1。下一轮再以多文档相关性评估默认策略。
+
+用户已签收 TASK-2.5，同意进入下一轮并合并 PR #1。签收版本 611530b 的 Ubuntu 与 Windows Verify 全绿，保留原提交并合并到 main（0ff1392）。下一轮先补自动移植进度汇总，再评估两种 Layer 的多文档检索和默认策略。
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+PR #1 已获用户签收并合并。原始与扩展 Rust 样本无偏差，双平台从公开入口验证通过。后续范围为移植进度汇总和默认检索选型，完整四路召回仍待 Phase 2 验收。
+<!-- SECTION:FINAL_SUMMARY:END -->
