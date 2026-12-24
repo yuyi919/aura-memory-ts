@@ -1,11 +1,11 @@
 ---
 id: TASK-3.9
 title: 把可选标签以第四路 Jaccard 接入多路召回并支持 SQLite 回读
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-24T18:25:57Z'
-updated_date: '2026-12-24T18:33:51Z'
+updated_date: '2026-12-24T18:35:51Z'
 labels:
   - phase-2
   - recall
@@ -40,7 +40,7 @@ ordinal: 40000
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 保存 Rust 真值、补充 ADR 并执行 verify、独立 High 审查与双平台 CI。
+- [x] #1 保存 Rust 真值、补充 ADR 并执行 verify、独立 High 审查与双平台 CI。
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -53,4 +53,12 @@ ordinal: 40000
 
 <!-- SECTION:NOTES:BEGIN -->
 先复现不接受标签、标签唯一命中遗漏和旧库重开丢字段。固定 739081e6 双跑 18 组查询和 10 组写入，保留全部真值。原 27 组三路也原样复现。Node 与 Chromium 对照 34 条标签和 44 条融合、5 次写入及 5 次拒绝零偏差。用 741f0d5 实际创建的 v1 文件复测，读取、无标签写入、重复 ID 报错未升级，首次有标签写入后变 v2，旧版无法重开。默认 pushdown 仅查正文。
+
+PR #6 的实现提交 b25a051 经 High 独立审查无阻塞。另核对 Rust 差分 360 次查询、1,659 条标签及 2,519 条融合命中。显式区分外部适配器的 read 校验责任。pnpm peers check 无问题，pnpm run verify 13/13、149 项测试，Ubuntu 与 Windows 构建均通过（https://github.com/yuyi919/aura-memory-ts/actions/runs/51644880788）。
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+显式多路检索现在能以可选标签独立召回记录。保存到 SQLite 时仅首次显式写标签升级到 v2，失败回滚。默认 BM25 和直接 FTS5 仍只检索正文。ADR 0012 记录上游大小写不对称、迁移和回退约束。
+<!-- SECTION:FINAL_SUMMARY:END -->

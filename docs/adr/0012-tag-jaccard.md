@@ -18,7 +18,7 @@
 
 ## 决策与非目标
 
-1. [Forma 记录](../../packages/service-memory/spec/memory.lisp)新增 `tags?: readonly string[]`。数组保持顺序、重复、大小写和空串。外部 `remember` 最多 50 项，按原值拒绝四种保留标签。错误原因保留 Rust 原文，其中的 `capture_consequence()` 指上游入口。内部已存记录允许携带保留标签。未配对代理码元和非字符串元素无论来源均拒绝。内存保存时复制并冻结数组。
+1. [Forma 记录](../../packages/service-memory/spec/memory.lisp)新增 `tags?: readonly string[]`。数组保持顺序、重复、大小写和空串。外部 `remember` 最多 50 项，按原值拒绝四种保留标签。错误原因保留 Rust 原文，其中的 `capture_consequence()` 指上游入口。内部已存记录允许携带保留标签。`remember`、`decodeRecord`、SQLite 回读和受检下推页均拒绝未配对代理码元和非字符串元素。自定义 `Storage.read` 直接向排名提供已验证的记录，适配器负责校验。内存保存时复制并冻结数组。
 2. [多路排名](../../packages/service-memory/src/multisignal.ts)仅看本次同域有效记录。按 Unicode White_Space 切查询词，逐词小写并去重。上游[标签键](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L1934-L1943)保留大小写。分子是命中的原始标签去重数，分母是小写标签与查询词的并集大小。按 `f32` 评分，平局取正文键和 ID。按 SDR、BM25、MinHash、标签顺序丢弃空路后等权 RRF。无标签时维持三路结果。胶囊只装正文。
 3. [SQLite](../../packages/infra-storage-node/src/sqlite.ts) 扩展 [ADR 0009](0009-node-sqlite-fts5.md) 的版本识别。在事务内校验库头和两张表的定义，仅支持本仓生成的专用格式。初始版本仍为 v1。首次显式写入 `tags`（含 `[]`）时，同一事务增加可空 `tags_json TEXT` 列，将版本置为 2，插入记录并维护 FTS。失败时一并回滚。两条读取路径都区分 SQL NULL 和 JSON 空数组，损坏数据报 `StorageError`。自定义存储须保留标签或在写入前明确拒绝。
 4. BM25、MiniSearch 和 FTS5 仍只检索正文。`Storage.search` 继续优先。持久化四路使用 `sqliteStorage(path, { pushdown: false })` 搭配 `MultiSignalAlgorithm`。未增加嵌入、图、信任或标签持久化索引。
