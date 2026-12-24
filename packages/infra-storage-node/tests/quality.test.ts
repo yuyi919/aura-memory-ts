@@ -47,7 +47,9 @@ async function replay(mode: "memory" | "fallback" | "fts", noise = false, path =
   }
 }
 
-test("read-only retrieval replays Rust exactly, FTS5 changes scores and one tie", async () => {
+// Each file-backed corpus makes 40+ independent durable commits. Keep the
+// two storage paths within separate test budgets on slower Windows volumes.
+test("SQLite fallback replays Rust exactly with scoped noise and reversed writes", async () => {
   using dir = mkdtempDisposableSync(join(tmpdir(), "aura corpus "))
   const memory = await replay("memory")
   const fallback = await replay("fallback", true, join(dir.path, "fallback.sqlite"))
@@ -55,6 +57,11 @@ test("read-only retrieval replays Rust exactly, FTS5 changes scores and one tie"
   expect(
     fallback.map((row) => row.hits.map(({ record, score }) => ({ id: record.id, score }))),
   ).toEqual(golden.cases.map((c) => c.expected))
+})
+
+test("FTS5 preserves capsules and changes scores and one tie", async () => {
+  using dir = mkdtempDisposableSync(join(tmpdir(), "aura fts corpus "))
+  const memory = await replay("memory")
   const direct = await replay("fts", false, join(dir.path, "fts.sqlite"))
   expect(await replay("fts", true)).toEqual(direct)
   expect(direct.map((row) => row.capsule)).toEqual(memory.map((row) => row.capsule))
