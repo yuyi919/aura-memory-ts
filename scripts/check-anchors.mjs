@@ -47,11 +47,13 @@ for (const name of [
   "phase-1/lexical.json",
   "phase-2/lexical-quality.json",
   "phase-2/ngram.json",
+  "phase-2/sdr.json",
 ]) {
   const fixture = JSON.parse(readFileSync(resolve(root, "fixtures/golden", name), "utf8"))
   const anchors = [fixture.sourceAnchor]
   if (name === "phase-1/memory.json") anchors.push(fixture.ranking?.sourceAnchor)
   if (name === "phase-1/lexical.json") anchors.push(fixture.tieAnchor)
+  if (name === "phase-2/sdr.json") anchors.push(fixture.indexAnchor)
   if (fixture.upstreamCommit !== commit || anchors.some((anchor) => !sourceOf(anchor))) {
     failures.push(name + ": invalid upstream commit or source anchor")
   }
