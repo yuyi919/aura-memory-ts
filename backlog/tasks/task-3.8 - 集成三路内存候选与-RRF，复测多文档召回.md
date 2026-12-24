@@ -1,11 +1,11 @@
 ---
 id: TASK-3.8
 title: 集成三路内存候选与 RRF，复测多文档召回
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-24T17:35:17Z'
-updated_date: '2026-12-24T17:57:51Z'
+updated_date: '2026-12-24T18:08:54Z'
 labels:
   - phase-2
   - rrf
@@ -38,7 +38,7 @@ ordinal: 39000
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 独立 High 审查、单独 PR 和双平台 CI 并等待用户签收。
+- [x] #1 独立 High 审查、单独 PR 和双平台 CI 并等待用户签收。
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -51,4 +51,12 @@ ordinal: 39000
 
 <!-- SECTION:NOTES:BEGIN -->
 采用显式 MultiSignalMemory，保持默认 BM25 与 Storage.search 优先。固定 Rust 输出两次逐字节一致，21 题三路及融合共 239 项无偏差，另核 6 个边界查询，Node 与 Chromium 严格重放 27 组。独立 High 对照 1360 组多限量查询，5440 个列表一致。补充 21 条同文的顺序敏感反例。首位直答 15 → 17，中文 q05、q12 找回直答，q07、q10 首位退化。pnpm peers check、verify 12/12（99 测试）、eval:lexical 和 eval:multisignal 通过。只覆盖内存直达三路，TASK-3.4 其余范围保持开放，等独立 PR、双平台 CI 与用户签收。
+
+用户已签收 PR #4（1c66bbe）。独立 High 审查通过，Ubuntu 与 Windows 验证成功，进度快照及相对链接已复核。与另一分支组合验证 113 项通过。https://github.com/yuyi919/aura-memory-ts/actions/runs/51639360829
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+接入可选 MultiSignalMemory，保留默认 BM25。27 组融合样本在 Node 和 Chromium 严格一致，冻结题集首位直答 15/21 提升到 17/21。详见 ADR 0010。 用户授权合并 PR #4，本任务已签收。
+<!-- SECTION:FINAL_SUMMARY:END -->
