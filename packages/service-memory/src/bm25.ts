@@ -31,7 +31,7 @@ function termScore(idf: number, frequency: number, length: number, averageLength
 // Hash only tied contents and reuse each result within this sort.
 // @aura-source src/lexical.rs:L218-L231
 // @aura-source src/record.rs:L255-L260
-function topHits(hits: Hit[], limit: number): readonly Hit[] {
+export function topHits(hits: Hit[], limit: number): readonly Hit[] {
   const keys = new Map<string, bigint>()
   function key(content: string): bigint {
     let value = keys.get(content)

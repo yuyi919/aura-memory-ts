@@ -12,7 +12,7 @@ export type LevelValue = 1 | 2 | 3 | 4
 ```
 
 - 实际标记为 `@aura-source`，早期讨论中的 `@upstream` 不参与校验。注释放在模块开头或相应规则上方，多段范围分行标注。Forma 生成代码在手写 TS 门面映射并对照 `spec/` 核验。生成物只能通过生成命令更新。
-- `node scripts/check-anchors.mjs` 扫描 `packages/{algorithm,service-algorithm,service-memory}/src` 中的手写 `.ts` 和 `.mts`，跳过生成目录和 `index` 出口。用固定提交的清单链接与行数检查路径和范围，核对 `memory.json`、`lexical.json` 和 `lexical-quality.json` 的提交与锚点。新增移植包时一并扩展扫描范围。`pnpm run verify` 包含空扫描、缺标、错误路径、倒置和越界反例。
+- `node scripts/check-anchors.mjs` 扫描 `packages/{algorithm,service-algorithm,service-memory}/src` 中的手写 `.ts` 和 `.mts`，跳过生成目录和 `index` 出口。用固定提交的清单链接与行数检查路径和范围，核对 `memory.json`、`lexical.json`、`lexical-quality.json`、`ngram.json`、`sdr.json` 和 `multisignal.json` 的提交与锚点。新增移植包时一并扩展扫描范围。`pnpm run verify` 包含空扫描、缺标、错误路径、倒置和越界反例。
 - 离线检查可判断范围是否合法。由开发者和独立审查者另行对照固定源码确认范围对应的语义、替代点以及遗漏的关键规则。
 
 ### 文件级移植快照
@@ -55,4 +55,4 @@ export type LevelValue = 1 | 2 | 3 | 4
 
 - 纯算法包严格继承 `tsconfig.base.json`（`lib: ["ES2023"]`、`types: []`），禁止直接或间接依赖 Node 内置模块、`packages/infra-*-node`、Buffer 或 DOM 全局类型。
 - UTF-8 字节编码与解码统一从 `@aura-memory/shared` 引入 `encodeUtf8` / `decodeUtf8`，禁止依赖 `Buffer` 或未在 `ES2023` lib 中声明的全局对象。
-- 64 位无符号哈希、MinHash 与位图中的 64 位字运算统一使用 `BigInt` 并显式掩码（`& 0xffffffffffffffffn`），确保 Node 与浏览器行为完全一致。
+- 64 位无符号哈希、MinHash 与位图中的 64 位字运算统一使用 `BigInt` 并显式限制到 64 位（`& 0xffffffffffffffffn` 或等价的 `BigInt.asUintN(64, value)`），确保 Node 与浏览器行为完全一致。

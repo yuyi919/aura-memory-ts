@@ -169,13 +169,14 @@ try {
     execFileSync(process.execPath, [tsc, ...flags], { cwd: stage, stdio: "inherit" })
   }
   cpSync(join(root, "packages/service-memory/demo.mjs"), join(stage, "demo.mjs"))
-  // Include both adapters even when the bundler drops the unused layer from the demo.
+  // Include optional adapters even when the bundler drops the unused layer from the demo.
   writeFileSync(
     join(stage, "index.html"),
     `<script type="module" src="./demo.mjs"></script>
     <script type="module">
-      import { MiniSearchMemory, createMemory } from ${memory}
+      import { MiniSearchMemory, MultiSignalMemory, createMemory } from ${memory}
       await createMemory(MiniSearchMemory).close()
+      await createMemory(MultiSignalMemory).close()
     </script>`,
   )
   const browser = await build({

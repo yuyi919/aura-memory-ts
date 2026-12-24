@@ -24,5 +24,7 @@ export {
   Bm25Memory,
   MiniSearchAlgorithm,
   MiniSearchMemory,
+  MultiSignalAlgorithm,
+  MultiSignalMemory,
 } from "./layers.ts"
 export { createMemory } from "./client.ts"

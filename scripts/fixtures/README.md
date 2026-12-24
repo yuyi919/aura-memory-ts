@@ -101,3 +101,64 @@ for (const line of lines) {
 console.log({ total: lines.length, alignedMismatches: aligned, directMismatches: direct })
 JS
 ```
+
+## Phase 2 字节 3-gram 和 MinHash
+
+[ngram.rs](ngram.rs) 直接调用 `NGramIndex::new(None, None)`。只在临时副本附加[只读探针](ngram-probe.rs)，取出私有的分词、签名和 `rand 0.8.6` 的 `StdRng` 以 `0x415552414E47524D` 为种子生成的 128 对系数。TS 读取固定系数，以 `BigInt` 按 u64 回绕并对 `2^31 − 1` 取模。换锁文件或种子需重新验证。每个签名分量占 8 位十六进制字符，保留前导零。空集合不入桶。
+
+```bash
+git -C ../aura-memory show "$commit:src/ngram.rs" > "$work/src/ngram.rs"
+cat scripts/fixtures/ngram-probe.rs >> "$work/src/ngram.rs"
+cp scripts/fixtures/ngram.rs "$work/examples/"
+for run in 1 2; do
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example ngram > "$work/ngram-$run.json"
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example ngram -- --coefficients > "$work/coeffs-$run.ts"
+done
+cmp "$work/ngram-1.json" "$work/ngram-2.json"
+cmp "$work/coeffs-1.ts" "$work/coeffs-2.ts"
+fixture=fixtures/golden/phase-2/ngram.json
+pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/ngram-1.json" > "$work/formatted.json"
+cmp "$work/formatted.json" "$fixture"
+cmp "$work/coeffs-1.ts" packages/service-memory/src/generated/minhash.ts
+git -C ../aura-memory show "$commit:src/ngram.rs" > "$work/src/ngram.rs"
+```
+
+[回归测试](../../packages/service-memory/tests/ngram.test.ts)逐项比较 15 组字节窗口哈希、签名、投票、顺序和增删维护。上游重复添加同一 ID 可能重复计票。TS 要求在用的 ID 唯一，更新前先删除。本轮只覆盖默认 128 个单行桶和在线查询，不覆盖自定义参数或全量配对。小写表也覆盖整句 Sigma 上下文中的标点与组合符。
+
+## Phase 2 稀疏编码与倒排索引
+
+[sdr.rs](sdr.rs) 直接调用 `SDRInterpreter` 和 `InvertedIndex`，覆盖 Full 和 Lite、两区查询、Tanimoto、超密度采样、稀有位截断与增删。长向量按分区起点打包为十六进制，每个字符的最低位对应该组最小位置。Rust 1.100.1 x86_64 的 `sort_unstable_by_key` 在同长倒排表上会改变进入截断范围的桶。测试中的 270 个位置保留前 128 个桶时，两条候选的重叠为 65、63，换成稳定排序则为 64、64。升级 Rust 前要重测[排序实现](../../packages/service-memory/src/inverted-index.ts)和[许可](../../packages/service-memory/THIRD-PARTY-NOTICES.md)。
+
+```bash
+cp scripts/fixtures/sdr.rs "$work/examples/"
+for run in 1 2; do
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example sdr > "$work/sdr-$run.json"
+done
+cmp "$work/sdr-1.json" "$work/sdr-2.json"
+fixture=fixtures/golden/phase-2/sdr.json
+pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/sdr-1.json" > "$work/formatted.json"
+cmp "$work/formatted.json" "$fixture"
+```
+
+## Phase 2 三路直达召回
+
+[multisignal.rs](multisignal.rs) 用本页开头的固定提交，直接加载[冻结题集](../../fixtures/evaluation/lexical-quality.json)。只读取 ID、正文和查询。所有记录属于 `lab` 的 `Working`，用 `SDRInterpreter::default()` 编码到普通区，再用 `StoredHeader::from_record` 和 `AuraStorage::update_header` 填充 Rust 的临时头缓存。`InvertedIndex` 按题集顺序写入。上游 `src/recall.rs:L100-L213` 的 `collect_sdr`、`collect_bm25`、`collect_ngram` 各自产生列表，`fusion_lists` 移除空路，`rrf_fuse` 输出结果。`equal` 模式，无标签、无向量模型，强度下限为 0。此处停在 `L1705`，未进入图扩散或重排。
+
+```bash
+git -C ../aura-memory show "$commit:src/ngram.rs" > "$work/src/ngram.rs"
+cp scripts/fixtures/multisignal.rs "$work/examples/"
+for run in 1 2; do
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example multisignal \
+    < fixtures/evaluation/lexical-quality.json > "$work/multi-$run.json"
+done
+cmp "$work/multi-1.json" "$work/multi-2.json"
+fixture=fixtures/golden/phase-2/multisignal.json
+pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/multi-1.json" > "$work/formatted.json"
+cmp "$work/formatted.json" "$fixture"
+```
+
+[逐路测试](../../packages/service-memory/tests/multisignal.test.ts)用严格相等检查 21 题的 239 对 ID 和分数。另有四个边界查询和两种写入顺序下的小候选池，均不计入题集指标。[打包回归](../../packages/service-memory/tests/multisignal-quality.test.ts)校验最终命中、跨客户端隔离、下推优先和胶囊。有效时间、非法数据和干扰记录在 TS 层单测。

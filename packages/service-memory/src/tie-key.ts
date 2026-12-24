@@ -166,7 +166,12 @@ function longHash(data: DataView): bigint {
 
 // @aura-source src/record.rs:L255-L260
 export function tieKey(content: string): bigint {
-  const bytes = encodeUtf8(content)
+  return xxh3(encodeUtf8(content))
+}
+
+// @aura-source src/ngram.rs:L69-L86
+// Byte windows can start in the middle of a UTF-8 scalar.
+export function xxh3(bytes: Uint8Array): bigint {
   const data = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
   if (data.byteLength <= 16) return shortHash(data)
   if (data.byteLength <= 240) return mediumHash(data)

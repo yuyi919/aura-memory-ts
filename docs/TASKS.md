@@ -17,17 +17,17 @@ build:workspace  ──> check:workspace ──┐
 
 在 `pnpm run verify` 的 13 个任务中，下列检查随已有任务一起执行。
 
-- `test:workspace` 的[锚点测试](../tests/anchors.test.ts)按固定上游提交和 89 文件清单检查手写模块的 `@aura-source` 及三份 Rust 夹具。跳过生成目录和 `index` 出口。检查范围合法性，语义仍需[核对上游](REWRITE_STANDARDS.md)。
+- `test:workspace` 的[锚点测试](../tests/anchors.test.ts)按固定上游提交和 89 文件清单检查手写模块的 `@aura-source` 及[已登记的 Rust 夹具](../scripts/fixtures/README.md)。跳过生成目录和 `index` 出口。检查范围合法性，语义仍需[核对上游](REWRITE_STANDARDS.md)。
 - [工作区测试](../tests/workspace.test.ts)扫描各包 `src` 的 `.ts`、`.tsx`、`.mts`，解析静态导入、再导出、类型导入、动态导入与 `require`。拒绝无法静态识别的动态目标、跨包相对路径、未声明依赖、私有入口、禁止的服务或 Node 依赖。单独检查清单依赖环、记忆示例的公开入口及核心反向引用。
-- [多文档回归](../packages/service-memory/tests/lexical-quality.test.ts)经打包产物重放两条检索路径，验证 Rust 真值、相关性指标和行为差异。[下推反例](../packages/service-memory/tests/retrieval.test.ts)单独验证查询和错误边界。
-- `smoke:packages` 从打包产物独立消费，构建含两种 Layer 的浏览器入口，拒绝打包时解析到的 Node 内置模块，并用 Node 检查输出脚本语法。真实浏览器实跑另验。
+- [词法对照](../packages/service-memory/tests/lexical-quality.test.ts)和[三路对照](../packages/service-memory/tests/multisignal-quality.test.ts)经打包产物重放同一题集，验证 Rust 真值、相关性指标和行为差异。[下推反例](../packages/service-memory/tests/retrieval.test.ts)单独验证查询和错误边界。
+- `smoke:packages` 从打包产物独立消费，构建包含三种检索 Layer 的浏览器入口，拒绝打包时解析到的 Node 内置模块，并用 Node 检查输出脚本语法。真实浏览器实跑另验。
 
 | 需要什么                    | 命令                                                                               |
 | --------------------------- | ---------------------------------------------------------------------------------- |
 | 完整生产验收                | `pnpm run verify`                                                                  |
 | 构建并运行记忆服务示例      | `pnpm run demo:memory`                                                             |
 | 生成按 Phase 分组的移植快照 | `pnpm run status:port`                                                             |
-| 查看多文档检索质量对照      | `pnpm run eval:lexical`                                                            |
+| 查看多文档检索质量对照      | `pnpm run eval:lexical`、`pnpm run eval:multisignal`                               |
 | 验证独立 Forma 制品         | `pnpm --dir packages/service-forma-spike run smoke`                                |
 | 只构建 Web 和它需要的库     | `pnpm exec vp run '@aura-memory/web#build:unit'`                                   |
 | 构建 shared 和它的使用方    | `pnpm exec vp run --filter '...{./packages/shared}' --fail-if-no-match build:unit` |

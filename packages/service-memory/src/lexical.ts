@@ -12,8 +12,10 @@ function adjacentCased(scalars: readonly string[], i: number, step: 1 | -1): boo
   return false
 }
 
-// Rust lowercases each whole token. Only Greek capital sigma depends on its neighbors.
-function lowercase(token: string): string {
+// @aura-source src/ngram.rs:L58-L66
+// @aura-source src/sdr.rs:L406-L414
+// Lexical tokens and whole strings need the same context-dependent Greek sigma mapping.
+export function lowercase(token: string): string {
   return Array.from(token)
     .map((character, i, scalars) => {
       if (character === "Σ" && adjacentCased(scalars, i, -1) && !adjacentCased(scalars, i, 1)) {
