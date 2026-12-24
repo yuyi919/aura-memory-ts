@@ -260,6 +260,31 @@ console.log(hits.map((hit) => hit.record.id)) // ["stone", "tree"]
 
 默认关闭。新记录的重复标签会重复加权，同一对记录的新关联可覆盖宿主预置的权重。需要固定关系时请保持关闭。一个实例内的所有域共享标签热度统计，其他域的写入可能影响是否建边。宿主应分开装配相互隔离的租户，并控制可写入的标签。自动关联每端最多 50 条，可能产生单向边。详见 [ADR 0021](../../docs/adr/0021-associative-tags.md)。
 
+## 检查单域的近似重复记录
+
+`findSimilarMemoryPairs` 接收宿主已授权、按需过滤时间的单域快照，返回无序候选对。只比较有签名的记录，对内和对间都按 ID 的 UTF-8 字节序展示。阈值取 0 到 1 间的有限数，按 `f32` 舍入，包含等号。全量两两比较的开销随记录数平方增长，适合小批量离线检查。
+
+```ts
+import { findSimilarMemoryPairs } from "@aura-memory/service-memory"
+
+const records = [
+  {
+    namespace: "lab",
+    id: "draft",
+    content: "Check the seals before launching the weather balloon.",
+  },
+  {
+    namespace: "lab",
+    id: "final",
+    content: "Check the seals before launching the research balloon.",
+  },
+]
+const pairs = findSimilarMemoryPairs("lab", records, 0.7)
+console.log(pairs) // [{ left: "draft", right: "final", score: 0.7109375 }]
+```
+
+第四个参数可传双向词对，如 `[{ left: "fast", right: "quick" }]`。多邻居按加入顺序展开。修改顺序可能改变结果。混域、重复 ID、无效记录和越界阈值会抛错。即使得分为 1 也可能有信息差异，此函数不会改写、合并或删除任何记录。详见 [ADR 0022](../../docs/adr/0022-minhash-pair-inspection.md)。
+
 ## 从家庭与项目关系构建节点
 
 `makeStructuralGraph` 只读取宿主提供的同域记录。每个元素包含 `record`，可另带 `familyRelation`、`projectId`。先检查返回的 `relations`、`family` 和 `persons`，再决定是否装配 `nodes`。

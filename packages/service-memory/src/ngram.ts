@@ -2,6 +2,8 @@ import { encodeUtf8 } from "@aura-memory/shared"
 import { termPattern } from "./generated/lexical-unicode.ts"
 import { coefficients } from "./generated/minhash.ts"
 import { compareUtf8, lowercase } from "./lexical.ts"
+import type { SimilarMemoryPair, SynonymPair } from "./generated/memory.ts"
+import { SynonymRing } from "./synonym.ts"
 import { tieKey, xxh3 } from "./tie-key.ts"
 
 // @aura-source src/ngram.rs:L58-L86
@@ -38,11 +40,44 @@ export function minhash(hashes: readonly number[]): Uint32Array {
 
 type Entry = { signature: Uint32Array; key: bigint }
 
+// @aura-source src/ngram.rs:L192-L238
+function similarity(a: Entry, b: Entry) {
+  const matches = a.signature.reduce(
+    (count, value, i) => count + Number(value === b.signature[i]),
+    0,
+  )
+  // With 128 positions, every possible fraction is exactly representable in f32.
+  return matches / coefficients.length
+}
+
 // @aura-source src/ngram.rs:L17-L55
 // Each hash position votes separately, including when two positions have the same value.
 export class NgramIndex {
   private readonly entries = new Map<string, Entry>()
   private readonly buckets = coefficients.map(() => new Map<number, Set<string>>())
+
+  private readonly ring?: SynonymRing
+
+  constructor(pairs: readonly SynonymPair[] = []) {
+    if (pairs.length) {
+      this.ring = new SynonymRing()
+      for (const { left, right } of pairs) this.ring.addPair(left, right)
+    }
+  }
+
+  // @aura-source src/ngram.rs:L89-L96
+  private signature(text: string) {
+    return minhash(shingles(this.ring?.expand(text) ?? text))
+  }
+
+  // @aura-source src/ngram.rs:L239-L251
+  contains(id: string) {
+    return this.entries.has(id)
+  }
+
+  isEmpty() {
+    return this.entries.size === 0
+  }
 
   get size() {
     return this.entries.size
@@ -51,7 +86,7 @@ export class NgramIndex {
   // @aura-source src/ngram.rs:L116-L149
   add(id: string, text: string) {
     if (this.entries.has(id)) throw new Error("duplicate n-gram document ID")
-    const signature = minhash(shingles(text))
+    const signature = this.signature(text)
     if (!signature.length) return
     this.entries.set(id, { signature, key: tieKey(text) })
     this.buckets.forEach((bucket, index) => {
@@ -78,7 +113,7 @@ export class NgramIndex {
   search(text: string, limit: number) {
     if (limit <= 0 || !this.entries.size) return []
     const counts = new Map<string, number>()
-    minhash(shingles(text)).forEach((value, index) => {
+    this.signature(text).forEach((value, index) => {
       const matches = this.buckets[index]?.get(value)
       if (matches) for (const id of matches) counts.set(id, (counts.get(id) ?? 0) + 1)
     })
@@ -101,11 +136,24 @@ export class NgramIndex {
   similarity(left: string, right: string) {
     const a = this.entries.get(left)
     const b = this.entries.get(right)
-    if (!a || !b) return 0
-    const matches = a.signature.reduce(
-      (count, value, i) => count + Number(value === b.signature[i]),
-      0,
-    )
-    return matches / coefficients.length
+    return a && b ? similarity(a, b) : 0
+  }
+
+  // @aura-source src/ngram.rs:L211-L238
+  findSimilarPairs(threshold: number): readonly SimilarMemoryPair[] {
+    const cutoff = Math.fround(threshold)
+    // Rust's map iteration is unordered. Present each unordered pair once, in UTF-8 order.
+    const entries = [...this.entries].sort(([a], [b]) => compareUtf8(a, b))
+    const pairs: SimilarMemoryPair[] = []
+    for (const [i, [left, a]] of entries.entries()) {
+      for (let j = i + 1; j < entries.length; j++) {
+        const other = entries[j]
+        if (!other) throw new Error("missing n-gram entry")
+        const [right, b] = other
+        const score = similarity(a, b)
+        if (score >= cutoff) pairs.push({ left, right, score })
+      }
+    }
+    return pairs
   }
 }

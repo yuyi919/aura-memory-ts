@@ -38,6 +38,20 @@ const record = Spec.MemoryRecord.check(
 export type MemoryRecord = Spec.MemoryRecord
 export const decodeRecord = decoder(record, "Invalid record, text or validity interval")
 
+// @aura-source src/ngram.rs:L89-L96
+// @aura-source src/ngram.rs:L211-L238
+export const decodePairRecords = Schema.decodeUnknownSync(Schema.Array(record), {
+  onExcessProperty: "error",
+})
+export const decodeSynonymPairs = Schema.decodeUnknownSync(
+  Schema.Array(
+    Spec.SynonymPair.check(
+      Schema.makeFilter(({ left, right }) => (hasText(left) && hasText(right)) || "Invalid alias"),
+    ),
+  ),
+  { onExcessProperty: "error" },
+)
+
 // @aura-source src/aura.rs:L7801-L7835
 // @aura-source src/aura.rs:L7919-L7955
 // Trusted projection input only. These fields stay outside MemoryRecord.

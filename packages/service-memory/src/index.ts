@@ -16,6 +16,8 @@ export {
   type RecallSessionStats,
   type WriteStamp,
   type StructuredQuery,
+  type SynonymPair,
+  type SimilarMemoryPair,
   type ProvenanceKind,
   type ProvenanceHit,
   type Capsule,
@@ -57,5 +59,6 @@ export type { WriteSettings } from "./stamp.ts"
 export { makeTemporalMemory, type TemporalMemoryOptions } from "./temporal.ts"
 export { SourceCredibility } from "./credibility.ts"
 export { makeProvenanceRanker } from "./provenance.ts"
+export { findSimilarMemoryPairs } from "./pairs.ts"
 export { makeStructuralGraph, type StructuralGraph } from "./structural.ts"
 export type { StructuralRecord } from "./model.ts"
