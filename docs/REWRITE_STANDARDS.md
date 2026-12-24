@@ -34,7 +34,7 @@ export type LevelValue = 1 | 2 | 3 | 4
 }
 ```
 
-- 浮点近似比较必须显式声明 `tolerance`。首轮 [Rust 夹具](../scripts/fixtures/README.md)保留原始数值，[对照测试](../packages/service-memory/tests/golden.test.ts)单独校验 MiniSearch 结果与 [ADR 0007](adr/0007-memory-slice-runtime.md) 已记录的偏差。64 位整数或哈希值用十进制或 `0x` 十六进制字符串表示，避免超过 `2^53 - 1` 后失真。
+- 浮点近似比较必须显式声明 `tolerance`。首轮 [Rust 夹具](../scripts/fixtures/README.md)保留原始数值，[纯 TS 回归](../packages/service-memory/tests/golden.test.ts)逐项严格比较得分与顺序。[对照测试](../packages/service-memory/tests/minisearch.test.ts)单独校验 MiniSearch 结果与 [ADR 0007](adr/0007-memory-slice-runtime.md) 已记录的偏差。64 位整数或哈希值用十进制或 `0x` 十六进制字符串表示，避免超过 `2^53 - 1` 后失真。
 - 从 Phase 1 的实跑夹具起，每次实现门禁分别报告契约断言和 Rust 对照结果。[ADR 0005](adr/0005-algorithm-library-adoption-boundaries.md) 允许首个闭环存在经复核的计算差异，另记输入、算法或包版本、配置、原值、实测值、影响和替换条件。保留原始期望。未知偏移、违反不变量或未满足明确的一致性要求时，对应任务保持开放。
 
 ## 3. 纯算法包跨运行时红线（`decision-1`）

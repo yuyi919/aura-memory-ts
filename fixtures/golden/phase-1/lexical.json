@@ -1,0 +1,746 @@
+{
+  "cases": [
+    {
+      "expected": [
+        {
+          "id": "r0",
+          "score": 0.028170932084321976
+        }
+      ],
+      "input": {
+        "records": [
+          {
+            "content": "x",
+            "id": "r0",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r1",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r2",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r3",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r4",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r5",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r6",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r7",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r8",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r9",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r10",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r11",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r12",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r13",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r14",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r15",
+            "namespace": "lab"
+          },
+          {
+            "content": "x",
+            "id": "r16",
+            "namespace": "lab"
+          }
+        ],
+        "request": {
+          "at": 0,
+          "limit": 1,
+          "namespace": "lab",
+          "query": "x"
+        }
+      },
+      "name": "IDF at document frequency 17"
+    },
+    {
+      "expected": [
+        {
+          "id": "d",
+          "score": 0.10536056011915207
+        },
+        {
+          "id": "c",
+          "score": 0.10536056011915207
+        },
+        {
+          "id": "a",
+          "score": 0.10536056011915207
+        },
+        {
+          "id": "b",
+          "score": 0.10536056011915207
+        }
+      ],
+      "input": {
+        "records": [
+          {
+            "content": "lake amber",
+            "id": "a",
+            "namespace": "lab"
+          },
+          {
+            "content": "lake blue",
+            "id": "b",
+            "namespace": "lab"
+          },
+          {
+            "content": "lake green",
+            "id": "c",
+            "namespace": "lab"
+          },
+          {
+            "content": "lake 🌌星光",
+            "id": "d",
+            "namespace": "lab"
+          }
+        ],
+        "request": {
+          "at": 0,
+          "limit": 4,
+          "namespace": "lab",
+          "query": "lake"
+        }
+      },
+      "name": "content tie before id"
+    },
+    {
+      "expected": [
+        {
+          "id": "d",
+          "score": 0.10536056011915207
+        }
+      ],
+      "input": {
+        "records": [
+          {
+            "content": "lake amber",
+            "id": "a",
+            "namespace": "lab"
+          },
+          {
+            "content": "lake blue",
+            "id": "b",
+            "namespace": "lab"
+          },
+          {
+            "content": "lake green",
+            "id": "c",
+            "namespace": "lab"
+          },
+          {
+            "content": "lake 🌌星光",
+            "id": "d",
+            "namespace": "lab"
+          }
+        ],
+        "request": {
+          "at": 0,
+          "limit": 1,
+          "namespace": "lab",
+          "query": "lake"
+        }
+      },
+      "name": "truncate after tie"
+    },
+    {
+      "expected": [
+        {
+          "id": "",
+          "score": 0.18232159316539764
+        },
+        {
+          "id": "𐀀",
+          "score": 0.18232159316539764
+        }
+      ],
+      "input": {
+        "records": [
+          {
+            "content": "lake",
+            "id": "𐀀",
+            "namespace": "lab"
+          },
+          {
+            "content": "lake",
+            "id": "",
+            "namespace": "lab"
+          }
+        ],
+        "request": {
+          "at": 0,
+          "limit": 2,
+          "namespace": "lab",
+          "query": "lake"
+        }
+      },
+      "name": "UTF-8 ID fallback"
+    },
+    {
+      "expected": [
+        {
+          "id": "e",
+          "score": 0.6099694967269897
+        }
+      ],
+      "input": {
+        "records": [
+          {
+            "content": "deployment failed with err_auth_431",
+            "id": "e",
+            "namespace": "lab"
+          },
+          {
+            "content": "deployment 431",
+            "id": "n",
+            "namespace": "lab"
+          },
+          {
+            "content": "🌌 !!!",
+            "id": "p",
+            "namespace": "lab"
+          },
+          {
+            "content": "ERR_AUTH_431",
+            "id": "x",
+            "namespace": "private"
+          }
+        ],
+        "request": {
+          "at": 0,
+          "limit": 10,
+          "namespace": "lab",
+          "query": "ERR_AUTH_431  err_auth_431"
+        }
+      },
+      "name": "case and identifier"
+    },
+    {
+      "expected": [
+        {
+          "id": "b",
+          "score": 1.7923710346221924
+        },
+        {
+          "id": "a",
+          "score": 1.7923710346221924
+        },
+        {
+          "id": "c",
+          "score": 1.5915178060531616
+        }
+      ],
+      "input": {
+        "records": [
+          {
+            "content": "İ ος",
+            "id": "a",
+            "namespace": "lab"
+          },
+          {
+            "content": "ΟΣ ⅷ",
+            "id": "b",
+            "namespace": "lab"
+          },
+          {
+            "content": "观测台,观测台",
+            "id": "c",
+            "namespace": "lab"
+          },
+          {
+            "content": "观测台前",
+            "id": "d",
+            "namespace": "lab"
+          }
+        ],
+        "request": {
+          "at": 0,
+          "limit": 10,
+          "namespace": "lab",
+          "query": "İ ΟΣ Ⅷ 观测台"
+        }
+      },
+      "name": "Unicode and full lowercase"
+    },
+    {
+      "expected": [
+        {
+          "id": "d1",
+          "score": 1.9206411838531494
+        },
+        {
+          "id": "d4",
+          "score": 1.681018352508545
+        },
+        {
+          "id": "d2",
+          "score": 0.8897709846496582
+        }
+      ],
+      "input": {
+        "records": [
+          {
+            "content": "gamma beta alpha alpha delta",
+            "id": "d1",
+            "namespace": "lab"
+          },
+          {
+            "content": "alpha alpha beta",
+            "id": "d2",
+            "namespace": "lab"
+          },
+          {
+            "content": "beta beta beta alpha",
+            "id": "d3",
+            "namespace": "lab"
+          },
+          {
+            "content": "gamma delta",
+            "id": "d4",
+            "namespace": "lab"
+          }
+        ],
+        "request": {
+          "at": 0,
+          "limit": 3,
+          "namespace": "lab",
+          "query": "gamma BETA beta alpha delta"
+        }
+      },
+      "name": "sorted distinct terms and repeated words"
+    },
+    {
+      "expected": [
+        {
+          "id": "a",
+          "score": 1.518398404121399
+        },
+        {
+          "id": "b",
+          "score": 0.24163101613521576
+        }
+      ],
+      "input": {
+        "records": [
+          {
+            "content": "a a ｚ 𐀀",
+            "id": "a",
+            "namespace": "lab"
+          },
+          {
+            "content": "𐀀",
+            "id": "b",
+            "namespace": "lab"
+          }
+        ],
+        "request": {
+          "at": 0,
+          "limit": 2,
+          "namespace": "lab",
+          "query": "𐀀 ｚ a"
+        }
+      },
+      "name": "UTF-8 query term summation"
+    },
+    {
+      "expected": [
+        {
+          "id": "astral",
+          "score": 0.9808291792869568
+        },
+        {
+          "id": "mark",
+          "score": 0.9808291792869568
+        }
+      ],
+      "input": {
+        "records": [
+          {
+            "content": "՘",
+            "id": "mark",
+            "namespace": "lab"
+          },
+          {
+            "content": "𽀀",
+            "id": "astral",
+            "namespace": "lab"
+          },
+          {
+            "content": "a՘",
+            "id": "whole",
+            "namespace": "lab"
+          }
+        ],
+        "request": {
+          "at": 0,
+          "limit": 3,
+          "namespace": "lab",
+          "query": "՘ 𽀀"
+        }
+      },
+      "name": "Unicode 18 boundaries"
+    },
+    {
+      "expected": [
+        {
+          "id": "ignore-before",
+          "score": 1.3862943649291992
+        },
+        {
+          "id": "mapped",
+          "score": 1.3862943649291992
+        },
+        {
+          "id": "ignore-after",
+          "score": 1.3862943649291992
+        },
+        {
+          "id": "new",
+          "score": 1.3862943649291992
+        }
+      ],
+      "input": {
+        "records": [
+          {
+            "content": "ɷς",
+            "id": "new",
+            "namespace": "lab"
+          },
+          {
+            "content": "a՘ς",
+            "id": "ignore-before",
+            "namespace": "lab"
+          },
+          {
+            "content": "aσ՘a",
+            "id": "ignore-after",
+            "namespace": "lab"
+          },
+          {
+            "content": "𝽁",
+            "id": "mapped",
+            "namespace": "lab"
+          },
+          {
+            "content": "aσ՘",
+            "id": "other",
+            "namespace": "lab"
+          }
+        ],
+        "request": {
+          "at": 0,
+          "limit": 6,
+          "namespace": "lab",
+          "query": "꟝Σ A՘Σ AΣ՘A 𝽀"
+        }
+      },
+      "name": "Unicode 18 lowercase and contextual sigma"
+    },
+    {
+      "expected": [],
+      "input": {
+        "records": [
+          {
+            "content": "lake amber",
+            "id": "a",
+            "namespace": "lab"
+          },
+          {
+            "content": "lake blue",
+            "id": "b",
+            "namespace": "lab"
+          },
+          {
+            "content": "lake green",
+            "id": "c",
+            "namespace": "lab"
+          },
+          {
+            "content": "lake 🌌星光",
+            "id": "d",
+            "namespace": "lab"
+          }
+        ],
+        "request": {
+          "at": 0,
+          "limit": 1,
+          "namespace": "lab",
+          "query": "!!!"
+        }
+      },
+      "name": "no tokens"
+    },
+    {
+      "expected": [],
+      "input": {
+        "records": [],
+        "request": {
+          "at": 0,
+          "limit": 1,
+          "namespace": "lab",
+          "query": "lake"
+        }
+      },
+      "name": "empty index"
+    },
+    {
+      "expected": [],
+      "input": {
+        "records": [
+          {
+            "content": "lake",
+            "id": "p",
+            "namespace": "private"
+          }
+        ],
+        "request": {
+          "at": 0,
+          "limit": 1,
+          "namespace": "lab",
+          "query": "lake"
+        }
+      },
+      "name": "no scoped documents"
+    },
+    {
+      "expected": [],
+      "input": {
+        "records": [
+          {
+            "content": "!!!",
+            "id": "p",
+            "namespace": "lab"
+          }
+        ],
+        "request": {
+          "at": 0,
+          "limit": 1,
+          "namespace": "lab",
+          "query": "lake"
+        }
+      },
+      "name": "only punctuation"
+    },
+    {
+      "expected": [],
+      "input": {
+        "records": [
+          {
+            "content": "lake amber",
+            "id": "a",
+            "namespace": "lab"
+          },
+          {
+            "content": "lake blue",
+            "id": "b",
+            "namespace": "lab"
+          },
+          {
+            "content": "lake green",
+            "id": "c",
+            "namespace": "lab"
+          },
+          {
+            "content": "lake 🌌星光",
+            "id": "d",
+            "namespace": "lab"
+          }
+        ],
+        "request": {
+          "at": 0,
+          "limit": 1,
+          "namespace": "lab",
+          "query": "river"
+        }
+      },
+      "name": "no posting"
+    },
+    {
+      "expected": [
+        {
+          "id": "composed",
+          "score": 0.9808291792869568
+        }
+      ],
+      "input": {
+        "records": [
+          {
+            "content": "Café",
+            "id": "decomposed",
+            "namespace": "lab"
+          },
+          {
+            "content": "CAFÉ",
+            "id": "composed",
+            "namespace": "lab"
+          },
+          {
+            "content": "ＣＡＦÉ",
+            "id": "fullwidth",
+            "namespace": "lab"
+          }
+        ],
+        "request": {
+          "at": 0,
+          "limit": 3,
+          "namespace": "lab",
+          "query": "Café"
+        }
+      },
+      "name": "no compatibility normalization"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/lexical.rs:L10-L244",
+  "tieAnchor": "src/record.rs:L255-L260",
+  "tieKeys": [
+    {
+      "key": "3244421341483603138",
+      "length": 0
+    },
+    {
+      "key": "6898188129916750362",
+      "length": 1
+    },
+    {
+      "key": "4044267002487462221",
+      "length": 2
+    },
+    {
+      "key": "7716105225118852530",
+      "length": 3
+    },
+    {
+      "key": "1682181403707780205",
+      "length": 4
+    },
+    {
+      "key": "13977969801463309880",
+      "length": 8
+    },
+    {
+      "key": "11614541742905986389",
+      "length": 9
+    },
+    {
+      "key": "5907193857163435466",
+      "length": 16
+    },
+    {
+      "key": "1640703740538314834",
+      "length": 17
+    },
+    {
+      "key": "9589485916023015474",
+      "length": 32
+    },
+    {
+      "key": "9363565978212922093",
+      "length": 33
+    },
+    {
+      "key": "11106438931860277329",
+      "length": 64
+    },
+    {
+      "key": "6017919854615346286",
+      "length": 65
+    },
+    {
+      "key": "5775778900897682772",
+      "length": 96
+    },
+    {
+      "key": "9162085350442251487",
+      "length": 97
+    },
+    {
+      "key": "8043653096916085437",
+      "length": 128
+    },
+    {
+      "key": "16315798364638251985",
+      "length": 129
+    },
+    {
+      "key": "13557736765804221409",
+      "length": 239
+    },
+    {
+      "key": "16482237406255797125",
+      "length": 240
+    },
+    {
+      "key": "13480075259105291324",
+      "length": 241
+    },
+    {
+      "key": "4043414050042841676",
+      "length": 256
+    },
+    {
+      "key": "1584528795849729792",
+      "length": 1024
+    },
+    {
+      "key": "9280432691349023309",
+      "length": 1025
+    },
+    {
+      "key": "6045236584608491006",
+      "length": 2049
+    }
+  ],
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

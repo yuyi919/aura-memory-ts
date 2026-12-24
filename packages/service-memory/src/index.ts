@@ -15,5 +15,12 @@ export {
 } from "./generated/memory.ts"
 export { AuraStorage as Storage, AuraAlgorithm as Algorithm } from "./generated/memory.ts"
 export { remember, recall, contextCapsule } from "./api.ts"
-export { InMemoryStorage, LexicalAlgorithm, MemoryLive } from "./layers.ts"
+export {
+  InMemoryStorage,
+  LexicalAlgorithm,
+  MemoryLive,
+  Bm25Algorithm,
+  Bm25Memory,
+  MiniSearchAlgorithm,
+} from "./layers.ts"
 export { createMemory } from "./client.ts"

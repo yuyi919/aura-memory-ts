@@ -5,7 +5,7 @@
 ```text
 contract build:unit ─┬─> web build:unit    (vp build)
 shared   build:unit ─┴─> server build:unit (vp pack)
-service-memory      build:unit             (check:generated → vp pack)
+shared   build:unit ──> service-memory build:unit (check:generated → vp pack)
 service-forma-spike build:unit             (check:generated → vp pack)
 
 build:workspace  ──> check:workspace ──┐
@@ -13,7 +13,7 @@ build:workspace  ──> check:workspace ──┐
                  └─> smoke:packages ────┘
 ```
 
-全量验证包含六个 `build:unit`。两个应用都等待两个共享库，记忆服务与试验包分别校验生成物并打包。构建结束后，静态检查、测试与共享包消费验证可并行执行。CI 先检查 peer，再运行 `pnpm run verify` 并检查生成的包清单。`smoke:packages` 验证 `contract`、`shared`、`service-memory` 的无源码消费和记忆示例的浏览器打包。试验包的独立消费需在构建后另跑。
+全量验证包含六个 `build:unit`。两个应用都等待两个共享库，记忆服务依赖 `shared` 的 UTF-8 编码，等待其产物就绪。记忆服务与试验包分别校验生成物并打包。构建结束后，静态检查、测试与共享包消费验证可并行执行。CI 先检查 peer，再运行 `pnpm run verify` 并检查生成的包清单。`smoke:packages` 验证 `contract`、`shared`、`service-memory` 的无源码消费和记忆示例的浏览器打包。试验包的独立消费需在构建后另跑。
 
 | 需要什么                 | 命令                                                                               |
 | ------------------------ | ---------------------------------------------------------------------------------- |

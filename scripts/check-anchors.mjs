@@ -21,15 +21,23 @@ function validRange(anchor) {
 }
 
 const failures = []
-const fixture = JSON.parse(
-  readFileSync(resolve(root, "fixtures/golden/phase-1/memory.json"), "utf8"),
-)
-if (
-  fixture.upstreamCommit !== commit ||
-  !validRange(fixture.sourceAnchor) ||
-  !validRange(fixture.ranking?.sourceAnchor)
-) {
-  failures.push("memory.json: invalid upstream commit or sourceAnchor")
+function golden(name) {
+  return JSON.parse(readFileSync(resolve(root, "fixtures/golden/phase-1", name), "utf8"))
+}
+
+const memory = golden("memory.json")
+const lexical = golden("lexical.json")
+for (const [name, fixture, extra] of [
+  ["memory.json", memory, memory.ranking?.sourceAnchor],
+  ["lexical.json", lexical, lexical.tieAnchor],
+]) {
+  if (
+    fixture.upstreamCommit !== commit ||
+    !validRange(fixture.sourceAnchor) ||
+    !validRange(extra)
+  ) {
+    failures.push(name + ": invalid upstream commit or source anchor")
+  }
 }
 const targets = globSync("packages/{algorithm,service-algorithm,service-memory}/src/**/*.{ts,mts}")
   .map((file) => file.replaceAll("\\", "/"))

@@ -1,5 +1,6 @@
 import { expect, test } from "vite-plus/test"
-import { rank, pack } from "../src/algorithm.ts"
+import { pack } from "../src/algorithm.ts"
+import { rankBm25 as rank } from "../src/bm25.ts"
 
 const request = { namespace: "team", query: "deploy", at: 10, limit: 10 }
 const row = { id: "a", namespace: "team", content: "deploy today" }
@@ -37,7 +38,7 @@ test("exact terms preserve identifiers and repeated terms do not change a score"
   expect(search("!...")).toEqual([])
 })
 
-test("rank uses descending score then ascending ID before applying limit", () => {
+test("rank uses descending score then ascending ID for equal content before applying limit", () => {
   const records = Object.freeze([
     { ...row, id: "z" },
     row,

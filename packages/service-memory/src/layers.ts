@@ -1,11 +1,15 @@
 import { Effect, Layer } from "effect"
-import { pack, rank } from "./algorithm.ts"
+import { pack } from "./algorithm.ts"
+import { rankBm25 } from "./bm25.ts"
+import { rankMiniSearch } from "./minisearch.ts"
 import {
   AlgorithmError,
   AuraAlgorithm,
   AuraStorage,
   StorageError,
   type MemoryRecord,
+  type Hit,
+  type RecallQuery,
 } from "./generated/memory.ts"
 
 // @aura-source src/record.rs:L214-L252
@@ -28,17 +32,28 @@ export const InMemoryStorage = Layer.sync(AuraStorage, () => {
 
 // @aura-source src/lexical.rs:L122-L232
 // @aura-source src/context_capsule.rs:L292-L333
-export const LexicalAlgorithm = Layer.succeed(AuraAlgorithm, {
-  rank: (records, request) =>
-    Effect.try({
-      try: () => rank(records, request),
-      catch: () => new AlgorithmError({ reason: "lexical ranking failed" }),
-    }),
-  pack: (hits, namespace, budget) =>
-    Effect.try({
-      try: () => pack(hits, namespace, budget),
-      catch: () => new AlgorithmError({ reason: "capsule packing failed" }),
-    }),
-})
+function lexicalLayer(
+  rank: (records: readonly MemoryRecord[], request: RecallQuery) => readonly Hit[],
+) {
+  return Layer.succeed(AuraAlgorithm, {
+    rank: (records, request) =>
+      Effect.try({
+        try: () => rank(records, request),
+        catch: () => new AlgorithmError({ reason: "lexical ranking failed" }),
+      }),
+    pack: (hits, namespace, budget) =>
+      Effect.try({
+        try: () => pack(hits, namespace, budget),
+        catch: () => new AlgorithmError({ reason: "capsule packing failed" }),
+      }),
+  })
+}
 
+// Constructing the layers does not acquire resources. Let browser builds omit unused adapters.
+export const Bm25Algorithm = /* @__PURE__ */ lexicalLayer(rankBm25)
+export const MiniSearchAlgorithm = /* @__PURE__ */ lexicalLayer(rankMiniSearch)
+
+// Keep the public default stable. Regression tests opt into the Rust reference layer.
+export const LexicalAlgorithm = MiniSearchAlgorithm
 export const MemoryLive = Layer.merge(InMemoryStorage, LexicalAlgorithm)
+export const Bm25Memory = /* @__PURE__ */ Layer.merge(InMemoryStorage, Bm25Algorithm)

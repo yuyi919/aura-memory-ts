@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "private": true,
   "files": [
-    "dist"
+    "dist",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "type": "module",
   "exports": {
@@ -15,6 +16,7 @@
     "check:generated": "forma check spec/memory.lisp && node generate.mjs --check"
   },
   "dependencies": {
+    "@aura-memory/shared": "workspace:*",
     "effect": "catalog:",
     "minisearch": "7.3.0"
   },

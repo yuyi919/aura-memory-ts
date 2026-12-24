@@ -1,12 +1,12 @@
 import { expect, test } from "vite-plus/test"
-import { createMemory } from "../src/index.ts"
+import { Bm25Memory, createMemory } from "../src/index.ts"
 
 const record = { id: "m1", namespace: "work", content: "aurora over the bay" }
 const query = { namespace: "work", query: "aurora", limit: 10, at: 100 }
 
 test("namespaces, duplicate rejection, snapshots and separate runtimes isolate writes", async () => {
-  const a = createMemory()
-  const b = createMemory()
+  const a = createMemory(Bm25Memory)
+  const b = createMemory(Bm25Memory)
   try {
     const input = { ...record }
     const saved = await a.remember(input)
@@ -33,7 +33,7 @@ test("namespaces, duplicate rejection, snapshots and separate runtimes isolate w
 })
 
 test("a duplicate race saves exactly once and invalid input never reaches storage", async () => {
-  const memory = createMemory()
+  const memory = createMemory(Bm25Memory)
   try {
     await expect(memory.remember({ ...record, validUntil: NaN })).rejects.toMatchObject({
       _tag: "InputError",
@@ -51,7 +51,7 @@ test("a duplicate race saves exactly once and invalid input never reaches storag
 })
 
 test("business time, limit and budget have separate scopes", async () => {
-  const memory = createMemory()
+  const memory = createMemory(Bm25Memory)
   try {
     await memory.remember({ ...record, id: "z", validFrom: 100 })
     await memory.remember({ ...record, id: "expired", validUntil: 100 })

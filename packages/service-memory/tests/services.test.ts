@@ -4,7 +4,7 @@ import {
   Algorithm,
   AlgorithmError,
   InputError,
-  LexicalAlgorithm,
+  Bm25Algorithm,
   createMemory,
   Storage,
   StorageError,
@@ -80,10 +80,24 @@ test("a replacement storage layer cannot introduce out-of-scope or expired hits"
         { ...record, namespace: "private" },
       ]),
   })
-  const client = createMemory(Layer.merge(storage, LexicalAlgorithm))
+  const client = createMemory(Layer.merge(storage, Bm25Algorithm))
   try {
     expect(await client.recall(query)).toEqual([])
     expect((await client.contextCapsule(query, 50)).entries).toEqual([])
+  } finally {
+    await client.close()
+  }
+})
+
+test("replacement storage cannot count the same visible record ID twice", async () => {
+  const storage = Layer.succeed(Storage, {
+    save: Effect.succeed,
+    read: () => Effect.succeed([record, { ...record, content: "meeting again" }]),
+  })
+  const client = createMemory(Layer.merge(storage, Bm25Algorithm))
+  try {
+    await expect(client.recall(query)).rejects.toMatchObject({ _tag: "AlgorithmError" })
+    await expect(client.contextCapsule(query, 50)).rejects.toMatchObject({ _tag: "AlgorithmError" })
   } finally {
     await client.close()
   }
