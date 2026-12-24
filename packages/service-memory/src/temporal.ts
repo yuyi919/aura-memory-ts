@@ -1,0 +1,152 @@
+// @aura-source src/aura.rs:L3049-L3163
+// @aura-source src/recall_service.rs:L124-L150
+import { Clock, Context, Effect, Layer, Option, Scheduler } from "effect"
+import { activateAndStrengthen, type Activation } from "./activation.ts"
+import { attachEmbeddings } from "./embedding-layer.ts"
+import {
+  configureRecall,
+  makePlan,
+  type MultiSignalOptions,
+  type RecallProvenance,
+} from "./expansion.ts"
+import type { FusionMode } from "./fusion.ts"
+import {
+  AuraAlgorithm,
+  AuraLLM,
+  AuraTimeline,
+  StorageError,
+  type MemoryRecord,
+  type MemoryActivity,
+} from "./generated/memory.ts"
+import { InMemoryStorage } from "./layers.ts"
+import { Storage } from "./storage.ts"
+
+type Timed = Activation & {
+  readonly createdAt: number
+  readonly provenance: RecallProvenance
+}
+
+// @aura-source src/record.rs:L214-L252
+// Last supported year of the four-digit RFC 3339 timestamp used in trust scoring.
+const startOfYear10000 = 253_402_300_800_000
+// A custom clock effect can explicitly yield after sampling. Use the injected
+// clock's synchronous accessor for commits, just like Effect's default clock.
+const commitMillis = /* @__PURE__ */ Clock.clockWith((clock) =>
+  Effect.sync(() => clock.currentTimeMillisUnsafe()),
+)
+const systemTime = /* @__PURE__ */ Effect.flatMap(commitMillis, (ms) =>
+  Number.isFinite(ms) && ms < startOfYear10000
+    ? Effect.succeed(Math.max(0, ms) / 1000)
+    : Effect.fail(new StorageError({ reason: "invalid system clock" })),
+)
+
+function snapshot(row: Timed): MemoryActivity {
+  const { createdAt, lastActivated, strength, activationCount, activationVelocity } = row
+  return { createdAt, lastActivated, strength, activationCount, activationVelocity }
+}
+
+// Prevent a budget yield between synchronous map updates and their result. An
+// uninterruptible effect alone still lets readers observe partial commits.
+// Only wrap the private in-memory operations, never ranking or model calls.
+const commit = Effect.provideService(Scheduler.PreventSchedulerYield, true)
+
+/** Independent in-memory history. Supply the optional model explicitly, or use DefaultNoopLlmLayer. */
+export function makeTemporalMemory(options: MultiSignalOptions = {}, mode: FusionMode = "family") {
+  const { minStrength = 0.1, expandConnections = true, trust = {}, nodes = [] } = options
+  const config = configureRecall({ minStrength, expandConnections, trust, nodes })
+  return Layer.effectContext(
+    Effect.gen(function* () {
+      const base = yield* Storage
+      const read = base.read
+      if (!read) throw new Error("Temporal memory requires scoped reads")
+      const llm = yield* AuraLLM
+      const states = new Map<string, Map<string, Timed>>()
+      const lookup = ({ namespace, id }: MemoryRecord) => states.get(namespace)?.get(id)
+      const plan = makePlan({
+        ...config,
+        metadata(record) {
+          const initial = config.metadata(record)
+          const row = lookup(record)
+          if (!row) return initial
+          const { strength, connections, provenance } = row
+          return { ...initial, strength, connections, provenance }
+        },
+      })
+      // Commit creation time with the private synchronous store, before any optional provider.
+      const timed = Storage.of({
+        read,
+        save: (record) =>
+          Effect.flatMap(systemTime, (createdAt) =>
+            Effect.map(base.save(record), (saved) => {
+              const { namespace, id } = saved
+              const initial = config.metadata(saved)
+              const bucket = states.get(namespace) ?? new Map<string, Timed>()
+              bucket.set(id, {
+                createdAt,
+                lastActivated: createdAt,
+                activationCount: 0,
+                activationVelocity: 0,
+                strength: initial.strength,
+                connections: initial.connections,
+                provenance: {
+                  source: "agent",
+                  createdAt: new Date(createdAt * 1000).toISOString(),
+                  ...initial.provenance,
+                },
+              })
+              states.set(namespace, bucket)
+              return saved
+            }),
+          ).pipe(Effect.uninterruptible, commit),
+      })
+      const { storage, algorithm, rank } = attachEmbeddings(timed, llm, mode, plan, true)
+      // @aura-source src/aura.rs:L3343-L3364
+      // @aura-source src/recall_service.rs:L302-L319
+      const timeline = AuraTimeline.of({
+        searchAsOf: (request) =>
+          Effect.flatMap(read(request.namespace), (rows) => rank(rows, request)),
+        searchAt: (request) =>
+          Effect.flatMap(read(request.namespace), (rows) =>
+            rank(rows, request, (record) => (lookup(record)?.createdAt ?? Infinity) <= request.at),
+          ),
+        activity: (namespace, id) =>
+          Effect.sync(() =>
+            Option.map(Option.fromNullishOr(states.get(namespace)?.get(id)), snapshot),
+          ),
+        // @aura-source src/recall_service.rs:L201-L213
+        // Compute against current state after ranking, then publish the whole patch without yielding.
+        activate: (hits) => {
+          const first = hits[0]
+          if (!first) return Effect.succeed(hits)
+          // Hand off after the potentially expensive read. Cancellation is accepted
+          // here, before taking the commit timestamp or changing any live row.
+          const publish = Effect.flatMap(systemTime, (now) =>
+            Effect.try({
+              try: () => {
+                const bucket = states.get(first.record.namespace)
+                if (!bucket) throw new Error("missing activation namespace")
+                const patch = activateAndStrengthen(
+                  bucket,
+                  hits.map((hit) => hit.record.id),
+                  now,
+                )
+                for (const [id, change] of patch) {
+                  const row = bucket.get(id)
+                  if (!row) throw new Error("missing activation")
+                  bucket.set(id, { ...row, ...change })
+                }
+                return hits
+              },
+              catch: () => new StorageError({ reason: "activation failed" }),
+            }),
+          )
+          return Effect.andThen(Effect.yieldNow, publish.pipe(commit))
+        },
+      })
+      return Context.make(Storage, storage).pipe(
+        Context.add(AuraAlgorithm, algorithm),
+        Context.add(AuraTimeline, timeline),
+      )
+    }),
+  ).pipe(Layer.provide(Layer.fresh(InMemoryStorage)))
+}

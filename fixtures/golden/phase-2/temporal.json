@@ -1,0 +1,990 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "initial": {
+          "entry": 0
+        },
+        "steps": [
+          {
+            "activationCounts": {
+              "entry": 0
+            },
+            "hits": [
+              {
+                "activationCount": 0,
+                "id": "entry",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "entry": 0
+            },
+            "hits": []
+          },
+          {
+            "activationCounts": {
+              "entry": 0
+            },
+            "hits": []
+          },
+          {
+            "activationCounts": {
+              "entry": 0
+            },
+            "hits": [
+              {
+                "activationCount": 0,
+                "id": "entry",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "entry": 0
+            },
+            "hits": []
+          },
+          {
+            "activationCounts": {
+              "entry": 0
+            },
+            "hits": []
+          }
+        ]
+      },
+      "input": {
+        "documents": [
+          {
+            "content": "harbor ledger",
+            "id": "entry",
+            "validFrom": 10.25,
+            "validUntil": 20.5
+          }
+        ],
+        "namespace": "lab",
+        "steps": [
+          {
+            "at": 10.25,
+            "expandConnections": false,
+            "kind": "asOf",
+            "limit": 2,
+            "query": "ledger"
+          },
+          {
+            "at": 10.25,
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 2,
+            "query": "ledger"
+          },
+          {
+            "at": 10.0,
+            "expandConnections": false,
+            "kind": "asOf",
+            "limit": 2,
+            "query": "ledger"
+          },
+          {
+            "at": 20.25,
+            "expandConnections": false,
+            "kind": "asOf",
+            "limit": 2,
+            "query": "ledger"
+          },
+          {
+            "at": 20.5,
+            "expandConnections": false,
+            "kind": "asOf",
+            "limit": 2,
+            "query": "ledger"
+          },
+          {
+            "at": 7000000000.0,
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 2,
+            "query": "ledger"
+          }
+        ]
+      },
+      "name": "backfilled fact and half-open interval"
+    },
+    {
+      "expected": {
+        "initial": {
+          "chart": 0,
+          "coast": 0
+        },
+        "steps": [
+          {
+            "activationCounts": {
+              "chart": 1,
+              "coast": 0
+            },
+            "hits": [
+              {
+                "activationCount": 0,
+                "id": "chart",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "chart": 1,
+              "coast": 0
+            },
+            "hits": [
+              {
+                "activationCount": 0,
+                "id": "coast",
+                "score": 0.42271503806114197
+              },
+              {
+                "activationCount": 1,
+                "id": "chart",
+                "score": 0.42043009400367737
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "chart": 2,
+              "coast": 1
+            },
+            "hits": [
+              {
+                "activationCount": 0,
+                "id": "coast",
+                "score": 0.42271503806114197
+              },
+              {
+                "activationCount": 1,
+                "id": "chart",
+                "score": 0.42043009400367737
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "chart": 3,
+              "coast": 2
+            },
+            "hits": [
+              {
+                "activationCount": 1,
+                "id": "coast",
+                "score": 0.42271503806114197
+              },
+              {
+                "activationCount": 2,
+                "id": "chart",
+                "score": 0.42043009400367737
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "chart": 3,
+              "coast": 2
+            },
+            "hits": [
+              {
+                "activationCount": 2,
+                "id": "coast",
+                "score": 0.42271503806114197
+              },
+              {
+                "activationCount": 3,
+                "id": "chart",
+                "score": 0.42043009400367737
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "chart": 3,
+              "coast": 2
+            },
+            "hits": []
+          },
+          {
+            "activationCounts": {
+              "chart": 3,
+              "coast": 2
+            },
+            "hits": [
+              {
+                "activationCount": 2,
+                "id": "coast",
+                "score": 0.42271503806114197
+              },
+              {
+                "activationCount": 3,
+                "id": "chart",
+                "score": 0.42043009400367737
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "chart": 3,
+              "coast": 3
+            },
+            "hits": [
+              {
+                "activationCount": 2,
+                "id": "coast",
+                "score": 0.28333333134651184
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "chart": 3,
+              "coast": 3
+            },
+            "hits": []
+          }
+        ]
+      },
+      "input": {
+        "documents": [
+          {
+            "content": "tide chart",
+            "id": "chart"
+          },
+          {
+            "content": "tide coast",
+            "id": "coast"
+          }
+        ],
+        "namespace": "lab",
+        "steps": [
+          {
+            "at": "chart",
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 2,
+            "query": "tide"
+          },
+          {
+            "at": "chart",
+            "expandConnections": false,
+            "kind": "asOf",
+            "limit": 2,
+            "query": "tide"
+          },
+          {
+            "at": "coast",
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 2,
+            "query": "tide"
+          },
+          {
+            "at": "coast",
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 2,
+            "query": "tide"
+          },
+          {
+            "at": "coast",
+            "expandConnections": false,
+            "kind": "asOf",
+            "limit": 2,
+            "query": "tide"
+          },
+          {
+            "at": -1000000.0,
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 2,
+            "query": "tide"
+          },
+          {
+            "at": -1000000.0,
+            "expandConnections": false,
+            "kind": "asOf",
+            "limit": 2,
+            "query": "tide"
+          },
+          {
+            "at": 7000000000.0,
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 1,
+            "query": "tide"
+          },
+          {
+            "at": 7000000000.0,
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 2,
+            "query": "🪐"
+          }
+        ]
+      },
+      "name": "write boundary, repeated reads and empty match"
+    },
+    {
+      "expected": {
+        "initial": {
+          "new": 0,
+          "old": 0
+        },
+        "steps": [
+          {
+            "activationCounts": {
+              "new": 0,
+              "old": 1
+            },
+            "hits": [
+              {
+                "activationCount": 0,
+                "id": "old",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "new": 1,
+              "old": 1
+            },
+            "hits": [
+              {
+                "activationCount": 0,
+                "id": "new",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "new": 1,
+              "old": 1
+            },
+            "hits": [
+              {
+                "activationCount": 1,
+                "id": "new",
+                "score": 0.42499998211860657
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "documents": [
+          {
+            "content": "gauge north",
+            "id": "old",
+            "validUntil": 7000000000.25
+          },
+          {
+            "content": "gauge south",
+            "id": "new",
+            "validFrom": 7000000000.25
+          }
+        ],
+        "namespace": "lab",
+        "steps": [
+          {
+            "at": 7000000000.0,
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 2,
+            "query": "gauge"
+          },
+          {
+            "at": 7000000000.25,
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 2,
+            "query": "gauge"
+          },
+          {
+            "at": 7000000000.25,
+            "expandConnections": false,
+            "kind": "asOf",
+            "limit": 2,
+            "query": "gauge"
+          }
+        ]
+      },
+      "name": "adjacent open-ended windows on known facts"
+    },
+    {
+      "expected": {
+        "initial": {
+          "stone": 0,
+          "tree": 0
+        },
+        "steps": [
+          {
+            "activationCounts": {
+              "stone": 0,
+              "tree": 0
+            },
+            "hits": [
+              {
+                "activationCount": 0,
+                "id": "stone",
+                "score": 0.42271503806114197
+              },
+              {
+                "activationCount": 0,
+                "id": "tree",
+                "score": 0.42043009400367737
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "documents": [
+          {
+            "content": "cedar",
+            "id": "tree"
+          },
+          {
+            "content": "quartz map",
+            "id": "stone"
+          }
+        ],
+        "namespace": "lab",
+        "steps": [
+          {
+            "at": 100.0,
+            "expandConnections": false,
+            "kind": "asOf",
+            "limit": 2,
+            "query": "quartz cedar"
+          }
+        ]
+      },
+      "name": "visible pair alone"
+    },
+    {
+      "expected": {
+        "initial": {
+          "key": 0,
+          "post": 0,
+          "stone": 0,
+          "tree": 0
+        },
+        "steps": [
+          {
+            "activationCounts": {
+              "key": 0,
+              "post": 0,
+              "stone": 0,
+              "tree": 0
+            },
+            "hits": [
+              {
+                "activationCount": 0,
+                "id": "stone",
+                "score": 0.42499998211860657
+              },
+              {
+                "activationCount": 0,
+                "id": "tree",
+                "score": 0.41814514994621277
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "key": 0,
+              "post": 0,
+              "stone": 1,
+              "tree": 1
+            },
+            "hits": [
+              {
+                "activationCount": 0,
+                "id": "stone",
+                "score": 0.42499998211860657
+              },
+              {
+                "activationCount": 0,
+                "id": "tree",
+                "score": 0.41814514994621277
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "key": 1,
+              "post": 1,
+              "stone": 2,
+              "tree": 2
+            },
+            "hits": [
+              {
+                "activationCount": 1,
+                "id": "stone",
+                "score": 0.42499998211860657
+              },
+              {
+                "activationCount": 1,
+                "id": "tree",
+                "score": 0.41814514994621277
+              },
+              {
+                "activationCount": 0,
+                "id": "key",
+                "score": 0.4115079641342163
+              },
+              {
+                "activationCount": 0,
+                "id": "post",
+                "score": 0.40507814288139343
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "documents": [
+          {
+            "content": "cedar",
+            "id": "tree"
+          },
+          {
+            "content": "quartz map",
+            "id": "stone"
+          },
+          {
+            "content": "cedar key",
+            "id": "key",
+            "validFrom": 7000000000.0
+          },
+          {
+            "content": "cedar post",
+            "id": "post",
+            "validFrom": 7000000000.0
+          }
+        ],
+        "namespace": "lab",
+        "steps": [
+          {
+            "at": 100.0,
+            "expandConnections": false,
+            "kind": "asOf",
+            "limit": 2,
+            "query": "quartz cedar"
+          },
+          {
+            "at": "stone",
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 2,
+            "query": "quartz cedar"
+          },
+          {
+            "at": 7000000000.0,
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 4,
+            "query": "quartz cedar"
+          }
+        ]
+      },
+      "name": "invisible documents change namespace statistics"
+    },
+    {
+      "expected": {
+        "initial": {
+          "item": 0
+        },
+        "steps": [
+          {
+            "activationCounts": {
+              "item": 1
+            },
+            "hits": [
+              {
+                "activationCount": 0,
+                "id": "item",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "item": 1
+            },
+            "error": "timestamp must be a finite Unix timestamp"
+          },
+          {
+            "activationCounts": {
+              "item": 1
+            },
+            "error": "timestamp must be a finite Unix timestamp"
+          },
+          {
+            "activationCounts": {
+              "item": 1
+            },
+            "error": "timestamp must be a finite Unix timestamp"
+          },
+          {
+            "activationCounts": {
+              "item": 1
+            },
+            "error": "timestamp must be a finite Unix timestamp"
+          },
+          {
+            "activationCounts": {
+              "item": 1
+            },
+            "error": "timestamp must be a finite Unix timestamp"
+          },
+          {
+            "activationCounts": {
+              "item": 1
+            },
+            "error": "timestamp must be a finite Unix timestamp"
+          },
+          {
+            "activationCounts": {
+              "item": 2
+            },
+            "hits": [
+              {
+                "activationCount": 1,
+                "id": "item",
+                "score": 0.42499998211860657
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "documents": [
+          {
+            "content": "archive",
+            "id": "item"
+          }
+        ],
+        "namespace": "lab",
+        "steps": [
+          {
+            "at": 7000000000.0,
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 1,
+            "query": "archive"
+          },
+          {
+            "at": "NaN",
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 1,
+            "query": "archive"
+          },
+          {
+            "at": "NaN",
+            "expandConnections": false,
+            "kind": "asOf",
+            "limit": 1,
+            "query": "archive"
+          },
+          {
+            "at": "Infinity",
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 1,
+            "query": "archive"
+          },
+          {
+            "at": "Infinity",
+            "expandConnections": false,
+            "kind": "asOf",
+            "limit": 1,
+            "query": "archive"
+          },
+          {
+            "at": "-Infinity",
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 1,
+            "query": "archive"
+          },
+          {
+            "at": "-Infinity",
+            "expandConnections": false,
+            "kind": "asOf",
+            "limit": 1,
+            "query": "archive"
+          },
+          {
+            "at": 7000000000.0,
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 1,
+            "query": "archive"
+          }
+        ]
+      },
+      "name": "invalid timestamps between successful reads"
+    },
+    {
+      "expected": {
+        "initial": {
+          "amber": 0,
+          "birch": 0,
+          "cedar": 0,
+          "delta": 0,
+          "elm": 0,
+          "fir": 0,
+          "grove": 0,
+          "hazel": 0,
+          "iris": 0,
+          "jade": 0,
+          "kelp": 0,
+          "lily": 0
+        },
+        "steps": [
+          {
+            "activationCounts": {
+              "amber": 1,
+              "birch": 1,
+              "cedar": 0,
+              "delta": 1,
+              "elm": 1,
+              "fir": 1,
+              "grove": 1,
+              "hazel": 0,
+              "iris": 1,
+              "jade": 1,
+              "kelp": 1,
+              "lily": 1
+            },
+            "hits": [
+              {
+                "activationCount": 0,
+                "id": "fir",
+                "score": 0.4182177186012268
+              },
+              {
+                "activationCount": 0,
+                "id": "iris",
+                "score": 0.4051440358161926
+              },
+              {
+                "activationCount": 0,
+                "id": "kelp",
+                "score": 0.40407752990722656
+              },
+              {
+                "activationCount": 0,
+                "id": "grove",
+                "score": 0.3992961645126343
+              },
+              {
+                "activationCount": 0,
+                "id": "lily",
+                "score": 0.3989090919494629
+              },
+              {
+                "activationCount": 0,
+                "id": "amber",
+                "score": 0.3939915597438812
+              },
+              {
+                "activationCount": 0,
+                "id": "elm",
+                "score": 0.3923535943031311
+              },
+              {
+                "activationCount": 0,
+                "id": "birch",
+                "score": 0.3873509168624878
+              },
+              {
+                "activationCount": 0,
+                "id": "jade",
+                "score": 0.3869977593421936
+              },
+              {
+                "activationCount": 0,
+                "id": "delta",
+                "score": 0.37414607405662537
+              },
+              {
+                "activationCount": 0,
+                "id": "hazel",
+                "score": 0.368618369102478
+              },
+              {
+                "activationCount": 0,
+                "id": "cedar",
+                "score": 0.36175990104675293
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "amber": 1,
+              "birch": 1,
+              "cedar": 0,
+              "delta": 1,
+              "elm": 1,
+              "fir": 1,
+              "grove": 1,
+              "hazel": 0,
+              "iris": 1,
+              "jade": 1,
+              "kelp": 1,
+              "lily": 1
+            },
+            "hits": [
+              {
+                "activationCount": 1,
+                "id": "fir",
+                "score": 0.4182177186012268
+              },
+              {
+                "activationCount": 1,
+                "id": "iris",
+                "score": 0.4051440358161926
+              },
+              {
+                "activationCount": 1,
+                "id": "kelp",
+                "score": 0.40407752990722656
+              },
+              {
+                "activationCount": 1,
+                "id": "grove",
+                "score": 0.3992961645126343
+              },
+              {
+                "activationCount": 1,
+                "id": "lily",
+                "score": 0.3989090919494629
+              },
+              {
+                "activationCount": 1,
+                "id": "amber",
+                "score": 0.3939915597438812
+              },
+              {
+                "activationCount": 1,
+                "id": "elm",
+                "score": 0.3923535943031311
+              },
+              {
+                "activationCount": 1,
+                "id": "birch",
+                "score": 0.3873509168624878
+              },
+              {
+                "activationCount": 1,
+                "id": "jade",
+                "score": 0.3869977593421936
+              },
+              {
+                "activationCount": 1,
+                "id": "delta",
+                "score": 0.37414607405662537
+              },
+              {
+                "activationCount": 0,
+                "id": "hazel",
+                "score": 0.368618369102478
+              },
+              {
+                "activationCount": 0,
+                "id": "cedar",
+                "score": 0.36175990104675293
+              }
+            ]
+          }
+        ]
+      },
+      "input": {
+        "documents": [
+          {
+            "content": "observatory beacon amber",
+            "id": "amber"
+          },
+          {
+            "content": "observatory beacon birch",
+            "id": "birch"
+          },
+          {
+            "content": "observatory beacon cedar",
+            "id": "cedar"
+          },
+          {
+            "content": "observatory beacon delta",
+            "id": "delta"
+          },
+          {
+            "content": "observatory beacon elm",
+            "id": "elm"
+          },
+          {
+            "content": "observatory beacon fir",
+            "id": "fir"
+          },
+          {
+            "content": "observatory beacon grove",
+            "id": "grove"
+          },
+          {
+            "content": "observatory beacon hazel",
+            "id": "hazel"
+          },
+          {
+            "content": "observatory beacon iris",
+            "id": "iris"
+          },
+          {
+            "content": "observatory beacon jade",
+            "id": "jade"
+          },
+          {
+            "content": "observatory beacon kelp",
+            "id": "kelp"
+          },
+          {
+            "content": "observatory beacon lily",
+            "id": "lily"
+          }
+        ],
+        "namespace": "lab",
+        "steps": [
+          {
+            "at": 7000000000.0,
+            "expandConnections": false,
+            "kind": "at",
+            "limit": 12,
+            "query": "observatory beacon"
+          },
+          {
+            "at": 7000000000.0,
+            "expandConnections": false,
+            "kind": "asOf",
+            "limit": 12,
+            "query": "observatory beacon"
+          }
+        ]
+      },
+      "name": "only ten of twelve returned records activate"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/aura.rs:L3049-L3163",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

@@ -106,8 +106,7 @@ function snapshotProvenance(
 // @aura-source src/recall.rs:L1703-L1716
 // Copy trusted metadata once at configuration time. It cannot create a record,
 // grant access to one or supply stale content in place of the current read.
-export function prepareRecall(options?: MultiSignalOptions) {
-  if (options === undefined) return
+export function configureRecall(options: MultiSignalOptions) {
   const { nodes = [], minStrength = 0, expandConnections = false, trust } = options
   requireArray(nodes)
   if (typeof expandConnections !== "boolean") {
@@ -135,6 +134,19 @@ export function prepareRecall(options?: MultiSignalOptions) {
   function metadata({ namespace, id }: MemoryRecord) {
     return byNamespace.get(namespace)?.get(id) ?? defaults
   }
+  return { metadata, minimum, expandConnections, scoreTrust }
+}
+
+export function prepareRecall(options?: MultiSignalOptions) {
+  return options === undefined ? undefined : makePlan(configureRecall(options))
+}
+
+export function makePlan({
+  metadata,
+  minimum,
+  expandConnections,
+  scoreTrust,
+}: ReturnType<typeof configureRecall>) {
   function eligible(record: MemoryRecord) {
     return metadata(record).strength >= minimum
   }

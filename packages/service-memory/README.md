@@ -163,6 +163,41 @@ try {
 
 默认客户端和普通 `MultiSignalMemory` 不调用模型。仅在显式启用向量且存储未提供 `search` 时，新提交的正文和存在可见向量时的查询会传给注入的提供者。向量仅在当前实例内使用，不自动补算历史记录。重开 SQLite 后旧记录仍可通过词法查询，默认 FTS5 下推始终优先。范围及失败语义见 [ADR 0013](../../docs/adr/0013-optional-embedding-fusion.md)。
 
+## 回看业务时间与系统时间
+
+`makeTemporalMemory()` 使用独立内存实例和显式模型提供者。`recallAsOf` 查当时有效的记录，包括事后补录。`recallAt` 只查当时已写入且有效的记录，成功后激活前十条并加强共召回的边。`at` 和 `memoryActivity` 中的时间均为 Unix 秒。下例先回看写入之前，再查询恰好写入的时刻。
+
+```ts
+import { Layer, ManagedRuntime, Option } from "effect"
+import {
+  DefaultNoopLlmLayer,
+  makeTemporalMemory,
+  memoryActivity,
+  recallAsOf,
+  recallAt,
+  remember,
+} from "@aura-memory/service-memory"
+
+const runtime = ManagedRuntime.make(makeTemporalMemory().pipe(Layer.provide(DefaultNoopLlmLayer)))
+try {
+  const request = { namespace: "lab", query: "ledger", at: 100, limit: 1 }
+  await runtime.runPromise(
+    remember({ namespace: "lab", id: "m1", content: "ledger", validFrom: 100 }),
+  )
+  const activity = memoryActivity("lab", "m1")
+  const { createdAt } = Option.getOrThrow(await runtime.runPromise(activity))
+  const fact = await runtime.runPromise(recallAsOf(request))
+  const known = await runtime.runPromise(recallAt(request))
+  console.log(fact.length, known.length) // 1, 0
+  await runtime.runPromise(recallAt({ ...request, at: createdAt }))
+  console.log(Option.getOrThrow(await runtime.runPromise(activity)).activationCount) // 1
+} finally {
+  await runtime.dispose()
+}
+```
+
+默认按 `family` 融合，开启关系扩散和信任，最低强度为 0.1。`recall` 与 `contextCapsule` 在此装配上仍只读。召回按当前的同域统计量和关系权重计算，事后新增记录可能改变过去时点的分数。命名空间的访问控制由宿主负责。排名后、激活前可以取消。即使单独运行 `recallAt`，在状态已发布、结果尚未送达时仍可能收到中断，已完成的激活不会回滚。重试前可检查 `memoryActivity`。并发时计数无法唯一标识某次调用，避免盲目重试。释放实例后无历史恢复。详见 [ADR 0016](../../docs/adr/0016-temporal-recall.md)。
+
 ## 替换存储
 
 `createMemory(Layer.merge(storage, Bm25Algorithm))` 可接收自定义 `Storage` Layer。`save` 必填，须原样保存可选标签。不支持的适配器应在含标签记录写入前返回 `StorageError`。`read` 与 `save` 返回的记录由适配器保证有效，来自外部的数据应先用 `decodeRecord` 校验，校验失败映射为 `StorageError`。另提供以下至少一个方法。所有方法都必须返回 Effect。适配器负责用 `Effect.try` 或 `Effect.tryPromise` 把驱动异常映射为 `StorageError`。
