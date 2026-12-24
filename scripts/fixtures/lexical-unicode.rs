@@ -1,4 +1,4 @@
-// Snapshot the predicates used by src/lexical.rs:L239-L244, without depending
+// Snapshot lexical.rs:L239-L244 and whole-text lowercase for ngram.rs and sdr.rs without depending
 // on the Unicode version shipped by the JS host. Run instructions in README.md.
 use std::fmt::Write;
 
@@ -32,15 +32,20 @@ fn main() {
     let mut ignored = Vec::new();
     let mut lower = Vec::new();
     for c in (0..=0x10ffff).filter_map(char::from_u32) {
-        if !c.is_alphanumeric() && c != '_' {
-            continue;
-        }
+        let word = c.is_alphanumeric() || c == '_';
         if audit {
+            if !word {
+                continue;
+            }
             let probe = format!("{c} {c}Σ A{c}Σ AΣ{c} AΣ{c}A");
             println!("{} {}", c as u32, probe.to_lowercase());
             continue;
         }
-        words.push(c as u32);
+        if word {
+            words.push(c as u32);
+        }
+        // N-grams and SDR lowercase before splitting. A combining mark outside
+        // the lexical alphabet can affect the next or previous Greek sigma.
         let lowercase = c.to_string().to_lowercase();
         if lowercase != c.to_string() {
             // Numeric keys survive minification even when a JS engine predates this letter.

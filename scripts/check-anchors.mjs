@@ -46,6 +46,7 @@ for (const name of [
   "phase-1/memory.json",
   "phase-1/lexical.json",
   "phase-2/lexical-quality.json",
+  "phase-2/ngram.json",
 ]) {
   const fixture = JSON.parse(readFileSync(resolve(root, "fixtures/golden", name), "utf8"))
   const anchors = [fixture.sourceAnchor]

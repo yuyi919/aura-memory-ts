@@ -101,3 +101,28 @@ for (const line of lines) {
 console.log({ total: lines.length, alignedMismatches: aligned, directMismatches: direct })
 JS
 ```
+
+## Phase 2 字节 3-gram 和 MinHash
+
+[ngram.rs](ngram.rs) 直接调用 `NGramIndex::new(None, None)`。只在临时副本附加[只读探针](ngram-probe.rs)，取出私有的分词、签名和 `rand 0.8.6` 的 `StdRng` 以 `0x415552414E47524D` 为种子生成的 128 对系数。TS 读取固定系数，以 `BigInt` 按 u64 回绕并对 `2^31 − 1` 取模。换锁文件或种子需重新验证。每个签名分量占 8 位十六进制字符，保留前导零。空集合不入桶。
+
+```bash
+git -C ../aura-memory show "$commit:src/ngram.rs" > "$work/src/ngram.rs"
+cat scripts/fixtures/ngram-probe.rs >> "$work/src/ngram.rs"
+cp scripts/fixtures/ngram.rs "$work/examples/"
+for run in 1 2; do
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example ngram > "$work/ngram-$run.json"
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example ngram -- --coefficients > "$work/coeffs-$run.ts"
+done
+cmp "$work/ngram-1.json" "$work/ngram-2.json"
+cmp "$work/coeffs-1.ts" "$work/coeffs-2.ts"
+fixture=fixtures/golden/phase-2/ngram.json
+pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/ngram-1.json" > "$work/formatted.json"
+cmp "$work/formatted.json" "$fixture"
+cmp "$work/coeffs-1.ts" packages/service-memory/src/generated/minhash.ts
+git -C ../aura-memory show "$commit:src/ngram.rs" > "$work/src/ngram.rs"
+```
+
+[回归测试](../../packages/service-memory/tests/ngram.test.ts)逐项比较 15 组字节窗口哈希、签名、投票、顺序和增删维护。上游重复添加同一 ID 可能重复计票。TS 要求在用的 ID 唯一，更新前先删除。本轮只覆盖默认 128 个单行桶和在线查询，不覆盖自定义参数或全量配对。小写表也覆盖整句 Sigma 上下文中的标点与组合符。
