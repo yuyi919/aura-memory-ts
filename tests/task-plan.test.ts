@@ -44,6 +44,7 @@ test("verification expands one workspace build and waits for all preflight tasks
     [
       "apps/server#build:unit",
       "apps/web#build:unit",
+      "packages/infra-storage-node#build:unit",
       "packages/service-forma-spike#build:unit",
       "packages/service-memory#build:unit",
       ...libraries,
@@ -53,6 +54,10 @@ test("verification expands one workspace build and waits for all preflight tasks
     ([key]) => slash(key) === "packages/service-memory#build:unit",
   )
   expect(memory?.[1].dependsOn?.map(slash)).toEqual(["packages/shared#build:unit"])
+  const sqlite = Object.entries(expanded).find(
+    ([key]) => slash(key) === "packages/infra-storage-node#build:unit",
+  )
+  expect(sqlite?.[1].dependsOn?.map(slash)).toEqual(["packages/service-memory#build:unit"])
   const preflight = ["check:workspace", "smoke:packages", "test:workspace"]
   for (const task of preflight) expect(result[task]?.dependsOn).toEqual(["build:workspace"])
   expect(result["verify:workspace"]?.dependsOn?.sort()).toEqual(preflight)

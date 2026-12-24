@@ -51,6 +51,7 @@ try {
   const contract = stageLibrary("contract", "todo")
   const shared = stageLibrary("shared", "label")
   const memory = stageLibrary("service-memory", "client")
+  const sqlite = stageLibrary("infra-storage-node", "sqlite")
   // A consumer composing a storage Layer imports the same Effect as the memory package.
   symlinkSync(
     realpathSync(join(root, "packages/service-memory/node_modules/effect")),
@@ -69,6 +70,19 @@ try {
     assert.ok(contract.create && contract.list)
     import { Effect, Layer } from "effect"
     import { Bm25Algorithm, createMemory, Storage } from ${memory}
+    import { sqliteStorage } from ${sqlite}
+    const disk = createMemory(Layer.merge(sqliteStorage("memory.sqlite"), Bm25Algorithm))
+    try {
+      if (process.argv[2] === "seed") {
+        await disk.remember({ namespace: "lab", id: "persisted", content: "aurora" })
+      } else {
+        const [hit] = await disk.recall({ namespace: "lab", query: "aurora", at: 0, limit: 1 })
+        assert.equal(hit.record.id, "persisted")
+        assert.equal(hit.score, 1e-6)
+      }
+    } finally {
+      await disk.close()
+    }
     const client = createMemory()
     try {
       const request = { namespace: "lab", query: "aurora", at: 0, limit: 1 }
@@ -109,6 +123,10 @@ try {
     const wrong: number = normalizeLabel(normalized)
     import { Effect, Layer } from "effect"
     import { Bm25Algorithm, createMemory, Storage, type MemoryRecord, type Capsule } from ${memory}
+    import { sqliteStorage } from ${sqlite}
+    await createMemory(Layer.merge(sqliteStorage("file.sqlite", { pushdown: false }), Bm25Algorithm)).close()
+    // @ts-expect-error the SQLite adapter requires an explicit database path
+    sqliteStorage()
     const client = createMemory()
     const store = Layer.succeed(Storage, { save: Effect.succeed, search: () => Effect.succeed([]) })
     await createMemory(Layer.merge(store, Bm25Algorithm)).close()
@@ -128,6 +146,7 @@ try {
     await client.close()
   `,
   )
+  execFileSync(process.execPath, [runtime, "seed"], { cwd: stage, stdio: "inherit" })
   execFileSync(process.execPath, [runtime], { cwd: stage, stdio: "inherit" })
   const flags = [
     "--noEmit",

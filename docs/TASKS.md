@@ -5,7 +5,7 @@
 ```text
 contract build:unit ─┬─> web build:unit    (vp build)
 shared   build:unit ─┴─> server build:unit (vp pack)
-shared   build:unit ──> service-memory build:unit (check:generated → vp pack)
+shared   build:unit ──> service-memory build:unit ──> infra-storage-node build:unit (vp pack)
 service-forma-spike build:unit             (check:generated → vp pack)
 
 build:workspace  ──> check:workspace ──┐
@@ -13,9 +13,9 @@ build:workspace  ──> check:workspace ──┐
                  └─> smoke:packages ────┘
 ```
 
-全量验证包含六个 `build:unit`。两个应用都等待两个共享库，记忆服务依赖 `shared` 的 UTF-8 编码，等待其产物就绪。记忆服务与试验包分别校验生成物并打包。构建结束后，静态检查、测试与共享包消费验证可并行执行。CI 先检查 peer，再运行 `pnpm run verify` 并检查生成的包清单。`smoke:packages` 验证 `contract`、`shared`、`service-memory` 的无源码消费和记忆示例的浏览器打包。试验包的独立消费需在构建后另跑。
+全量验证包含七个 `build:unit`。两个应用都等待两个共享库，记忆服务依赖 `shared` 的 UTF-8 编码，等待其产物就绪。记忆服务与试验包分别校验生成物并打包。SQLite 宿主包等待记忆服务产物，Web 的任务图不包含该宿主包。构建结束后，静态检查、测试与共享包消费验证可并行执行。CI 先检查 peer，再运行 `pnpm run verify` 并检查生成的包清单。`smoke:packages` 验证 `contract`、`shared`、`service-memory`、`infra-storage-node` 的无源码消费和记忆示例的浏览器打包。试验包的独立消费需在构建后另跑。
 
-在 `pnpm run verify` 的 12 个任务中，下列检查随已有任务一起执行。
+在 `pnpm run verify` 的 13 个任务中，下列检查随已有任务一起执行。
 
 - `test:workspace` 的[锚点测试](../tests/anchors.test.ts)按固定上游提交和 89 文件清单检查手写模块的 `@aura-source` 及三份 Rust 夹具。跳过生成目录和 `index` 出口。检查范围合法性，语义仍需[核对上游](REWRITE_STANDARDS.md)。
 - [工作区测试](../tests/workspace.test.ts)扫描各包 `src` 的 `.ts`、`.tsx`、`.mts`，解析静态导入、再导出、类型导入、动态导入与 `require`。拒绝无法静态识别的动态目标、跨包相对路径、未声明依赖、私有入口、禁止的服务或 Node 依赖。单独检查清单依赖环、记忆示例的公开入口及核心反向引用。
