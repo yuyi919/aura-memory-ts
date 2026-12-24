@@ -198,6 +198,40 @@ try {
 
 默认按 `family` 融合，开启关系扩散和信任，最低强度为 0.1。`recall` 与 `contextCapsule` 在此装配上仍只读。召回按当前的同域统计量和关系权重计算，事后新增记录可能改变过去时点的分数。命名空间的访问控制由宿主负责。排名后、激活前可以取消。即使单独运行 `recallAt`，在状态已发布、结果尚未送达时仍可能收到中断，已完成的激活不会回滚。重试前可检查 `memoryActivity`。并发时计数无法唯一标识某次调用，避免盲目重试。释放实例后无历史恢复。详见 [ADR 0016](../../docs/adr/0016-temporal-recall.md)。
 
+## 跨查询强化关联
+
+在同一时态实例内，用宿主分配的键绑定 `makeRecallSession`。`recallAt` 与 `recallProvenanceRanked` 将激活的前十条加入会话。来源重排不改变成员。普通查询和只读回看不加入会话。下面两条记录分别命中，结束时形成一对关联。
+
+```ts
+import { Layer, ManagedRuntime, Option } from "effect"
+import {
+  cleanupStaleSessions,
+  DefaultNoopLlmLayer,
+  makeRecallSession,
+  makeTemporalMemory,
+  remember,
+} from "@aura-memory/service-memory"
+
+const runtime = ManagedRuntime.make(makeTemporalMemory().pipe(Layer.provide(DefaultNoopLlmLayer)))
+try {
+  const namespace = "lab"
+  const visit = makeRecallSession("visitor-7/visit-2")
+  for (const content of ["quartz", "pine"]) {
+    await runtime.runPromise(remember({ namespace, id: content, content }))
+    await runtime.runPromise(visit.recallProvenanceRanked({ namespace, query: content, limit: 1 }))
+  }
+  const stats = Option.getOrThrow(await runtime.runPromise(visit.end()))
+  console.log(stats.sessionRecords, stats.pairsStrengthened) // 2, 1
+  await runtime.runPromise(cleanupStaleSessions())
+} finally {
+  await runtime.dispose()
+}
+```
+
+`end()` 消费会话。未登记或已消费时返回 `None`，仅有空命中时返回两项均为零的 `Some`。同一实例中复用相同键会共享进度，先等参与查询结束再结算。成员按命名空间和 ID 去重，只在同域配对。统计会合计这个键涉及的全部域，请按权限隔离会话键。不要直接信任外部传入的键。
+
+宿主调用 `cleanupStaleSessions()` 会结算当前实例中浮点秒差严格大于 1800 的会话。与 Rust 一样，恰好半小时时可能因舍入已被清理。空页也会刷新最后活动时刻。没有后台定时器，未清理前仍可继续同一会话。单域配对开销随成员数平方增长，请限制会话规模。详见 [ADR 0020](../../docs/adr/0020-recall-sessions.md)。
+
 ## 从家庭与项目关系构建节点
 
 `makeStructuralGraph` 只读取宿主提供的同域记录。每个元素包含 `record`，可另带 `familyRelation`、`projectId`。先检查返回的 `relations`、`family` 和 `persons`，再决定是否装配 `nodes`。

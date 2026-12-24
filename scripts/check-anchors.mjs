@@ -68,6 +68,10 @@ for (const name of [
   "phase-2/trust-pipeline.json",
   "phase-2/temporal.json",
   "phase-2/activation.json",
+  "phase-2/session.json",
+  "phase-2/session-page.json",
+  "phase-2/session-clock.json",
+  "phase-2/session-expiry.json",
   "phase-2/credibility.json",
   "phase-2/credibility-page.json",
   "phase-2/embedding.json",
@@ -78,6 +82,7 @@ for (const name of [
   const anchors = [fixture.sourceAnchor]
   if (name === "phase-1/memory.json") anchors.push(fixture.ranking?.sourceAnchor)
   if (name === "phase-1/lexical.json") anchors.push(fixture.tieAnchor)
+  if (name === "phase-2/session-clock.json") anchors.push(fixture.clockAnchor)
   if (name === "phase-2/activation.json") anchors.push(fixture.recordAnchor)
   if (name === "phase-2/sdr.json") anchors.push(fixture.indexAnchor)
   if (fixture.upstreamCommit !== commit || anchors.some((anchor) => !sourceOf(anchor))) {

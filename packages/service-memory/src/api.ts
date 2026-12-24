@@ -1,4 +1,4 @@
-import { Effect, type Option } from "effect"
+import { Effect, Option } from "effect"
 import * as program from "./generated/memory.ts"
 import {
   decodeBudget,
@@ -44,7 +44,11 @@ export function recallAsOf(input: RecallQuery) {
 
 /** System knowledge and business validity at a Unix second. Activates up to ten hits. */
 export function recallAt(input: RecallQuery) {
-  return Effect.flatMap(decodeTemporalQuery(input), program.recallAt)
+  return queryAt(input, Option.none())
+}
+
+function queryAt(input: RecallQuery, session: Option.Option<string>) {
+  return Effect.flatMap(decodeTemporalQuery(input), (request) => program.recallAt(request, session))
 }
 
 function validKey(namespace: string, id: string) {
@@ -86,5 +90,31 @@ export function memoryActivity(
 // @aura-source src/aura.rs:L3002-L3047
 /** Recall at the current time, activate the base page, then adjust by provenance. */
 export function recallProvenanceRanked(input: program.StructuredQuery) {
-  return Effect.flatMap(decodeStructuredQuery(input), program.recallProvenanceRanked)
+  return queryRanked(input, Option.none())
+}
+
+function queryRanked(input: program.StructuredQuery, session: Option.Option<string>) {
+  return Effect.flatMap(decodeStructuredQuery(input), (request) =>
+    program.recallProvenanceRanked(request, session),
+  )
+}
+
+// @aura-source src/recall.rs:L895-L898
+// @aura-source src/aura.rs:L5702-L5707
+/** Bind an explicit session ID. Buffers live only in the provided temporal Layer. */
+export function makeRecallSession(id: string) {
+  if (typeof id !== "string" || /[\ud800-\udfff]/u.test(id))
+    throw new RangeError("invalid session id")
+  const session = Option.some(id)
+  return {
+    recallAt: (input: RecallQuery) => queryAt(input, session),
+    recallProvenanceRanked: (input: program.StructuredQuery) => queryRanked(input, session),
+    end: () => program.endSession(id),
+  }
+}
+
+// @aura-source src/graph.rs:L144-L158
+/** Explicitly consolidate sessions inactive for more than 1800 seconds. */
+export function cleanupStaleSessions() {
+  return program.cleanupStaleSessions()
 }

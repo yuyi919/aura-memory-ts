@@ -358,3 +358,32 @@ for example in relation relation-graph relation-recall relation-shapes; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 2 会话共激活
+
+沿用页首固定提交与 `work`。[跟踪器](session.rs)直接调用 `SessionTracker`，以原始 `f32` 位模式比较全部边。[公开流程](session-page.rs)在各自的临时库里调用 `store`、`recall_at`、`recall_as_of`、`recall_provenance_ranked`、`end_session` 和 `get`，只用别名替换随机 ID。[计数转换](sessions/mod.rs)把上游 `usize` 逐个检查到 `u32`。非对称边在两个输入次序下都要求观察到两种实际结果，每组最多尝试 256 次。按第一次激活的方向选择对应样本，两种方向都参与测试。
+
+[时钟边界](session-clock.rs)把 `graph.rs` 中原始导入、跟踪器和 `now_secs` 逐行截取到临时目录。只在这个样本内提供固定的 `SystemTime::now()`，返回标准库 `UNIX_EPOCH + Duration::from_millis`。秒换算、减法、阈值和清理均运行上游代码。9 个起点分别测试 1799999、1800000 与 1800001 毫秒。相距精确 1800000 毫秒时，两个样本的浮点秒差超过 1800。起点以十进制字符串写入。
+
+[超时清理](session-expiry.rs)使用上游内部的真实系统时间。两个互相独立的进程各等待 1801 秒，约需半小时。清理前用空页刷新一个会话，另建一个新会话。检查旧会话强化与移除，保留已刷新和新建会话。常规 CI 直接重放 JSON。额外用 Effect 时钟回放上述边界，检查清理后的会话统计。
+
+```bash
+mkdir -p "$work/examples/sessions"
+cp scripts/fixtures/sessions/mod.rs "$work/examples/sessions/"
+sed -n '6,7p;11,159p;407,412p' "$work/src/graph.rs" > "$work/examples/sessions/tracker.rs"
+for example in session session-page session-clock session-expiry; do
+  cp "scripts/fixtures/$example.rs" "$work/examples/"
+  CARGO_PROFILE_DEV_DEBUG=0 cargo build --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example "$example"
+  exe="${CARGO_TARGET_DIR:-$work/target}/debug/examples/$example"
+  "$exe" > "$work/1.json" 2> "$work/1.log" & first=$!
+  "$exe" > "$work/2.json" 2> "$work/2.log" & second=$!
+  wait "$first"
+  wait "$second"
+  if grep -F 'failed to close on drop' "$work/1.log" "$work/2.log"; then exit 1; fi
+  cmp "$work/1.json" "$work/2.json"
+  fixture="fixtures/golden/phase-2/$example.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```

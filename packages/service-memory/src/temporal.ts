@@ -23,14 +23,16 @@ import {
 import { makeWriteStamper, validateWriteEvidence, type WriteSettings } from "./stamp.ts"
 import { rankByProvenance, structuredLimit } from "./provenance.ts"
 import { InMemoryStorage, tryRank } from "./layers.ts"
+import { SessionTracker, sessionSeconds, type SessionEdges } from "./session.ts"
 import { trustDefaults } from "./trust.ts"
 import { Storage } from "./storage.ts"
 
-type Timed = Activation & {
-  readonly stamp?: WriteStamp
-  readonly createdAt: number
-  readonly provenance: RecallProvenance
-}
+type Timed = Activation &
+  SessionEdges & {
+    readonly stamp?: WriteStamp
+    readonly createdAt: number
+    readonly provenance: RecallProvenance
+  }
 
 // @aura-source src/record.rs:L214-L252
 // Last supported year of the four-digit RFC 3339 timestamp used in trust scoring.
@@ -81,6 +83,7 @@ export function makeTemporalMemory(
       if (!read) throw new Error("Temporal memory requires scoped reads")
       const llm = yield* AuraLLM
       const states = new Map<string, Map<string, Timed>>()
+      const sessions = new SessionTracker(states)
       const lookup = ({ namespace, id }: MemoryRecord) => states.get(namespace)?.get(id)
       const plan = makePlan({
         ...config,
@@ -111,6 +114,7 @@ export function makeTemporalMemory(
                 activationVelocity: 0,
                 strength: initial.strength,
                 connections: initial.connections,
+                connectionTypes: new Map(),
                 ...(origin ?? {
                   provenance: {
                     source: "agent",
@@ -164,27 +168,44 @@ export function makeTemporalMemory(
           Effect.sync(() =>
             Option.map(Option.fromNullishOr(states.get(namespace)?.get(id)), snapshot),
           ),
+        // @aura-source src/aura.rs:L5702-L5707
+        endSession: (id) => Effect.sync(() => Option.fromNullishOr(sessions.end(id))).pipe(commit),
+        // @aura-source src/graph.rs:L144-L158
+        cleanupStaleSessions: () =>
+          Effect.map(systemMillis, (ms) => sessions.cleanup(sessionSeconds(ms))).pipe(commit),
         // @aura-source src/recall_service.rs:L201-L213
+        // @aura-source src/recall.rs:L857-L899
         // Compute against current state after ranking, then publish the whole patch without yielding.
-        activate: (hits) => {
+        activate: (hits, session) => {
           const first = hits[0]
-          if (!first) return Effect.succeed(hits)
+          if (!first && Option.isNone(session)) return Effect.succeed(hits)
           // Hand off after the potentially expensive read. Cancellation is accepted
           // here, before taking the commit timestamp or changing any live row.
-          const publish = Effect.flatMap(systemTime, (now) =>
+          const publish = Effect.flatMap(systemMillis, (ms) =>
             Effect.try({
               try: () => {
-                const bucket = states.get(first.record.namespace)
+                if (!first) {
+                  if (Option.isSome(session)) sessions.track(session.value, sessionSeconds(ms))
+                  return hits
+                }
+                const { namespace } = first.record
+                const bucket = states.get(namespace)
                 if (!bucket) throw new Error("missing activation namespace")
                 const patch = activateAndStrengthen(
                   bucket,
                   hits.map((hit) => hit.record.id),
-                  now,
+                  ms / 1000,
                 )
                 for (const [id, change] of patch) {
                   const row = bucket.get(id)
                   if (!row) throw new Error("missing activation")
                   bucket.set(id, { ...row, ...change })
+                }
+                if (Option.isSome(session)) {
+                  sessions.track(session.value, sessionSeconds(ms), {
+                    namespace,
+                    ids: patch.keys(),
+                  })
                 }
                 return hits
               },

@@ -1,0 +1,884 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "steps": [
+          {
+            "activationCounts": {
+              "stone": 0,
+              "tree": 0
+            },
+            "stats": {}
+          },
+          {
+            "activationCounts": {
+              "stone": 0,
+              "tree": 0
+            },
+            "hits": [
+              {
+                "id": "tree",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "stone": 0,
+              "tree": 0
+            },
+            "stats": {}
+          },
+          {
+            "activationCounts": {
+              "stone": 0,
+              "tree": 0
+            },
+            "hits": []
+          },
+          {
+            "activationCounts": {
+              "stone": 0,
+              "tree": 0
+            },
+            "stats": {
+              "pairs_strengthened": 0,
+              "session_records": 0
+            }
+          },
+          {
+            "activationCounts": {
+              "stone": 0,
+              "tree": 0
+            },
+            "stats": {}
+          },
+          {
+            "activationCounts": {
+              "stone": 0,
+              "tree": 0
+            },
+            "hits": []
+          },
+          {
+            "activationCounts": {
+              "stone": 0,
+              "tree": 0
+            },
+            "stats": {
+              "pairs_strengthened": 0,
+              "session_records": 0
+            }
+          },
+          {
+            "activationCounts": {
+              "stone": 1,
+              "tree": 0
+            },
+            "hits": [
+              {
+                "id": "stone",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "stone": 1,
+              "tree": 0
+            },
+            "hits": [
+              {
+                "id": "tree",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "stone": 1,
+              "tree": 0
+            },
+            "stats": {
+              "pairs_strengthened": 0,
+              "session_records": 1
+            }
+          }
+        ]
+      },
+      "input": {
+        "at": 7000000000.0,
+        "documents": [
+          {
+            "content": "quartz",
+            "id": "stone",
+            "sourceType": "recorded"
+          },
+          {
+            "content": "pine",
+            "id": "tree",
+            "sourceType": "recorded"
+          }
+        ],
+        "expandConnections": true,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "recencyBoostMax": 0.0,
+        "sessionId": "visit",
+        "steps": [
+          {
+            "kind": "end"
+          },
+          {
+            "kind": "asOf",
+            "limit": 2,
+            "query": "pine"
+          },
+          {
+            "kind": "end"
+          },
+          {
+            "kind": "at",
+            "limit": 2,
+            "query": "🪐"
+          },
+          {
+            "kind": "end"
+          },
+          {
+            "kind": "end"
+          },
+          {
+            "kind": "ranked",
+            "limit": 2,
+            "query": "🪐"
+          },
+          {
+            "kind": "end"
+          },
+          {
+            "kind": "at",
+            "limit": 1,
+            "query": "quartz"
+          },
+          {
+            "kind": "asOf",
+            "limit": 1,
+            "query": "pine"
+          },
+          {
+            "kind": "end"
+          }
+        ]
+      },
+      "name": "missing, read-only, empty and consumed sessions"
+    },
+    {
+      "expected": {
+        "steps": [
+          {
+            "activationCounts": {
+              "stone": 1,
+              "tree": 0
+            },
+            "hits": [
+              {
+                "id": "stone",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "stone": 2,
+              "tree": 0
+            },
+            "hits": [
+              {
+                "id": "stone",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "stone": 2,
+              "tree": 1
+            },
+            "hits": [
+              {
+                "baseScore": 0.42499998211860657,
+                "id": "tree",
+                "kind": "external_source",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "stone": 2,
+              "tree": 1
+            },
+            "hits": [
+              {
+                "id": "stone",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "stone": 2,
+              "tree": 1
+            },
+            "stats": {
+              "pairs_strengthened": 1,
+              "session_records": 2
+            }
+          },
+          {
+            "activationCounts": {
+              "stone": 2,
+              "tree": 1
+            },
+            "hits": [
+              {
+                "id": "stone",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "stone": 3,
+              "tree": 1
+            },
+            "hits": [
+              {
+                "baseScore": 0.42499998211860657,
+                "id": "stone",
+                "kind": "external_source",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "stone": 3,
+              "tree": 2
+            },
+            "hits": [
+              {
+                "id": "tree",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "stone": 3,
+              "tree": 2
+            },
+            "stats": {
+              "pairs_strengthened": 1,
+              "session_records": 2
+            }
+          },
+          {
+            "activationCounts": {
+              "stone": 3,
+              "tree": 2
+            },
+            "hits": [
+              {
+                "id": "stone",
+                "score": 0.42499998211860657
+              },
+              {
+                "id": "tree",
+                "score": 0.02486249804496765
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "stone": 3,
+              "tree": 2
+            },
+            "hits": [
+              {
+                "id": "tree",
+                "score": 0.42499998211860657
+              },
+              {
+                "id": "stone",
+                "score": 0.02486249804496765
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "stone": 3,
+              "tree": 2
+            },
+            "stats": {}
+          }
+        ]
+      },
+      "input": {
+        "at": 7000000000.0,
+        "documents": [
+          {
+            "content": "quartz",
+            "id": "stone",
+            "sourceType": "recorded"
+          },
+          {
+            "content": "pine",
+            "id": "tree",
+            "sourceType": "recorded"
+          }
+        ],
+        "expandConnections": true,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "recencyBoostMax": 0.0,
+        "sessionId": "visit",
+        "steps": [
+          {
+            "kind": "at",
+            "limit": 2,
+            "query": "quartz"
+          },
+          {
+            "kind": "at",
+            "limit": 2,
+            "query": "quartz"
+          },
+          {
+            "kind": "ranked",
+            "limit": 2,
+            "query": "pine"
+          },
+          {
+            "kind": "asOf",
+            "limit": 2,
+            "query": "quartz"
+          },
+          {
+            "kind": "end"
+          },
+          {
+            "kind": "asOf",
+            "limit": 2,
+            "query": "quartz"
+          },
+          {
+            "kind": "ranked",
+            "limit": 2,
+            "query": "quartz"
+          },
+          {
+            "kind": "at",
+            "limit": 2,
+            "query": "pine"
+          },
+          {
+            "kind": "end"
+          },
+          {
+            "kind": "asOf",
+            "limit": 2,
+            "query": "quartz"
+          },
+          {
+            "kind": "asOf",
+            "limit": 2,
+            "query": "pine"
+          },
+          {
+            "kind": "end"
+          }
+        ]
+      },
+      "name": "separate queries expand only after two sessions"
+    },
+    {
+      "expected": {
+        "steps": [
+          {
+            "activationCounts": {
+              "amber": 0,
+              "birch": 0,
+              "cedar": 0,
+              "delta": 0,
+              "draft": 0,
+              "elm": 0,
+              "fir": 0,
+              "grove": 0,
+              "hazel": 0,
+              "iris": 0,
+              "post": 0
+            },
+            "hits": [
+              {
+                "id": "fir",
+                "score": 0.4137894809246063
+              },
+              {
+                "id": "iris",
+                "score": 0.4031296968460083
+              },
+              {
+                "id": "grove",
+                "score": 0.4030667543411255
+              },
+              {
+                "id": "amber",
+                "score": 0.3992961645126343
+              },
+              {
+                "id": "elm",
+                "score": 0.3956477642059326
+              },
+              {
+                "id": "birch",
+                "score": 0.3928631842136383
+              },
+              {
+                "id": "delta",
+                "score": 0.3813049793243408
+              },
+              {
+                "id": "hazel",
+                "score": 0.37940821051597595
+              },
+              {
+                "id": "cedar",
+                "score": 0.37214627861976624
+              },
+              {
+                "id": "draft",
+                "score": 0.3399999737739563
+              },
+              {
+                "id": "post",
+                "score": 0.24342723190784454
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "amber": 1,
+              "birch": 1,
+              "cedar": 1,
+              "delta": 1,
+              "draft": 1,
+              "elm": 1,
+              "fir": 1,
+              "grove": 1,
+              "hazel": 1,
+              "iris": 1,
+              "post": 0
+            },
+            "hits": [
+              {
+                "baseScore": 0.4137894809246063,
+                "id": "fir",
+                "kind": "external_source",
+                "score": 0.4137894809246063
+              },
+              {
+                "baseScore": 0.4031296968460083,
+                "id": "iris",
+                "kind": "external_source",
+                "score": 0.4031296968460083
+              },
+              {
+                "baseScore": 0.4030667543411255,
+                "id": "grove",
+                "kind": "external_source",
+                "score": 0.4030667543411255
+              },
+              {
+                "baseScore": 0.3992961645126343,
+                "id": "amber",
+                "kind": "external_source",
+                "score": 0.3992961645126343
+              },
+              {
+                "baseScore": 0.3956477642059326,
+                "id": "elm",
+                "kind": "external_source",
+                "score": 0.3956477642059326
+              },
+              {
+                "baseScore": 0.3928631842136383,
+                "id": "birch",
+                "kind": "external_source",
+                "score": 0.3928631842136383
+              },
+              {
+                "baseScore": 0.3813049793243408,
+                "id": "delta",
+                "kind": "external_source",
+                "score": 0.3813049793243408
+              },
+              {
+                "baseScore": 0.37940821051597595,
+                "id": "hazel",
+                "kind": "external_source",
+                "score": 0.37940821051597595
+              },
+              {
+                "baseScore": 0.37214627861976624,
+                "id": "cedar",
+                "kind": "external_source",
+                "score": 0.37214627861976624
+              },
+              {
+                "baseScore": 0.24342723190784454,
+                "id": "post",
+                "kind": "external_source",
+                "score": 0.24342723190784454
+              },
+              {
+                "baseScore": 0.3399999737739563,
+                "id": "draft",
+                "kind": "model_generated",
+                "score": 0.23799997568130493
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "amber": 1,
+              "birch": 1,
+              "cedar": 1,
+              "delta": 1,
+              "draft": 1,
+              "elm": 1,
+              "fir": 1,
+              "grove": 1,
+              "hazel": 1,
+              "iris": 1,
+              "post": 0
+            },
+            "stats": {
+              "pairs_strengthened": 45,
+              "session_records": 10
+            }
+          },
+          {
+            "activationCounts": {
+              "amber": 2,
+              "birch": 2,
+              "cedar": 2,
+              "delta": 2,
+              "draft": 2,
+              "elm": 2,
+              "fir": 2,
+              "grove": 2,
+              "hazel": 2,
+              "iris": 2,
+              "post": 0
+            },
+            "hits": [
+              {
+                "baseScore": 0.4137894809246063,
+                "id": "fir",
+                "kind": "external_source",
+                "score": 0.4137894809246063
+              },
+              {
+                "baseScore": 0.4031296968460083,
+                "id": "iris",
+                "kind": "external_source",
+                "score": 0.4031296968460083
+              },
+              {
+                "baseScore": 0.4030667543411255,
+                "id": "grove",
+                "kind": "external_source",
+                "score": 0.4030667543411255
+              },
+              {
+                "baseScore": 0.3992961645126343,
+                "id": "amber",
+                "kind": "external_source",
+                "score": 0.3992961645126343
+              },
+              {
+                "baseScore": 0.3956477642059326,
+                "id": "elm",
+                "kind": "external_source",
+                "score": 0.3956477642059326
+              },
+              {
+                "baseScore": 0.3928631842136383,
+                "id": "birch",
+                "kind": "external_source",
+                "score": 0.3928631842136383
+              },
+              {
+                "baseScore": 0.3813049793243408,
+                "id": "delta",
+                "kind": "external_source",
+                "score": 0.3813049793243408
+              },
+              {
+                "baseScore": 0.37940821051597595,
+                "id": "hazel",
+                "kind": "external_source",
+                "score": 0.37940821051597595
+              },
+              {
+                "baseScore": 0.37214627861976624,
+                "id": "cedar",
+                "kind": "external_source",
+                "score": 0.37214627861976624
+              },
+              {
+                "baseScore": 0.24342723190784454,
+                "id": "post",
+                "kind": "external_source",
+                "score": 0.24342723190784454
+              },
+              {
+                "baseScore": 0.3399999737739563,
+                "id": "draft",
+                "kind": "model_generated",
+                "score": 0.23799997568130493
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "amber": 2,
+              "birch": 2,
+              "cedar": 2,
+              "delta": 2,
+              "draft": 2,
+              "elm": 2,
+              "fir": 2,
+              "grove": 2,
+              "hazel": 2,
+              "iris": 2,
+              "post": 1
+            },
+            "hits": [
+              {
+                "id": "post",
+                "score": 0.42499998211860657
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "amber": 2,
+              "birch": 2,
+              "cedar": 2,
+              "delta": 2,
+              "draft": 2,
+              "elm": 2,
+              "fir": 2,
+              "grove": 2,
+              "hazel": 2,
+              "iris": 2,
+              "post": 1
+            },
+            "stats": {
+              "pairs_strengthened": 55,
+              "session_records": 11
+            }
+          },
+          {
+            "activationCounts": {
+              "amber": 3,
+              "birch": 3,
+              "cedar": 3,
+              "delta": 3,
+              "draft": 3,
+              "elm": 3,
+              "fir": 3,
+              "grove": 3,
+              "hazel": 3,
+              "iris": 3,
+              "post": 1
+            },
+            "hits": [
+              {
+                "id": "fir",
+                "score": 0.4137894809246063
+              },
+              {
+                "id": "iris",
+                "score": 0.4031296968460083
+              },
+              {
+                "id": "grove",
+                "score": 0.4030667543411255
+              },
+              {
+                "id": "amber",
+                "score": 0.3992961645126343
+              },
+              {
+                "id": "elm",
+                "score": 0.3956477642059326
+              },
+              {
+                "id": "birch",
+                "score": 0.3928631842136383
+              },
+              {
+                "id": "delta",
+                "score": 0.3813049793243408
+              },
+              {
+                "id": "hazel",
+                "score": 0.37940821051597595
+              },
+              {
+                "id": "cedar",
+                "score": 0.37214627861976624
+              },
+              {
+                "id": "draft",
+                "score": 0.3399999737739563
+              },
+              {
+                "id": "post",
+                "score": 0.24342723190784454
+              }
+            ]
+          },
+          {
+            "activationCounts": {
+              "amber": 3,
+              "birch": 3,
+              "cedar": 3,
+              "delta": 3,
+              "draft": 3,
+              "elm": 3,
+              "fir": 3,
+              "grove": 3,
+              "hazel": 3,
+              "iris": 3,
+              "post": 1
+            },
+            "stats": {
+              "pairs_strengthened": 45,
+              "session_records": 10
+            }
+          }
+        ]
+      },
+      "input": {
+        "at": 7000000000.0,
+        "documents": [
+          {
+            "content": "observatory beacon amber",
+            "id": "amber",
+            "sourceType": "recorded"
+          },
+          {
+            "content": "observatory beacon birch",
+            "id": "birch",
+            "sourceType": "recorded"
+          },
+          {
+            "content": "observatory beacon cedar",
+            "id": "cedar",
+            "sourceType": "recorded"
+          },
+          {
+            "content": "observatory beacon delta",
+            "id": "delta",
+            "sourceType": "recorded"
+          },
+          {
+            "content": "observatory beacon elm",
+            "id": "elm",
+            "sourceType": "recorded"
+          },
+          {
+            "content": "observatory beacon fir",
+            "id": "fir",
+            "sourceType": "recorded"
+          },
+          {
+            "content": "observatory beacon grove",
+            "id": "grove",
+            "sourceType": "recorded"
+          },
+          {
+            "content": "observatory beacon hazel",
+            "id": "hazel",
+            "sourceType": "recorded"
+          },
+          {
+            "content": "observatory beacon iris",
+            "id": "iris",
+            "sourceType": "recorded"
+          },
+          {
+            "content": "observatory beacon",
+            "id": "draft",
+            "sourceType": "generated"
+          },
+          {
+            "content": "beacon post",
+            "id": "post",
+            "sourceType": "recorded"
+          }
+        ],
+        "expandConnections": false,
+        "minStrength": 0.0,
+        "namespace": "lab",
+        "recencyBoostMax": 0.0,
+        "sessionId": "visit",
+        "steps": [
+          {
+            "kind": "asOf",
+            "limit": 22,
+            "query": "observatory beacon"
+          },
+          {
+            "kind": "ranked",
+            "limit": 11,
+            "query": "observatory beacon"
+          },
+          {
+            "kind": "end"
+          },
+          {
+            "kind": "ranked",
+            "limit": 11,
+            "query": "observatory beacon"
+          },
+          {
+            "kind": "at",
+            "limit": 1,
+            "query": "post"
+          },
+          {
+            "kind": "end"
+          },
+          {
+            "kind": "at",
+            "limit": 11,
+            "query": "observatory beacon"
+          },
+          {
+            "kind": "end"
+          }
+        ]
+      },
+      "name": "only the first ten before provenance adjustment participate"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/aura.rs:L5702-L5707",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

@@ -30,6 +30,14 @@ function activate(record: Activation, nowUnix: number) {
   }
 }
 
+// @aura-source src/recall.rs:L878-L884
+// @aura-source src/graph.rs:L108-L115
+export function boostConnection(weight: number) {
+  const current = f32(weight)
+  const delta = f32(f32(0.05) * f32(1 - current))
+  return Math.min(1, f32(current + delta))
+}
+
 // @aura-source src/recall.rs:L857-L899
 // The caller supplies unique, visible IDs in one namespace and commits the patch after ranking.
 export function activateAndStrengthen(
@@ -44,9 +52,7 @@ export function activateAndStrengthen(
     const next = activate(record, nowUnix)
     // Each pair is visited once. Only the higher-ranked endpoint supplies the initial weight.
     for (const [higherId, higher] of patch) {
-      const current = f32(higher.connections.get(id) ?? 0)
-      const delta = f32(f32(0.05) * f32(1 - current))
-      const boosted = Math.min(1, f32(current + delta))
+      const boosted = boostConnection(higher.connections.get(id) ?? 0)
       higher.connections.set(id, boosted)
       next.connections.set(higherId, boosted)
     }

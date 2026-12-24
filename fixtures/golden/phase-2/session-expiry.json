@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "after": {
+          "a": { "connections": { "b": 1028443341 }, "types": { "b": "coactivation" } },
+          "b": { "connections": { "a": 1028443341 }, "types": { "a": "coactivation" } },
+          "c": { "connections": {}, "types": {} }
+        },
+        "before": {
+          "a": { "connections": {}, "types": {} },
+          "b": { "connections": {}, "types": {} },
+          "c": { "connections": {}, "types": {} }
+        },
+        "final": {
+          "a": { "connections": { "b": 1028443341 }, "types": { "b": "coactivation" } },
+          "b": {
+            "connections": { "a": 1028443341, "c": 1028443341 },
+            "types": { "a": "coactivation", "c": "coactivation" }
+          },
+          "c": { "connections": { "b": 1028443341 }, "types": { "b": "coactivation" } }
+        },
+        "fresh": { "pairs_strengthened": 0, "session_records": 1 },
+        "refreshed": { "pairs_strengthened": 1, "session_records": 2 },
+        "stale": {}
+      },
+      "input": { "ids": ["a", "b", "c"], "namespace": "lab", "waitSeconds": 1801 },
+      "name": "only-inactive-sessions-expire"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/graph.rs:L144-L158",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
