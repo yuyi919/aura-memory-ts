@@ -1,5 +1,6 @@
 // @aura-source src/graph.rs:L14-L159
 import { boostConnection } from "./activation.ts"
+import type { GraphEdges } from "./association.ts"
 import type { RecallSessionStats } from "./generated/memory.ts"
 
 // @aura-source src/graph.rs:L407-L412
@@ -8,11 +9,6 @@ export function sessionSeconds(ms: number) {
   // Dividing total milliseconds by 1000 can differ by one binary64 unit.
   const part = ms % 1000
   return (ms - part) / 1000 + part / 1000
-}
-
-export type SessionEdges = {
-  readonly connections: ReadonlyMap<string, number>
-  readonly connectionTypes: ReadonlyMap<string, string>
 }
 
 type SessionBuffer = {
@@ -26,7 +22,7 @@ type Page = { readonly namespace: string; readonly ids: Iterable<string> }
 // @aura-source src/graph.rs:L83-L141
 // Upstream IDs are globally unique. Here the same string may identify two
 // records in separate namespaces. Only pair IDs inside a single bucket.
-function strengthen<Row extends SessionEdges>(bucket: Map<string, Row>, ids: Set<string>) {
+function strengthen<Row extends GraphEdges>(bucket: Map<string, Row>, ids: Set<string>) {
   const patch = new Map<
     string,
     {
@@ -62,7 +58,7 @@ function strengthen<Row extends SessionEdges>(bucket: Map<string, Row>, ids: Set
 }
 
 /** One tracker per private store. Its caller serializes these synchronous commits. */
-export class SessionTracker<Row extends SessionEdges> {
+export class SessionTracker<Row extends GraphEdges> {
   readonly #sessions = new Map<string, SessionBuffer>()
   readonly #records: Map<string, Map<string, Row>>
 

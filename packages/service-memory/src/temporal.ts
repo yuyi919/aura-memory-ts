@@ -2,6 +2,7 @@
 // @aura-source src/recall_service.rs:L124-L150
 import { Clock, Context, Effect, Layer, Option, Scheduler } from "effect"
 import { activateAndStrengthen, type Activation } from "./activation.ts"
+import { TagAssociations, type GraphEdges } from "./association.ts"
 import { attachEmbeddings } from "./embedding-layer.ts"
 import {
   configureRecall,
@@ -23,12 +24,12 @@ import {
 import { makeWriteStamper, validateWriteEvidence, type WriteSettings } from "./stamp.ts"
 import { rankByProvenance, structuredLimit } from "./provenance.ts"
 import { InMemoryStorage, tryRank } from "./layers.ts"
-import { SessionTracker, sessionSeconds, type SessionEdges } from "./session.ts"
+import { SessionTracker, sessionSeconds } from "./session.ts"
 import { trustDefaults } from "./trust.ts"
 import { Storage } from "./storage.ts"
 
 type Timed = Activation &
-  SessionEdges & {
+  GraphEdges & {
     readonly stamp?: WriteStamp
     readonly createdAt: number
     readonly provenance: RecallProvenance
@@ -63,6 +64,8 @@ const commit = Effect.provideService(Scheduler.PreventSchedulerYield, true)
 export type TemporalMemoryOptions = MultiSignalOptions & {
   /** Opt in to channel-derived provenance at write time. */
   readonly write?: WriteSettings
+  /** Connect records by exact tags. Popularity is measured across this entire instance. */
+  readonly associateByTags?: boolean
 }
 
 /** Independent in-memory history. Supply the optional model explicitly, or use DefaultNoopLlmLayer. */
@@ -70,7 +73,15 @@ export function makeTemporalMemory(
   options: TemporalMemoryOptions = {},
   mode: FusionMode = trustDefaults.fusionMode,
 ) {
-  const { minStrength = 0.1, expandConnections = true, trust = {}, nodes = [], write } = options
+  const {
+    minStrength = 0.1,
+    expandConnections = true,
+    trust = {},
+    nodes = [],
+    write,
+    associateByTags = false,
+  } = options
+  if (typeof associateByTags !== "boolean") throw new RangeError("invalid tag association setting")
   const stamp = write === undefined ? undefined : makeWriteStamper(write)
   const config = configureRecall(
     { minStrength, expandConnections, trust, nodes },
@@ -84,6 +95,7 @@ export function makeTemporalMemory(
       const llm = yield* AuraLLM
       const states = new Map<string, Map<string, Timed>>()
       const sessions = new SessionTracker(states)
+      const associations = associateByTags ? new TagAssociations() : undefined
       const lookup = ({ namespace, id }: MemoryRecord) => states.get(namespace)?.get(id)
       const plan = makePlan({
         ...config,
@@ -107,14 +119,18 @@ export function makeTemporalMemory(
               const bucket = states.get(namespace) ?? new Map<string, Timed>()
               // @aura-source src/aura.rs:L1870-L1885
               const origin = stamp?.(saved.tags ?? [], initial.provenance, Math.trunc(millis))
+              // @aura-source src/aura.rs:L1934-L1974
+              const links: GraphEdges = {
+                connections: initial.connections,
+                connectionTypes: new Map(),
+              }
               bucket.set(id, {
                 createdAt,
                 lastActivated: createdAt,
                 activationCount: 0,
                 activationVelocity: 0,
                 strength: initial.strength,
-                connections: initial.connections,
-                connectionTypes: new Map(),
+                ...(associations?.insert(saved, links, bucket) ?? links),
                 ...(origin ?? {
                   provenance: {
                     source: "agent",

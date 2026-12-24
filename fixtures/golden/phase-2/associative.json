@@ -1,0 +1,1798 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "connected": 0,
+        "existing": [{ "connections": [], "id": "a", "namespace": "lab" }],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" }
+      },
+      "input": {
+        "existing": [{ "connections": [], "id": "a", "namespace": "lab" }],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": [],
+        "total": 1
+      },
+      "name": "empty"
+    },
+    {
+      "expected": {
+        "connected": 0,
+        "existing": [{ "connections": [], "id": "a", "namespace": "lab" }],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" }
+      },
+      "input": {
+        "existing": [{ "connections": [], "id": "a", "namespace": "lab" }],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["other"],
+        "total": 1
+      },
+      "name": "absent-posting"
+    },
+    {
+      "expected": {
+        "connected": 0,
+        "existing": [],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" }
+      },
+      "input": {
+        "existing": [],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [{ "entries": [{ "id": "new", "namespace": "lab" }], "tag": "topic" }],
+        "tags": ["topic"],
+        "total": 0
+      },
+      "name": "self"
+    },
+    {
+      "expected": {
+        "connected": 0,
+        "existing": [{ "connections": [], "id": "foreign", "namespace": "archive" }],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" }
+      },
+      "input": {
+        "existing": [{ "connections": [], "id": "foreign", "namespace": "archive" }],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "foreign", "namespace": "archive" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 1
+      },
+      "name": "foreign-only"
+    },
+    {
+      "expected": {
+        "connected": 2,
+        "existing": [
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "a",
+            "namespace": "lab"
+          },
+          { "connections": [], "id": "foreign", "namespace": "archive" }
+        ],
+        "incoming": {
+          "connections": [
+            { "bits": 1051931444, "id": "a", "kind": "associative" },
+            { "bits": 1051931444, "id": "missing", "kind": "associative" }
+          ],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [
+          { "connections": [], "id": "a", "namespace": "lab" },
+          { "connections": [], "id": "foreign", "namespace": "archive" }
+        ],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "missing", "namespace": "lab" },
+              { "id": "a", "namespace": "lab" },
+              { "id": "foreign", "namespace": "archive" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 2
+      },
+      "name": "dangling"
+    },
+    {
+      "expected": {
+        "connected": 2,
+        "existing": [
+          {
+            "connections": [{ "bits": 1056964608, "id": "new", "kind": "associative" }],
+            "id": "a",
+            "namespace": "lab"
+          },
+          { "connections": [], "id": "b", "namespace": "lab" },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "c",
+            "namespace": "lab"
+          },
+          { "connections": [], "id": "foreign", "namespace": "archive" }
+        ],
+        "incoming": {
+          "connections": [
+            { "bits": 1056964608, "id": "a", "kind": "associative" },
+            { "bits": 1051931444, "id": "c", "kind": "associative" }
+          ],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [
+          { "connections": [], "id": "a", "namespace": "lab" },
+          { "connections": [], "id": "b", "namespace": "lab" },
+          { "connections": [], "id": "c", "namespace": "lab" },
+          { "connections": [], "id": "foreign", "namespace": "archive" }
+        ],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          { "entries": [{ "id": "a", "namespace": "lab" }], "tag": "" },
+          { "entries": [{ "id": "b", "namespace": "lab" }], "tag": "topic" },
+          { "entries": [{ "id": "c", "namespace": "lab" }], "tag": "π" },
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "foreign", "namespace": "archive" }
+            ],
+            "tag": "́"
+          }
+        ],
+        "tags": ["", "Topic", "π", "́"],
+        "total": 4
+      },
+      "name": "raw-tags"
+    },
+    {
+      "expected": {
+        "connected": 1,
+        "existing": [
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "a",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [{ "bits": 1051931444, "id": "a", "kind": "associative" }],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [
+          {
+            "connections": [{ "bits": 1064514355, "id": "new", "kind": "family.child" }],
+            "id": "a",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [{ "bits": 1065353216, "id": "a", "kind": "causal" }],
+          "id": "new",
+          "namespace": "lab"
+        },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 1
+      },
+      "name": "overwrites-existing"
+    },
+    {
+      "expected": {
+        "connected": 0,
+        "existing": [{ "connections": [], "id": "a", "namespace": "lab" }],
+        "incoming": {
+          "connections": [
+            { "bits": 1056964608, "id": "previous-00", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-01", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-02", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-03", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-04", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-05", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-06", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-07", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-08", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-09", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-10", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-11", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-12", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-13", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-14", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-15", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-16", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-17", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-18", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-19", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-20", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-21", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-22", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-23", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-24", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-25", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-26", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-27", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-28", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-29", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-30", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-31", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-32", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-33", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-34", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-35", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-36", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-37", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-38", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-39", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-40", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-41", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-42", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-43", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-44", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-45", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-46", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-47", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-48", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-49", "kind": "causal" }
+          ],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [{ "connections": [], "id": "a", "namespace": "lab" }],
+        "incoming": {
+          "connections": [
+            { "bits": 1056964608, "id": "previous-00", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-01", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-02", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-03", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-04", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-05", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-06", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-07", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-08", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-09", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-10", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-11", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-12", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-13", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-14", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-15", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-16", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-17", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-18", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-19", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-20", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-21", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-22", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-23", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-24", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-25", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-26", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-27", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-28", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-29", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-30", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-31", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-32", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-33", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-34", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-35", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-36", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-37", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-38", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-39", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-40", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-41", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-42", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-43", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-44", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-45", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-46", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-47", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-48", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-49", "kind": "causal" }
+          ],
+          "id": "new",
+          "namespace": "lab"
+        },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 1
+      },
+      "name": "full-incoming"
+    },
+    {
+      "expected": {
+        "connected": 1,
+        "existing": [
+          {
+            "connections": [
+              { "bits": 1056964608, "id": "previous-00", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-01", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-02", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-03", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-04", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-05", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-06", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-07", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-08", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-09", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-10", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-11", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-12", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-13", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-14", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-15", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-16", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-17", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-18", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-19", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-20", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-21", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-22", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-23", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-24", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-25", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-26", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-27", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-28", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-29", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-30", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-31", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-32", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-33", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-34", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-35", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-36", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-37", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-38", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-39", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-40", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-41", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-42", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-43", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-44", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-45", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-46", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-47", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-48", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-49", "kind": "causal" }
+            ],
+            "id": "a",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [{ "bits": 1051931444, "id": "a", "kind": "associative" }],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [
+          {
+            "connections": [
+              { "bits": 1056964608, "id": "previous-00", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-01", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-02", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-03", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-04", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-05", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-06", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-07", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-08", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-09", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-10", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-11", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-12", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-13", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-14", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-15", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-16", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-17", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-18", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-19", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-20", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-21", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-22", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-23", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-24", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-25", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-26", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-27", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-28", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-29", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-30", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-31", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-32", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-33", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-34", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-35", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-36", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-37", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-38", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-39", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-40", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-41", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-42", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-43", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-44", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-45", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-46", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-47", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-48", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-49", "kind": "causal" }
+            ],
+            "id": "a",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 1
+      },
+      "name": "full-reverse"
+    },
+    {
+      "expected": {
+        "connected": 1,
+        "existing": [
+          {
+            "connections": [
+              { "bits": 1064514355, "id": "new", "kind": "family.child" },
+              { "bits": 1056964608, "id": "previous-00", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-01", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-02", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-03", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-04", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-05", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-06", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-07", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-08", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-09", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-10", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-11", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-12", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-13", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-14", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-15", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-16", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-17", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-18", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-19", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-20", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-21", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-22", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-23", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-24", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-25", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-26", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-27", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-28", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-29", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-30", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-31", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-32", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-33", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-34", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-35", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-36", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-37", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-38", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-39", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-40", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-41", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-42", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-43", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-44", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-45", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-46", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-47", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-48", "kind": "causal" }
+            ],
+            "id": "a",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [{ "bits": 1051931444, "id": "a", "kind": "associative" }],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [
+          {
+            "connections": [
+              { "bits": 1064514355, "id": "new", "kind": "family.child" },
+              { "bits": 1056964608, "id": "previous-00", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-01", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-02", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-03", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-04", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-05", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-06", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-07", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-08", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-09", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-10", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-11", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-12", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-13", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-14", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-15", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-16", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-17", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-18", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-19", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-20", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-21", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-22", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-23", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-24", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-25", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-26", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-27", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-28", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-29", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-30", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-31", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-32", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-33", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-34", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-35", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-36", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-37", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-38", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-39", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-40", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-41", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-42", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-43", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-44", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-45", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-46", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-47", "kind": "causal" },
+              { "bits": 1056964608, "id": "previous-48", "kind": "causal" }
+            ],
+            "id": "a",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 1
+      },
+      "name": "full-reverse-untouched"
+    },
+    {
+      "expected": {
+        "connected": 1,
+        "existing": [
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "a",
+            "namespace": "lab"
+          },
+          { "connections": [], "id": "b", "namespace": "lab" }
+        ],
+        "incoming": {
+          "connections": [
+            { "bits": 1051931444, "id": "a", "kind": "associative" },
+            { "bits": 1056964608, "id": "previous-00", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-01", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-02", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-03", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-04", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-05", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-06", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-07", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-08", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-09", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-10", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-11", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-12", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-13", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-14", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-15", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-16", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-17", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-18", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-19", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-20", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-21", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-22", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-23", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-24", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-25", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-26", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-27", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-28", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-29", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-30", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-31", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-32", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-33", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-34", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-35", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-36", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-37", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-38", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-39", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-40", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-41", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-42", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-43", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-44", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-45", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-46", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-47", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-48", "kind": "causal" }
+          ],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [
+          { "connections": [], "id": "a", "namespace": "lab" },
+          { "connections": [], "id": "b", "namespace": "lab" }
+        ],
+        "incoming": {
+          "connections": [
+            { "bits": 1056964608, "id": "previous-00", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-01", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-02", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-03", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-04", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-05", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-06", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-07", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-08", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-09", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-10", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-11", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-12", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-13", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-14", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-15", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-16", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-17", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-18", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-19", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-20", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-21", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-22", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-23", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-24", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-25", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-26", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-27", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-28", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-29", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-30", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-31", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-32", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-33", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-34", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-35", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-36", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-37", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-38", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-39", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-40", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-41", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-42", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-43", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-44", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-45", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-46", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-47", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-48", "kind": "causal" }
+          ],
+          "id": "new",
+          "namespace": "lab"
+        },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "b", "namespace": "lab" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 2
+      },
+      "name": "last-slot-a"
+    },
+    {
+      "expected": {
+        "connected": 1,
+        "existing": [
+          { "connections": [], "id": "a", "namespace": "lab" },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "b",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [
+            { "bits": 1051931444, "id": "b", "kind": "associative" },
+            { "bits": 1056964608, "id": "previous-00", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-01", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-02", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-03", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-04", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-05", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-06", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-07", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-08", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-09", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-10", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-11", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-12", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-13", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-14", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-15", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-16", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-17", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-18", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-19", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-20", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-21", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-22", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-23", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-24", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-25", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-26", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-27", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-28", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-29", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-30", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-31", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-32", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-33", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-34", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-35", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-36", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-37", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-38", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-39", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-40", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-41", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-42", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-43", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-44", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-45", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-46", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-47", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-48", "kind": "causal" }
+          ],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [
+          { "connections": [], "id": "a", "namespace": "lab" },
+          { "connections": [], "id": "b", "namespace": "lab" }
+        ],
+        "incoming": {
+          "connections": [
+            { "bits": 1056964608, "id": "previous-00", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-01", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-02", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-03", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-04", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-05", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-06", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-07", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-08", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-09", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-10", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-11", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-12", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-13", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-14", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-15", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-16", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-17", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-18", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-19", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-20", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-21", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-22", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-23", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-24", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-25", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-26", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-27", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-28", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-29", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-30", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-31", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-32", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-33", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-34", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-35", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-36", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-37", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-38", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-39", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-40", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-41", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-42", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-43", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-44", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-45", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-46", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-47", "kind": "causal" },
+            { "bits": 1056964608, "id": "previous-48", "kind": "causal" }
+          ],
+          "id": "new",
+          "namespace": "lab"
+        },
+        "index": [
+          {
+            "entries": [
+              { "id": "b", "namespace": "lab" },
+              { "id": "a", "namespace": "lab" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 2
+      },
+      "name": "last-slot-b"
+    },
+    {
+      "expected": {
+        "connected": 9,
+        "existing": [
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "a",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "b",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "c",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "d",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "e",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "f",
+            "namespace": "lab"
+          },
+          { "connections": [], "id": "foreign", "namespace": "archive" },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "g",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "h",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "i",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [
+            { "bits": 1051931444, "id": "a", "kind": "associative" },
+            { "bits": 1051931444, "id": "b", "kind": "associative" },
+            { "bits": 1051931444, "id": "c", "kind": "associative" },
+            { "bits": 1051931444, "id": "d", "kind": "associative" },
+            { "bits": 1051931444, "id": "e", "kind": "associative" },
+            { "bits": 1051931444, "id": "f", "kind": "associative" },
+            { "bits": 1051931444, "id": "g", "kind": "associative" },
+            { "bits": 1051931444, "id": "h", "kind": "associative" },
+            { "bits": 1051931444, "id": "i", "kind": "associative" }
+          ],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [
+          { "connections": [], "id": "a", "namespace": "lab" },
+          { "connections": [], "id": "b", "namespace": "lab" },
+          { "connections": [], "id": "c", "namespace": "lab" },
+          { "connections": [], "id": "d", "namespace": "lab" },
+          { "connections": [], "id": "e", "namespace": "lab" },
+          { "connections": [], "id": "f", "namespace": "lab" },
+          { "connections": [], "id": "foreign", "namespace": "archive" },
+          { "connections": [], "id": "g", "namespace": "lab" },
+          { "connections": [], "id": "h", "namespace": "lab" },
+          { "connections": [], "id": "i", "namespace": "lab" }
+        ],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "b", "namespace": "lab" },
+              { "id": "c", "namespace": "lab" },
+              { "id": "d", "namespace": "lab" },
+              { "id": "e", "namespace": "lab" },
+              { "id": "f", "namespace": "lab" },
+              { "id": "g", "namespace": "lab" },
+              { "id": "h", "namespace": "lab" },
+              { "id": "i", "namespace": "lab" },
+              { "id": "foreign", "namespace": "archive" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 19
+      },
+      "name": "total-19-members-11"
+    },
+    {
+      "expected": {
+        "connected": 9,
+        "existing": [
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "a",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "b",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "c",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "d",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "e",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "f",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "g",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "h",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "i",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [
+            { "bits": 1051931444, "id": "a", "kind": "associative" },
+            { "bits": 1051931444, "id": "b", "kind": "associative" },
+            { "bits": 1051931444, "id": "c", "kind": "associative" },
+            { "bits": 1051931444, "id": "d", "kind": "associative" },
+            { "bits": 1051931444, "id": "e", "kind": "associative" },
+            { "bits": 1051931444, "id": "f", "kind": "associative" },
+            { "bits": 1051931444, "id": "g", "kind": "associative" },
+            { "bits": 1051931444, "id": "h", "kind": "associative" },
+            { "bits": 1051931444, "id": "i", "kind": "associative" }
+          ],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [
+          { "connections": [], "id": "a", "namespace": "lab" },
+          { "connections": [], "id": "b", "namespace": "lab" },
+          { "connections": [], "id": "c", "namespace": "lab" },
+          { "connections": [], "id": "d", "namespace": "lab" },
+          { "connections": [], "id": "e", "namespace": "lab" },
+          { "connections": [], "id": "f", "namespace": "lab" },
+          { "connections": [], "id": "g", "namespace": "lab" },
+          { "connections": [], "id": "h", "namespace": "lab" },
+          { "connections": [], "id": "i", "namespace": "lab" }
+        ],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "b", "namespace": "lab" },
+              { "id": "c", "namespace": "lab" },
+              { "id": "d", "namespace": "lab" },
+              { "id": "e", "namespace": "lab" },
+              { "id": "f", "namespace": "lab" },
+              { "id": "g", "namespace": "lab" },
+              { "id": "h", "namespace": "lab" },
+              { "id": "i", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 20
+      },
+      "name": "total-20-members-9"
+    },
+    {
+      "expected": {
+        "connected": 9,
+        "existing": [
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "a",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "b",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "c",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "d",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "e",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "f",
+            "namespace": "lab"
+          },
+          { "connections": [], "id": "foreign", "namespace": "archive" },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "g",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "h",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "i",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [
+            { "bits": 1051931444, "id": "a", "kind": "associative" },
+            { "bits": 1051931444, "id": "b", "kind": "associative" },
+            { "bits": 1051931444, "id": "c", "kind": "associative" },
+            { "bits": 1051931444, "id": "d", "kind": "associative" },
+            { "bits": 1051931444, "id": "e", "kind": "associative" },
+            { "bits": 1051931444, "id": "f", "kind": "associative" },
+            { "bits": 1051931444, "id": "g", "kind": "associative" },
+            { "bits": 1051931444, "id": "h", "kind": "associative" },
+            { "bits": 1051931444, "id": "i", "kind": "associative" }
+          ],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [
+          { "connections": [], "id": "a", "namespace": "lab" },
+          { "connections": [], "id": "b", "namespace": "lab" },
+          { "connections": [], "id": "c", "namespace": "lab" },
+          { "connections": [], "id": "d", "namespace": "lab" },
+          { "connections": [], "id": "e", "namespace": "lab" },
+          { "connections": [], "id": "f", "namespace": "lab" },
+          { "connections": [], "id": "foreign", "namespace": "archive" },
+          { "connections": [], "id": "g", "namespace": "lab" },
+          { "connections": [], "id": "h", "namespace": "lab" },
+          { "connections": [], "id": "i", "namespace": "lab" }
+        ],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "b", "namespace": "lab" },
+              { "id": "c", "namespace": "lab" },
+              { "id": "d", "namespace": "lab" },
+              { "id": "e", "namespace": "lab" },
+              { "id": "f", "namespace": "lab" },
+              { "id": "g", "namespace": "lab" },
+              { "id": "h", "namespace": "lab" },
+              { "id": "i", "namespace": "lab" },
+              { "id": "foreign", "namespace": "archive" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 20
+      },
+      "name": "total-20-members-10"
+    },
+    {
+      "expected": {
+        "connected": 0,
+        "existing": [
+          { "connections": [], "id": "a", "namespace": "lab" },
+          { "connections": [], "id": "b", "namespace": "lab" },
+          { "connections": [], "id": "c", "namespace": "lab" },
+          { "connections": [], "id": "d", "namespace": "lab" },
+          { "connections": [], "id": "e", "namespace": "lab" },
+          { "connections": [], "id": "f", "namespace": "lab" },
+          { "connections": [], "id": "foreign", "namespace": "archive" },
+          { "connections": [], "id": "g", "namespace": "lab" },
+          { "connections": [], "id": "h", "namespace": "lab" },
+          { "connections": [], "id": "i", "namespace": "lab" }
+        ],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" }
+      },
+      "input": {
+        "existing": [
+          { "connections": [], "id": "a", "namespace": "lab" },
+          { "connections": [], "id": "b", "namespace": "lab" },
+          { "connections": [], "id": "c", "namespace": "lab" },
+          { "connections": [], "id": "d", "namespace": "lab" },
+          { "connections": [], "id": "e", "namespace": "lab" },
+          { "connections": [], "id": "f", "namespace": "lab" },
+          { "connections": [], "id": "foreign", "namespace": "archive" },
+          { "connections": [], "id": "g", "namespace": "lab" },
+          { "connections": [], "id": "h", "namespace": "lab" },
+          { "connections": [], "id": "i", "namespace": "lab" }
+        ],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "b", "namespace": "lab" },
+              { "id": "c", "namespace": "lab" },
+              { "id": "d", "namespace": "lab" },
+              { "id": "e", "namespace": "lab" },
+              { "id": "f", "namespace": "lab" },
+              { "id": "g", "namespace": "lab" },
+              { "id": "h", "namespace": "lab" },
+              { "id": "i", "namespace": "lab" },
+              { "id": "foreign", "namespace": "archive" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 20
+      },
+      "name": "total-20-members-11"
+    },
+    {
+      "expected": {
+        "connected": 9,
+        "existing": [
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "a",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "b",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "c",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "d",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "e",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "f",
+            "namespace": "lab"
+          },
+          { "connections": [], "id": "foreign", "namespace": "archive" },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "g",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "h",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "i",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [
+            { "bits": 1051931444, "id": "a", "kind": "associative" },
+            { "bits": 1051931444, "id": "b", "kind": "associative" },
+            { "bits": 1051931444, "id": "c", "kind": "associative" },
+            { "bits": 1051931444, "id": "d", "kind": "associative" },
+            { "bits": 1051931444, "id": "e", "kind": "associative" },
+            { "bits": 1051931444, "id": "f", "kind": "associative" },
+            { "bits": 1051931444, "id": "g", "kind": "associative" },
+            { "bits": 1051931444, "id": "h", "kind": "associative" },
+            { "bits": 1051931444, "id": "i", "kind": "associative" }
+          ],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [
+          { "connections": [], "id": "a", "namespace": "lab" },
+          { "connections": [], "id": "b", "namespace": "lab" },
+          { "connections": [], "id": "c", "namespace": "lab" },
+          { "connections": [], "id": "d", "namespace": "lab" },
+          { "connections": [], "id": "e", "namespace": "lab" },
+          { "connections": [], "id": "f", "namespace": "lab" },
+          { "connections": [], "id": "foreign", "namespace": "archive" },
+          { "connections": [], "id": "g", "namespace": "lab" },
+          { "connections": [], "id": "h", "namespace": "lab" },
+          { "connections": [], "id": "i", "namespace": "lab" }
+        ],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "b", "namespace": "lab" },
+              { "id": "c", "namespace": "lab" },
+              { "id": "d", "namespace": "lab" },
+              { "id": "e", "namespace": "lab" },
+              { "id": "f", "namespace": "lab" },
+              { "id": "g", "namespace": "lab" },
+              { "id": "h", "namespace": "lab" },
+              { "id": "i", "namespace": "lab" },
+              { "id": "foreign", "namespace": "archive" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 21
+      },
+      "name": "total-21-members-10"
+    },
+    {
+      "expected": {
+        "connected": 0,
+        "existing": [
+          { "connections": [], "id": "a", "namespace": "lab" },
+          { "connections": [], "id": "b", "namespace": "lab" },
+          { "connections": [], "id": "c", "namespace": "lab" },
+          { "connections": [], "id": "d", "namespace": "lab" },
+          { "connections": [], "id": "e", "namespace": "lab" },
+          { "connections": [], "id": "f", "namespace": "lab" },
+          { "connections": [], "id": "foreign", "namespace": "archive" },
+          { "connections": [], "id": "g", "namespace": "lab" },
+          { "connections": [], "id": "h", "namespace": "lab" },
+          { "connections": [], "id": "i", "namespace": "lab" }
+        ],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" }
+      },
+      "input": {
+        "existing": [
+          { "connections": [], "id": "a", "namespace": "lab" },
+          { "connections": [], "id": "b", "namespace": "lab" },
+          { "connections": [], "id": "c", "namespace": "lab" },
+          { "connections": [], "id": "d", "namespace": "lab" },
+          { "connections": [], "id": "e", "namespace": "lab" },
+          { "connections": [], "id": "f", "namespace": "lab" },
+          { "connections": [], "id": "foreign", "namespace": "archive" },
+          { "connections": [], "id": "g", "namespace": "lab" },
+          { "connections": [], "id": "h", "namespace": "lab" },
+          { "connections": [], "id": "i", "namespace": "lab" }
+        ],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "b", "namespace": "lab" },
+              { "id": "c", "namespace": "lab" },
+              { "id": "d", "namespace": "lab" },
+              { "id": "e", "namespace": "lab" },
+              { "id": "f", "namespace": "lab" },
+              { "id": "g", "namespace": "lab" },
+              { "id": "h", "namespace": "lab" },
+              { "id": "i", "namespace": "lab" },
+              { "id": "foreign", "namespace": "archive" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 21
+      },
+      "name": "total-21-members-11"
+    },
+    {
+      "expected": {
+        "connected": 9,
+        "existing": [
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "a",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "b",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "c",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "d",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "e",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "f",
+            "namespace": "lab"
+          },
+          { "connections": [], "id": "foreign", "namespace": "archive" },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "g",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "h",
+            "namespace": "lab"
+          },
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "i",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [
+            { "bits": 1051931444, "id": "a", "kind": "associative" },
+            { "bits": 1051931444, "id": "b", "kind": "associative" },
+            { "bits": 1051931444, "id": "c", "kind": "associative" },
+            { "bits": 1051931444, "id": "d", "kind": "associative" },
+            { "bits": 1051931444, "id": "e", "kind": "associative" },
+            { "bits": 1051931444, "id": "f", "kind": "associative" },
+            { "bits": 1051931444, "id": "g", "kind": "associative" },
+            { "bits": 1051931444, "id": "h", "kind": "associative" },
+            { "bits": 1051931444, "id": "i", "kind": "associative" }
+          ],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [
+          { "connections": [], "id": "a", "namespace": "lab" },
+          { "connections": [], "id": "b", "namespace": "lab" },
+          { "connections": [], "id": "c", "namespace": "lab" },
+          { "connections": [], "id": "d", "namespace": "lab" },
+          { "connections": [], "id": "e", "namespace": "lab" },
+          { "connections": [], "id": "f", "namespace": "lab" },
+          { "connections": [], "id": "foreign", "namespace": "archive" },
+          { "connections": [], "id": "g", "namespace": "lab" },
+          { "connections": [], "id": "h", "namespace": "lab" },
+          { "connections": [], "id": "i", "namespace": "lab" }
+        ],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "b", "namespace": "lab" },
+              { "id": "c", "namespace": "lab" },
+              { "id": "d", "namespace": "lab" },
+              { "id": "e", "namespace": "lab" },
+              { "id": "f", "namespace": "lab" },
+              { "id": "g", "namespace": "lab" },
+              { "id": "h", "namespace": "lab" },
+              { "id": "i", "namespace": "lab" },
+              { "id": "foreign", "namespace": "archive" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 22
+      },
+      "name": "total-22-members-11"
+    },
+    {
+      "expected": {
+        "connected": 1,
+        "existing": [
+          {
+            "connections": [{ "bits": 1051931444, "id": "new", "kind": "associative" }],
+            "id": "a",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [{ "bits": 1051931444, "id": "a", "kind": "associative" }],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [{ "connections": [], "id": "a", "namespace": "lab" }],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic"],
+        "total": 1
+      },
+      "name": "occurrences-1"
+    },
+    {
+      "expected": {
+        "connected": 1,
+        "existing": [
+          {
+            "connections": [{ "bits": 1056964608, "id": "new", "kind": "associative" }],
+            "id": "a",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [{ "bits": 1056964608, "id": "a", "kind": "associative" }],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [{ "connections": [], "id": "a", "namespace": "lab" }],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic", "topic"],
+        "total": 1
+      },
+      "name": "occurrences-2"
+    },
+    {
+      "expected": {
+        "connected": 1,
+        "existing": [
+          {
+            "connections": [{ "bits": 1059481191, "id": "new", "kind": "associative" }],
+            "id": "a",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [{ "bits": 1059481191, "id": "a", "kind": "associative" }],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [{ "connections": [], "id": "a", "namespace": "lab" }],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic", "topic", "topic"],
+        "total": 1
+      },
+      "name": "occurrences-3"
+    },
+    {
+      "expected": {
+        "connected": 1,
+        "existing": [
+          {
+            "connections": [{ "bits": 1061997773, "id": "new", "kind": "associative" }],
+            "id": "a",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [{ "bits": 1061997773, "id": "a", "kind": "associative" }],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [{ "connections": [], "id": "a", "namespace": "lab" }],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic", "topic", "topic", "topic"],
+        "total": 1
+      },
+      "name": "occurrences-4"
+    },
+    {
+      "expected": {
+        "connected": 1,
+        "existing": [
+          {
+            "connections": [{ "bits": 1061997773, "id": "new", "kind": "associative" }],
+            "id": "a",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [{ "bits": 1061997773, "id": "a", "kind": "associative" }],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [{ "connections": [], "id": "a", "namespace": "lab" }],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": ["topic", "topic", "topic", "topic", "topic"],
+        "total": 1
+      },
+      "name": "occurrences-5"
+    },
+    {
+      "expected": {
+        "connected": 1,
+        "existing": [
+          {
+            "connections": [{ "bits": 1061997773, "id": "new", "kind": "associative" }],
+            "id": "a",
+            "namespace": "lab"
+          }
+        ],
+        "incoming": {
+          "connections": [{ "bits": 1061997773, "id": "a", "kind": "associative" }],
+          "id": "new",
+          "namespace": "lab"
+        }
+      },
+      "input": {
+        "existing": [{ "connections": [], "id": "a", "namespace": "lab" }],
+        "incoming": { "connections": [], "id": "new", "namespace": "lab" },
+        "index": [
+          {
+            "entries": [
+              { "id": "a", "namespace": "lab" },
+              { "id": "new", "namespace": "lab" }
+            ],
+            "tag": "topic"
+          }
+        ],
+        "tags": [
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic",
+          "topic"
+        ],
+        "total": 1
+      },
+      "name": "occurrences-50"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/graph.rs:L161-L226",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
