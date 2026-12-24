@@ -42,17 +42,16 @@ function sourceOf(anchor) {
 }
 
 const failures = []
-function golden(name) {
-  return JSON.parse(readFileSync(resolve(root, "fixtures/golden/phase-1", name), "utf8"))
-}
-
-const memory = golden("memory.json")
-const lexical = golden("lexical.json")
-for (const [name, fixture, extra] of [
-  ["memory.json", memory, memory.ranking?.sourceAnchor],
-  ["lexical.json", lexical, lexical.tieAnchor],
+for (const name of [
+  "phase-1/memory.json",
+  "phase-1/lexical.json",
+  "phase-2/lexical-quality.json",
 ]) {
-  if (fixture.upstreamCommit !== commit || !sourceOf(fixture.sourceAnchor) || !sourceOf(extra)) {
+  const fixture = JSON.parse(readFileSync(resolve(root, "fixtures/golden", name), "utf8"))
+  const anchors = [fixture.sourceAnchor]
+  if (name === "phase-1/memory.json") anchors.push(fixture.ranking?.sourceAnchor)
+  if (name === "phase-1/lexical.json") anchors.push(fixture.tieAnchor)
+  if (fixture.upstreamCommit !== commit || anchors.some((anchor) => !sourceOf(anchor))) {
     failures.push(name + ": invalid upstream commit or source anchor")
   }
 }

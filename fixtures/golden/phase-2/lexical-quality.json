@@ -1,0 +1,388 @@
+{
+  "cases": [
+    {
+      "expected": [
+        {
+          "id": "m09",
+          "score": 6.577597141265869
+        },
+        {
+          "id": "m01",
+          "score": 2.496833324432373
+        },
+        {
+          "id": "m07",
+          "score": 2.2324862480163574
+        }
+      ],
+      "input": {
+        "id": "q01",
+        "query": "why duplicate Atlas receipts"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m23",
+          "score": 7.722026824951172
+        },
+        {
+          "id": "m25",
+          "score": 2.434136152267456
+        },
+        {
+          "id": "m20",
+          "score": 2.390943765640259
+        }
+      ],
+      "input": {
+        "id": "q02",
+        "query": "receipt idempotency key"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m37",
+          "score": 8.360847473144531
+        },
+        {
+          "id": "m32",
+          "score": 7.384183406829834
+        },
+        {
+          "id": "m03",
+          "score": 5.574254035949707
+        }
+      ],
+      "input": {
+        "id": "q03",
+        "query": "Atlas webhook 429 retry"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m10",
+          "score": 2.9445223808288574
+        },
+        {
+          "id": "m24",
+          "score": 2.9445223808288574
+        },
+        {
+          "id": "m02",
+          "score": 2.7948853969573975
+        }
+      ],
+      "input": {
+        "id": "q04",
+        "query": "K2 闪退后怎么找回草稿"
+      }
+    },
+    {
+      "expected": [],
+      "input": {
+        "id": "q05",
+        "query": "离线草稿保留多久"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m10",
+          "score": 2.9445223808288574
+        },
+        {
+          "id": "m24",
+          "score": 2.9445223808288574
+        },
+        {
+          "id": "m02",
+          "score": 2.7948853969573975
+        }
+      ],
+      "input": {
+        "id": "q06",
+        "query": "K2 投屏"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m04",
+          "score": 6.099538326263428
+        },
+        {
+          "id": "m25",
+          "score": 5.852852821350098
+        },
+        {
+          "id": "m11",
+          "score": 5.648763179779053
+        }
+      ],
+      "input": {
+        "id": "q07",
+        "query": "fix Mac CI cache"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m04",
+          "score": 4.061277389526367
+        },
+        {
+          "id": "m33",
+          "score": 3.6673073768615723
+        },
+        {
+          "id": "m25",
+          "score": 3.6673073768615723
+        }
+      ],
+      "input": {
+        "id": "q08",
+        "query": "CI cache owner"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m17",
+          "score": 5.309058666229248
+        }
+      ],
+      "input": {
+        "id": "q09",
+        "query": "arm64 native modules"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m05",
+          "score": 5.487630367279053
+        },
+        {
+          "id": "m18",
+          "score": 5.327491760253906
+        },
+        {
+          "id": "m12",
+          "score": 5.092571258544922
+        }
+      ],
+      "input": {
+        "id": "q10",
+        "query": "café.csv 乱码"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m26",
+          "score": 10.79694938659668
+        },
+        {
+          "id": "m05",
+          "score": 5.487630367279053
+        },
+        {
+          "id": "m18",
+          "score": 5.327491760253906
+        }
+      ],
+      "input": {
+        "id": "q11",
+        "query": "café sales CSV separator"
+      }
+    },
+    {
+      "expected": [],
+      "input": {
+        "id": "q12",
+        "query": "本周五谁值夜班"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m27",
+          "score": 7.722991943359375
+        },
+        {
+          "id": "m35",
+          "score": 3.5129973888397217
+        },
+        {
+          "id": "m13",
+          "score": 2.434136152267456
+        }
+      ],
+      "input": {
+        "id": "q13",
+        "query": "pager handoff checklist"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m07",
+          "score": 10.362515449523926
+        },
+        {
+          "id": "m20",
+          "score": 4.66965389251709
+        },
+        {
+          "id": "m28",
+          "score": 2.1418182849884033
+        }
+      ],
+      "input": {
+        "id": "q14",
+        "query": "ledger DB restore order"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m28",
+          "score": 7.748021602630615
+        },
+        {
+          "id": "m36",
+          "score": 4.421186447143555
+        },
+        {
+          "id": "m07",
+          "score": 4.054924011230469
+        }
+      ],
+      "input": {
+        "id": "q15",
+        "query": "ledger backup retention"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m20",
+          "score": 3.2141857147216797
+        }
+      ],
+      "input": {
+        "id": "q16",
+        "query": "R7"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m29",
+          "score": 8.844282150268555
+        },
+        {
+          "id": "m08",
+          "score": 8.0197114944458
+        },
+        {
+          "id": "m21",
+          "score": 6.440293312072754
+        }
+      ],
+      "input": {
+        "id": "q17",
+        "query": "Mina UI PR review"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m39",
+          "score": 8.48596477508545
+        },
+        {
+          "id": "m29",
+          "score": 7.3226189613342285
+        },
+        {
+          "id": "m21",
+          "score": 2.1467645168304443
+        }
+      ],
+      "input": {
+        "id": "q18",
+        "query": "Mina office hours"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m22",
+          "score": 7.288366794586182
+        },
+        {
+          "id": "m31",
+          "score": 4.473733901977539
+        },
+        {
+          "id": "m40",
+          "score": 2.845346450805664
+        }
+      ],
+      "input": {
+        "id": "q19",
+        "query": "purge stale avatar"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m40",
+          "score": 6.670393466949463
+        },
+        {
+          "id": "m31",
+          "score": 4.908359527587891
+        },
+        {
+          "id": "m22",
+          "score": 2.093726873397827
+        }
+      ],
+      "input": {
+        "id": "q20",
+        "query": "avatar size limit"
+      }
+    },
+    {
+      "expected": [
+        {
+          "id": "m32",
+          "score": 10.05466079711914
+        },
+        {
+          "id": "m37",
+          "score": 6.571367263793945
+        },
+        {
+          "id": "m03",
+          "score": 3.9033701419830322
+        }
+      ],
+      "input": {
+        "id": "q21",
+        "query": "chat webhook retry 429"
+      }
+    }
+  ],
+  "corpus": "fixtures/evaluation/lexical-quality.json",
+  "limit": 3,
+  "namespace": "lab",
+  "schemaVersion": 1,
+  "sourceAnchor": "src/lexical.rs:L31-L244",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

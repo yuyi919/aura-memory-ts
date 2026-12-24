@@ -81,7 +81,7 @@ test("anchors are partial until a full TS port is attested by a matching Rust re
   mkdirSync(join(cwd, "scripts"))
   copyFileSync(script, local)
   cpSync(join(root, "backlog/docs/plans"), join(cwd, "backlog/docs/plans"), { recursive: true })
-  cpSync(join(root, "fixtures/golden/phase-1"), join(cwd, "fixtures/golden/phase-1"), {
+  cpSync(join(root, "fixtures/golden"), join(cwd, "fixtures/golden"), {
     recursive: true,
   })
   const run = () =>
@@ -118,6 +118,11 @@ test("anchors are partial until a full TS port is attested by a matching Rust re
     writeFileSync(file, JSON.stringify({ ...JSON.parse(original), cases: [] }))
     expect(run().status).toBe(1)
     writeFileSync(file, original)
+    const quality = join(cwd, "fixtures/golden/phase-2/lexical-quality.json")
+    const data = readFileSync(quality, "utf8")
+    writeFileSync(quality, JSON.stringify({ ...JSON.parse(data), upstreamCommit: "unknown" }))
+    expect(run().stderr).toContain("lexical-quality.json")
+    writeFileSync(quality, data)
     const [doc] = globSync("backlog/docs/plans/doc-1 - *.md", { cwd })
     if (!doc) throw new Error("missing manifest")
     const manifest = join(cwd, doc)

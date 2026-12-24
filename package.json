@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vp run dev:stack",
     "status:port": "node scripts/check-anchors.mjs --status",
+    "eval:lexical": "vp run @aura-memory/service-memory#build:unit && node packages/service-memory/evaluation/cli.mjs",
     "demo:memory": "vp run @aura-memory/service-memory#build:unit && node packages/service-memory/demo.mjs",
     "build": "vp run build:workspace",
     "start": "node apps/server/dist/server.mjs",

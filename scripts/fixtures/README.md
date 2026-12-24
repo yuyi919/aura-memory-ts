@@ -1,4 +1,4 @@
-# Phase 1 记忆样本
+# 记忆与检索样本
 
 在本仓根目录用 Bash 运行。假设 `../aura-memory` 含指定提交，Rust 和 Cargo 已安装。先按仓库说明安装锁定的依赖。示例只写入临时副本。首次缺依赖缓存时去掉 `--frozen` 允许下载，保留 `--locked`。常规验证直接读取已提交的 JSON。
 
@@ -25,6 +25,23 @@ done
 - [memory.rs](memory.rs) 固定 `Working` 记录的 ID 和时间，使用 `LexicalIndex::search` 在同一命名空间取首条命中，再交给 `build_context_capsule_at`。预算 24 时遗漏一条，25 时保留第 35 个标量 🌌 并追加省略号，26 时恰好装下 40 个标量。`ranking` 另存同域两条记录的排名和分数。源码范围为 `src/record.rs:L214-L252`、`src/lexical.rs:L31-L75`、`L109-L232`、`src/context_capsule.rs:L172-L188`、`L241-L333`、`L568-L589`。
 - [lexical.rs](lexical.rs) 调用固定提交的 `LexicalIndex::from_records`、`search` 生成 16 组词法真值，调用 `Record::tie_key` 生成 24 个十进制字符串。对应 `src/lexical.rs:L10-L244` 和 `src/record.rs:L255-L260`。时间可见性在服务外层单独测试。
 - [原始样本](../../packages/service-memory/tests/golden.test.ts)和[补充查询](../../packages/service-memory/tests/bm25.test.ts)用纯 TS 比较原始得分和顺序，不设容差。[MiniSearch 测试](../../packages/service-memory/tests/minisearch.test.ts)单独跟踪 [ADR 0007](../../docs/adr/0007-memory-slice-runtime.md) 中的分差与顺序反转。
+
+## Phase 2 多文档检索
+
+沿用上面的 `work` 和上游提交。[lexical-quality.rs](lexical-quality.rs) 从[冻结题集](../../fixtures/evaluation/README.md)只读记录 ID、正文和查询，统一设为 `lab` 命名空间。Rust `LexicalIndex::from_records` 和 `search` 负责生成前三项及分数。相关性标签与打分互不参与。此组不包含时间过滤和胶囊计算，两者由服务另测。
+
+```bash
+cp scripts/fixtures/lexical-quality.rs "$work/examples/"
+for run in 1 2; do
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example lexical-quality \
+    < fixtures/evaluation/lexical-quality.json > "$work/quality-$run.json"
+done
+cmp "$work/quality-1.json" "$work/quality-2.json"
+fixture=fixtures/golden/phase-2/lexical-quality.json
+pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/quality-1.json" > "$work/formatted.json"
+cmp "$work/formatted.json" "$fixture"
+```
 
 ## 复核分词和小写表
 

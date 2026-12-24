@@ -12,7 +12,7 @@ export type LevelValue = 1 | 2 | 3 | 4
 ```
 
 - 实际标记为 `@aura-source`，早期讨论中的 `@upstream` 不参与校验。注释放在模块开头或相应规则上方，多段范围分行标注。Forma 生成代码在手写 TS 门面映射并对照 `spec/` 核验。生成物只能通过生成命令更新。
-- `node scripts/check-anchors.mjs` 扫描 `packages/{algorithm,service-algorithm,service-memory}/src` 中的手写 `.ts` 和 `.mts`，跳过生成目录和 `index` 出口。用固定提交的清单链接与行数检查路径和范围，核对 `memory.json` 与 `lexical.json` 的提交与锚点。新增移植包时一并扩展扫描范围。`pnpm run verify` 包含空扫描、缺标、错误路径、倒置和越界反例。
+- `node scripts/check-anchors.mjs` 扫描 `packages/{algorithm,service-algorithm,service-memory}/src` 中的手写 `.ts` 和 `.mts`，跳过生成目录和 `index` 出口。用固定提交的清单链接与行数检查路径和范围，核对 `memory.json`、`lexical.json` 和 `lexical-quality.json` 的提交与锚点。新增移植包时一并扩展扫描范围。`pnpm run verify` 包含空扫描、缺标、错误路径、倒置和越界反例。
 - 离线检查可判断范围是否合法。由开发者和独立审查者另行对照固定源码确认范围对应的语义、替代点以及遗漏的关键规则。
 
 ### 文件级移植快照
