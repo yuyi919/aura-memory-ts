@@ -1,0 +1,1321 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "causal": [
+          ["first", 1.0],
+          ["second", 0.8299999833106995],
+          ["shared", 0.4482000172138214],
+          ["also-shared", 0.42000001668930054],
+          ["early", 0.06000000238418579],
+          ["child", 0.2500956058502197]
+        ],
+        "graph": [
+          ["first", 1.0],
+          ["second", 0.8299999833106995],
+          ["shared", 0.4482000172138214],
+          ["also-shared", 0.42000001668930054],
+          ["early", 0.06000000238418579],
+          ["child", 0.2500956058502197]
+        ]
+      },
+      "input": {
+        "records": [
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "also-shared",
+                "weight": 0.699999988079071
+              },
+              {
+                "id": "early",
+                "weight": 0.10000000149011612
+              },
+              {
+                "id": "shared",
+                "weight": 0.20000000298023224
+              }
+            ],
+            "content": "first",
+            "id": "first",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "also-shared",
+                "weight": 0.20000000298023224
+              },
+              {
+                "id": "shared",
+                "weight": 0.8999999761581421
+              }
+            ],
+            "content": "second",
+            "id": "second",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "child",
+                "weight": 0.9300000071525574
+              },
+              {
+                "id": "early",
+                "weight": 1.0
+              },
+              {
+                "id": "first",
+                "weight": 1.0
+              }
+            ],
+            "content": "shared",
+            "id": "shared",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "child",
+                "weight": 0.20000000298023224
+              }
+            ],
+            "content": "also-shared",
+            "id": "also-shared",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "early",
+            "id": "early",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "third",
+                "weight": 1.0
+              }
+            ],
+            "content": "child",
+            "id": "child",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "third",
+            "id": "third",
+            "namespace": "lab",
+            "strength": 1.0
+          }
+        ],
+        "seeds": [
+          ["first", 1.0],
+          ["second", 0.8299999833106995]
+        ]
+      },
+      "name": "same-hop-best"
+    },
+    {
+      "expected": {
+        "causal": [
+          ["root", 1.0],
+          ["above", 0.05000000447034836],
+          ["equal", 0.05000000074505806]
+        ],
+        "graph": [
+          ["root", 1.0],
+          ["above", 0.05000000447034836],
+          ["equal", 0.05000000074505806]
+        ]
+      },
+      "input": {
+        "records": [
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "above",
+                "weight": 0.0833333358168602
+              },
+              {
+                "id": "below",
+                "weight": 0.083333320915699
+              },
+              {
+                "id": "equal",
+                "weight": 0.0833333283662796
+              }
+            ],
+            "content": "root",
+            "id": "root",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "below",
+            "id": "below",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "equal",
+            "id": "equal",
+            "namespace": "lab",
+            "strength": 0.5
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "above",
+            "id": "above",
+            "namespace": "lab",
+            "strength": 1.0
+          }
+        ],
+        "seeds": [["root", 1.0]]
+      },
+      "name": "inclusive-cutoff"
+    },
+    {
+      "expected": {
+        "causal": [
+          ["root", 0.9100000262260437],
+          ["b", 0.4368000328540802],
+          ["c", 0.4368000328540802],
+          ["a", 0.4368000328540802],
+          ["y", 0.23587201535701752],
+          ["z", 0.23587201535701752],
+          ["", 0.23587201535701752],
+          ["𐀀", 0.23587201535701752],
+          ["x", 0.23587201535701752]
+        ],
+        "graph": [
+          ["root", 0.9100000262260437],
+          ["b", 0.4368000328540802],
+          ["c", 0.4368000328540802],
+          ["a", 0.4368000328540802],
+          ["y", 0.23587201535701752],
+          ["z", 0.23587201535701752],
+          ["", 0.23587201535701752],
+          ["𐀀", 0.23587201535701752],
+          ["x", 0.23587201535701752]
+        ]
+      },
+      "input": {
+        "records": [
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "a",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "b",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "c",
+                "weight": 0.800000011920929
+              }
+            ],
+            "content": "root",
+            "id": "root",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "z",
+                "weight": 0.8999999761581421
+              },
+              {
+                "id": "𐀀",
+                "weight": 0.8999999761581421
+              }
+            ],
+            "content": "a",
+            "id": "a",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "x",
+                "weight": 0.8999999761581421
+              },
+              {
+                "id": "",
+                "weight": 0.8999999761581421
+              }
+            ],
+            "content": "b",
+            "id": "b",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "y",
+                "weight": 0.8999999761581421
+              }
+            ],
+            "content": "c",
+            "id": "c",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "same",
+            "id": "𐀀",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "same",
+            "id": "",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "x",
+            "id": "x",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "y",
+            "id": "y",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "z",
+            "id": "z",
+            "namespace": "lab",
+            "strength": 1.0
+          }
+        ],
+        "seeds": [["root", 0.9100000262260437]]
+      },
+      "name": "two-hop-ties"
+    },
+    {
+      "expected": {
+        "causal": [
+          ["root", 1.0],
+          ["bridge", 0.5400000214576721],
+          ["direct-2", 0.07200000435113907],
+          ["direct-4", 0.07200000435113907],
+          ["direct-3", 0.07200000435113907],
+          ["direct-0", 0.07200000435113907],
+          ["direct-1", 0.07200000435113907],
+          ["child-00", 0.25920000672340393],
+          ["child-01", 0.25920000672340393],
+          ["child-02", 0.25920000672340393],
+          ["child-03", 0.25920000672340393],
+          ["child-04", 0.25920000672340393],
+          ["child-05", 0.25920000672340393],
+          ["child-06", 0.25920000672340393],
+          ["child-07", 0.25920000672340393],
+          ["child-08", 0.25920000672340393],
+          ["child-09", 0.25920000672340393],
+          ["child-10", 0.25920000672340393],
+          ["child-11", 0.25920000672340393],
+          ["child-12", 0.25920000672340393],
+          ["child-13", 0.25920000672340393],
+          ["child-14", 0.25920000672340393],
+          ["child-15", 0.25920000672340393],
+          ["child-16", 0.25920000672340393],
+          ["child-17", 0.25920000672340393],
+          ["child-18", 0.25920000672340393],
+          ["child-19", 0.25920000672340393],
+          ["child-20", 0.25920000672340393],
+          ["child-21", 0.25920000672340393],
+          ["child-22", 0.25920000672340393],
+          ["child-23", 0.25920000672340393],
+          ["reason", 0.20736001431941986]
+        ],
+        "graph": [
+          ["root", 1.0],
+          ["bridge", 0.5400000214576721],
+          ["direct-2", 0.07200000435113907],
+          ["direct-4", 0.07200000435113907],
+          ["direct-3", 0.07200000435113907],
+          ["direct-0", 0.07200000435113907],
+          ["direct-1", 0.07200000435113907],
+          ["child-00", 0.25920000672340393],
+          ["child-01", 0.25920000672340393],
+          ["child-02", 0.25920000672340393],
+          ["child-03", 0.25920000672340393],
+          ["child-04", 0.25920000672340393],
+          ["child-05", 0.25920000672340393],
+          ["child-06", 0.25920000672340393],
+          ["child-07", 0.25920000672340393],
+          ["child-08", 0.25920000672340393],
+          ["child-09", 0.25920000672340393],
+          ["child-10", 0.25920000672340393],
+          ["child-11", 0.25920000672340393],
+          ["child-12", 0.25920000672340393],
+          ["child-13", 0.25920000672340393],
+          ["child-14", 0.25920000672340393],
+          ["child-15", 0.25920000672340393],
+          ["child-16", 0.25920000672340393],
+          ["child-17", 0.25920000672340393],
+          ["child-18", 0.25920000672340393],
+          ["child-19", 0.25920000672340393],
+          ["child-20", 0.25920000672340393],
+          ["child-21", 0.25920000672340393],
+          ["child-22", 0.25920000672340393],
+          ["child-23", 0.25920000672340393]
+        ]
+      },
+      "input": {
+        "records": [
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "leak",
+                "weight": 1.0
+              }
+            ],
+            "content": "weak",
+            "id": "weak",
+            "namespace": "lab",
+            "strength": 0.49000000953674316
+          },
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "leak",
+                "weight": 1.0
+              }
+            ],
+            "content": "foreign",
+            "id": "foreign",
+            "namespace": "other",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "leak",
+            "id": "leak",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "reason",
+            "id": "reason",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "direct-0",
+            "id": "direct-0",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "direct-1",
+            "id": "direct-1",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "direct-2",
+            "id": "direct-2",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "direct-3",
+            "id": "direct-3",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "direct-4",
+            "id": "direct-4",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-00",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-01",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-02",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-03",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-04",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-05",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-06",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-07",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-08",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-09",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-10",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-11",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-12",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-13",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-14",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-15",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-16",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-17",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-18",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-19",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-20",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-21",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-22",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-23",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-24",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-25",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-26",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-27",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-28",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-29",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-30",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "reason",
+            "connections": [],
+            "content": "tied",
+            "id": "child-31",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "bridge",
+                "weight": 0.8999999761581421
+              },
+              {
+                "id": "direct-0",
+                "weight": 0.11999999731779099
+              },
+              {
+                "id": "direct-1",
+                "weight": 0.11999999731779099
+              },
+              {
+                "id": "direct-2",
+                "weight": 0.11999999731779099
+              },
+              {
+                "id": "direct-3",
+                "weight": 0.11999999731779099
+              },
+              {
+                "id": "direct-4",
+                "weight": 0.11999999731779099
+              },
+              {
+                "id": "foreign",
+                "weight": 1.0
+              },
+              {
+                "id": "missing",
+                "weight": 1.0
+              },
+              {
+                "id": "weak",
+                "weight": 1.0
+              }
+            ],
+            "content": "root",
+            "id": "root",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "child-00",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-01",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-02",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-03",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-04",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-05",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-06",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-07",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-08",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-09",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-10",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-11",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-12",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-13",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-14",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-15",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-16",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-17",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-18",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-19",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-20",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-21",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-22",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-23",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-24",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-25",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-26",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-27",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-28",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-29",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-30",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "child-31",
+                "weight": 0.800000011920929
+              },
+              {
+                "id": "foreign",
+                "weight": 1.0
+              },
+              {
+                "id": "missing",
+                "weight": 1.0
+              },
+              {
+                "id": "weak",
+                "weight": 1.0
+              }
+            ],
+            "content": "bridge",
+            "id": "bridge",
+            "namespace": "lab",
+            "strength": 1.0
+          }
+        ],
+        "seeds": [["root", 1.0]]
+      },
+      "name": "global-budget"
+    },
+    {
+      "expected": {
+        "causal": [
+          ["root", 0.04699999839067459],
+          ["p1", 0.03759999945759773],
+          ["p2", 0.03383999690413475],
+          ["p3", 0.030455997213721275]
+        ],
+        "graph": [["root", 0.04699999839067459]]
+      },
+      "input": {
+        "records": [
+          {
+            "causedById": "p1",
+            "connections": [],
+            "content": "root",
+            "id": "root",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "p2",
+            "connections": [],
+            "content": "p1",
+            "id": "p1",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "p3",
+            "connections": [],
+            "content": "p2",
+            "id": "p2",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "p4",
+            "connections": [],
+            "content": "p3",
+            "id": "p3",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "p4",
+            "id": "p4",
+            "namespace": "lab",
+            "strength": 1.0
+          }
+        ],
+        "seeds": [["root", 0.04699999839067459]]
+      },
+      "name": "causal-depth"
+    },
+    {
+      "expected": {
+        "causal": [
+          ["first", 0.9700000286102295],
+          ["second", 0.9200000166893005],
+          ["a", 0.7760000228881836],
+          ["b", 0.6984000205993652],
+          ["shared", 0.628559947013855]
+        ],
+        "graph": [
+          ["first", 0.9700000286102295],
+          ["second", 0.9200000166893005]
+        ]
+      },
+      "input": {
+        "records": [
+          {
+            "causedById": "a",
+            "connections": [],
+            "content": "first",
+            "id": "first",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "b",
+            "connections": [],
+            "content": "a",
+            "id": "a",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "shared",
+            "connections": [],
+            "content": "b",
+            "id": "b",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "shared",
+            "connections": [],
+            "content": "second",
+            "id": "second",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "too-deep",
+            "connections": [],
+            "content": "shared",
+            "id": "shared",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "too-deep",
+            "id": "too-deep",
+            "namespace": "lab",
+            "strength": 1.0
+          }
+        ],
+        "seeds": [
+          ["first", 0.9700000286102295],
+          ["second", 0.9200000166893005]
+        ]
+      },
+      "name": "causal-first-path"
+    },
+    {
+      "expected": {
+        "causal": [
+          ["a", 1.0],
+          ["b", 0.8999999761581421],
+          ["c", 0.800000011920929],
+          ["self", 0.699999988079071],
+          ["cycle", 0.6000000238418579],
+          ["d", 0.5],
+          ["e", 0.4000000059604645],
+          ["p", 0.48000001907348633],
+          ["q", 0.4320000112056732],
+          ["parent", 0.320000022649765]
+        ],
+        "graph": [
+          ["a", 1.0],
+          ["b", 0.8999999761581421],
+          ["c", 0.800000011920929],
+          ["self", 0.699999988079071],
+          ["cycle", 0.6000000238418579],
+          ["d", 0.5],
+          ["e", 0.4000000059604645]
+        ]
+      },
+      "input": {
+        "records": [
+          {
+            "causedById": "weak",
+            "connections": [],
+            "content": "a",
+            "id": "a",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "foreign",
+            "connections": [],
+            "content": "b",
+            "id": "b",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "missing",
+            "connections": [],
+            "content": "c",
+            "id": "c",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "hidden",
+            "connections": [],
+            "content": "weak",
+            "id": "weak",
+            "namespace": "lab",
+            "strength": 0.49000000953674316
+          },
+          {
+            "causedById": "hidden",
+            "connections": [],
+            "content": "foreign",
+            "id": "foreign",
+            "namespace": "other",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "hidden",
+            "id": "hidden",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "self",
+            "connections": [],
+            "content": "self",
+            "id": "self",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "p",
+            "connections": [],
+            "content": "cycle",
+            "id": "cycle",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "q",
+            "connections": [],
+            "content": "p",
+            "id": "p",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "p",
+            "connections": [],
+            "content": "q",
+            "id": "q",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "e",
+            "connections": [],
+            "content": "d",
+            "id": "d",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "parent",
+            "connections": [],
+            "content": "e",
+            "id": "e",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "parent",
+            "id": "parent",
+            "namespace": "lab",
+            "strength": 0.5
+          }
+        ],
+        "seeds": [
+          ["a", 1.0],
+          ["b", 0.8999999761581421],
+          ["c", 0.800000011920929],
+          ["self", 0.699999988079071],
+          ["cycle", 0.6000000238418579],
+          ["d", 0.5],
+          ["e", 0.4000000059604645]
+        ]
+      },
+      "name": "causal-stops"
+    },
+    {
+      "expected": {
+        "causal": [
+          ["root", 0.8999999761581421],
+          ["one", 0.4320000112056732],
+          ["two", 0.20736001431941986],
+          ["parent", 0.1658880114555359]
+        ],
+        "graph": [
+          ["root", 0.8999999761581421],
+          ["one", 0.4320000112056732],
+          ["two", 0.20736001431941986]
+        ]
+      },
+      "input": {
+        "records": [
+          {
+            "causedById": "one",
+            "connections": [
+              {
+                "id": "one",
+                "weight": 0.800000011920929
+              }
+            ],
+            "content": "root",
+            "id": "root",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "two",
+                "weight": 0.800000011920929
+              }
+            ],
+            "content": "one",
+            "id": "one",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": "parent",
+            "connections": [],
+            "content": "two",
+            "id": "two",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [
+              {
+                "id": "no-new-walk",
+                "weight": 1.0
+              }
+            ],
+            "content": "parent",
+            "id": "parent",
+            "namespace": "lab",
+            "strength": 1.0
+          },
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "no-new-walk",
+            "id": "no-new-walk",
+            "namespace": "lab",
+            "strength": 1.0
+          }
+        ],
+        "seeds": [["root", 0.8999999761581421]]
+      },
+      "name": "graph-then-cause"
+    },
+    {
+      "expected": {
+        "causal": [],
+        "graph": []
+      },
+      "input": {
+        "records": [
+          {
+            "causedById": null,
+            "connections": [],
+            "content": "unmatched",
+            "id": "unmatched",
+            "namespace": "lab",
+            "strength": 1.0
+          }
+        ],
+        "seeds": []
+      },
+      "name": "empty"
+    }
+  ],
+  "minStrength": 0.5,
+  "namespace": "lab",
+  "schemaVersion": 1,
+  "sourceAnchor": "src/recall.rs:L404-L600",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

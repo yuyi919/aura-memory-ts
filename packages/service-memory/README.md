@@ -68,6 +68,38 @@ try {
 
 多路实例在 BM25 之外还缓存最近一次可见集合的 SDR 和 MinHash 索引。写入、有效期、分区或写入次序改变时，按当前可见 ID、正文及顺序判断是否重建。只在 `Storage` 没有提供 `search` 时运行内存排名。请勿把下推返回的一页当成多路候选全集。见 [ADR 0010](../../docs/adr/0010-in-memory-multisignal.md)，运行 `pnpm run eval:multisignal` 可复测[中文整句及退化样本](../../fixtures/evaluation/README.md)。
 
+## 按关系扩展召回
+
+可信宿主可以按域和 ID 提供只读的节点、边和因果父节点。即使 `why` 的正文没有查询词，下面的查询也会沿因果关系找到它。
+
+```ts
+import { Layer } from "effect"
+import {
+  createMemory,
+  InMemoryStorage,
+  makeMultiSignalAlgorithm,
+} from "@aura-memory/service-memory"
+
+const options = {
+  expandConnections: true,
+  minStrength: 0.5,
+  nodes: [{ namespace: "lab", id: "start", causedById: "why" }],
+}
+const memory = createMemory(Layer.merge(InMemoryStorage, makeMultiSignalAlgorithm(options)))
+try {
+  await memory.remember({ namespace: "lab", id: "start", content: "x", tags: ["route"] })
+  await memory.remember({ namespace: "lab", id: "why", content: "y" })
+  const hits = await memory.recall({ namespace: "lab", query: "route", at: 0, limit: 2 })
+  console.log(hits.map((hit) => hit.record.id)) // ["start", "why"]
+} finally {
+  await memory.close()
+}
+```
+
+节点可填写 `strength` 和 `connections: [{ id: "next", weight: 0.8 }]`。边权限制在 [0, 1]，同向重复时最后一次生效。强度和门槛必须在 [0, 1] 内，默认分别为 1 和 0。非法标识、重复节点、非法强度和非有限权重在创建 Layer 时抛出 `RangeError`。图和因果只在显式开启时运行，先扩散两跳，再向上追溯三跳。最后乘强度并按 `limit` 截断。
+
+`withEmbeddings("family", options)` 接受相同配置。图在创建 Layer 时复制，宿主负责可信关系、访问权限和 ID 稳定性。更换图时需重新装配，已有的内存实例和向量不会转移。配置不写入数据库，也不能通过 `remember` 传入。启用 `Storage.search` 时只按存储页排名。见 [ADR 0014](../../docs/adr/0014-recall-expansion.md)。
+
 ## 显式启用向量召回
 
 `withEmbeddings(mode)` 接收 `Storage` 和 `LLM` 两个 Layer 提供的服务。下面的固定向量只演示注入。返回 `Option.none()` 表示本次不能提供向量。离线可直接用 `DefaultNoopLlmLayer` 替换 `model`。
