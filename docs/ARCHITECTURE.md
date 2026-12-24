@@ -49,4 +49,6 @@ createMemory() 或调用方提供的 Effect Layer
 
 [ADR 0022](adr/0022-minhash-pair-inspection.md) 为单域快照提供只读的 MinHash 近似配对。它与在线检索复用签名，不执行删除或合并。
 
+[ADR 0023](adr/0023-graph-mutations.md) 约定隔离的单域图维护。宿主原子追加成功后才更新记录和派生索引，不接管在线存储。
+
 `packages/service-forma-spike` 保留最小兼容性试验。跨包 Forma 生成尚待实测。

@@ -1,0 +1,2924 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "error": null,
+        "frames": [
+          {
+            "deletes": ["bbbbbbbbbbbb"],
+            "op": 3,
+            "upserts": []
+          }
+        ],
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa"
+          },
+          "ngram": [
+            "111111111111",
+            "aaaaaaaaaaaa",
+            "cccccccccccc",
+            "dddddddddddd",
+            "eeeeeeeeeeee",
+            "ffffffffffff"
+          ],
+          "tags": {
+            "blue": ["cccccccccccc"],
+            "both": ["aaaaaaaaaaaa"],
+            "red": [],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "records": [
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {},
+            "content": "Survey result",
+            "id": "111111111111",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": null,
+            "connectionTypes": {
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "aaaaaaaaaaaa",
+            "connectionTypes": {
+              "aaaaaaaaaaaa": "reflective"
+            },
+            "connections": {
+              "aaaaaaaaaaaa": 0.20000000298023224
+            },
+            "content": "Weather vane",
+            "id": "cccccccccccc",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {},
+            "content": "North star",
+            "id": "dddddddddddd",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {
+              "dddddddddddd": 0.25
+            },
+            "content": "Iron filings",
+            "id": "eeeeeeeeeeee",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {},
+            "content": "Field notes",
+            "id": "ffffffffffff",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {},
+            "connections": {},
+            "content": "Survey result",
+            "id": "111111111111",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal",
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "bbbbbbbbbbbb": 0.5,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "aaaaaaaaaaaa",
+            "connectionTypes": {
+              "aaaaaaaaaaaa": "reflective",
+              "bbbbbbbbbbbb": "associative"
+            },
+            "connections": {
+              "aaaaaaaaaaaa": 0.20000000298023224,
+              "bbbbbbbbbbbb": 0.800000011920929
+            },
+            "content": "Weather vane",
+            "id": "cccccccccccc",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {},
+            "content": "North star",
+            "id": "dddddddddddd",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {
+              "bbbbbbbbbbbb": 0.75,
+              "dddddddddddd": 0.25
+            },
+            "content": "Iron filings",
+            "id": "eeeeeeeeeeee",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal"
+            },
+            "connections": {},
+            "content": "Field notes",
+            "id": "ffffffffffff",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa",
+            "beta": "bbbbbbbbbbbb"
+          },
+          "ngram": [
+            "111111111111",
+            "aaaaaaaaaaaa",
+            "bbbbbbbbbbbb",
+            "cccccccccccc",
+            "dddddddddddd",
+            "eeeeeeeeeeee",
+            "ffffffffffff"
+          ],
+          "tags": {
+            "blue": ["bbbbbbbbbbbb", "cccccccccccc"],
+            "both": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+            "red": ["bbbbbbbbbbbb"],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "keepId": null,
+        "namespace": "lab",
+        "operation": "remove",
+        "records": [
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {},
+            "connections": {},
+            "content": "Survey result",
+            "id": "111111111111",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal",
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "bbbbbbbbbbbb": 0.5,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": "cccccccccccc",
+            "connectionTypes": {
+              "111111111111": "coactivation",
+              "aaaaaaaaaaaa": "causal",
+              "cccccccccccc": "associative",
+              "dddddddddddd": "causal"
+            },
+            "connections": {
+              "111111111111": 0.30000001192092896,
+              "aaaaaaaaaaaa": 0.5,
+              "cccccccccccc": 0.800000011920929,
+              "dddddddddddd": 0.699999988079071
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "aaaaaaaaaaaa",
+            "connectionTypes": {
+              "aaaaaaaaaaaa": "reflective",
+              "bbbbbbbbbbbb": "associative"
+            },
+            "connections": {
+              "aaaaaaaaaaaa": 0.20000000298023224,
+              "bbbbbbbbbbbb": 0.800000011920929
+            },
+            "content": "Weather vane",
+            "id": "cccccccccccc",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {},
+            "content": "North star",
+            "id": "dddddddddddd",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {
+              "bbbbbbbbbbbb": 0.75,
+              "dddddddddddd": 0.25
+            },
+            "content": "Iron filings",
+            "id": "eeeeeeeeeeee",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal"
+            },
+            "connections": {},
+            "content": "Field notes",
+            "id": "ffffffffffff",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          }
+        ],
+        "removeId": "bbbbbbbbbbbb"
+      },
+      "name": "remove"
+    },
+    {
+      "expected": {
+        "error": null,
+        "frames": [
+          {
+            "deletes": ["bbbbbbbbbbbb"],
+            "op": 6,
+            "upserts": [
+              "111111111111",
+              "aaaaaaaaaaaa",
+              "cccccccccccc",
+              "eeeeeeeeeeee",
+              "ffffffffffff"
+            ]
+          }
+        ],
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa"
+          },
+          "ngram": [
+            "111111111111",
+            "aaaaaaaaaaaa",
+            "cccccccccccc",
+            "dddddddddddd",
+            "eeeeeeeeeeee",
+            "ffffffffffff"
+          ],
+          "tags": {
+            "blue": ["cccccccccccc"],
+            "both": ["aaaaaaaaaaaa"],
+            "red": [],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "records": [
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {},
+            "content": "Survey result",
+            "id": "111111111111",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 20,
+            "auraId": "alpha",
+            "causedById": null,
+            "connectionTypes": {
+              "111111111111": "coactivation",
+              "cccccccccccc": "reflective",
+              "dddddddddddd": "causal"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "cccccccccccc": 0.800000011920929,
+              "dddddddddddd": 0.699999988079071
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.6180000305175781,
+            "tags": ["zinc", "both", "red", "blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "aaaaaaaaaaaa",
+            "connectionTypes": {
+              "aaaaaaaaaaaa": "reflective"
+            },
+            "connections": {
+              "aaaaaaaaaaaa": 0.20000000298023224
+            },
+            "content": "Weather vane",
+            "id": "cccccccccccc",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {},
+            "content": "North star",
+            "id": "dddddddddddd",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {
+              "dddddddddddd": 0.25
+            },
+            "content": "Iron filings",
+            "id": "eeeeeeeeeeee",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {},
+            "content": "Field notes",
+            "id": "ffffffffffff",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {},
+            "content": "Survey result",
+            "id": "111111111111",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 20,
+            "auraId": "alpha",
+            "causedById": null,
+            "connectionTypes": {
+              "111111111111": "coactivation",
+              "cccccccccccc": "reflective",
+              "dddddddddddd": "causal"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "cccccccccccc": 0.800000011920929,
+              "dddddddddddd": 0.699999988079071
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.6180000305175781,
+            "tags": ["zinc", "both", "red", "blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "aaaaaaaaaaaa",
+            "connectionTypes": {
+              "aaaaaaaaaaaa": "reflective"
+            },
+            "connections": {
+              "aaaaaaaaaaaa": 0.20000000298023224
+            },
+            "content": "Weather vane",
+            "id": "cccccccccccc",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {},
+            "content": "North star",
+            "id": "dddddddddddd",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {
+              "dddddddddddd": 0.25
+            },
+            "content": "Iron filings",
+            "id": "eeeeeeeeeeee",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {},
+            "content": "Field notes",
+            "id": "ffffffffffff",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa",
+            "beta": "bbbbbbbbbbbb"
+          },
+          "ngram": [
+            "111111111111",
+            "aaaaaaaaaaaa",
+            "bbbbbbbbbbbb",
+            "cccccccccccc",
+            "dddddddddddd",
+            "eeeeeeeeeeee",
+            "ffffffffffff"
+          ],
+          "tags": {
+            "blue": ["bbbbbbbbbbbb", "cccccccccccc"],
+            "both": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+            "red": ["bbbbbbbbbbbb"],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "keepId": "aaaaaaaaaaaa",
+        "namespace": "lab",
+        "operation": "merge",
+        "records": [
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {},
+            "connections": {},
+            "content": "Survey result",
+            "id": "111111111111",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal",
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "bbbbbbbbbbbb": 0.5,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": "cccccccccccc",
+            "connectionTypes": {
+              "111111111111": "coactivation",
+              "aaaaaaaaaaaa": "causal",
+              "cccccccccccc": "associative",
+              "dddddddddddd": "causal"
+            },
+            "connections": {
+              "111111111111": 0.30000001192092896,
+              "aaaaaaaaaaaa": 0.5,
+              "cccccccccccc": 0.800000011920929,
+              "dddddddddddd": 0.699999988079071
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "aaaaaaaaaaaa",
+            "connectionTypes": {
+              "aaaaaaaaaaaa": "reflective",
+              "bbbbbbbbbbbb": "associative"
+            },
+            "connections": {
+              "aaaaaaaaaaaa": 0.20000000298023224,
+              "bbbbbbbbbbbb": 0.800000011920929
+            },
+            "content": "Weather vane",
+            "id": "cccccccccccc",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {},
+            "content": "North star",
+            "id": "dddddddddddd",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {
+              "bbbbbbbbbbbb": 0.75,
+              "dddddddddddd": 0.25
+            },
+            "content": "Iron filings",
+            "id": "eeeeeeeeeeee",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal"
+            },
+            "connections": {},
+            "content": "Field notes",
+            "id": "ffffffffffff",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          }
+        ],
+        "removeId": "bbbbbbbbbbbb"
+      },
+      "name": "merge"
+    },
+    {
+      "expected": {
+        "error": "Cognitive store is closed",
+        "frames": [],
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa",
+            "beta": "bbbbbbbbbbbb"
+          },
+          "ngram": ["aaaaaaaaaaaa", "bbbbbbbbbbbb", "cccccccccccc"],
+          "tags": {
+            "blue": ["bbbbbbbbbbbb", "cccccccccccc"],
+            "both": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+            "red": ["bbbbbbbbbbbb"],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "records": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal",
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "bbbbbbbbbbbb": 0.5,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": "cccccccccccc",
+            "connectionTypes": {
+              "111111111111": "coactivation",
+              "aaaaaaaaaaaa": "causal",
+              "cccccccccccc": "associative",
+              "dddddddddddd": "causal"
+            },
+            "connections": {
+              "111111111111": 0.30000001192092896,
+              "aaaaaaaaaaaa": 0.5,
+              "cccccccccccc": 0.800000011920929,
+              "dddddddddddd": 0.699999988079071
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "aaaaaaaaaaaa",
+            "connectionTypes": {
+              "aaaaaaaaaaaa": "reflective",
+              "bbbbbbbbbbbb": "associative"
+            },
+            "connections": {
+              "aaaaaaaaaaaa": 0.20000000298023224,
+              "bbbbbbbbbbbb": 0.800000011920929
+            },
+            "content": "Weather vane",
+            "id": "cccccccccccc",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["blue"]
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal",
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "bbbbbbbbbbbb": 0.5,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": "cccccccccccc",
+            "connectionTypes": {
+              "111111111111": "coactivation",
+              "aaaaaaaaaaaa": "causal",
+              "cccccccccccc": "associative",
+              "dddddddddddd": "causal"
+            },
+            "connections": {
+              "111111111111": 0.30000001192092896,
+              "aaaaaaaaaaaa": 0.5,
+              "cccccccccccc": 0.800000011920929,
+              "dddddddddddd": 0.699999988079071
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "aaaaaaaaaaaa",
+            "connectionTypes": {
+              "aaaaaaaaaaaa": "reflective",
+              "bbbbbbbbbbbb": "associative"
+            },
+            "connections": {
+              "aaaaaaaaaaaa": 0.20000000298023224,
+              "bbbbbbbbbbbb": 0.800000011920929
+            },
+            "content": "Weather vane",
+            "id": "cccccccccccc",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["blue"]
+          }
+        ]
+      },
+      "input": {
+        "closed": true,
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa",
+            "beta": "bbbbbbbbbbbb"
+          },
+          "ngram": ["aaaaaaaaaaaa", "bbbbbbbbbbbb", "cccccccccccc"],
+          "tags": {
+            "blue": ["bbbbbbbbbbbb", "cccccccccccc"],
+            "both": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+            "red": ["bbbbbbbbbbbb"],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "keepId": null,
+        "namespace": "lab",
+        "operation": "remove",
+        "records": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal",
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "bbbbbbbbbbbb": 0.5,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": "cccccccccccc",
+            "connectionTypes": {
+              "111111111111": "coactivation",
+              "aaaaaaaaaaaa": "causal",
+              "cccccccccccc": "associative",
+              "dddddddddddd": "causal"
+            },
+            "connections": {
+              "111111111111": 0.30000001192092896,
+              "aaaaaaaaaaaa": 0.5,
+              "cccccccccccc": 0.800000011920929,
+              "dddddddddddd": 0.699999988079071
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "aaaaaaaaaaaa",
+            "connectionTypes": {
+              "aaaaaaaaaaaa": "reflective",
+              "bbbbbbbbbbbb": "associative"
+            },
+            "connections": {
+              "aaaaaaaaaaaa": 0.20000000298023224,
+              "bbbbbbbbbbbb": 0.800000011920929
+            },
+            "content": "Weather vane",
+            "id": "cccccccccccc",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["blue"]
+          }
+        ],
+        "removeId": "bbbbbbbbbbbb"
+      },
+      "name": "remove-closed"
+    },
+    {
+      "expected": {
+        "error": "Cognitive store is closed",
+        "frames": [],
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa",
+            "beta": "bbbbbbbbbbbb"
+          },
+          "ngram": ["aaaaaaaaaaaa", "bbbbbbbbbbbb", "cccccccccccc"],
+          "tags": {
+            "blue": ["bbbbbbbbbbbb", "cccccccccccc"],
+            "both": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+            "red": ["bbbbbbbbbbbb"],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "records": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal",
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "bbbbbbbbbbbb": 0.5,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": "cccccccccccc",
+            "connectionTypes": {
+              "111111111111": "coactivation",
+              "aaaaaaaaaaaa": "causal",
+              "cccccccccccc": "associative",
+              "dddddddddddd": "causal"
+            },
+            "connections": {
+              "111111111111": 0.30000001192092896,
+              "aaaaaaaaaaaa": 0.5,
+              "cccccccccccc": 0.800000011920929,
+              "dddddddddddd": 0.699999988079071
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "aaaaaaaaaaaa",
+            "connectionTypes": {
+              "aaaaaaaaaaaa": "reflective",
+              "bbbbbbbbbbbb": "associative"
+            },
+            "connections": {
+              "aaaaaaaaaaaa": 0.20000000298023224,
+              "bbbbbbbbbbbb": 0.800000011920929
+            },
+            "content": "Weather vane",
+            "id": "cccccccccccc",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["blue"]
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal",
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "bbbbbbbbbbbb": 0.5,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": "cccccccccccc",
+            "connectionTypes": {
+              "111111111111": "coactivation",
+              "aaaaaaaaaaaa": "causal",
+              "cccccccccccc": "associative",
+              "dddddddddddd": "causal"
+            },
+            "connections": {
+              "111111111111": 0.30000001192092896,
+              "aaaaaaaaaaaa": 0.5,
+              "cccccccccccc": 0.800000011920929,
+              "dddddddddddd": 0.699999988079071
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "aaaaaaaaaaaa",
+            "connectionTypes": {
+              "aaaaaaaaaaaa": "reflective",
+              "bbbbbbbbbbbb": "associative"
+            },
+            "connections": {
+              "aaaaaaaaaaaa": 0.20000000298023224,
+              "bbbbbbbbbbbb": 0.800000011920929
+            },
+            "content": "Weather vane",
+            "id": "cccccccccccc",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["blue"]
+          }
+        ]
+      },
+      "input": {
+        "closed": true,
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa",
+            "beta": "bbbbbbbbbbbb"
+          },
+          "ngram": ["aaaaaaaaaaaa", "bbbbbbbbbbbb", "cccccccccccc"],
+          "tags": {
+            "blue": ["bbbbbbbbbbbb", "cccccccccccc"],
+            "both": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+            "red": ["bbbbbbbbbbbb"],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "keepId": "aaaaaaaaaaaa",
+        "namespace": "lab",
+        "operation": "merge",
+        "records": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal",
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "bbbbbbbbbbbb": 0.5,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": "cccccccccccc",
+            "connectionTypes": {
+              "111111111111": "coactivation",
+              "aaaaaaaaaaaa": "causal",
+              "cccccccccccc": "associative",
+              "dddddddddddd": "causal"
+            },
+            "connections": {
+              "111111111111": 0.30000001192092896,
+              "aaaaaaaaaaaa": 0.5,
+              "cccccccccccc": 0.800000011920929,
+              "dddddddddddd": 0.699999988079071
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "aaaaaaaaaaaa",
+            "connectionTypes": {
+              "aaaaaaaaaaaa": "reflective",
+              "bbbbbbbbbbbb": "associative"
+            },
+            "connections": {
+              "aaaaaaaaaaaa": 0.20000000298023224,
+              "bbbbbbbbbbbb": 0.800000011920929
+            },
+            "content": "Weather vane",
+            "id": "cccccccccccc",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["blue"]
+          }
+        ],
+        "removeId": "bbbbbbbbbbbb"
+      },
+      "name": "merge-closed"
+    },
+    {
+      "expected": {
+        "error": null,
+        "frames": [
+          {
+            "deletes": ["bbbbbbbbbbbb"],
+            "op": 3,
+            "upserts": []
+          }
+        ],
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa"
+          },
+          "ngram": ["aaaaaaaaaaaa", "ffffffffffff"],
+          "tags": {
+            "both": ["aaaaaaaaaaaa"],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "records": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": null,
+            "connectionTypes": {
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {},
+            "content": "Field notes",
+            "id": "ffffffffffff",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal",
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "bbbbbbbbbbbb": 0.5,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal"
+            },
+            "connections": {},
+            "content": "Field notes",
+            "id": "ffffffffffff",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa"
+          },
+          "ngram": ["aaaaaaaaaaaa", "ffffffffffff"],
+          "tags": {
+            "both": ["aaaaaaaaaaaa"],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "keepId": null,
+        "namespace": "lab",
+        "operation": "remove",
+        "records": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal",
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "bbbbbbbbbbbb": 0.5,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal"
+            },
+            "connections": {},
+            "content": "Field notes",
+            "id": "ffffffffffff",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          }
+        ],
+        "removeId": "bbbbbbbbbbbb"
+      },
+      "name": "remove-missing"
+    },
+    {
+      "expected": {
+        "error": null,
+        "frames": [],
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa"
+          },
+          "ngram": ["aaaaaaaaaaaa", "ffffffffffff"],
+          "tags": {
+            "both": ["aaaaaaaaaaaa"],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "records": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal",
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "bbbbbbbbbbbb": 0.5,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal"
+            },
+            "connections": {},
+            "content": "Field notes",
+            "id": "ffffffffffff",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal",
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "bbbbbbbbbbbb": 0.5,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal"
+            },
+            "connections": {},
+            "content": "Field notes",
+            "id": "ffffffffffff",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          }
+        ]
+      },
+      "input": {
+        "closed": true,
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa"
+          },
+          "ngram": ["aaaaaaaaaaaa", "ffffffffffff"],
+          "tags": {
+            "both": ["aaaaaaaaaaaa"],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "keepId": "aaaaaaaaaaaa",
+        "namespace": "lab",
+        "operation": "merge",
+        "records": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal",
+              "cccccccccccc": "reflective"
+            },
+            "connections": {
+              "111111111111": 0.8999999761581421,
+              "bbbbbbbbbbbb": 0.5,
+              "cccccccccccc": 0.20000000298023224
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "generated",
+            "strength": 0.44999998807907104,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": null,
+            "connectionTypes": {
+              "bbbbbbbbbbbb": "causal"
+            },
+            "connections": {},
+            "content": "Field notes",
+            "id": "ffffffffffff",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": []
+          }
+        ],
+        "removeId": "bbbbbbbbbbbb"
+      },
+      "name": "merge-missing-remove"
+    },
+    {
+      "expected": {
+        "error": null,
+        "frames": [],
+        "indexes": {
+          "aura": {
+            "beta": "bbbbbbbbbbbb"
+          },
+          "ngram": ["bbbbbbbbbbbb", "cccccccccccc"],
+          "tags": {
+            "blue": ["bbbbbbbbbbbb", "cccccccccccc"],
+            "both": ["bbbbbbbbbbbb"],
+            "red": ["bbbbbbbbbbbb"]
+          }
+        },
+        "records": [
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": "cccccccccccc",
+            "connectionTypes": {
+              "111111111111": "coactivation",
+              "aaaaaaaaaaaa": "causal",
+              "cccccccccccc": "associative",
+              "dddddddddddd": "causal"
+            },
+            "connections": {
+              "111111111111": 0.30000001192092896,
+              "aaaaaaaaaaaa": 0.5,
+              "cccccccccccc": 0.800000011920929,
+              "dddddddddddd": 0.699999988079071
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "aaaaaaaaaaaa",
+            "connectionTypes": {
+              "aaaaaaaaaaaa": "reflective",
+              "bbbbbbbbbbbb": "associative"
+            },
+            "connections": {
+              "aaaaaaaaaaaa": 0.20000000298023224,
+              "bbbbbbbbbbbb": 0.800000011920929
+            },
+            "content": "Weather vane",
+            "id": "cccccccccccc",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["blue"]
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": "cccccccccccc",
+            "connectionTypes": {
+              "111111111111": "coactivation",
+              "aaaaaaaaaaaa": "causal",
+              "cccccccccccc": "associative",
+              "dddddddddddd": "causal"
+            },
+            "connections": {
+              "111111111111": 0.30000001192092896,
+              "aaaaaaaaaaaa": 0.5,
+              "cccccccccccc": 0.800000011920929,
+              "dddddddddddd": 0.699999988079071
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "aaaaaaaaaaaa",
+            "connectionTypes": {
+              "aaaaaaaaaaaa": "reflective",
+              "bbbbbbbbbbbb": "associative"
+            },
+            "connections": {
+              "aaaaaaaaaaaa": 0.20000000298023224,
+              "bbbbbbbbbbbb": 0.800000011920929
+            },
+            "content": "Weather vane",
+            "id": "cccccccccccc",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["blue"]
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "indexes": {
+          "aura": {
+            "beta": "bbbbbbbbbbbb"
+          },
+          "ngram": ["bbbbbbbbbbbb", "cccccccccccc"],
+          "tags": {
+            "blue": ["bbbbbbbbbbbb", "cccccccccccc"],
+            "both": ["bbbbbbbbbbbb"],
+            "red": ["bbbbbbbbbbbb"]
+          }
+        },
+        "keepId": "aaaaaaaaaaaa",
+        "namespace": "lab",
+        "operation": "merge",
+        "records": [
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": "cccccccccccc",
+            "connectionTypes": {
+              "111111111111": "coactivation",
+              "aaaaaaaaaaaa": "causal",
+              "cccccccccccc": "associative",
+              "dddddddddddd": "causal"
+            },
+            "connections": {
+              "111111111111": 0.30000001192092896,
+              "aaaaaaaaaaaa": 0.5,
+              "cccccccccccc": 0.800000011920929,
+              "dddddddddddd": 0.699999988079071
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          },
+          {
+            "activationCount": 0,
+            "auraId": null,
+            "causedById": "aaaaaaaaaaaa",
+            "connectionTypes": {
+              "aaaaaaaaaaaa": "reflective",
+              "bbbbbbbbbbbb": "associative"
+            },
+            "connections": {
+              "aaaaaaaaaaaa": 0.20000000298023224,
+              "bbbbbbbbbbbb": 0.800000011920929
+            },
+            "content": "Weather vane",
+            "id": "cccccccccccc",
+            "level": 1,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["blue"]
+          }
+        ],
+        "removeId": "bbbbbbbbbbbb"
+      },
+      "name": "merge-missing-keep"
+    },
+    {
+      "expected": {
+        "error": null,
+        "frames": [
+          {
+            "deletes": ["bbbbbbbbbbbb"],
+            "op": 6,
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa"
+          },
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {
+            "blue": [],
+            "both": ["aaaaaaaaaaaa"],
+            "red": [],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "records": [
+          {
+            "activationCount": 20,
+            "auraId": "alpha",
+            "causedById": "dddddddddddd",
+            "connectionTypes": {},
+            "connections": {
+              "dddddddddddd": 0.6000000238418579
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 4,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["zinc", "both", "red", "blue"]
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 20,
+            "auraId": "alpha",
+            "causedById": "dddddddddddd",
+            "connectionTypes": {},
+            "connections": {
+              "dddddddddddd": 0.6000000238418579
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 4,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["zinc", "both", "red", "blue"]
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa",
+            "beta": "bbbbbbbbbbbb"
+          },
+          "ngram": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+          "tags": {
+            "blue": ["bbbbbbbbbbbb"],
+            "both": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+            "red": ["bbbbbbbbbbbb"],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "keepId": "aaaaaaaaaaaa",
+        "namespace": "lab",
+        "operation": "merge",
+        "records": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "dddddddddddd",
+            "connectionTypes": {},
+            "connections": {},
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 4,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.949999988079071,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {
+              "dddddddddddd": 0.6000000238418579
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "inferred",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          }
+        ],
+        "removeId": "bbbbbbbbbbbb"
+      },
+      "name": "merge-0"
+    },
+    {
+      "expected": {
+        "error": null,
+        "frames": [
+          {
+            "deletes": ["bbbbbbbbbbbb"],
+            "op": 6,
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa"
+          },
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {
+            "blue": [],
+            "both": ["aaaaaaaaaaaa"],
+            "red": [],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "records": [
+          {
+            "activationCount": 20,
+            "auraId": "alpha",
+            "causedById": "dddddddddddd",
+            "connectionTypes": {},
+            "connections": {
+              "000000000000": 0.25,
+              "000000000001": 0.25,
+              "000000000002": 0.25,
+              "000000000003": 0.25,
+              "000000000004": 0.25,
+              "000000000005": 0.25,
+              "000000000006": 0.25,
+              "000000000007": 0.25,
+              "000000000008": 0.25,
+              "000000000009": 0.25,
+              "00000000000a": 0.25,
+              "00000000000b": 0.25,
+              "00000000000c": 0.25,
+              "00000000000d": 0.25,
+              "00000000000e": 0.25,
+              "00000000000f": 0.25,
+              "000000000010": 0.25,
+              "000000000011": 0.25,
+              "000000000012": 0.25,
+              "000000000013": 0.25,
+              "000000000014": 0.25,
+              "000000000015": 0.25,
+              "000000000016": 0.25,
+              "000000000017": 0.25,
+              "000000000018": 0.25,
+              "000000000019": 0.25,
+              "00000000001a": 0.25,
+              "00000000001b": 0.25,
+              "00000000001c": 0.25,
+              "00000000001d": 0.25,
+              "00000000001e": 0.25,
+              "00000000001f": 0.25,
+              "000000000020": 0.25,
+              "000000000021": 0.25,
+              "000000000022": 0.25,
+              "000000000023": 0.25,
+              "000000000024": 0.25,
+              "000000000025": 0.25,
+              "000000000026": 0.25,
+              "000000000027": 0.25,
+              "000000000028": 0.25,
+              "000000000029": 0.25,
+              "00000000002a": 0.25,
+              "00000000002b": 0.25,
+              "00000000002c": 0.25,
+              "00000000002d": 0.25,
+              "00000000002e": 0.25,
+              "00000000002f": 0.25,
+              "000000000030": 0.25,
+              "dddddddddddd": 0.6000000238418579
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 4,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["zinc", "both", "red", "blue"]
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 20,
+            "auraId": "alpha",
+            "causedById": "dddddddddddd",
+            "connectionTypes": {},
+            "connections": {
+              "000000000000": 0.25,
+              "000000000001": 0.25,
+              "000000000002": 0.25,
+              "000000000003": 0.25,
+              "000000000004": 0.25,
+              "000000000005": 0.25,
+              "000000000006": 0.25,
+              "000000000007": 0.25,
+              "000000000008": 0.25,
+              "000000000009": 0.25,
+              "00000000000a": 0.25,
+              "00000000000b": 0.25,
+              "00000000000c": 0.25,
+              "00000000000d": 0.25,
+              "00000000000e": 0.25,
+              "00000000000f": 0.25,
+              "000000000010": 0.25,
+              "000000000011": 0.25,
+              "000000000012": 0.25,
+              "000000000013": 0.25,
+              "000000000014": 0.25,
+              "000000000015": 0.25,
+              "000000000016": 0.25,
+              "000000000017": 0.25,
+              "000000000018": 0.25,
+              "000000000019": 0.25,
+              "00000000001a": 0.25,
+              "00000000001b": 0.25,
+              "00000000001c": 0.25,
+              "00000000001d": 0.25,
+              "00000000001e": 0.25,
+              "00000000001f": 0.25,
+              "000000000020": 0.25,
+              "000000000021": 0.25,
+              "000000000022": 0.25,
+              "000000000023": 0.25,
+              "000000000024": 0.25,
+              "000000000025": 0.25,
+              "000000000026": 0.25,
+              "000000000027": 0.25,
+              "000000000028": 0.25,
+              "000000000029": 0.25,
+              "00000000002a": 0.25,
+              "00000000002b": 0.25,
+              "00000000002c": 0.25,
+              "00000000002d": 0.25,
+              "00000000002e": 0.25,
+              "00000000002f": 0.25,
+              "000000000030": 0.25,
+              "dddddddddddd": 0.6000000238418579
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 4,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["zinc", "both", "red", "blue"]
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa",
+            "beta": "bbbbbbbbbbbb"
+          },
+          "ngram": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+          "tags": {
+            "blue": ["bbbbbbbbbbbb"],
+            "both": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+            "red": ["bbbbbbbbbbbb"],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "keepId": "aaaaaaaaaaaa",
+        "namespace": "lab",
+        "operation": "merge",
+        "records": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "dddddddddddd",
+            "connectionTypes": {},
+            "connections": {
+              "000000000000": 0.25,
+              "000000000001": 0.25,
+              "000000000002": 0.25,
+              "000000000003": 0.25,
+              "000000000004": 0.25,
+              "000000000005": 0.25,
+              "000000000006": 0.25,
+              "000000000007": 0.25,
+              "000000000008": 0.25,
+              "000000000009": 0.25,
+              "00000000000a": 0.25,
+              "00000000000b": 0.25,
+              "00000000000c": 0.25,
+              "00000000000d": 0.25,
+              "00000000000e": 0.25,
+              "00000000000f": 0.25,
+              "000000000010": 0.25,
+              "000000000011": 0.25,
+              "000000000012": 0.25,
+              "000000000013": 0.25,
+              "000000000014": 0.25,
+              "000000000015": 0.25,
+              "000000000016": 0.25,
+              "000000000017": 0.25,
+              "000000000018": 0.25,
+              "000000000019": 0.25,
+              "00000000001a": 0.25,
+              "00000000001b": 0.25,
+              "00000000001c": 0.25,
+              "00000000001d": 0.25,
+              "00000000001e": 0.25,
+              "00000000001f": 0.25,
+              "000000000020": 0.25,
+              "000000000021": 0.25,
+              "000000000022": 0.25,
+              "000000000023": 0.25,
+              "000000000024": 0.25,
+              "000000000025": 0.25,
+              "000000000026": 0.25,
+              "000000000027": 0.25,
+              "000000000028": 0.25,
+              "000000000029": 0.25,
+              "00000000002a": 0.25,
+              "00000000002b": 0.25,
+              "00000000002c": 0.25,
+              "00000000002d": 0.25,
+              "00000000002e": 0.25,
+              "00000000002f": 0.25,
+              "000000000030": 0.25
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 4,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.949999988079071,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": null,
+            "connectionTypes": {},
+            "connections": {
+              "dddddddddddd": 0.6000000238418579
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "inferred",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          }
+        ],
+        "removeId": "bbbbbbbbbbbb"
+      },
+      "name": "merge-49"
+    },
+    {
+      "expected": {
+        "error": null,
+        "frames": [
+          {
+            "deletes": ["bbbbbbbbbbbb"],
+            "op": 6,
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa"
+          },
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {
+            "blue": [],
+            "both": ["aaaaaaaaaaaa"],
+            "red": [],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "records": [
+          {
+            "activationCount": 20,
+            "auraId": "alpha",
+            "causedById": "dddddddddddd",
+            "connectionTypes": {},
+            "connections": {
+              "000000000000": 0.25,
+              "000000000001": 0.25,
+              "000000000002": 0.25,
+              "000000000003": 0.25,
+              "000000000004": 0.25,
+              "000000000005": 0.25,
+              "000000000006": 0.25,
+              "000000000007": 0.25,
+              "000000000008": 0.25,
+              "000000000009": 0.25,
+              "00000000000a": 0.25,
+              "00000000000b": 0.25,
+              "00000000000c": 0.25,
+              "00000000000d": 0.25,
+              "00000000000e": 0.25,
+              "00000000000f": 0.25,
+              "000000000010": 0.25,
+              "000000000011": 0.25,
+              "000000000012": 0.25,
+              "000000000013": 0.25,
+              "000000000014": 0.25,
+              "000000000015": 0.25,
+              "000000000016": 0.25,
+              "000000000017": 0.25,
+              "000000000018": 0.25,
+              "000000000019": 0.25,
+              "00000000001a": 0.25,
+              "00000000001b": 0.25,
+              "00000000001c": 0.25,
+              "00000000001d": 0.25,
+              "00000000001e": 0.25,
+              "00000000001f": 0.25,
+              "000000000020": 0.25,
+              "000000000021": 0.25,
+              "000000000022": 0.25,
+              "000000000023": 0.25,
+              "000000000024": 0.25,
+              "000000000025": 0.25,
+              "000000000026": 0.25,
+              "000000000027": 0.25,
+              "000000000028": 0.25,
+              "000000000029": 0.25,
+              "00000000002a": 0.25,
+              "00000000002b": 0.25,
+              "00000000002c": 0.25,
+              "00000000002d": 0.25,
+              "00000000002e": 0.25,
+              "00000000002f": 0.25,
+              "000000000030": 0.25,
+              "000000000031": 0.25
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 4,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["zinc", "both", "red", "blue"]
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 20,
+            "auraId": "alpha",
+            "causedById": "dddddddddddd",
+            "connectionTypes": {},
+            "connections": {
+              "000000000000": 0.25,
+              "000000000001": 0.25,
+              "000000000002": 0.25,
+              "000000000003": 0.25,
+              "000000000004": 0.25,
+              "000000000005": 0.25,
+              "000000000006": 0.25,
+              "000000000007": 0.25,
+              "000000000008": 0.25,
+              "000000000009": 0.25,
+              "00000000000a": 0.25,
+              "00000000000b": 0.25,
+              "00000000000c": 0.25,
+              "00000000000d": 0.25,
+              "00000000000e": 0.25,
+              "00000000000f": 0.25,
+              "000000000010": 0.25,
+              "000000000011": 0.25,
+              "000000000012": 0.25,
+              "000000000013": 0.25,
+              "000000000014": 0.25,
+              "000000000015": 0.25,
+              "000000000016": 0.25,
+              "000000000017": 0.25,
+              "000000000018": 0.25,
+              "000000000019": 0.25,
+              "00000000001a": 0.25,
+              "00000000001b": 0.25,
+              "00000000001c": 0.25,
+              "00000000001d": 0.25,
+              "00000000001e": 0.25,
+              "00000000001f": 0.25,
+              "000000000020": 0.25,
+              "000000000021": 0.25,
+              "000000000022": 0.25,
+              "000000000023": 0.25,
+              "000000000024": 0.25,
+              "000000000025": 0.25,
+              "000000000026": 0.25,
+              "000000000027": 0.25,
+              "000000000028": 0.25,
+              "000000000029": 0.25,
+              "00000000002a": 0.25,
+              "00000000002b": 0.25,
+              "00000000002c": 0.25,
+              "00000000002d": 0.25,
+              "00000000002e": 0.25,
+              "00000000002f": 0.25,
+              "000000000030": 0.25,
+              "000000000031": 0.25
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 4,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["zinc", "both", "red", "blue"]
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa",
+            "beta": "bbbbbbbbbbbb"
+          },
+          "ngram": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+          "tags": {
+            "blue": ["bbbbbbbbbbbb"],
+            "both": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+            "red": ["bbbbbbbbbbbb"],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "keepId": "aaaaaaaaaaaa",
+        "namespace": "lab",
+        "operation": "merge",
+        "records": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "dddddddddddd",
+            "connectionTypes": {},
+            "connections": {
+              "000000000000": 0.25,
+              "000000000001": 0.25,
+              "000000000002": 0.25,
+              "000000000003": 0.25,
+              "000000000004": 0.25,
+              "000000000005": 0.25,
+              "000000000006": 0.25,
+              "000000000007": 0.25,
+              "000000000008": 0.25,
+              "000000000009": 0.25,
+              "00000000000a": 0.25,
+              "00000000000b": 0.25,
+              "00000000000c": 0.25,
+              "00000000000d": 0.25,
+              "00000000000e": 0.25,
+              "00000000000f": 0.25,
+              "000000000010": 0.25,
+              "000000000011": 0.25,
+              "000000000012": 0.25,
+              "000000000013": 0.25,
+              "000000000014": 0.25,
+              "000000000015": 0.25,
+              "000000000016": 0.25,
+              "000000000017": 0.25,
+              "000000000018": 0.25,
+              "000000000019": 0.25,
+              "00000000001a": 0.25,
+              "00000000001b": 0.25,
+              "00000000001c": 0.25,
+              "00000000001d": 0.25,
+              "00000000001e": 0.25,
+              "00000000001f": 0.25,
+              "000000000020": 0.25,
+              "000000000021": 0.25,
+              "000000000022": 0.25,
+              "000000000023": 0.25,
+              "000000000024": 0.25,
+              "000000000025": 0.25,
+              "000000000026": 0.25,
+              "000000000027": 0.25,
+              "000000000028": 0.25,
+              "000000000029": 0.25,
+              "00000000002a": 0.25,
+              "00000000002b": 0.25,
+              "00000000002c": 0.25,
+              "00000000002d": 0.25,
+              "00000000002e": 0.25,
+              "00000000002f": 0.25,
+              "000000000030": 0.25,
+              "000000000031": 0.25
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 4,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.949999988079071,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": null,
+            "connectionTypes": {
+              "000000000000": "reflective"
+            },
+            "connections": {
+              "000000000000": 0.75,
+              "dddddddddddd": 0.6000000238418579
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "inferred",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          }
+        ],
+        "removeId": "bbbbbbbbbbbb"
+      },
+      "name": "merge-50"
+    },
+    {
+      "expected": {
+        "error": null,
+        "frames": [
+          {
+            "deletes": ["bbbbbbbbbbbb"],
+            "op": 6,
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa"
+          },
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {
+            "blue": [],
+            "both": ["aaaaaaaaaaaa"],
+            "red": [],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "records": [
+          {
+            "activationCount": 20,
+            "auraId": "alpha",
+            "causedById": "dddddddddddd",
+            "connectionTypes": {},
+            "connections": {
+              "000000000000": 0.25,
+              "000000000001": 0.25,
+              "000000000002": 0.25,
+              "000000000003": 0.25,
+              "000000000004": 0.25,
+              "000000000005": 0.25,
+              "000000000006": 0.25,
+              "000000000007": 0.25,
+              "000000000008": 0.25,
+              "000000000009": 0.25,
+              "00000000000a": 0.25,
+              "00000000000b": 0.25,
+              "00000000000c": 0.25,
+              "00000000000d": 0.25,
+              "00000000000e": 0.25,
+              "00000000000f": 0.25,
+              "000000000010": 0.25,
+              "000000000011": 0.25,
+              "000000000012": 0.25,
+              "000000000013": 0.25,
+              "000000000014": 0.25,
+              "000000000015": 0.25,
+              "000000000016": 0.25,
+              "000000000017": 0.25,
+              "000000000018": 0.25,
+              "000000000019": 0.25,
+              "00000000001a": 0.25,
+              "00000000001b": 0.25,
+              "00000000001c": 0.25,
+              "00000000001d": 0.25,
+              "00000000001e": 0.25,
+              "00000000001f": 0.25,
+              "000000000020": 0.25,
+              "000000000021": 0.25,
+              "000000000022": 0.25,
+              "000000000023": 0.25,
+              "000000000024": 0.25,
+              "000000000025": 0.25,
+              "000000000026": 0.25,
+              "000000000027": 0.25,
+              "000000000028": 0.25,
+              "000000000029": 0.25,
+              "00000000002a": 0.25,
+              "00000000002b": 0.25,
+              "00000000002c": 0.25,
+              "00000000002d": 0.25,
+              "00000000002e": 0.25,
+              "00000000002f": 0.25,
+              "000000000030": 0.25,
+              "dddddddddddd": 0.6000000238418579
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 4,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["zinc", "both", "red", "blue"]
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 20,
+            "auraId": "alpha",
+            "causedById": "dddddddddddd",
+            "connectionTypes": {},
+            "connections": {
+              "000000000000": 0.25,
+              "000000000001": 0.25,
+              "000000000002": 0.25,
+              "000000000003": 0.25,
+              "000000000004": 0.25,
+              "000000000005": 0.25,
+              "000000000006": 0.25,
+              "000000000007": 0.25,
+              "000000000008": 0.25,
+              "000000000009": 0.25,
+              "00000000000a": 0.25,
+              "00000000000b": 0.25,
+              "00000000000c": 0.25,
+              "00000000000d": 0.25,
+              "00000000000e": 0.25,
+              "00000000000f": 0.25,
+              "000000000010": 0.25,
+              "000000000011": 0.25,
+              "000000000012": 0.25,
+              "000000000013": 0.25,
+              "000000000014": 0.25,
+              "000000000015": 0.25,
+              "000000000016": 0.25,
+              "000000000017": 0.25,
+              "000000000018": 0.25,
+              "000000000019": 0.25,
+              "00000000001a": 0.25,
+              "00000000001b": 0.25,
+              "00000000001c": 0.25,
+              "00000000001d": 0.25,
+              "00000000001e": 0.25,
+              "00000000001f": 0.25,
+              "000000000020": 0.25,
+              "000000000021": 0.25,
+              "000000000022": 0.25,
+              "000000000023": 0.25,
+              "000000000024": 0.25,
+              "000000000025": 0.25,
+              "000000000026": 0.25,
+              "000000000027": 0.25,
+              "000000000028": 0.25,
+              "000000000029": 0.25,
+              "00000000002a": 0.25,
+              "00000000002b": 0.25,
+              "00000000002c": 0.25,
+              "00000000002d": 0.25,
+              "00000000002e": 0.25,
+              "00000000002f": 0.25,
+              "000000000030": 0.25,
+              "dddddddddddd": 0.6000000238418579
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 4,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["zinc", "both", "red", "blue"]
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa",
+            "beta": "bbbbbbbbbbbb"
+          },
+          "ngram": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+          "tags": {
+            "blue": ["bbbbbbbbbbbb"],
+            "both": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+            "red": ["bbbbbbbbbbbb"],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "keepId": "aaaaaaaaaaaa",
+        "namespace": "lab",
+        "operation": "merge",
+        "records": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "dddddddddddd",
+            "connectionTypes": {},
+            "connections": {
+              "000000000000": 0.25,
+              "000000000001": 0.25,
+              "000000000002": 0.25,
+              "000000000003": 0.25,
+              "000000000004": 0.25,
+              "000000000005": 0.25,
+              "000000000006": 0.25,
+              "000000000007": 0.25,
+              "000000000008": 0.25,
+              "000000000009": 0.25,
+              "00000000000a": 0.25,
+              "00000000000b": 0.25,
+              "00000000000c": 0.25,
+              "00000000000d": 0.25,
+              "00000000000e": 0.25,
+              "00000000000f": 0.25,
+              "000000000010": 0.25,
+              "000000000011": 0.25,
+              "000000000012": 0.25,
+              "000000000013": 0.25,
+              "000000000014": 0.25,
+              "000000000015": 0.25,
+              "000000000016": 0.25,
+              "000000000017": 0.25,
+              "000000000018": 0.25,
+              "000000000019": 0.25,
+              "00000000001a": 0.25,
+              "00000000001b": 0.25,
+              "00000000001c": 0.25,
+              "00000000001d": 0.25,
+              "00000000001e": 0.25,
+              "00000000001f": 0.25,
+              "000000000020": 0.25,
+              "000000000021": 0.25,
+              "000000000022": 0.25,
+              "000000000023": 0.25,
+              "000000000024": 0.25,
+              "000000000025": 0.25,
+              "000000000026": 0.25,
+              "000000000027": 0.25,
+              "000000000028": 0.25,
+              "000000000029": 0.25,
+              "00000000002a": 0.25,
+              "00000000002b": 0.25,
+              "00000000002c": 0.25,
+              "00000000002d": 0.25,
+              "00000000002e": 0.25,
+              "00000000002f": 0.25,
+              "000000000030": 0.25
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 4,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.949999988079071,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": null,
+            "connectionTypes": {
+              "000000000000": "reflective"
+            },
+            "connections": {
+              "000000000000": 0.75,
+              "dddddddddddd": 0.6000000238418579
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "inferred",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          }
+        ],
+        "removeId": "bbbbbbbbbbbb",
+        "transferOrder": ["dddddddddddd", "000000000000"]
+      },
+      "name": "merge-new-first"
+    },
+    {
+      "expected": {
+        "error": null,
+        "frames": [
+          {
+            "deletes": ["bbbbbbbbbbbb"],
+            "op": 6,
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa"
+          },
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {
+            "blue": [],
+            "both": ["aaaaaaaaaaaa"],
+            "red": [],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "records": [
+          {
+            "activationCount": 20,
+            "auraId": "alpha",
+            "causedById": "dddddddddddd",
+            "connectionTypes": {
+              "000000000000": "reflective"
+            },
+            "connections": {
+              "000000000000": 0.75,
+              "000000000001": 0.25,
+              "000000000002": 0.25,
+              "000000000003": 0.25,
+              "000000000004": 0.25,
+              "000000000005": 0.25,
+              "000000000006": 0.25,
+              "000000000007": 0.25,
+              "000000000008": 0.25,
+              "000000000009": 0.25,
+              "00000000000a": 0.25,
+              "00000000000b": 0.25,
+              "00000000000c": 0.25,
+              "00000000000d": 0.25,
+              "00000000000e": 0.25,
+              "00000000000f": 0.25,
+              "000000000010": 0.25,
+              "000000000011": 0.25,
+              "000000000012": 0.25,
+              "000000000013": 0.25,
+              "000000000014": 0.25,
+              "000000000015": 0.25,
+              "000000000016": 0.25,
+              "000000000017": 0.25,
+              "000000000018": 0.25,
+              "000000000019": 0.25,
+              "00000000001a": 0.25,
+              "00000000001b": 0.25,
+              "00000000001c": 0.25,
+              "00000000001d": 0.25,
+              "00000000001e": 0.25,
+              "00000000001f": 0.25,
+              "000000000020": 0.25,
+              "000000000021": 0.25,
+              "000000000022": 0.25,
+              "000000000023": 0.25,
+              "000000000024": 0.25,
+              "000000000025": 0.25,
+              "000000000026": 0.25,
+              "000000000027": 0.25,
+              "000000000028": 0.25,
+              "000000000029": 0.25,
+              "00000000002a": 0.25,
+              "00000000002b": 0.25,
+              "00000000002c": 0.25,
+              "00000000002d": 0.25,
+              "00000000002e": 0.25,
+              "00000000002f": 0.25,
+              "000000000030": 0.25,
+              "dddddddddddd": 0.6000000238418579
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 4,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["zinc", "both", "red", "blue"]
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 20,
+            "auraId": "alpha",
+            "causedById": "dddddddddddd",
+            "connectionTypes": {
+              "000000000000": "reflective"
+            },
+            "connections": {
+              "000000000000": 0.75,
+              "000000000001": 0.25,
+              "000000000002": 0.25,
+              "000000000003": 0.25,
+              "000000000004": 0.25,
+              "000000000005": 0.25,
+              "000000000006": 0.25,
+              "000000000007": 0.25,
+              "000000000008": 0.25,
+              "000000000009": 0.25,
+              "00000000000a": 0.25,
+              "00000000000b": 0.25,
+              "00000000000c": 0.25,
+              "00000000000d": 0.25,
+              "00000000000e": 0.25,
+              "00000000000f": 0.25,
+              "000000000010": 0.25,
+              "000000000011": 0.25,
+              "000000000012": 0.25,
+              "000000000013": 0.25,
+              "000000000014": 0.25,
+              "000000000015": 0.25,
+              "000000000016": 0.25,
+              "000000000017": 0.25,
+              "000000000018": 0.25,
+              "000000000019": 0.25,
+              "00000000001a": 0.25,
+              "00000000001b": 0.25,
+              "00000000001c": 0.25,
+              "00000000001d": 0.25,
+              "00000000001e": 0.25,
+              "00000000001f": 0.25,
+              "000000000020": 0.25,
+              "000000000021": 0.25,
+              "000000000022": 0.25,
+              "000000000023": 0.25,
+              "000000000024": 0.25,
+              "000000000025": 0.25,
+              "000000000026": 0.25,
+              "000000000027": 0.25,
+              "000000000028": 0.25,
+              "000000000029": 0.25,
+              "00000000002a": 0.25,
+              "00000000002b": 0.25,
+              "00000000002c": 0.25,
+              "00000000002d": 0.25,
+              "00000000002e": 0.25,
+              "00000000002f": 0.25,
+              "000000000030": 0.25,
+              "dddddddddddd": 0.6000000238418579
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 4,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 1.0,
+            "tags": ["zinc", "both", "red", "blue"]
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "indexes": {
+          "aura": {
+            "alpha": "aaaaaaaaaaaa",
+            "beta": "bbbbbbbbbbbb"
+          },
+          "ngram": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+          "tags": {
+            "blue": ["bbbbbbbbbbbb"],
+            "both": ["aaaaaaaaaaaa", "bbbbbbbbbbbb"],
+            "red": ["bbbbbbbbbbbb"],
+            "zinc": ["aaaaaaaaaaaa"]
+          }
+        },
+        "keepId": "aaaaaaaaaaaa",
+        "namespace": "lab",
+        "operation": "merge",
+        "records": [
+          {
+            "activationCount": 7,
+            "auraId": "alpha",
+            "causedById": "dddddddddddd",
+            "connectionTypes": {},
+            "connections": {
+              "000000000000": 0.25,
+              "000000000001": 0.25,
+              "000000000002": 0.25,
+              "000000000003": 0.25,
+              "000000000004": 0.25,
+              "000000000005": 0.25,
+              "000000000006": 0.25,
+              "000000000007": 0.25,
+              "000000000008": 0.25,
+              "000000000009": 0.25,
+              "00000000000a": 0.25,
+              "00000000000b": 0.25,
+              "00000000000c": 0.25,
+              "00000000000d": 0.25,
+              "00000000000e": 0.25,
+              "00000000000f": 0.25,
+              "000000000010": 0.25,
+              "000000000011": 0.25,
+              "000000000012": 0.25,
+              "000000000013": 0.25,
+              "000000000014": 0.25,
+              "000000000015": 0.25,
+              "000000000016": 0.25,
+              "000000000017": 0.25,
+              "000000000018": 0.25,
+              "000000000019": 0.25,
+              "00000000001a": 0.25,
+              "00000000001b": 0.25,
+              "00000000001c": 0.25,
+              "00000000001d": 0.25,
+              "00000000001e": 0.25,
+              "00000000001f": 0.25,
+              "000000000020": 0.25,
+              "000000000021": 0.25,
+              "000000000022": 0.25,
+              "000000000023": 0.25,
+              "000000000024": 0.25,
+              "000000000025": 0.25,
+              "000000000026": 0.25,
+              "000000000027": 0.25,
+              "000000000028": 0.25,
+              "000000000029": 0.25,
+              "00000000002a": 0.25,
+              "00000000002b": 0.25,
+              "00000000002c": 0.25,
+              "00000000002d": 0.25,
+              "00000000002e": 0.25,
+              "00000000002f": 0.25,
+              "000000000030": 0.25
+            },
+            "content": "Copper compass",
+            "id": "aaaaaaaaaaaa",
+            "level": 4,
+            "namespace": "lab",
+            "sourceType": "recorded",
+            "strength": 0.949999988079071,
+            "tags": ["zinc", "both"]
+          },
+          {
+            "activationCount": 13,
+            "auraId": "beta",
+            "causedById": null,
+            "connectionTypes": {
+              "000000000000": "reflective"
+            },
+            "connections": {
+              "000000000000": 0.75,
+              "dddddddddddd": 0.6000000238418579
+            },
+            "content": "Magnetic survey",
+            "id": "bbbbbbbbbbbb",
+            "level": 3,
+            "namespace": "lab",
+            "sourceType": "inferred",
+            "strength": 0.5600000023841858,
+            "tags": ["both", "red", "blue"]
+          }
+        ],
+        "removeId": "bbbbbbbbbbbb",
+        "transferOrder": ["000000000000", "dddddddddddd"]
+      },
+      "name": "merge-upgrade-first"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/graph.rs:L228-L405",
+  "storeAnchor": "src/cognitive_store.rs:L393-L445",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

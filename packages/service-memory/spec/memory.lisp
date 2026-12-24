@@ -54,6 +54,15 @@
 (type ProjectDigest {:graph ProjectGraphSnapshot :status ProjectStatusSnapshot :timeline ProjectTimelineSnapshot})
 (type SynonymPair {:left String :right String})
 (type SimilarMemoryPair {:left String :right String :score (Float :finite true)})
+(type GraphConnection {:id String :weight (Float :finite true)})
+(type GraphConnectionType {:id String :kind String})
+(type GraphRecord {:record MemoryRecord :level (Int :min 1 :max 4) :sourceType String
+                   :strength (Float :finite true) :activationCount (Int :min 0 :max 4294967295)
+                   :auraId (Optional String) :causedById (Optional String)
+                   :connections (List GraphConnection) :connectionTypes (List GraphConnectionType)})
+(type GraphMutationKind (Union :remove :merge))
+(type GraphMutation {:kind GraphMutationKind :removeId String :keepId (Optional String)})
+(type GraphFrame {:namespace String :upserts (List GraphRecord) :deletes (List String)})
 (type EmbedKind (Union :document :query))
 (error EmbeddingError {:reason String})
 (error StorageError {:reason String})
@@ -61,6 +70,8 @@
 
 (service AuraLLM
   (: embed (-> String EmbedKind (Effect (Option (List Float)) [EmbeddingError]))))
+(service AuraGraphWriter
+  (: append (-> GraphFrame (Effect Unit [StorageError]))))
 (service AuraWriter
   (: save (-> MemoryRecord (Effect MemoryRecord [StorageError]))))
 (service AuraLexical
@@ -79,6 +90,9 @@
 (service AuraAlgorithm
   (: rank (-> (List MemoryRecord) RecallQuery (Effect (List Hit) [AlgorithmError])))
   (: pack (-> (List Hit) String Int (Effect Capsule [AlgorithmError]))))
+
+(: appendGraphFrame (-> GraphFrame (Effect Unit [StorageError] [AuraGraphWriter.append])))
+(define appendGraphFrame [frame] (AuraGraphWriter.append frame))
 
 (: remember (-> MemoryRecord (Effect MemoryRecord [StorageError] [AuraWriter.save])))
 (define remember [record] (AuraWriter.save record))
@@ -117,4 +131,4 @@
   (let [hits (recall request)]
     (AuraAlgorithm.pack hits request.namespace budget)))
 
-(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity WriteStamp EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest SynonymPair SimilarMemoryPair)
+(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity WriteStamp EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest GraphConnection GraphConnectionType GraphRecord GraphMutationKind GraphMutation GraphFrame AuraGraphWriter appendGraphFrame SynonymPair SimilarMemoryPair)

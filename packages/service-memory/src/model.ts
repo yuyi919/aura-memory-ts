@@ -38,6 +38,16 @@ const record = Spec.MemoryRecord.check(
 export type MemoryRecord = Spec.MemoryRecord
 export const decodeRecord = decoder(record, "Invalid record, text or validity interval")
 
+// @aura-source src/graph.rs:L228-L236
+// @aura-source src/graph.rs:L296-L304
+const graphRecord = Schema.Struct({ ...Spec.GraphRecord.fields, record })
+export const decodeGraphRecords = Schema.decodeUnknownSync(Schema.Array(graphRecord), {
+  onExcessProperty: "error",
+})
+export const decodeGraphMutation = Schema.decodeUnknownSync(Spec.GraphMutation, {
+  onExcessProperty: "error",
+})
+
 // @aura-source src/ngram.rs:L89-L96
 // @aura-source src/ngram.rs:L211-L238
 export const decodePairRecords = Schema.decodeUnknownSync(Schema.Array(record), {

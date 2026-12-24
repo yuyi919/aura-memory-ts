@@ -9,7 +9,7 @@ export type GraphEdges = {
 
 type Posting = { size: number; readonly scopes: Map<string, Set<string>> }
 type Key = Pick<MemoryRecord, "namespace" | "id">
-const maximum = 50
+export const maxConnections = 50
 const f32 = Math.fround
 
 // @aura-source src/aura.rs:L1934-L1943
@@ -64,12 +64,12 @@ export function autoConnect<Row extends GraphEdges>(
   const connections = new Map(initial.connections)
   const connectionTypes = new Map(initial.connectionTypes)
   for (const [target, count] of candidates) {
-    if (connections.size >= maximum) break
+    if (connections.size >= maxConnections) break
     const weight = Math.min(f32(0.8), f32(f32(0.2) + f32(f32(0.15) * f32(count))))
     connections.set(target, weight)
     connectionTypes.set(target, "associative")
     const peer = bucket.get(target)
-    if (peer && peer.connections.size < maximum) {
+    if (peer && peer.connections.size < maxConnections) {
       bucket.set(target, {
         ...peer,
         connections: new Map(peer.connections).set(id, weight),

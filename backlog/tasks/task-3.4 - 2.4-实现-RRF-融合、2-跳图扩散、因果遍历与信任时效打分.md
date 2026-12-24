@@ -1,11 +1,11 @@
 ---
 id: TASK-3.4
 title: 2.4 实现 RRF 融合、2 跳图扩散、因果遍历与信任时效打分
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:55Z'
-updated_date: '2026-12-24T19:44:50Z'
+updated_date: '2026-12-24T21:32:25Z'
 labels:
   - phase-2
   - rrf
@@ -27,6 +27,7 @@ documentation:
   - >-
     backlog/docs/plans/doc-1 -
     Aura-Memory-Pure-TS-Rewrite-Roadmap-and-Source-Position-Manifest.md
+  - docs/adr/0023-graph-mutations.md
 parent_task_id: TASK-3
 priority: high
 ordinal: 15000
@@ -67,4 +68,12 @@ TASK-3.11 已核两跳与三跳扩展，按记录强度过滤并排序。AC2 通
 TASK-3.12 已核有效信任与重复折减的 AC3，另用注入 Clock、InMemoryStorage 和 DefaultNoopLlmLayer 验证时间边界。保留 AC4 和完整时态链路的最终验收。
 
 TASK-3.13 通过 InMemoryStorage、DefaultNoopLlmLayer 与 Clock 的确定性历史查询。业务时点只读，系统时点双重过滤后激活前十。32 步 Rust 查询、11 轮强化已复测，见 ADR 0016。四项 AC 和端到端测试满足，描述所列域名信誉、写入盖章、关系与图生命周期仍需分别对照，保持进行中。
+
+TASK-3.14 至 3.16 已覆盖来源信誉重排、写入盖章和结构关系。TASK-3.18、3.19、3.21 已覆盖会话、共享标签、删除与合并，独立 High 核验 graph.rs 保留范围。图维护使用授权单域快照，提交原子性与跨实例协调由宿主实现。
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+四类融合、可选向量、两跳图与三跳因果扩散、整小时信任时效、首次来源保护及双时态查询已按验收场景完成。默认 BM25 未变。verify 13/13 及 799 项通过，含注入 Clock 的 InMemoryStorage 与 DefaultNoopLlmLayer。该结论覆盖召回切片，recall.rs 和 recall_service.rs 继续按文件级未完成统计。阶段审查见 TASK-3.5。
+<!-- SECTION:FINAL_SUMMARY:END -->

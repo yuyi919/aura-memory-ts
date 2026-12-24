@@ -268,6 +268,48 @@ export const SimilarMemoryPair = Schema.Struct({
 });
 export type SimilarMemoryPair = typeof SimilarMemoryPair.Type;
 
+export const GraphConnection = Schema.Struct({
+  id: Schema.String,
+  weight: Schema.Number.check(Schema.isFinite()),
+});
+export type GraphConnection = typeof GraphConnection.Type;
+
+export const GraphConnectionType = Schema.Struct({
+  id: Schema.String,
+  kind: Schema.String,
+});
+export type GraphConnectionType = typeof GraphConnectionType.Type;
+
+export const GraphRecord = Schema.Struct({
+  record: MemoryRecord,
+  level: Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)).check(Schema.isLessThanOrEqualTo(4)),
+  sourceType: Schema.String,
+  strength: Schema.Number.check(Schema.isFinite()),
+  activationCount: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(4294967295)),
+  auraId: Schema.optionalKey(Schema.String),
+  causedById: Schema.optionalKey(Schema.String),
+  connections: Schema.Array(GraphConnection),
+  connectionTypes: Schema.Array(GraphConnectionType),
+});
+export type GraphRecord = typeof GraphRecord.Type;
+
+export const GraphMutationKind = Schema.Literals(["remove", "merge"]);
+export type GraphMutationKind = typeof GraphMutationKind.Type;
+
+export const GraphMutation = Schema.Struct({
+  kind: GraphMutationKind,
+  removeId: Schema.String,
+  keepId: Schema.optionalKey(Schema.String),
+});
+export type GraphMutation = typeof GraphMutation.Type;
+
+export const GraphFrame = Schema.Struct({
+  namespace: Schema.String,
+  upserts: Schema.Array(GraphRecord),
+  deletes: Schema.Array(Schema.String),
+});
+export type GraphFrame = typeof GraphFrame.Type;
+
 export const EmbedKind = Schema.Literals(["document", "query"]);
 export type EmbedKind = typeof EmbedKind.Type;
 
@@ -289,6 +331,13 @@ export class AuraLLM extends Context.Service<
     readonly embed: (arg0: string, arg1: EmbedKind) => Effect.Effect<Option.Option<ReadonlyArray<number>>, EmbeddingError>;
   }
 >()("AuraLLM") {}
+
+export class AuraGraphWriter extends Context.Service<
+  AuraGraphWriter,
+  {
+    readonly append: (arg0: GraphFrame) => Effect.Effect<void, StorageError>;
+  }
+>()("AuraGraphWriter") {}
 
 export class AuraWriter extends Context.Service<
   AuraWriter,
@@ -332,6 +381,14 @@ export class AuraAlgorithm extends Context.Service<
     readonly pack: (arg0: ReadonlyArray<Hit>, arg1: string, arg2: number) => Effect.Effect<Capsule, AlgorithmError>;
   }
 >()("AuraAlgorithm") {}
+
+export const appendGraphFrame = (
+  frame: GraphFrame,
+): Effect.Effect<void, StorageError, AuraGraphWriter> =>
+  Effect.gen(function* () {
+    const auraGraphWriter = yield* AuraGraphWriter;
+    return yield* auraGraphWriter.append(frame);
+  });
 
 export const remember = (
   record: MemoryRecord,
