@@ -1,0 +1,17 @@
+{
+  "name": "@aura-memory/infra-storage-node",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@aura-memory/service-memory": "workspace:*",
+    "effect": "catalog:"
+  }
+}

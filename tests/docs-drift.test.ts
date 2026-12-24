@@ -11,6 +11,7 @@ const CORE_DOC_FILES = [
   "docs/REVIEW.md",
   "docs/TASKS.md",
   "packages/service-memory/README.md",
+  "packages/infra-storage-node/README.md",
   "scripts/fixtures/README.md",
   "fixtures/evaluation/README.md",
   "docs/REWRITE_STANDARDS.md",

@@ -13,6 +13,8 @@ pnpm run demo:memory
 
 运行 `pnpm run eval:lexical` 比较两套 Layer 在[多文档题集](fixtures/evaluation/README.md)上的命中、顺序与胶囊差异。选型和存储下推边界见 [ADR 0008](docs/adr/0008-lexical-default-and-storage-search.md)。
 
+Node 26 宿主可以用 [SQLite 存储 Layer](packages/infra-storage-node/README.md) 在重启后保留记录。默认用 FTS5 下推词法查询，若需保持纯 TS 的分数和排序，装配时传入 `{ pushdown: false }` 并配合 `Bm25Algorithm`。本地记忆演示和 Todo 仍使用内存。
+
 运行 `pnpm run status:port` 查看按 Phase 分组的[移植进度](docs/REWRITE_STANDARDS.md)。追加 `--files` 可展开每个保留文件的状态。
 
 ## 工作区
@@ -25,6 +27,7 @@ pnpm run demo:memory
 | `apps/server`                  | Node HTTP API 与静态资源服务         | `vp pack` → `dist/server.mjs`    |
 | `packages/contract`            | 共享路径、类型、运行时 DTO 解码      | `vp pack` + `unbundle` → `dist/` |
 | `packages/shared`              | 与宿主无关的纯函数                   | `vp pack` + `unbundle` → `dist/` |
+| `packages/infra-storage-node`  | Node 内置 SQLite 持久化与 FTS5 检索  | `vp pack` + `unbundle` → `dist/` |
 | `packages/service-memory`      | 可替换的内存存储、词法检索、胶囊编排 | `vp pack` + `unbundle` → `dist/` |
 | `packages/service-forma-spike` | 单模块编排、生成校验与独立消费       | `vp pack` + `unbundle` → `dist/` |
 
