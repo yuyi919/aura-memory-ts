@@ -1,11 +1,11 @@
 ---
 id: TASK-3.7
 title: 统一词法检索默认 Layer 并保留显式替换入口
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-24T16:46:54Z'
-updated_date: '2026-12-24T17:13:32Z'
+updated_date: '2026-12-24T17:33:07Z'
 labels:
   - phase-2
   - lexical
@@ -42,7 +42,7 @@ ordinal: 37000
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 独立 High 复核和双平台 CI 通过，等待用户签收后合并。
+- [x] #1 独立 High 复核和双平台 CI 通过，等待用户签收后合并。
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -61,4 +61,12 @@ ordinal: 37000
 切换前 9 个反例失败，包括原始样本顺序反转、无 read 的存储不可用。修复后另锁定适配器改写查询、字段读取异常和行数变化。独立 High 在重建产物上复测通过。pnpm run verify 12/12（20 文件、84 项），pnpm peers check、Forma 生成校验及 demo 通过。Chromium 156 与 Node 26 实跑 41 组原始查询精确对齐，21 个多文档查询两适配器的各自命中及胶囊 ID 跨端一致。未实现生产存储与中文分词。
 
 PR #2 首版 79f0e57 顶部与 pnpm --silent run status:port 逐字一致，GitHub 渲染的 6 个仓库链接已核对。PR 运行 51631931302 与推送运行 51631836604 的 Ubuntu、Windows 均绿。最终独立 High 复核无阻塞项，已澄清适配器应返回 Effect，增加直接返回数组的类型反例。末次本地 verify 12/12、84 项通过。最终检查以 PR 最新提交为准，保留 In Progress 等待用户签收和合并。
+
+用户已签收 PR #2 并同意合并。ad9a5af 的 PR 验证 51632202150 与分支验证 51632194833 在 Ubuntu、Windows 均通过，六个仓库链接和自动进度快照已核对。随 PR 一并关闭本任务，后续持久化和内存多路召回各走独立分支。
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+已签收纯 TS BM25 默认与显式 MiniSearch 适配器、存储直接查询及未提供时的内存回退。ADR 0008 记录边界和取舍。无公共契约变更需求遗留给本任务。
+<!-- SECTION:FINAL_SUMMARY:END -->
