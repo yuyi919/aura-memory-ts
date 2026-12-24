@@ -38,6 +38,22 @@ const record = Spec.MemoryRecord.check(
 export type MemoryRecord = Spec.MemoryRecord
 export const decodeRecord = decoder(record, "Invalid record, text or validity interval")
 
+// @aura-source src/aura.rs:L7801-L7835
+// @aura-source src/aura.rs:L7919-L7955
+// Trusted projection input only. These fields stay outside MemoryRecord.
+const metadataText = Schema.String.check(
+  Schema.makeFilter((s) => !/[\ud800-\udfff]/u.test(s) || "Malformed structural metadata"),
+)
+const structuralRecord = Schema.Struct({
+  record,
+  familyRelation: Schema.optionalKey(metadataText),
+  projectId: Schema.optionalKey(metadataText),
+})
+export type StructuralRecord = typeof structuralRecord.Type
+export const decodeStructuralRecords = Schema.decodeUnknownSync(Schema.Array(structuralRecord), {
+  onExcessProperty: "error",
+})
+
 // @aura-source src/ingress.rs:L40-L70
 // @aura-source src/consequence.rs:L22-L25
 // @aura-source src/aura.rs:L98-L98

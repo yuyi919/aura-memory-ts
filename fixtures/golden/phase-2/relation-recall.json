@@ -1,0 +1,211 @@
+{
+  "cases": [
+    {
+      "expected": [
+        { "id": "home", "score": 0.42499998211860657 },
+        { "id": "lab", "score": 0.13938172161579132 }
+      ],
+      "input": { "at": 123.0, "expandConnections": false, "limit": 5, "query": "quartz" }
+    },
+    {
+      "expected": [
+        { "id": "home", "score": 0.42499998211860657 },
+        { "id": "sister", "score": 0.2422500103712082 },
+        { "id": "lab", "score": 0.13938172161579132 },
+        { "id": "report", "score": 0.07693871110677719 }
+      ],
+      "input": { "at": 123.0, "expandConnections": true, "limit": 5, "query": "quartz" }
+    },
+    {
+      "expected": [
+        { "id": "home", "score": 0.42499998211860657 },
+        { "id": "sister", "score": 0.2422500103712082 }
+      ],
+      "input": { "at": 123.0, "expandConnections": true, "limit": 2, "query": "quartz" }
+    },
+    {
+      "expected": [
+        { "id": "sister", "score": 0.42499998211860657 },
+        { "id": "lab", "score": 0.13938172161579132 },
+        { "id": "report", "score": 0.13716933131217957 }
+      ],
+      "input": { "at": 123.0, "expandConnections": false, "limit": 5, "query": "clocks" }
+    },
+    {
+      "expected": [
+        { "id": "sister", "score": 0.42499998211860657 },
+        { "id": "home", "score": 0.2422500103712082 },
+        { "id": "lab", "score": 0.13938172161579132 },
+        { "id": "report", "score": 0.13716933131217957 }
+      ],
+      "input": { "at": 123.0, "expandConnections": true, "limit": 5, "query": "clocks" }
+    },
+    {
+      "expected": [
+        { "id": "sister", "score": 0.42499998211860657 },
+        { "id": "home", "score": 0.2422500103712082 }
+      ],
+      "input": { "at": 123.0, "expandConnections": true, "limit": 2, "query": "clocks" }
+    },
+    {
+      "expected": [
+        { "id": "lab", "score": 0.42499998211860657 },
+        { "id": "sister", "score": 0.13938172161579132 },
+        { "id": "home", "score": 0.13716933131217957 }
+      ],
+      "input": { "at": 123.0, "expandConnections": false, "limit": 5, "query": "cedar" }
+    },
+    {
+      "expected": [
+        { "id": "lab", "score": 0.42499998211860657 },
+        { "id": "report", "score": 0.2346000075340271 },
+        { "id": "sister", "score": 0.13938172161579132 },
+        { "id": "home", "score": 0.13716933131217957 }
+      ],
+      "input": { "at": 123.0, "expandConnections": true, "limit": 5, "query": "cedar" }
+    },
+    {
+      "expected": [
+        { "id": "lab", "score": 0.42499998211860657 },
+        { "id": "report", "score": 0.2346000075340271 }
+      ],
+      "input": { "at": 123.0, "expandConnections": true, "limit": 2, "query": "cedar" }
+    },
+    {
+      "expected": [
+        { "id": "report", "score": 0.42499998211860657 },
+        { "id": "lab", "score": 0.13938172161579132 },
+        { "id": "sister", "score": 0.13716933131217957 }
+      ],
+      "input": { "at": 123.0, "expandConnections": false, "limit": 5, "query": "workshop" }
+    },
+    {
+      "expected": [
+        { "id": "report", "score": 0.42499998211860657 },
+        { "id": "lab", "score": 0.13938172161579132 },
+        { "id": "sister", "score": 0.13716933131217957 },
+        { "id": "home", "score": 0.0781865194439888 }
+      ],
+      "input": { "at": 123.0, "expandConnections": true, "limit": 5, "query": "workshop" }
+    },
+    {
+      "expected": [
+        { "id": "report", "score": 0.42499998211860657 },
+        { "id": "lab", "score": 0.13938172161579132 }
+      ],
+      "input": { "at": 123.0, "expandConnections": true, "limit": 2, "query": "workshop" }
+    },
+    {
+      "expected": [
+        { "id": "sand", "score": 0.42499998211860657 },
+        { "id": "sister", "score": 0.13938172161579132 }
+      ],
+      "input": { "at": 123.0, "expandConnections": false, "limit": 5, "query": "juniper" }
+    },
+    {
+      "expected": [
+        { "id": "sand", "score": 0.42499998211860657 },
+        { "id": "sister", "score": 0.13938172161579132 },
+        { "id": "home", "score": 0.07944757491350174 },
+        { "id": "lab", "score": 0.07693871110677719 },
+        { "id": "report", "score": 0.04247017204761505 }
+      ],
+      "input": { "at": 123.0, "expandConnections": true, "limit": 5, "query": "juniper" }
+    },
+    {
+      "expected": [
+        { "id": "sand", "score": 0.42499998211860657 },
+        { "id": "sister", "score": 0.13938172161579132 }
+      ],
+      "input": { "at": 123.0, "expandConnections": true, "limit": 2, "query": "juniper" }
+    },
+    {
+      "expected": [
+        { "id": "sister", "score": 0.28104838728904724 },
+        { "id": "home", "score": 0.14166666567325592 },
+        { "id": "sand", "score": 0.14166666567325592 }
+      ],
+      "input": { "at": 123.0, "expandConnections": false, "limit": 5, "query": "user-profile" }
+    },
+    {
+      "expected": [
+        { "id": "sister", "score": 0.28104838728904724 },
+        { "id": "lab", "score": 0.15513871610164642 },
+        { "id": "home", "score": 0.14166666567325592 },
+        { "id": "sand", "score": 0.14166666567325592 },
+        { "id": "report", "score": 0.08563657104969025 }
+      ],
+      "input": { "at": 123.0, "expandConnections": true, "limit": 5, "query": "user-profile" }
+    },
+    {
+      "expected": [
+        { "id": "sister", "score": 0.28104838728904724 },
+        { "id": "lab", "score": 0.15513871610164642 }
+      ],
+      "input": { "at": 123.0, "expandConnections": true, "limit": 2, "query": "user-profile" }
+    },
+    {
+      "expected": [
+        { "id": "lab", "score": 0.42157259583473206 },
+        { "id": "sister", "score": 0.21250000596046448 },
+        { "id": "home", "score": 0.20575399696826935 }
+      ],
+      "input": { "at": 123.0, "expandConnections": false, "limit": 5, "query": "research-project" }
+    },
+    {
+      "expected": [
+        { "id": "lab", "score": 0.42157259583473206 },
+        { "id": "report", "score": 0.23270808160305023 },
+        { "id": "sister", "score": 0.21250000596046448 },
+        { "id": "home", "score": 0.20575399696826935 }
+      ],
+      "input": { "at": 123.0, "expandConnections": true, "limit": 5, "query": "research-project" }
+    },
+    {
+      "expected": [
+        { "id": "lab", "score": 0.42157259583473206 },
+        { "id": "report", "score": 0.23270808160305023 }
+      ],
+      "input": { "at": 123.0, "expandConnections": true, "limit": 2, "query": "research-project" }
+    }
+  ],
+  "minStrength": 0.0,
+  "namespace": "lab",
+  "recencyBoostMax": 0.0,
+  "records": [
+    {
+      "record": {
+        "content": "quartz atlas",
+        "id": "home",
+        "namespace": "lab",
+        "tags": ["user-profile"]
+      }
+    },
+    {
+      "projectId": "lab-x",
+      "record": {
+        "content": "my sister repairs clocks",
+        "id": "sister",
+        "namespace": "lab",
+        "tags": []
+      }
+    },
+    {
+      "projectId": "lab-x",
+      "record": {
+        "content": "cedar report",
+        "id": "lab",
+        "namespace": "lab",
+        "tags": ["research-project"]
+      }
+    },
+    {
+      "projectId": "lab-x",
+      "record": { "content": "piano workshop", "id": "report", "namespace": "lab", "tags": [] }
+    },
+    { "record": { "content": "juniper", "id": "sand", "namespace": "lab", "tags": [] } }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/aura.rs:L7994-L7999",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

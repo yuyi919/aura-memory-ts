@@ -1,0 +1,309 @@
+{
+  "cases": [
+    {
+      "expected": [
+        {
+          "evidenceRecordIds": ["sister", "self"],
+          "namespace": "demo",
+          "relationType": "family.sister",
+          "sourceRecordId": "self",
+          "targetRecordId": "sister",
+          "weight": 0.949999988079071
+        },
+        {
+          "anchorContent": "My profile",
+          "anchorRecordId": "self",
+          "anchorTags": ["profile"],
+          "edges": [
+            {
+              "namespace": "demo",
+              "relationType": "family.sister",
+              "sourceRecordId": "self",
+              "structural": true,
+              "targetRecordId": "sister",
+              "weight": 0.949999988079071
+            }
+          ],
+          "linkedRecordIds": ["sister"],
+          "namespace": "demo",
+          "nonStructuralRelations": 0,
+          "relationCount": 1,
+          "relationTypes": { "family.sister": 1 },
+          "structuralRelations": 1
+        },
+        {
+          "anchorRecordId": "task",
+          "edges": [
+            {
+              "namespace": "demo",
+              "relationType": "belongs_to_project",
+              "sourceEntityId": "item",
+              "sourceRecordId": "task",
+              "targetEntityId": "team",
+              "targetRecordId": "project",
+              "weight": 0.9200000166893005
+            }
+          ],
+          "entity": {
+            "entityId": "item",
+            "levels": { "Working": 2 },
+            "namespace": "demo",
+            "recordIds": ["task", "note"],
+            "relationCount": 1,
+            "tags": { "constructor": 2, "open_task": 1 }
+          },
+          "neighborCount": 1,
+          "neighbors": [
+            {
+              "anchorRecordId": "project",
+              "entityId": "team",
+              "recordCount": 1,
+              "relationCount": 1,
+              "relationTypes": { "belongs_to_project": 1 },
+              "strongestWeight": 0.9200000166893005
+            }
+          ],
+          "relationTypes": { "belongs_to_project": 1 }
+        },
+        {
+          "members": [
+            {
+              "content": "My sister",
+              "recordId": "sister",
+              "relationType": "family.sister",
+              "tags": ["family_member", "家人"],
+              "weight": 0.949999988079071
+            }
+          ],
+          "namespace": "demo",
+          "profileRecordId": "self",
+          "relationCount": 1,
+          "relationTypes": { "family.sister": 1 }
+        },
+        {
+          "namespace": "demo",
+          "personContent": "My sister",
+          "personRecordId": "sister",
+          "personTags": ["family_member", "家人"],
+          "profileRecordId": "self",
+          "relationType": "family.sister",
+          "weight": 0.949999988079071
+        },
+        {
+          "graph": {
+            "memberRecordIds": ["task", "note"],
+            "memberTags": { "due_date": 1, "open_task": 1 },
+            "namespace": "demo",
+            "projectId": "p",
+            "projectRecordId": "project",
+            "projectTopic": "Garden",
+            "relationCount": 2
+          },
+          "status": {
+            "completedTasks": 0,
+            "completedTodos": 0,
+            "dueTasks": 1,
+            "highPriorityTodos": 0,
+            "namespace": "demo",
+            "notes": 1,
+            "openTasks": 1,
+            "openTodos": 0,
+            "projectId": "p",
+            "projectRecordId": "project",
+            "projectStatus": "active",
+            "projectTopic": "Garden",
+            "reports": 0,
+            "scheduledTasks": 1,
+            "todos": 0,
+            "totalMembers": 2
+          },
+          "timeline": {
+            "entries": [
+              {
+                "content": "Water plants",
+                "createdAt": 123.125,
+                "dueDate": "2025-01-01",
+                "kind": "task",
+                "overdue": true,
+                "recordId": "task",
+                "status": "open",
+                "tags": ["open_task"]
+              },
+              {
+                "content": "Seed list",
+                "createdAt": -1.25,
+                "kind": "note",
+                "overdue": false,
+                "recordId": "note",
+                "status": "saved",
+                "tags": []
+              }
+            ],
+            "namespace": "demo",
+            "openEntries": 1,
+            "overdueEntries": 1,
+            "projectId": "p",
+            "projectRecordId": "project",
+            "projectTopic": "Garden",
+            "totalEntries": 2,
+            "upcomingEntries": 0
+          }
+        }
+      ],
+      "input": [
+        {
+          "evidence_record_ids": ["sister", "self"],
+          "namespace": "demo",
+          "relation_type": "family.sister",
+          "source_record_id": "self",
+          "target_record_id": "sister",
+          "weight": 0.949999988079071
+        },
+        {
+          "anchor_content": "My profile",
+          "anchor_record_id": "self",
+          "anchor_tags": ["profile"],
+          "edges": [
+            {
+              "namespace": "demo",
+              "relation_type": "family.sister",
+              "source_record_id": "self",
+              "structural": true,
+              "target_record_id": "sister",
+              "weight": 0.949999988079071
+            }
+          ],
+          "linked_record_ids": ["sister"],
+          "namespace": "demo",
+          "non_structural_relations": 0,
+          "relation_count": 1,
+          "relation_types": { "family.sister": 1 },
+          "structural_relations": 1
+        },
+        {
+          "anchor_record_id": "task",
+          "edges": [
+            {
+              "namespace": "demo",
+              "relation_type": "belongs_to_project",
+              "source_entity_id": "item",
+              "source_record_id": "task",
+              "target_entity_id": "team",
+              "target_record_id": "project",
+              "weight": 0.9200000166893005
+            }
+          ],
+          "entity": {
+            "entity_id": "item",
+            "levels": { "Working": 2 },
+            "namespace": "demo",
+            "record_ids": ["task", "note"],
+            "relation_count": 1,
+            "tags": { "constructor": 2, "open_task": 1 }
+          },
+          "neighbor_count": 1,
+          "neighbors": [
+            {
+              "anchor_record_id": "project",
+              "entity_id": "team",
+              "record_count": 1,
+              "relation_count": 1,
+              "relation_types": { "belongs_to_project": 1 },
+              "strongest_weight": 0.9200000166893005
+            }
+          ],
+          "relation_types": { "belongs_to_project": 1 }
+        },
+        {
+          "members": [
+            {
+              "content": "My sister",
+              "record_id": "sister",
+              "relation_type": "family.sister",
+              "tags": ["family_member", "家人"],
+              "weight": 0.949999988079071
+            }
+          ],
+          "namespace": "demo",
+          "profile_record_id": "self",
+          "relation_count": 1,
+          "relation_types": { "family.sister": 1 }
+        },
+        {
+          "namespace": "demo",
+          "person_content": "My sister",
+          "person_record_id": "sister",
+          "person_tags": ["family_member", "家人"],
+          "profile_record_id": "self",
+          "relation_type": "family.sister",
+          "weight": 0.949999988079071
+        },
+        {
+          "graph": {
+            "member_record_ids": ["task", "note"],
+            "member_tags": { "due_date": 1, "open_task": 1 },
+            "namespace": "demo",
+            "project_id": "p",
+            "project_record_id": "project",
+            "project_topic": "Garden",
+            "relation_count": 2
+          },
+          "status": {
+            "completed_tasks": 0,
+            "completed_todos": 0,
+            "due_tasks": 1,
+            "high_priority_todos": 0,
+            "namespace": "demo",
+            "notes": 1,
+            "open_tasks": 1,
+            "open_todos": 0,
+            "project_id": "p",
+            "project_record_id": "project",
+            "project_status": "active",
+            "project_topic": "Garden",
+            "reports": 0,
+            "scheduled_tasks": 1,
+            "todos": 0,
+            "total_members": 2
+          },
+          "timeline": {
+            "entries": [
+              {
+                "content": "Water plants",
+                "created_at": 123.125,
+                "due_date": "2025-01-01",
+                "kind": "task",
+                "overdue": true,
+                "record_id": "task",
+                "status": "open",
+                "tags": ["open_task"]
+              },
+              {
+                "content": "Seed list",
+                "created_at": -1.25,
+                "due_date": null,
+                "kind": "note",
+                "overdue": false,
+                "record_id": "note",
+                "status": "saved",
+                "tags": []
+              }
+            ],
+            "namespace": "demo",
+            "open_entries": 1,
+            "overdue_entries": 1,
+            "project_id": "p",
+            "project_record_id": "project",
+            "project_topic": "Garden",
+            "total_entries": 2,
+            "upcoming_entries": 0
+          }
+        }
+      ],
+      "name": "nested-relation-structs"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/relation.rs:L32-L224",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

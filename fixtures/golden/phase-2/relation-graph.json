@@ -1,0 +1,618 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "family": null,
+        "nodes": [
+          {
+            "connections": [],
+            "id": "orphan",
+            "namespace": "no-anchor"
+          },
+          {
+            "connections": [],
+            "id": "unlinked",
+            "namespace": "no-anchor"
+          }
+        ],
+        "persons": [],
+        "relations": []
+      },
+      "input": {
+        "namespace": "no-anchor",
+        "records": [
+          {
+            "projectId": "atlas",
+            "record": {
+              "content": "My father repairs radios.",
+              "id": "orphan",
+              "namespace": "no-anchor",
+              "tags": ["note"]
+            }
+          },
+          {
+            "familyRelation": "family.cousin",
+            "record": {
+              "content": "Rae builds kites.",
+              "id": "unlinked",
+              "namespace": "no-anchor",
+              "tags": ["note"]
+            }
+          }
+        ]
+      },
+      "name": "no-anchor"
+    },
+    {
+      "expected": {
+        "family": {
+          "members": [
+            {
+              "content": "Aunt Jo keeps bees.",
+              "recordId": "after",
+              "relationType": "family.aunt",
+              "tags": ["kin"],
+              "weight": 0.949999988079071
+            },
+            {
+              "content": "I visit MY-MOM and my sister.",
+              "recordId": "fallback",
+              "relationType": "family.sister",
+              "tags": ["visit"],
+              "weight": 0.949999988079071
+            },
+            {
+              "content": "My song won a prize.",
+              "recordId": "substring",
+              "relationType": "family.son",
+              "tags": [],
+              "weight": 0.949999988079071
+            },
+            {
+              "content": "My dad repairs clocks.",
+              "recordId": "override",
+              "relationType": "family.uncle",
+              "tags": ["custom", "kin"],
+              "weight": 0.949999988079071
+            }
+          ],
+          "namespace": "late-profile",
+          "profileRecordId": "self",
+          "relationCount": 4,
+          "relationTypes": {
+            "family.aunt": 1,
+            "family.sister": 1,
+            "family.son": 1,
+            "family.uncle": 1
+          }
+        },
+        "nodes": [
+          {
+            "connections": [
+              {
+                "id": "self",
+                "weight": 0.949999988079071
+              }
+            ],
+            "id": "after",
+            "namespace": "late-profile"
+          },
+          {
+            "connections": [
+              {
+                "id": "self",
+                "weight": 0.949999988079071
+              }
+            ],
+            "id": "fallback",
+            "namespace": "late-profile"
+          },
+          {
+            "connections": [
+              {
+                "id": "self",
+                "weight": 0.949999988079071
+              }
+            ],
+            "id": "override",
+            "namespace": "late-profile"
+          },
+          {
+            "connections": [],
+            "id": "plain",
+            "namespace": "late-profile"
+          },
+          {
+            "connections": [
+              {
+                "id": "after",
+                "weight": 0.949999988079071
+              },
+              {
+                "id": "fallback",
+                "weight": 0.949999988079071
+              },
+              {
+                "id": "override",
+                "weight": 0.949999988079071
+              },
+              {
+                "id": "substring",
+                "weight": 0.949999988079071
+              }
+            ],
+            "id": "self",
+            "namespace": "late-profile"
+          },
+          {
+            "connections": [
+              {
+                "id": "self",
+                "weight": 0.949999988079071
+              }
+            ],
+            "id": "substring",
+            "namespace": "late-profile"
+          }
+        ],
+        "persons": [
+          {
+            "namespace": "late-profile",
+            "personContent": "Aunt Jo keeps bees.",
+            "personRecordId": "after",
+            "personTags": ["kin"],
+            "profileRecordId": "self",
+            "relationType": "family.aunt",
+            "weight": 0.949999988079071
+          },
+          {
+            "namespace": "late-profile",
+            "personContent": "I visit MY-MOM and my sister.",
+            "personRecordId": "fallback",
+            "personTags": ["visit"],
+            "profileRecordId": "self",
+            "relationType": "family.sister",
+            "weight": 0.949999988079071
+          },
+          {
+            "namespace": "late-profile",
+            "personContent": "My dad repairs clocks.",
+            "personRecordId": "override",
+            "personTags": ["custom", "kin"],
+            "profileRecordId": "self",
+            "relationType": "family.uncle",
+            "weight": 0.949999988079071
+          },
+          {
+            "namespace": "late-profile",
+            "personContent": "My song won a prize.",
+            "personRecordId": "substring",
+            "personTags": [],
+            "profileRecordId": "self",
+            "relationType": "family.son",
+            "weight": 0.949999988079071
+          }
+        ],
+        "relations": [
+          {
+            "evidenceRecordIds": [],
+            "namespace": "late-profile",
+            "relationType": "family.aunt",
+            "sourceRecordId": "self",
+            "targetRecordId": "after",
+            "weight": 0.949999988079071
+          },
+          {
+            "evidenceRecordIds": [],
+            "namespace": "late-profile",
+            "relationType": "family.sister",
+            "sourceRecordId": "self",
+            "targetRecordId": "fallback",
+            "weight": 0.949999988079071
+          },
+          {
+            "evidenceRecordIds": [],
+            "namespace": "late-profile",
+            "relationType": "family.uncle",
+            "sourceRecordId": "self",
+            "targetRecordId": "override",
+            "weight": 0.949999988079071
+          },
+          {
+            "evidenceRecordIds": [],
+            "namespace": "late-profile",
+            "relationType": "family.son",
+            "sourceRecordId": "self",
+            "targetRecordId": "substring",
+            "weight": 0.949999988079071
+          }
+        ]
+      },
+      "input": {
+        "namespace": "late-profile",
+        "records": [
+          {
+            "familyRelation": "family.uncle",
+            "record": {
+              "content": "My dad repairs clocks.",
+              "id": "override",
+              "namespace": "late-profile",
+              "tags": ["custom", "kin"]
+            }
+          },
+          {
+            "familyRelation": "Family.parent",
+            "record": {
+              "content": "I visit MY-MOM and my sister.",
+              "id": "fallback",
+              "namespace": "late-profile",
+              "tags": ["visit"]
+            }
+          },
+          {
+            "record": {
+              "content": "My song won a prize.",
+              "id": "substring",
+              "namespace": "late-profile",
+              "tags": []
+            }
+          },
+          {
+            "familyRelation": "friend",
+            "record": {
+              "content": "Tide tables for May.",
+              "id": "plain",
+              "namespace": "late-profile",
+              "tags": []
+            }
+          },
+          {
+            "record": {
+              "content": "My daughter drew this portrait.",
+              "id": "self",
+              "namespace": "late-profile",
+              "tags": ["user-profile"]
+            }
+          },
+          {
+            "familyRelation": "family.aunt",
+            "record": {
+              "content": "Aunt Jo keeps bees.",
+              "id": "after",
+              "namespace": "late-profile",
+              "tags": ["kin"]
+            }
+          }
+        ]
+      },
+      "name": "late-profile"
+    },
+    {
+      "expected": {
+        "family": null,
+        "nodes": [
+          {
+            "connections": [
+              {
+                "id": "note",
+                "weight": 0.9200000166893005
+              },
+              {
+                "id": "report",
+                "weight": 0.9200000166893005
+              }
+            ],
+            "id": "atlas",
+            "namespace": "research"
+          },
+          {
+            "connections": [],
+            "id": "missing",
+            "namespace": "research"
+          },
+          {
+            "connections": [
+              {
+                "id": "atlas",
+                "weight": 0.9200000166893005
+              }
+            ],
+            "id": "note",
+            "namespace": "research"
+          },
+          {
+            "connections": [],
+            "id": "other",
+            "namespace": "research"
+          },
+          {
+            "connections": [
+              {
+                "id": "atlas",
+                "weight": 0.9200000166893005
+              }
+            ],
+            "id": "report",
+            "namespace": "research"
+          }
+        ],
+        "persons": [],
+        "relations": [
+          {
+            "evidenceRecordIds": [],
+            "namespace": "research",
+            "relationType": "belongs_to_project",
+            "sourceRecordId": "atlas",
+            "targetRecordId": "note",
+            "weight": 0.9200000166893005
+          },
+          {
+            "evidenceRecordIds": [],
+            "namespace": "research",
+            "relationType": "belongs_to_project",
+            "sourceRecordId": "atlas",
+            "targetRecordId": "report",
+            "weight": 0.9200000166893005
+          }
+        ]
+      },
+      "input": {
+        "namespace": "research",
+        "records": [
+          {
+            "projectId": "atlas",
+            "record": {
+              "content": "Solar spectrum analysis.",
+              "id": "report",
+              "namespace": "research",
+              "tags": ["report"]
+            }
+          },
+          {
+            "projectId": "atlas",
+            "record": {
+              "content": "Sky survey.",
+              "id": "atlas",
+              "namespace": "research",
+              "tags": ["science", "research-project"]
+            }
+          },
+          {
+            "projectId": "atlas",
+            "record": {
+              "content": "Review the telescope logs.",
+              "id": "note",
+              "namespace": "research",
+              "tags": []
+            }
+          },
+          {
+            "projectId": "Atlas",
+            "record": {
+              "content": "Microscope maintenance.",
+              "id": "other",
+              "namespace": "research",
+              "tags": ["report"]
+            }
+          },
+          {
+            "record": {
+              "content": "Unassigned work.",
+              "id": "missing",
+              "namespace": "research",
+              "tags": ["research-project"]
+            }
+          }
+        ]
+      },
+      "name": "research"
+    },
+    {
+      "expected": {
+        "family": {
+          "members": [
+            {
+              "content": "My mother charts tides.",
+              "recordId": "both",
+              "relationType": "family.mother",
+              "tags": ["report"],
+              "weight": 0.949999988079071
+            }
+          ],
+          "namespace": "overlap",
+          "profileRecordId": "owner",
+          "relationCount": 1,
+          "relationTypes": {
+            "family.mother": 1
+          }
+        },
+        "nodes": [
+          {
+            "connections": [
+              {
+                "id": "owner",
+                "weight": 0.949999988079071
+              },
+              {
+                "id": "survey",
+                "weight": 0.9200000166893005
+              }
+            ],
+            "id": "both",
+            "namespace": "overlap"
+          },
+          {
+            "connections": [
+              {
+                "id": "both",
+                "weight": 0.949999988079071
+              },
+              {
+                "id": "survey",
+                "weight": 0.9200000166893005
+              }
+            ],
+            "id": "owner",
+            "namespace": "overlap"
+          },
+          {
+            "connections": [
+              {
+                "id": "both",
+                "weight": 0.9200000166893005
+              },
+              {
+                "id": "owner",
+                "weight": 0.9200000166893005
+              }
+            ],
+            "id": "survey",
+            "namespace": "overlap"
+          }
+        ],
+        "persons": [
+          {
+            "namespace": "overlap",
+            "personContent": "My mother charts tides.",
+            "personRecordId": "both",
+            "personTags": ["report"],
+            "profileRecordId": "owner",
+            "relationType": "family.mother",
+            "weight": 0.949999988079071
+          }
+        ],
+        "relations": [
+          {
+            "evidenceRecordIds": [],
+            "namespace": "overlap",
+            "relationType": "family.mother",
+            "sourceRecordId": "owner",
+            "targetRecordId": "both",
+            "weight": 0.949999988079071
+          },
+          {
+            "evidenceRecordIds": [],
+            "namespace": "overlap",
+            "relationType": "belongs_to_project",
+            "sourceRecordId": "survey",
+            "targetRecordId": "both",
+            "weight": 0.9200000166893005
+          },
+          {
+            "evidenceRecordIds": [],
+            "namespace": "overlap",
+            "relationType": "belongs_to_project",
+            "sourceRecordId": "survey",
+            "targetRecordId": "owner",
+            "weight": 0.9200000166893005
+          }
+        ]
+      },
+      "input": {
+        "namespace": "overlap",
+        "records": [
+          {
+            "projectId": "atlas",
+            "record": {
+              "content": "Field journal.",
+              "id": "owner",
+              "namespace": "overlap",
+              "tags": ["user-profile"]
+            }
+          },
+          {
+            "projectId": "atlas",
+            "record": {
+              "content": "My brother maps coastlines.",
+              "id": "survey",
+              "namespace": "overlap",
+              "tags": ["research-project"]
+            }
+          },
+          {
+            "projectId": "atlas",
+            "record": {
+              "content": "My mother charts tides.",
+              "id": "both",
+              "namespace": "overlap",
+              "tags": ["report"]
+            }
+          }
+        ]
+      },
+      "name": "overlap"
+    },
+    {
+      "expected": {
+        "family": {
+          "members": [],
+          "namespace": "dual-anchor",
+          "profileRecordId": "lead",
+          "relationCount": 0,
+          "relationTypes": {}
+        },
+        "nodes": [
+          {
+            "connections": [
+              {
+                "id": "member",
+                "weight": 0.9200000166893005
+              }
+            ],
+            "id": "lead",
+            "namespace": "dual-anchor"
+          },
+          {
+            "connections": [
+              {
+                "id": "lead",
+                "weight": 0.9200000166893005
+              }
+            ],
+            "id": "member",
+            "namespace": "dual-anchor"
+          }
+        ],
+        "persons": [],
+        "relations": [
+          {
+            "evidenceRecordIds": [],
+            "namespace": "dual-anchor",
+            "relationType": "belongs_to_project",
+            "sourceRecordId": "lead",
+            "targetRecordId": "member",
+            "weight": 0.9200000166893005
+          }
+        ]
+      },
+      "input": {
+        "namespace": "dual-anchor",
+        "records": [
+          {
+            "projectId": "atlas",
+            "record": {
+              "content": "Pollen survey.",
+              "id": "lead",
+              "namespace": "dual-anchor",
+              "tags": ["user-profile", "research-project"]
+            }
+          },
+          {
+            "familyRelation": "family.partner",
+            "projectId": "atlas",
+            "record": {
+              "content": "My wife samples pollen.",
+              "id": "member",
+              "namespace": "dual-anchor",
+              "tags": ["note"]
+            }
+          }
+        ]
+      },
+      "name": "dual-anchor"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/aura.rs:L7801-L7999",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

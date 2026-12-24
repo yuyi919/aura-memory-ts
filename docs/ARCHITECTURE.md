@@ -41,4 +41,6 @@ createMemory() 或调用方提供的 Effect Layer
 
 [ADR 0018](adr/0018-trusted-write-provenance.md) 允许宿主在时态实例上选配写入渠道。记录与来源同时发布，召回读取写入时保留的两位小数信任值。
 
+[ADR 0019](adr/0019-structural-relations.md) 允许可信宿主将同域家庭和项目关系转换为双向节点快照，检查后交给多路召回。普通写入不构建关系。
+
 `packages/service-forma-spike` 保留最小兼容性试验。跨包 Forma 生成尚待实测。

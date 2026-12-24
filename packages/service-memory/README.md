@@ -198,6 +198,41 @@ try {
 
 默认按 `family` 融合，开启关系扩散和信任，最低强度为 0.1。`recall` 与 `contextCapsule` 在此装配上仍只读。召回按当前的同域统计量和关系权重计算，事后新增记录可能改变过去时点的分数。命名空间的访问控制由宿主负责。排名后、激活前可以取消。即使单独运行 `recallAt`，在状态已发布、结果尚未送达时仍可能收到中断，已完成的激活不会回滚。重试前可检查 `memoryActivity`。并发时计数无法唯一标识某次调用，避免盲目重试。释放实例后无历史恢复。详见 [ADR 0016](../../docs/adr/0016-temporal-recall.md)。
 
+## 从家庭与项目关系构建节点
+
+`makeStructuralGraph` 只读取宿主提供的同域记录。每个元素包含 `record`，可另带 `familyRelation`、`projectId`。先检查返回的 `relations`、`family` 和 `persons`，再决定是否装配 `nodes`。
+
+```ts
+import { Layer } from "effect"
+import {
+  createMemory,
+  InMemoryStorage,
+  makeMultiSignalAlgorithm,
+  makeStructuralGraph,
+} from "@aura-memory/service-memory"
+
+const namespace = "lab"
+const items = [
+  { record: { namespace, id: "p", content: "x", tags: ["user-profile", "route"] } },
+  { record: { namespace, id: "b", content: "x" }, familyRelation: "family.sister", projectId: "q" },
+  { record: { namespace, id: "t", content: "x", tags: ["research-project"] }, projectId: "q" },
+]
+const { nodes } = makeStructuralGraph(namespace, items)
+const algorithm = makeMultiSignalAlgorithm({ nodes, expandConnections: true })
+const memory = createMemory(Layer.merge(InMemoryStorage, algorithm))
+try {
+  for (const { record } of items) await memory.remember(record)
+  const hits = await memory.recall({ namespace, query: "route", at: 0, limit: 3 })
+  console.log(hits.map((hit) => hit.record.id)) // ["p", "b", "t"]
+} finally {
+  await memory.close()
+}
+```
+
+家庭边从 `user-profile` 出发。没有 `family.` 前缀的有效提示时会按上游英文短语表匹配，`my song` 也会命中儿子。项目边从带 `projectId` 的 `research-project` 出发，同一对记录的项目关系会覆盖家庭关系。重复 ID、多个资料锚点、同一项目多个锚点或混合命名空间均会被拒绝。
+
+检查结果与输入分离，提供只读类型，运行时没有深度冻结。人物与家庭摘要包含原始正文，宿主必须先筛选已授权记录、核对 ID，避免直接信任外部标签。普通 `remember` 不接受关系元数据。关系只随本次装配生效，变更后重新生成。详见 [ADR 0019](../../docs/adr/0019-structural-relations.md)。
+
 ## 按可信渠道写入
 
 由宿主在装配时指定 `write`。例如语音入口可绑定 `voice`，下例同时演示自定义来源权重和稳定标签优先级。
