@@ -1,9 +1,11 @@
 ---
 id: TASK-3.4
 title: 2.4 实现 RRF 融合、2 跳图扩散、因果遍历与信任时效打分
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-19T21:27:55Z'
+updated_date: '2026-12-24T18:26:09Z'
 labels:
   - phase-2
   - rrf
@@ -48,3 +50,9 @@ ordinal: 15000
 <!-- DOD:BEGIN -->
 - [ ] #1 基于 InMemoryStorageLayer + DefaultNoopLlmLayer + 注入 Clock 完成端到端确定性测试
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+逐个可用切片推进。TASK-3.9 先对齐标签与四路等权召回，再验证可选嵌入、四种融合、扩散与信任时效。未完成的管线和时态行为不勾选。
+<!-- SECTION:PLAN:END -->
