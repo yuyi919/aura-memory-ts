@@ -27,9 +27,11 @@ export {
   Bm25Memory,
   MiniSearchAlgorithm,
   MiniSearchMemory,
+  makeMultiSignalAlgorithm,
   MultiSignalAlgorithm,
   MultiSignalMemory,
 } from "./layers.ts"
 export { createMemory } from "./client.ts"
 export { DefaultNoopLlmLayer, withEmbeddings } from "./embedding-layer.ts"
 export type { FusionMode } from "./fusion.ts"
+export type { MultiSignalOptions, RecallNode } from "./expansion.ts"

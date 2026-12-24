@@ -1,6 +1,7 @@
 // @aura-source src/embedding.rs:L15-L27
 import { Cause, Context, Effect, Exit, Layer, Option } from "effect"
 import { EmbeddingIndex } from "./embedding.ts"
+import { prepareRecall, type MultiSignalOptions } from "./expansion.ts"
 import type { FusionMode } from "./fusion.ts"
 import { AuraAlgorithm, AuraLLM, type EmbedKind } from "./generated/memory.ts"
 import { rankingService, snapshotRecord, tryRank } from "./layers.ts"
@@ -43,13 +44,14 @@ function embed(provider: typeof AuraLLM.Service, text: string, kind: EmbedKind) 
 // @aura-source src/aura.rs:L6278-L6289
 // @aura-source src/recall.rs:L1684-L1705
 /** Supply Storage and LLM once. No embeddings are read from disk or backfilled. */
-export function withEmbeddings(mode: FusionMode = "equal") {
+export function withEmbeddings(mode: FusionMode = "equal", options?: MultiSignalOptions) {
+  const plan = prepareRecall(options)
   return Layer.effectContext(
     Effect.gen(function* () {
       const base = yield* Storage
       const llm = yield* AuraLLM
       const index = new EmbeddingIndex()
-      const search = createMultiSignalSearch()
+      const search = createMultiSignalSearch(plan)
       // A pushed page owns its ranking. Do not send either documents or queries to a provider.
       const storage = base.search
         ? base
@@ -76,7 +78,7 @@ export function withEmbeddings(mode: FusionMode = "equal") {
             () =>
               search(records, request, mode, (visible) =>
                 vector ? index.search(visible, vector, request.limit) : [],
-              ).fused,
+              ).ranked,
           )
         }),
       )

@@ -1,7 +1,7 @@
 // @aura-source src/recall.rs:L29-L29
 // @aura-source src/recall.rs:L271-L343
 import { topHits } from "./bm25.ts"
-import type { Hit } from "./generated/memory.ts"
+import type { Hit, MemoryRecord } from "./generated/memory.ts"
 
 export type FusionMode = "equal" | "embedding_only" | "family" | "bm25_embedding"
 type Ranked = readonly Hit[]
@@ -44,7 +44,13 @@ function arrange({ sdr, bm25, ngram, tags }: Signals, embedding: Ranked, mode: F
 }
 
 // @aura-source src/recall.rs:L353-L398
-export function fuseSignals(signals: Signals, embedding: Ranked, mode: FusionMode, limit: number) {
+export function fuseSignals(
+  signals: Signals,
+  embedding: Ranked,
+  mode: FusionMode,
+  limit: number,
+  eligible?: (record: MemoryRecord) => boolean,
+) {
   const lists = arrange(signals, embedding, mode)
   if (!lists.length) return { lists, fused: [] }
   const maximum = f32(lists.length / (k + 1))
@@ -52,5 +58,8 @@ export function fuseSignals(signals: Signals, embedding: Ranked, mode: FusionMod
     record,
     score: f32(score / maximum),
   }))
-  return { lists, fused: topHits(normalized, limit) }
+  // Filtering a signal first would promote its next rank. Filtering the page
+  // after truncation would leave valid lower-ranked candidates out.
+  const candidates = eligible ? normalized.filter(({ record }) => eligible(record)) : normalized
+  return { lists, fused: topHits(candidates, limit) }
 }

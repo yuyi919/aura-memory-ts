@@ -1,4 +1,5 @@
 import { createBm25Ranker, topHits } from "./bm25.ts"
+import type { prepareRecall } from "./expansion.ts"
 import type { Hit, MemoryRecord, RecallQuery } from "./generated/memory.ts"
 import { fuseSignals, type FusionMode } from "./fusion.ts"
 import { InvertedIndex } from "./inverted-index.ts"
@@ -90,7 +91,7 @@ function buildIndex(rows: readonly MemoryRecord[]) {
 // @aura-source src/record.rs:L286-L303
 // @aura-source src/recall.rs:L1661-L1705
 // Keep just the most recent visible corpus per Algorithm acquisition.
-export function createMultiSignalSearch() {
+export function createMultiSignalSearch(plan?: ReturnType<typeof prepareRecall>) {
   const rankBm25 = createBm25Ranker()
   let index: ReturnType<typeof buildIndex> | undefined
   return (
@@ -106,6 +107,12 @@ export function createMultiSignalSearch() {
     const tags = collectTags(visible, request)
     const signals = { sdr, bm25, ngram, tags }
     const embedding = collectEmbedding?.(visible) ?? []
-    return { ...signals, ...fuseSignals(signals, embedding, mode, request.limit) }
+    const { lists, fused } = fuseSignals(signals, embedding, mode, request.limit, plan?.eligible)
+    const expanded = plan?.expand(visible, fused, request.limit) ?? {
+      graph: fused,
+      causal: fused,
+      ranked: fused,
+    }
+    return { ...signals, lists, fused, ...expanded }
   }
 }

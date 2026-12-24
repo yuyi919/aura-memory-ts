@@ -228,3 +228,23 @@ done
 ```
 
 [融合断言](../../packages/service-memory/tests/fusion.test.ts)从原始向量重新计算候选，核对分数后再参与排名。[公开入口](../../packages/service-memory/tests/embedding-layer.test.ts)从写入到胶囊使用相同模型输入。38 组输入包括 16 组原语、8 组回调、10 组查询和 4 组固定列表。后两类各跑 4 种模式，共 80 次对照。
+
+## Phase 2 关联扩散和因果追溯
+
+沿用上方固定提交的 `work`。`walk` 直接运行 `graph_walk` 和 `causal_walk`，保留原始种子及两阶段的追加顺序。`expansion` 用真实四路收集器、`fusion_lists`、`rrf_fuse` 和两次遍历，再调用 `apply_recency_scoring`。记录来源使用 `agent-interactive`、`recorded`，信任值为 1，时效加成为 0，单独验证强度乘数和排序。未把该数据当作时效样本。
+
+```bash
+mkdir -p "$work/examples/signals"
+cp scripts/fixtures/signals/mod.rs "$work/examples/signals/"
+for example in walk expansion; do
+  cp "scripts/fixtures/$example.rs" "$work/examples/"
+  for run in 1 2; do
+    CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+      --frozen --locked --no-default-features --example "$example" > "$work/$run.json"
+  done
+  cmp "$work/1.json" "$work/2.json"
+  fixture="fixtures/golden/phase-2/$example.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```

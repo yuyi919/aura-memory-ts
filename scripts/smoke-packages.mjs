@@ -69,7 +69,7 @@ try {
     assert.equal(normalizeLabel("  Ada  "), "Ada")
     assert.ok(contract.create && contract.list)
     import { Effect, Layer, Option } from "effect"
-    import { Bm25Algorithm, createMemory, InMemoryStorage, LLM, Storage, withEmbeddings } from ${memory}
+    import { Bm25Algorithm, createMemory, InMemoryStorage, LLM, Storage, withEmbeddings, makeMultiSignalAlgorithm } from ${memory}
     import { sqliteStorage } from ${sqlite}
     const model = Layer.succeed(LLM, { embed: () => Effect.succeed(Option.some([1, 0])) })
     const live = withEmbeddings("family").pipe(Layer.provide(Layer.merge(InMemoryStorage, model)))
@@ -80,6 +80,22 @@ try {
       assert.deepEqual([hit.record.id, hit.score], ["e", 1])
     } finally {
       await enhanced.close()
+    }
+    const graph = makeMultiSignalAlgorithm({
+      nodes: [{namespace:"lab",id:"start",causedById:"why"}],
+      expandConnections:true,
+    })
+    const linked = createMemory(Layer.merge(InMemoryStorage,graph))
+    try {
+      await linked.remember({namespace:"lab",id:"start",content:"x",tags:["route"]})
+      await linked.remember({namespace:"lab",id:"why",content:"y"})
+      const request = {namespace:"lab",query:"route",at:0,limit:2}
+      const result = await linked.recall(request)
+      assert.deepEqual(result.map(hit => [hit.record.id,hit.score]), [["start",1],["why",Math.fround(0.8)]])
+      const capsule = await linked.contextCapsule(request,128)
+      assert.deepEqual(capsule.entries.map(entry => entry.id), ["start","why"])
+    } finally {
+      await linked.close()
     }
     const disk = createMemory(Layer.merge(sqliteStorage("memory.sqlite"), Bm25Algorithm))
     try {
@@ -133,13 +149,19 @@ try {
     // @ts-expect-error the declaration must describe a string result
     const wrong: number = normalizeLabel(normalized)
     import { Effect, Layer, Option } from "effect"
-    import { Bm25Algorithm, createMemory, Storage, InMemoryStorage, LLM, withEmbeddings, DefaultNoopLlmLayer, type MemoryRecord, type Capsule, type FusionMode } from ${memory}
+    import { Bm25Algorithm, createMemory, Storage, InMemoryStorage, LLM, withEmbeddings, DefaultNoopLlmLayer, type MemoryRecord, type Capsule, type FusionMode, type MultiSignalOptions, makeMultiSignalAlgorithm } from ${memory}
     import { sqliteStorage } from ${sqlite}
     await createMemory(Layer.merge(sqliteStorage("file.sqlite", { pushdown: false }), Bm25Algorithm)).close()
+    const graph: MultiSignalOptions = {
+      expandConnections: true, nodes: [{id:"a",namespace:"lab",connections:[{id:"b",weight:1}]}],
+    }
+    await createMemory(Layer.merge(InMemoryStorage,makeMultiSignalAlgorithm(graph))).close()
+    // @ts-expect-error an unscoped graph node is not valid
+    makeMultiSignalAlgorithm({ nodes: [{id:"a"}] })
     const mode: FusionMode = "embedding_only"
     const provider = Layer.succeed(LLM, { embed: (_text, kind) =>
       Effect.succeed(kind === "document" ? Option.some([1]) : Option.none()) })
-    await createMemory(withEmbeddings(mode).pipe(Layer.provide(Layer.merge(InMemoryStorage, provider)))).close()
+    await createMemory(withEmbeddings(mode,graph).pipe(Layer.provide(Layer.merge(InMemoryStorage, provider)))).close()
     await createMemory(withEmbeddings().pipe(Layer.provide(Layer.merge(InMemoryStorage, DefaultNoopLlmLayer)))).close()
     // @ts-expect-error an embedding layer still needs an LLM provider
     createMemory(withEmbeddings().pipe(Layer.provide(InMemoryStorage)))

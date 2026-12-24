@@ -3,6 +3,7 @@ import { Storage } from "./storage.ts"
 import { pack } from "./algorithm.ts"
 import { createBm25Ranker } from "./bm25.ts"
 import { rankMiniSearch } from "./minisearch.ts"
+import { prepareRecall, type MultiSignalOptions } from "./expansion.ts"
 import { createMultiSignalSearch } from "./multisignal.ts"
 import {
   AlgorithmError,
@@ -72,10 +73,14 @@ export const Bm25Algorithm = /* @__PURE__ */ rankingLayer(createBm25Ranker)
 export const MiniSearchAlgorithm = /* @__PURE__ */ rankingLayer(() => rankMiniSearch)
 
 // @aura-source src/recall.rs:L1661-L1705
-export const MultiSignalAlgorithm = /* @__PURE__ */ rankingLayer(() => {
-  const search = createMultiSignalSearch()
-  return (records, request) => search(records, request).fused
-})
+export function makeMultiSignalAlgorithm(options?: MultiSignalOptions) {
+  const plan = prepareRecall(options)
+  return rankingLayer(() => {
+    const search = createMultiSignalSearch(plan)
+    return (records, request) => search(records, request).ranked
+  })
+}
+export const MultiSignalAlgorithm = /* @__PURE__ */ makeMultiSignalAlgorithm()
 
 export const LexicalAlgorithm = Bm25Algorithm
 export const Bm25Memory = /* @__PURE__ */ Layer.merge(InMemoryStorage, Bm25Algorithm)
