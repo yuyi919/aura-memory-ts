@@ -1,0 +1,272 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "accepted": true,
+        "tags": []
+      },
+      "input": {
+        "content": "Tag validation sample number 0.",
+        "id": "0",
+        "tags": []
+      }
+    },
+    {
+      "expected": {
+        "accepted": true,
+        "tags": [""]
+      },
+      "input": {
+        "content": "Tag validation sample number 1.",
+        "id": "1",
+        "tags": [""]
+      }
+    },
+    {
+      "expected": {
+        "accepted": true,
+        "tags": [" a ", "op", "op", "OP", "A\u0000B"]
+      },
+      "input": {
+        "content": "Tag validation sample number 2.",
+        "id": "2",
+        "tags": [" a ", "op", "op", "OP", "A\u0000B"]
+      }
+    },
+    {
+      "expected": {
+        "accepted": false,
+        "error": "tag \"consequence-unit\" is reserved for captured consequences; use capture_consequence()"
+      },
+      "input": {
+        "content": "Tag validation sample number 3.",
+        "id": "3",
+        "tags": ["consequence-unit"]
+      }
+    },
+    {
+      "expected": {
+        "accepted": false,
+        "error": "tag \"consequence-support\" is reserved for captured consequences; use capture_consequence()"
+      },
+      "input": {
+        "content": "Tag validation sample number 4.",
+        "id": "4",
+        "tags": ["consequence-support"]
+      }
+    },
+    {
+      "expected": {
+        "accepted": false,
+        "error": "tag \"consequence-refute\" is reserved for captured consequences; use capture_consequence()"
+      },
+      "input": {
+        "content": "Tag validation sample number 5.",
+        "id": "5",
+        "tags": ["consequence-refute"]
+      }
+    },
+    {
+      "expected": {
+        "accepted": false,
+        "error": "tag \"consequence-inconclusive\" is reserved for captured consequences; use capture_consequence()"
+      },
+      "input": {
+        "content": "Tag validation sample number 6.",
+        "id": "6",
+        "tags": ["ok", "consequence-inconclusive"]
+      }
+    },
+    {
+      "expected": {
+        "accepted": true,
+        "tags": ["Consequence-Support", "consequence-refute "]
+      },
+      "input": {
+        "content": "Tag validation sample number 7.",
+        "id": "7",
+        "tags": ["Consequence-Support", "consequence-refute "]
+      }
+    },
+    {
+      "expected": {
+        "accepted": true,
+        "tags": [
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup"
+        ]
+      },
+      "input": {
+        "content": "Tag validation sample number 8.",
+        "id": "8",
+        "tags": [
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup"
+        ]
+      }
+    },
+    {
+      "expected": {
+        "accepted": false,
+        "error": "Maximum 50 tags allowed"
+      },
+      "input": {
+        "content": "Tag validation sample number 9.",
+        "id": "9",
+        "tags": [
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup",
+          "dup"
+        ]
+      }
+    }
+  ],
+  "namespace": "lab",
+  "schemaVersion": 1,
+  "sourceAnchor": "src/ingress.rs:L40-L70",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

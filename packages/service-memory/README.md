@@ -22,7 +22,8 @@ try {
 
 - 使用 `MemoryLive`、`Bm25Memory`、`MiniSearchMemory` 或 `MultiSignalMemory` 时，`InMemoryStorage` 为每个客户端分配独立的 Map。每个实例可重复查询。相同命名空间下重复 ID 会收到 `StorageError`，原记录保留。数据只在当前实例中可用，没有持久化。`namespace` 按字符串精确匹配，调用方负责鉴权。
 - `id`、`namespace`、`content` 和 `query` 要求有非空白文本。拒绝未配对代理码元和额外字段。`validFrom`、`validUntil` 可省略，显式 `null` 或 `undefined` 会失败。时间均为有限 Unix 秒，`at` 由调用方指定，有效区间左闭右开。
-- `recall` 仅搜索同域有效记录的正文。`limit` 为 1 到 100 的整数。默认 BM25 仅匹配完整词，`ERR_AUTH_431` 保持为一个词。连续汉字不自动分词。BM25 在每个算法实例内维护最近一次可见集合的倒排索引，复用未变正文的词频。每次请求仍需扫描读到的记录。MiniSearch 按请求重建。见 [ADR 0011](../../docs/adr/0011-scoped-lexical-index.md)。
+- `tags` 是可选的只读字符串数组。外部写入按原数组计数，最多 50 项。保留顺序、重复、大小写和空字符串。拒绝 `consequence-unit`、`consequence-support`、`consequence-refute`、`consequence-inconclusive`。错误信息中的 `capture_consequence()` 是 Rust 的内部采集入口。
+- `recall` 只搜索同域有效记录。默认仅查正文。`limit` 为 1 到 100 的整数。默认 BM25 仅匹配完整词，`ERR_AUTH_431` 保持为一个词。连续汉字不自动分词。BM25 在每个算法实例内维护最近一次可见集合的倒排索引，复用未变正文的词频。每次请求仍需扫描读到的记录。MiniSearch 按请求重建。见 [ADR 0011](../../docs/adr/0011-scoped-lexical-index.md)。
 - `contextCapsule` 重新召回，再按得分顺序装入条目。预算为 1 到 32768 的整数，实际估算不会超预算。剩余 24 或更少时停止。`omittedCount` 仅包含本次限量召回中未装入的记录。截断的条目标记 `truncated`，不会改写原文。这是上游标量估算，模型实际消耗可能不同。
 - 非法输入返回 `InputError`，读写失败返回 `StorageError`，排名或打包失败返回 `AlgorithmError`。Promise 调用失败时可按 `_tag` 区分。Effect 调用方可直接组合 `remember`、`recall`、`contextCapsule`，在整段程序外一次性提供 `MemoryLive`，避免逐次提供产生不同的内存实例。
 
@@ -49,11 +50,27 @@ const hits = await Effect.runPromise(program.pipe(Effect.provide(MiniSearchMemor
 
 在上面的客户端示例中一并导入 `MultiSignalMemory`，改用 `createMemory(MultiSignalMemory)`。它等价于 `createMemory(Layer.merge(InMemoryStorage, MultiSignalAlgorithm))`。当记录有共同的字符或字节片段时，即使没有相同的完整词，也可能被召回。多路分数不适用 BM25 的阈值。相似片段和稀疏位碰撞也会带来无关结果。
 
+多路检索把标签作为独立的一票。查询按空白分词后转小写，存储标签的索引键保留原样。写入小写 `route` 能匹配 `ROUTE`，写入大写 `ROUTE` 则不能。未命中标签时保持原有三路结果。标签不拼入正文或胶囊。见 [ADR 0012](../../docs/adr/0012-tag-jaccard.md)。
+
+```ts
+import { createMemory, MultiSignalMemory } from "@aura-memory/service-memory"
+
+const memory = createMemory(MultiSignalMemory)
+try {
+  await memory.remember({ id: "m1", namespace: "lab", content: "x", tags: ["route"] })
+  const request = { namespace: "lab", query: "route", at: 100, limit: 2 }
+  const hits = await memory.recall(request)
+  console.log(hits[0]?.record.id, hits[0]?.score) // m1 1
+} finally {
+  await memory.close()
+}
+```
+
 多路实例在 BM25 之外还缓存最近一次可见集合的 SDR 和 MinHash 索引。写入、有效期、分区或写入次序改变时，按当前可见 ID、正文及顺序判断是否重建。只在 `Storage` 没有提供 `search` 时运行内存排名。请勿把下推返回的一页当成多路候选全集。见 [ADR 0010](../../docs/adr/0010-in-memory-multisignal.md)，运行 `pnpm run eval:multisignal` 可复测[中文整句及退化样本](../../fixtures/evaluation/README.md)。
 
 ## 替换存储
 
-`createMemory(Layer.merge(storage, Bm25Algorithm))` 可接收自定义 `Storage` Layer。`save` 必填，另提供以下至少一个方法。所有方法都必须返回 Effect。适配器负责用 `Effect.try` 或 `Effect.tryPromise` 把驱动异常映射为 `StorageError`。
+`createMemory(Layer.merge(storage, Bm25Algorithm))` 可接收自定义 `Storage` Layer。`save` 必填，须原样保存可选标签。不支持的适配器应在含标签记录写入前返回 `StorageError`。`read` 与 `save` 返回的记录由适配器保证有效，来自外部的数据应先用 `decodeRecord` 校验，校验失败映射为 `StorageError`。另提供以下至少一个方法。所有方法都必须返回 Effect。适配器负责用 `Effect.try` 或 `Effect.tryPromise` 把驱动异常映射为 `StorageError`。
 
 | 能力              | 约定                                                                                                                                                                                                                     |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

@@ -1,0 +1,985 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "bm25": [
+          {
+            "id": "h",
+            "score": 1.6557101011276245
+          },
+          {
+            "id": "b",
+            "score": 1.1989623308181763
+          },
+          {
+            "id": "c",
+            "score": 1.1989623308181763
+          }
+        ],
+        "fused": [
+          {
+            "id": "b",
+            "score": 0.9879031777381897
+          },
+          {
+            "id": "c",
+            "score": 0.9721583127975464
+          },
+          {
+            "id": "h",
+            "score": 0.75
+          }
+        ],
+        "ngram": [
+          {
+            "id": "h",
+            "score": 1.0
+          },
+          {
+            "id": "b",
+            "score": 0.21875
+          },
+          {
+            "id": "c",
+            "score": 0.171875
+          }
+        ],
+        "sdr": [
+          {
+            "id": "h",
+            "score": 1.0
+          },
+          {
+            "id": "b",
+            "score": 0.03361344709992409
+          },
+          {
+            "id": "c",
+            "score": 0.03361344709992409
+          }
+        ],
+        "tags": [
+          {
+            "id": "b",
+            "score": 0.5
+          },
+          {
+            "id": "c",
+            "score": 0.5
+          }
+        ]
+      },
+      "input": {
+        "id": "raw-index",
+        "query": "OPS"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          {
+            "id": "g",
+            "score": 2.5433554649353027
+          },
+          {
+            "id": "h",
+            "score": 1.6557101011276245
+          },
+          {
+            "id": "b",
+            "score": 1.1989623308181763
+          },
+          {
+            "id": "c",
+            "score": 1.1989623308181763
+          }
+        ],
+        "fused": [
+          {
+            "id": "b",
+            "score": 0.9920635223388672
+          },
+          {
+            "id": "c",
+            "score": 0.9608115553855896
+          },
+          {
+            "id": "g",
+            "score": 0.738031268119812
+          },
+          {
+            "id": "h",
+            "score": 0.7339990139007568
+          }
+        ],
+        "ngram": [
+          {
+            "id": "b",
+            "score": 0.21875
+          },
+          {
+            "id": "g",
+            "score": 0.2109375
+          },
+          {
+            "id": "h",
+            "score": 0.2109375
+          },
+          {
+            "id": "c",
+            "score": 0.1171875
+          }
+        ],
+        "sdr": [
+          {
+            "id": "b",
+            "score": 0.14361701905727386
+          },
+          {
+            "id": "h",
+            "score": 0.0416666679084301
+          },
+          {
+            "id": "g",
+            "score": 0.03361344709992409
+          },
+          {
+            "id": "c",
+            "score": 0.01895734667778015
+          }
+        ],
+        "tags": [
+          {
+            "id": "b",
+            "score": 0.5
+          },
+          {
+            "id": "c",
+            "score": 0.3333333432674408
+          },
+          {
+            "id": "d",
+            "score": 0.25
+          }
+        ]
+      },
+      "input": {
+        "id": "asymmetric-union",
+        "query": "ops foo"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          {
+            "id": "c",
+            "score": 1.8417400121688843
+          }
+        ],
+        "fused": [
+          {
+            "id": "c",
+            "score": 0.9959678053855896
+          },
+          {
+            "id": "a",
+            "score": 0.25
+          },
+          {
+            "id": "d",
+            "score": 0.2420635223388672
+          }
+        ],
+        "ngram": [
+          {
+            "id": "c",
+            "score": 0.390625
+          }
+        ],
+        "sdr": [
+          {
+            "id": "c",
+            "score": 0.27173912525177
+          }
+        ],
+        "tags": [
+          {
+            "id": "a",
+            "score": 0.5
+          },
+          {
+            "id": "c",
+            "score": 0.5
+          },
+          {
+            "id": "d",
+            "score": 0.3333333432674408
+          }
+        ]
+      },
+      "input": {
+        "id": "duplicate-terms",
+        "query": "BLUE Blue blue"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          {
+            "id": "c",
+            "score": 3.0407023429870605
+          },
+          {
+            "id": "h",
+            "score": 1.6557101011276245
+          },
+          {
+            "id": "b",
+            "score": 1.1989623308181763
+          }
+        ],
+        "fused": [
+          {
+            "id": "c",
+            "score": 1.0
+          },
+          {
+            "id": "b",
+            "score": 0.9682540893554688
+          },
+          {
+            "id": "h",
+            "score": 0.7379032373428345
+          },
+          {
+            "id": "a",
+            "score": 0.24596774578094482
+          }
+        ],
+        "ngram": [
+          {
+            "id": "c",
+            "score": 1.0
+          },
+          {
+            "id": "h",
+            "score": 0.171875
+          },
+          {
+            "id": "b",
+            "score": 0.1171875
+          }
+        ],
+        "sdr": [
+          {
+            "id": "c",
+            "score": 1.0
+          },
+          {
+            "id": "h",
+            "score": 0.03361344709992409
+          },
+          {
+            "id": "b",
+            "score": 0.017094017937779427
+          }
+        ],
+        "tags": [
+          {
+            "id": "c",
+            "score": 1.0
+          },
+          {
+            "id": "a",
+            "score": 0.5
+          },
+          {
+            "id": "b",
+            "score": 0.3333333432674408
+          },
+          {
+            "id": "d",
+            "score": 0.25
+          }
+        ]
+      },
+      "input": {
+        "id": "four-signals",
+        "query": "blue ops"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [],
+        "fused": [
+          {
+            "id": "j",
+            "score": 0.6666666269302368
+          },
+          {
+            "id": "k",
+            "score": 0.3333333134651184
+          },
+          {
+            "id": "i",
+            "score": 0.3279569745063782
+          },
+          {
+            "id": "l",
+            "score": 0.32275134325027466
+          }
+        ],
+        "ngram": [
+          {
+            "id": "j",
+            "score": 0.203125
+          }
+        ],
+        "sdr": [
+          {
+            "id": "j",
+            "score": 0.0416666679084301
+          }
+        ],
+        "tags": [
+          {
+            "id": "k",
+            "score": 1.0
+          },
+          {
+            "id": "i",
+            "score": 1.0
+          },
+          {
+            "id": "l",
+            "score": 1.0
+          },
+          {
+            "id": "",
+            "score": 1.0
+          }
+        ]
+      },
+      "input": {
+        "id": "tag-tie-cutoff",
+        "query": "route"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          {
+            "id": "g",
+            "score": 2.5433554649353027
+          }
+        ],
+        "fused": [
+          {
+            "id": "g",
+            "score": 0.75
+          },
+          {
+            "id": "e",
+            "score": 0.25
+          },
+          {
+            "id": "l",
+            "score": 0.24596774578094482
+          }
+        ],
+        "ngram": [
+          {
+            "id": "g",
+            "score": 1.0
+          }
+        ],
+        "sdr": [
+          {
+            "id": "g",
+            "score": 1.0
+          },
+          {
+            "id": "l",
+            "score": 0.01886792480945587
+          }
+        ],
+        "tags": [
+          {
+            "id": "e",
+            "score": 0.20000000298023224
+          }
+        ]
+      },
+      "input": {
+        "id": "punctuation",
+        "query": "foo!"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [],
+        "fused": [
+          {
+            "id": "e",
+            "score": 1.0
+          }
+        ],
+        "ngram": [],
+        "sdr": [],
+        "tags": [
+          {
+            "id": "e",
+            "score": 0.20000000298023224
+          }
+        ]
+      },
+      "input": {
+        "id": "hyphen",
+        "query": "A-B"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          {
+            "id": "c",
+            "score": 1.8417400121688843
+          }
+        ],
+        "fused": [
+          {
+            "id": "c",
+            "score": 0.9920635223388672
+          },
+          {
+            "id": "d",
+            "score": 0.25
+          },
+          {
+            "id": "a",
+            "score": 0.24596774578094482
+          }
+        ],
+        "ngram": [
+          {
+            "id": "c",
+            "score": 0.359375
+          }
+        ],
+        "sdr": [
+          {
+            "id": "c",
+            "score": 0.12796208262443542
+          }
+        ],
+        "tags": [
+          {
+            "id": "d",
+            "score": 0.6666666865348816
+          },
+          {
+            "id": "a",
+            "score": 0.3333333432674408
+          },
+          {
+            "id": "c",
+            "score": 0.3333333432674408
+          }
+        ]
+      },
+      "input": {
+        "id": "whitespace",
+        "query": "blueRED"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [],
+        "fused": [
+          {
+            "id": "f",
+            "score": 1.0
+          }
+        ],
+        "ngram": [],
+        "sdr": [],
+        "tags": [
+          {
+            "id": "f",
+            "score": 0.25
+          }
+        ]
+      },
+      "input": {
+        "id": "bom",
+        "query": "CAT﻿DOG"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          {
+            "id": "g",
+            "score": 2.5433554649353027
+          }
+        ],
+        "fused": [
+          {
+            "id": "g",
+            "score": 0.75
+          },
+          {
+            "id": "e",
+            "score": 0.25
+          },
+          {
+            "id": "l",
+            "score": 0.24596774578094482
+          },
+          {
+            "id": "",
+            "score": 0.2420635223388672
+          }
+        ],
+        "ngram": [
+          {
+            "id": "g",
+            "score": 0.09375
+          }
+        ],
+        "sdr": [
+          {
+            "id": "g",
+            "score": 0.12796208262443542
+          },
+          {
+            "id": "l",
+            "score": 0.004219409078359604
+          },
+          {
+            "id": "",
+            "score": 0.003846153849735856
+          },
+          {
+            "id": "𐀀",
+            "score": 0.003846153849735856
+          }
+        ],
+        "tags": [
+          {
+            "id": "e",
+            "score": 0.6000000238418579
+          }
+        ]
+      },
+      "input": {
+        "id": "mixed",
+        "query": "  北京　A-B  foo! "
+      }
+    },
+    {
+      "expected": {
+        "bm25": [],
+        "fused": [
+          {
+            "id": "f",
+            "score": 1.0
+          }
+        ],
+        "ngram": [],
+        "sdr": [],
+        "tags": [
+          {
+            "id": "f",
+            "score": 0.5
+          }
+        ]
+      },
+      "input": {
+        "id": "scalar-case",
+        "query": "ΟΣ İ"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [],
+        "fused": [
+          {
+            "id": "m",
+            "score": 1.0
+          }
+        ],
+        "ngram": [],
+        "sdr": [],
+        "tags": [
+          {
+            "id": "m",
+            "score": 0.5
+          }
+        ]
+      },
+      "input": {
+        "id": "unicode",
+        "query": "Ᲊ"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [],
+        "fused": [
+          {
+            "id": "m",
+            "score": 1.0
+          }
+        ],
+        "ngram": [],
+        "sdr": [],
+        "tags": [
+          {
+            "id": "m",
+            "score": 0.5
+          }
+        ]
+      },
+      "input": {
+        "id": "nul",
+        "query": "A\u0000B"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [],
+        "fused": [
+          {
+            "id": "n",
+            "score": 1.0
+          }
+        ],
+        "ngram": [],
+        "sdr": [],
+        "tags": [
+          {
+            "id": "n",
+            "score": 1.0
+          }
+        ]
+      },
+      "input": {
+        "id": "empty-tokenization",
+        "query": "!"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          {
+            "id": "",
+            "score": 2.008204936981201
+          },
+          {
+            "id": "𐀀",
+            "score": 2.008204936981201
+          }
+        ],
+        "fused": [
+          {
+            "id": "",
+            "score": 0.9999999403953552
+          },
+          {
+            "id": "𐀀",
+            "score": 0.9838709235191345
+          }
+        ],
+        "ngram": [
+          {
+            "id": "",
+            "score": 1.0
+          },
+          {
+            "id": "𐀀",
+            "score": 1.0
+          }
+        ],
+        "sdr": [
+          {
+            "id": "",
+            "score": 1.0
+          },
+          {
+            "id": "𐀀",
+            "score": 1.0
+          }
+        ],
+        "tags": []
+      },
+      "input": {
+        "id": "only-content",
+        "query": "twins"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [],
+        "fused": [],
+        "ngram": [],
+        "sdr": [],
+        "tags": []
+      },
+      "input": {
+        "id": "no-signal",
+        "query": "🪐"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          {
+            "id": "c",
+            "score": 1.8417400121688843
+          }
+        ],
+        "fused": [
+          {
+            "id": "c",
+            "score": 0.9959678053855896
+          },
+          {
+            "id": "a",
+            "score": 0.48828125
+          },
+          {
+            "id": "d",
+            "score": 0.4880312383174896
+          },
+          {
+            "id": "m",
+            "score": 0.2420635223388672
+          }
+        ],
+        "ngram": [
+          {
+            "id": "c",
+            "score": 0.25
+          }
+        ],
+        "sdr": [
+          {
+            "id": "c",
+            "score": 0.1552795022726059
+          },
+          {
+            "id": "d",
+            "score": 0.0033112582750618458
+          },
+          {
+            "id": "m",
+            "score": 0.0033112582750618458
+          },
+          {
+            "id": "a",
+            "score": 0.0028735632076859474
+          }
+        ],
+        "tags": [
+          {
+            "id": "a",
+            "score": 0.3333333432674408
+          },
+          {
+            "id": "c",
+            "score": 0.3333333432674408
+          },
+          {
+            "id": "d",
+            "score": 0.25
+          }
+        ]
+      },
+      "input": {
+        "id": "tag-and-unmatched",
+        "query": "blue absent absent"
+      }
+    },
+    {
+      "expected": {
+        "bm25": [
+          {
+            "id": "h",
+            "score": 1.6557101011276245
+          },
+          {
+            "id": "b",
+            "score": 1.1989623308181763
+          },
+          {
+            "id": "c",
+            "score": 1.1989623308181763
+          }
+        ],
+        "fused": [
+          {
+            "id": "c",
+            "score": 0.7420635223388672
+          },
+          {
+            "id": "h",
+            "score": 0.7419354915618896
+          },
+          {
+            "id": "b",
+            "score": 0.726312518119812
+          },
+          {
+            "id": "j",
+            "score": 0.4803447425365448
+          }
+        ],
+        "ngram": [
+          {
+            "id": "c",
+            "score": 0.3046875
+          },
+          {
+            "id": "h",
+            "score": 0.171875
+          },
+          {
+            "id": "b",
+            "score": 0.125
+          },
+          {
+            "id": "j",
+            "score": 0.1171875
+          }
+        ],
+        "sdr": [
+          {
+            "id": "c",
+            "score": 0.2369668185710907
+          },
+          {
+            "id": "h",
+            "score": 0.028169013559818268
+          },
+          {
+            "id": "j",
+            "score": 0.021276595070958138
+          },
+          {
+            "id": "b",
+            "score": 0.015564202331006527
+          }
+        ],
+        "tags": [
+          {
+            "id": "k",
+            "score": 0.5
+          },
+          {
+            "id": "i",
+            "score": 0.5
+          },
+          {
+            "id": "l",
+            "score": 0.5
+          },
+          {
+            "id": "",
+            "score": 0.5
+          }
+        ]
+      },
+      "input": {
+        "id": "single-hop",
+        "query": "route ops"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "content": "sunrise",
+      "id": "a",
+      "tags": ["OPS", "blue", "blue"]
+    },
+    {
+      "content": "ops plan",
+      "id": "b",
+      "tags": ["ops", "FOO"]
+    },
+    {
+      "content": "blue ops",
+      "id": "c",
+      "tags": ["ops", "blue", "ops"]
+    },
+    {
+      "content": "other",
+      "id": "d",
+      "tags": ["blue", "foo", "red"]
+    },
+    {
+      "content": "项目",
+      "id": "e",
+      "tags": ["北京", "a-b", "foo!", "blue red", ""]
+    },
+    {
+      "content": "signal",
+      "id": "f",
+      "tags": ["ος", "i̇", "ſ", "cat﻿dog"]
+    },
+    {
+      "content": "foo!",
+      "id": "g",
+      "tags": []
+    },
+    {
+      "content": "ops",
+      "id": "h"
+    },
+    {
+      "content": "twins",
+      "id": "𐀀",
+      "tags": ["route"]
+    },
+    {
+      "content": "twins",
+      "id": "",
+      "tags": ["route"]
+    },
+    {
+      "content": "north",
+      "id": "i",
+      "tags": ["route"]
+    },
+    {
+      "content": "south",
+      "id": "j",
+      "tags": ["route"]
+    },
+    {
+      "content": "east",
+      "id": "k",
+      "tags": ["route"]
+    },
+    {
+      "content": "west",
+      "id": "l",
+      "tags": ["route"]
+    },
+    {
+      "content": "other",
+      "id": "m",
+      "tags": ["ᲊ", "a\u0000b"]
+    },
+    {
+      "content": "x",
+      "id": "n",
+      "tags": ["!"]
+    }
+  ],
+  "limit": 4,
+  "namespace": "lab",
+  "schemaVersion": 1,
+  "sourceAnchor": "src/recall.rs:L215-L269",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

@@ -19,6 +19,10 @@ function decoder<S extends Schema.Constraint>(schema: S, reason: string) {
 // @aura-source src/record.rs:L305-L325
 const record = Spec.MemoryRecord.check(
   Schema.makeFilter(
+    ({ tags }) =>
+      !tags || tags.every((tag) => !/[\ud800-\udfff]/u.test(tag)) || "Malformed Unicode tag",
+  ),
+  Schema.makeFilter(
     ({ id, namespace, content }) =>
       (hasText(id) && hasText(namespace) && hasText(content)) ||
       "Expected nonblank id, namespace and content",
@@ -33,6 +37,34 @@ const record = Spec.MemoryRecord.check(
 )
 export type MemoryRecord = Spec.MemoryRecord
 export const decodeRecord = decoder(record, "Invalid record, text or validity interval")
+
+// @aura-source src/ingress.rs:L40-L70
+// @aura-source src/consequence.rs:L22-L25
+// @aura-source src/aura.rs:L98-L98
+// @aura-source src/aura.rs:L1702-L1708
+// An internal record can have reserved tags. Only enforce external write permissions on remember.
+const reserved = new Set([
+  "consequence-unit",
+  "consequence-support",
+  "consequence-refute",
+  "consequence-inconclusive",
+])
+export function decodeRememberInput(input: unknown) {
+  return Effect.flatMap(decodeRecord(input), (record) => {
+    const tags = record.tags
+    if (!tags) return Effect.succeed(record)
+    if (tags.length > 50) return Effect.fail(new InputError({ reason: "Maximum 50 tags allowed" }))
+    const field = tags.find((tag) => reserved.has(tag))
+    if (field !== undefined) {
+      return Effect.fail(
+        new InputError({
+          reason: `tag "${field}" is reserved for captured consequences; use capture_consequence()`,
+        }),
+      )
+    }
+    return Effect.succeed(record)
+  })
+}
 
 // @aura-source src/lexical.rs:L218-L232
 export const decodeSearchHits = Schema.decodeUnknownSync(

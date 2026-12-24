@@ -74,10 +74,11 @@ try {
     const disk = createMemory(Layer.merge(sqliteStorage("memory.sqlite"), Bm25Algorithm))
     try {
       if (process.argv[2] === "seed") {
-        await disk.remember({ namespace: "lab", id: "persisted", content: "aurora" })
+        await disk.remember({ namespace: "lab", id: "persisted", content: "aurora", tags: ["sky"] })
       } else {
         const [hit] = await disk.recall({ namespace: "lab", query: "aurora", at: 0, limit: 1 })
         assert.equal(hit.record.id, "persisted")
+        assert.deepEqual(hit.record.tags, ["sky"])
         assert.equal(hit.score, 1e-6)
       }
     } finally {
@@ -135,6 +136,14 @@ try {
     // @ts-expect-error direct queries must return an Effect, including empty results
     Storage.of({ save: Effect.succeed, search: () => [] })
     const record: MemoryRecord = await client.remember({ id: "m1", namespace: "lab", content: "aurora lights" })
+    const tagged = await client.remember({ ...record, id: "m2", tags: ["sky"] })
+    const labels: readonly string[] | undefined = tagged.tags
+    // @ts-expect-error saved labels are read-only
+    tagged.tags?.push("internal")
+    // @ts-expect-error tag elements must be strings
+    await client.remember({ ...record, tags: [1] })
+    // @ts-expect-error absence and undefined are distinct
+    await client.remember({ ...record, tags: undefined })
     const request = { namespace: record.namespace, query: "aurora", at: 0, limit: 1 }
     const capsule: Capsule = await client.contextCapsule(request, 30)
     // @ts-expect-error namespace is required
