@@ -1,0 +1,222 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "explicitCount": 0,
+        "namespacesAtCap": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 5000,
+        "pairsSkippedByBudget": 0,
+        "patterns": 5000,
+        "temporalCount": 5000,
+        "total": 5000
+      },
+      "input": {
+        "count": 101,
+        "explicit": 0,
+        "mode": "ExhaustiveCapped"
+      },
+      "issue": "UP-045",
+      "name": "ExhaustiveCapped-101-0"
+    },
+    {
+      "expected": {
+        "explicitCount": 1,
+        "namespacesAtCap": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 5001,
+        "pairsSkippedByBudget": 0,
+        "patterns": 5001,
+        "temporalCount": 5000,
+        "total": 5001
+      },
+      "input": {
+        "count": 101,
+        "explicit": 1,
+        "mode": "ExhaustiveCapped"
+      },
+      "issue": "UP-045",
+      "name": "ExhaustiveCapped-101-1"
+    },
+    {
+      "expected": {
+        "explicitCount": 5050,
+        "namespacesAtCap": 0,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1480,
+        "pairsSkippedByBudget": 3570,
+        "patterns": 5050,
+        "temporalCount": 0,
+        "total": 5050
+      },
+      "input": {
+        "count": 101,
+        "explicit": 5050,
+        "mode": "NearbySuccessors"
+      },
+      "issue": "UP-045",
+      "name": "NearbySuccessors-101-5050"
+    },
+    {
+      "expected": {
+        "explicitCount": 0,
+        "namespacesAtCap": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 5000,
+        "pairsSkippedByBudget": 46360,
+        "patterns": 5000,
+        "temporalCount": 5000,
+        "total": 5000
+      },
+      "input": {
+        "count": 321,
+        "explicit": 0,
+        "mode": "NearbySuccessors"
+      },
+      "issue": "UP-045",
+      "name": "NearbySuccessors-321-0"
+    },
+    {
+      "expected": {
+        "explicitCount": 0,
+        "namespacesAtCap": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 5000,
+        "pairsSkippedByBudget": 46665,
+        "patterns": 5000,
+        "temporalCount": 5000,
+        "total": 5000
+      },
+      "input": {
+        "count": 322,
+        "explicit": 0,
+        "mode": "NearbySuccessors"
+      },
+      "issue": "UP-045",
+      "name": "NearbySuccessors-322-0"
+    },
+    {
+      "expected": {
+        "explicitCount": 22,
+        "namespacesAtCap": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 5016,
+        "pairsSkippedByBudget": 46665,
+        "patterns": 5022,
+        "temporalCount": 5000,
+        "total": 5022
+      },
+      "input": {
+        "count": 322,
+        "explicit": 22,
+        "mode": "NearbySuccessors"
+      },
+      "issue": "UP-045",
+      "name": "NearbySuccessors-322-22"
+    },
+    {
+      "expected": {
+        "explicitCount": 1,
+        "namespacesAtCap": 0,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 6,
+        "pairsSkippedByBudget": 0,
+        "patterns": 1,
+        "temporalCount": 0,
+        "total": 1
+      },
+      "input": {
+        "at": 1,
+        "pairs": [
+          ["a→b", "c"],
+          ["a", "b→c"]
+        ]
+      },
+      "issue": "UP-046",
+      "name": "arrow-in-id"
+    },
+    {
+      "expected": {
+        "explicitCount": 2,
+        "namespacesAtCap": 0,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "patterns": 2,
+        "temporalCount": 0,
+        "total": 2
+      },
+      "input": {
+        "causeTime": 1,
+        "effectTime": 1.0,
+        "parent": false,
+        "typed": true
+      },
+      "issue": "UP-047",
+      "name": "effect-1-parent-false-typed-true"
+    },
+    {
+      "expected": {
+        "explicitCount": 2,
+        "namespacesAtCap": 0,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "patterns": 2,
+        "temporalCount": 0,
+        "total": 2
+      },
+      "input": {
+        "causeTime": 1,
+        "effectTime": 1.0,
+        "parent": true,
+        "typed": true
+      },
+      "issue": "UP-047",
+      "name": "effect-1-parent-true-typed-true"
+    },
+    {
+      "expected": {
+        "explicitCount": 2,
+        "namespacesAtCap": 0,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "patterns": 2,
+        "temporalCount": 0,
+        "total": 2
+      },
+      "input": {
+        "causeTime": 1,
+        "effectTime": 0.0,
+        "parent": true,
+        "typed": true
+      },
+      "issue": "UP-047",
+      "name": "effect-0-parent-true-typed-true"
+    },
+    {
+      "expected": {
+        "explicitCount": 1,
+        "namespacesAtCap": 0,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "patterns": 2,
+        "temporalCount": 1,
+        "total": 2
+      },
+      "input": {
+        "causeTime": 1,
+        "effectTime": 0.0,
+        "parent": true,
+        "typed": false
+      },
+      "issue": "UP-047",
+      "name": "effect-0-parent-true-typed-false"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/causal.rs:L794-L962",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

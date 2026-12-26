@@ -288,6 +288,12 @@ try {
     assert.equal(scoredPattern.assessment.state,"Stable")
     assert.equal(scoredPattern.evidence.signals.positive,2)
     assert.equal("scoreCausalGroup" in (await import(${memory})),false)
+    import { extractCausalEdges } from ${memory}
+    const causalHistory={namespace:"work",records:causalInput.records,links:[]}
+    const evidenceEdges=extractCausalEdges(causalHistory)
+    assert.equal(evidenceEdges.temporalCount,3)
+    assert.equal(evidenceEdges.pairsConsidered,3)
+    assert.equal("readCausalWindow" in (await import(${memory})),false)
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -641,6 +647,12 @@ try {
     const causalResult:CausalScore=scoreCausalPattern(scoreInput)
     // @ts-expect-error only supplied support edges count
     scoreCausalPattern({...scoreInput,support:3})
+    import { extractCausalEdges, type CausalWindow, type CausalExtraction, type CausalTopology } from ${memory}
+    const causalHistory:CausalWindow={namespace:"work",records:scoreInput.records,links:[]}
+    const scopedTopology:CausalTopology={namespace:"work",graph:topology}
+    const evidenceEdges:CausalExtraction=extractCausalEdges(causalHistory,scopedTopology)
+    // @ts-expect-error a topology must carry a namespace
+    extractCausalEdges(causalHistory,topology)
     // @ts-expect-error edge snapshots are read-only
     if(links[0]) links[0].weight=1
     // @ts-expect-error require an explicit world verdict even when consensus is strong
@@ -796,6 +808,9 @@ try {
       if(assessCausalEvidence(edgeEvidence).state!=="Stable")throw new Error("causal evidence")
       import { scoreCausalPattern } from ${memory}
       if(scoreCausalPattern({namespace:"work",records:["a","b","c"].map((id,i)=>({id,namespace:"work",createdAt:i,strength:0.5,content:"OK",semanticType:"event",metadataOutcome:"positive",tags:[]})),edges:["b","c"].map(effectId=>({causeId:"a",effectId,explicit:true})),competingSupport:0,competingOutcomes:0}).assessment.kind!=="causes")throw new Error("causal scoring")
+      import { extractCausalEdges } from ${memory}
+      const edgeRows=["a","b"].map((id,i)=>({id,namespace:"work",createdAt:i,strength:0.5,content:"OK",semanticType:"event",tags:[]}))
+      if(extractCausalEdges({namespace:"work",records:edgeRows,links:[]}).temporalCount!==1)throw new Error("causal window")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")

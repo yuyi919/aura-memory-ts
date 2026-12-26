@@ -154,7 +154,12 @@ export {
 } from "./outcome.ts"
 export { assessCausalEvidence } from "./causal-evidence.ts"
 export { scoreCausalPattern } from "./causal-score.ts"
+export { extractCausalEdges, type CausalTopology } from "./causal-edges.ts"
 export type {
+  CausalLinks,
+  CausalWindow,
+  CausalEdge,
+  CausalExtraction,
   CausalRecord,
   CausalSupport,
   CausalScoreInput,

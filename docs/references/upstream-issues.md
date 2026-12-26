@@ -355,3 +355,35 @@
 - [causal.rs:L805-L825](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L805-L825) 遍历 `HashMap`，[causal.rs:L1049-L1057](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1049-L1057) 依首次出现顺序保留效果 ID。[causal.rs:L1223-L1255](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1223-L1255) 依次用 f32 累加均值和方差，[causal.rs:L722-L728](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L722-L728) 再与稳定阈值比较。不同累加次序足以越过阈值。
 - [三条效果记录](../../fixtures/golden/phase-4/causal-order.json)的强度位值依次为 `3dcccccd`、`3d4ccccd`、`3e3a4a4d`。每个独立进程构造 256 份相同输入，64 个进程都观察到六种顺序。其中四种给 `3f400000`（0.75，`Stable`），两种给 `3f3fffff`（略低于 0.75，`Candidate`）。顺序种类数不能解释为概率。
 - [ADR 0047](../adr/0047-causal-score.md) 对唯一效果 ID 固定 UTF-8 升序，仍按原式逐步舍入。六种输入边顺序与两种记录顺序均为 `3f400000`。固定次序仅解决可重复性问题，不能排除评分本身靠近阈值的敏感性。
+
+## UP-045
+
+### 命名空间的边上限漏算显式边，遗漏统计使用了记录数
+
+- [causal.rs:L52-L57](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L52-L57) 将预算描述为每域 5,000 条记录级边。[causal.rs:L805-L881](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L805-L881) 先加入全部显式边，[causal.rs:L900-L949](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L900-L949) 再以独立计数器收集时间边。截断后用记录数减去 1 和已入选时间边数，无法据此反推未收集的记录对。
+- [公开发现](../../fixtures/golden/phase-4/causal-window.json)中，101 条记录可容纳 5,050 条显式边。322 条逐秒记录在 16 后继下有 5,016 对，原版只收 5,000 条却报告漏掉 0 条。若前 22 对有显式关系，其中 16 对占用近邻位置，原版合计收 5,022 条。默认全扫描时，101 条逐秒记录仅有一条显式边也可收 5,001 条。
+- [ADR 0048](../adr/0048-causal-window.md) 对两类边共享上限。显式超额时整批失败。TS 扫完每源最多 16 个位置，在窗口内单独统计因总额受限而舍弃的合法时间边。322 条的两组结果分别省略 16 和 22 条。
+
+## UP-046
+
+### 不同端点拼接出相同的去重键
+
+- [causal.rs:L807-L840](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L807-L840) 和 [causal.rs:L916-L932](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L916-L932) 共享 `cause→effect` 字符串键。记录 ID 允许含箭头，未转义的分隔符会丢失端点边界。
+- [四条同刻记录](../../scripts/fixtures/causal-window.rs)声明两对关系，`("a→b","c")` 与 `("a","b→c")` 都得到 `a→b→c`，原始采集只保留最先访问的那一对。
+- [ADR 0048](../adr/0048-causal-window.md) 分别以原因和效果 ID 建立嵌套索引，保留两条边。模式聚合时仍须单独处理模式键的字段边界。
+
+## UP-047
+
+### 双向存储的同刻关系会变成互为因果
+
+- [aura.rs:L8691-L8710](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L8691-L8710) 向两个端点写入同一类型关系。[causal.rs:L828-L869](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L828-L869) 用 `<=` 选择较早一端为因，同时访问两个同刻持有方就产生相反的方向。[causal.rs:L807-L826](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L807-L826) 的显式父记录也不能阻止 [causal.rs:L919-L937](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L919-L937) 在时间倒置时推断出反向边。
+- [原版反例](../../fixtures/golden/phase-4/causal-window.json)中，a 和 b 同时出现，只有一条对称关系却得到两条显式边。即使已声明 a 为 b 的原因，两条仍在。若只保留该声明并让 b 更早出现，又会产生一条反向时间边。
+- [ADR 0048](../adr/0048-causal-window.md) 先读取直接声明，不从其他提示倒推其反向。若只有同刻类型关系，计一次歧义，两个方向都不选。两个有来源的相反直接声明仍分别保留，后续须独立处理冲突。
+
+## UP-048
+
+### 两端静态权重不同时，先访问哪一端决定结果
+
+- [causal.rs:L805-L813](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L805-L813) 迭代无固定顺序的记录表。[causal.rs:L839-L864](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L839-L864) 先到的方向占用去重键，没有学习权重时只看当前记录的静态连接。
+- [生成器](../../scripts/fixtures/causal-edges.rs)为同一有序对建立两份类型关系。原因端静态权重 0.25，效果端 0.75，256 次重建得到 `3e800000` 和 `3f400000` 两种权重。
+- [ADR 0048](../adr/0048-causal-window.md) 先取同域拓扑权重，包括零值。类型关系的两端均可用时固定先看效果端，再看原因端。该权重仅用于边检查，原版强度公式不读取它。
