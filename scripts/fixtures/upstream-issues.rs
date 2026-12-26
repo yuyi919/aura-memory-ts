@@ -556,7 +556,120 @@ fn stale_stats() -> Value {
     json!({"issue":"UP-020","input":{"cycles":2,"confidence":0.75,"supportMass":2,"conflictMass":1},"expected":expected})
 }
 
+fn inspect_issues(entries: Vec<(&str, String)>, namespace: &str, trace_order: bool) -> Value {
+    use aura::belief::BeliefEngine;
+    use aura::causal::CausalEngine;
+    use aura::concept::{ConceptEngine, ConceptSurfaceMode};
+    use aura::epistemic_runtime::EpistemicRuntime;
+    use aura::policy::PolicyEngine;
+    use parking_lot::RwLock;
+    use std::sync::atomic::AtomicU64;
+    let mut data = std::collections::HashMap::new();
+    for (i, (ns, tag)) in entries.iter().enumerate() {
+        for j in [0, 1] {
+            let mut r = witness(&format!("r{i}-{j}"), 0.7);
+            r.namespace = ns.to_string();
+            r.tags = vec![tag.clone()];
+            if trace_order {
+                r.tags.push("shared".to_string());
+            }
+            data.insert(r.id.clone(), r);
+        }
+    }
+    let mut engine = BeliefEngine::new();
+    engine.update(&data);
+    let keys: std::collections::HashMap<_, _> = engine
+        .beliefs
+        .iter()
+        .map(|(id, b)| (id.clone(), b.key.clone()))
+        .collect();
+    let records = RwLock::new(data);
+    let belief = RwLock::new(engine);
+    let concept = RwLock::new(ConceptEngine::new());
+    let causal = RwLock::new(CausalEngine::new());
+    let policy = RwLock::new(PolicyEngine::new());
+    let calls = AtomicU64::new(0);
+    let rt = EpistemicRuntime::new(
+        records.read(),
+        belief.read(),
+        concept.read(),
+        causal.read(),
+        policy.read(),
+        ConceptSurfaceMode::Off,
+        &calls,
+        &calls,
+        &calls,
+        &calls,
+        &calls,
+    );
+    let summary = rt.get_belief_instability_summary();
+    let all = rt.get_contradiction_clusters(None, Some(100));
+    let scoped = rt.get_contradiction_clusters(Some(namespace), Some(100));
+    if trace_order {
+        assert_eq!(scoped.len(), 1);
+        let cluster = &scoped[0];
+        assert_eq!(cluster.belief_ids.len(), 3);
+        let positions: Vec<usize> = cluster
+            .belief_ids
+            .iter()
+            .map(|id| {
+                cluster
+                    .belief_keys
+                    .iter()
+                    .position(|key| key == &keys[id])
+                    .unwrap()
+            })
+            .collect();
+        return json!(positions);
+    }
+    let mut selected: Vec<_> = scoped.iter().flat_map(|c| c.record_ids.clone()).collect();
+    selected.sort();
+    let mut summary = json!({"summaryCount":summary.contradiction_cluster_count,"beliefs": summary.total_beliefs,"upTo100":all.len(),"scoped":scoped.len()});
+    if entries.len() <= 2 {
+        summary["scopedIds"] = json!(selected)
+    }
+    summary
+}
+fn observe_cluster_order() -> Value {
+    let entries = ["east", "north", "west"]
+        .map(|tag| ("lab", tag.to_string()))
+        .to_vec();
+    inspect_issues(entries, "lab", true)
+}
+fn cluster_observations() -> Vec<Value> {
+    let mut out = vec![];
+    for n in [20, 21, 101] {
+        let data = (0..n).map(|i| ("lab", format!("t{i}"))).collect();
+        let expected = inspect_issues(data, "lab", false);
+        out.push(json!({"issue":"UP-021","input":{"groups":n},"expected":expected}));
+    }
+    for query in ["org:west", "org"] {
+        let entries = vec![
+            ("org:west", "pear".to_string()),
+            ("org:east", "pear".to_string()),
+        ];
+        let expected = inspect_issues(entries.clone(), query, false);
+        assert!(aura::Record::validate_namespace("org:west").is_err());
+        out.push(
+            json!({"issue":"UP-022","input":{"entries":entries,"query":query},"expected":expected}),
+        );
+    }
+    let entries = vec![
+        ("org:west", "pear".to_string()),
+        ("org", "west:pear".to_string()),
+    ];
+    let expected = inspect_issues(entries.clone(), "org", false);
+    out.push(
+        json!({"issue":"UP-022","input":{"entries":entries,"query":"org"},"expected":expected}),
+    );
+    out
+}
+
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--observe-clusters") {
+        println!("{}", observe_cluster_order());
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--observe-belief") {
         observe_belief_order();
         return;
@@ -614,6 +727,7 @@ fn main() {
         cases.push(relation_probe(name));
     }
     cases.push(stale_stats());
+    cases.extend(cluster_observations());
     println!(
         "{}",
         json!({"schemaVersion":1,"upstreamCommit":"739081e6d9c5ed3b1411f97ac27ea663be36e29f","sourceAnchor":"src/aura.rs:L870-L884","cases":cases})

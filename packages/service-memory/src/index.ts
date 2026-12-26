@@ -21,6 +21,13 @@ export {
   type BeliefInput,
   type BeliefState,
   type BeliefResolution,
+  type BeliefRecordTags,
+  type BeliefObservation,
+  type BeliefInspectionInput,
+  type BeliefVolatilityBands,
+  type BeliefInstabilitySummary,
+  type ContradictionCluster,
+  type BeliefInspection,
   type EmbedKind,
   StorageError,
   type MemoryDynamicsInput,
@@ -77,6 +84,7 @@ export {
 } from "./layers.ts"
 export { createMemory } from "./client.ts"
 export { classifyClaim, makeClaimClassifierLayer } from "./claim-layer.ts"
+export { inspectBeliefs } from "./belief-inspection.ts"
 export { resolveBelief } from "./belief-resolution.ts"
 export { scoreHypothesis } from "./hypothesis.ts"
 export { parseClaimCertainty } from "./certainty.ts"

@@ -754,3 +754,34 @@ const result = resolveBelief({
 ```
 
 上例分数接近，返回 `state: "unresolved"` 和 `winnerId: null`。分数和置信度仍记录第一名，不能用它们判断是否胜出。`winnerId` 指向 `hypotheses` 中的假设，原记录在其 `prototypeRecordIds`。只有同域、同信念的上一次胜者才可作为 `previous` 传入，包含 `namespace`、`beliefId`、`winnerId` 和 `stability`。调用方负责确保来源、时序与身份真实。状态只描述候选间的共识，不证实事实。见 [ADR 0034](../../docs/adr/0034-belief-resolution.md)。
+
+## 检查信念波动率与矛盾簇
+
+在同一个观察时点，传入已授权的信念摘要和它们引用的记录标签。`inspectBeliefs` 不读取存储，也不修改证据。上节的 `result` 可这样使用。
+
+```ts
+import { inspectBeliefs } from "@aura-memory/service-memory"
+
+const { namespace, beliefId, state, stability, conflictMass } = result
+const view = inspectBeliefs({
+  namespace,
+  beliefs: [
+    {
+      namespace,
+      beliefId,
+      state,
+      stability,
+      conflictMass,
+      key: "lab:departure:fact",
+      volatility: 0.2,
+      recordIds: result.hypotheses.flatMap((h) => h.prototypeRecordIds),
+    },
+  ],
+  records: ["nine", "ten"].map((id) => ({ namespace, id, tags: ["departure"] })),
+  limit: 10,
+})
+```
+
+`key` 是调用方给出的域内唯一键，`volatility` 由调用方提供，示例处于高波动阈值。`view.summary` 汇总所有信念，发车时间争议在 `view.clusters` 中出现一次。候选还包括稳定性不高于 1、高波动或有冲突量的信念。簇是待核查的集合，可能只有一个成员。没有重复标签时 `sharedTags` 返回最多三个代表标签。
+
+每个记录 ID 必须有唯一的同域标签条目。域、信念、记录 ID 需非空且无 NUL，标签需为非空白文本。无效快照同步抛错。列表默认 20、最多 100 个簇，`limit: 0` 只读汇总。`summary.contradictionClusterCount` 始终反映全部候选分量。见 [ADR 0035](../../docs/adr/0035-belief-inspection.md)。

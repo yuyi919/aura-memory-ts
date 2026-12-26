@@ -117,6 +117,25 @@
                         :hypotheses (List BeliefHypothesis) :state BeliefState
                         :winnerId (Nullable String) :score Float :confidence Float
                         :supportMass Float :conflictMass Float :stability Float})
+(type BeliefRecordTags {:namespace String :id String :tags (List String)})
+(type BeliefObservation {:namespace String :beliefId String :key String :state BeliefState
+                         :stability (Int :min 0 :max 16777216)
+                         :volatility (Float :finite true :min 0.0 :max 1.0)
+                         :conflictMass (Float :finite true :min 0.0) :recordIds (List String)})
+(type BeliefInspectionInput {:namespace String :beliefs (List BeliefObservation)
+                             :records (List BeliefRecordTags)
+                             :limit (Optional (Int :min 0 :max 9007199254740991))})
+(type BeliefVolatilityBands {:low Int :medium Int :high Int})
+(type BeliefInstabilitySummary {:totalBeliefs Int :resolved Int :unresolved Int :singleton Int
+                                :empty Int :contradictionClusterCount Int :highVolatilityCount Int
+                                :lowStabilityCount Int :avgVolatility Float :avgStability Float
+                                :volatilityBands BeliefVolatilityBands})
+(type ContradictionCluster {:id String :namespace String :beliefIds (List String) :beliefKeys (List String)
+                            :recordIds (List String) :sharedTags (List String)
+                            :unresolvedBeliefCount Int :highVolatilityBeliefCount Int
+                            :avgVolatility Float :avgStability Float
+                            :totalConflictMass Float :maxConflictMass Float})
+(type BeliefInspection {:summary BeliefInstabilitySummary :clusters (List ContradictionCluster)})
 (type ExperienceSource (Union :world_fact :human_statement :model_inference :internal_hypothesis))
 (type GeneratedClaimInput {:certainty ClaimCertainty :level (Int :min 1 :max 4)
                            :confidence (Optional (Float :finite true :min 0.0 :max 1.0))
@@ -205,4 +224,4 @@
   (let [hits (recall request)]
     (AuraAlgorithm.pack hits request.namespace budget)))
 
-(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity MemoryDynamicsInput MemoryLevel RouteStateClass PromotionBlock MemoryDynamics WriteStamp EmbedKind EmbeddingError ClaimCertainty ClaimAssessment HypothesisEvidence HypothesisInput BeliefHypothesis ContradictionEdge PreviousWinner BeliefInput BeliefState BeliefResolution ExperienceSource GeneratedClaimInput GeneratedClaimAssessment ClassificationError AuraClaimClassifier consultClaim AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest GraphConnection GraphConnectionType GraphRecord ConsolidationFailure ConsolidationReport DecayRecord DecayPreview GraphMutationKind GraphMutation GraphFrame AuraGraphWriter appendGraphFrame SynonymPair SimilarMemoryPair MemoryFeedback AuraFeedback recordFeedback memoryFeedback)
+(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity MemoryDynamicsInput MemoryLevel RouteStateClass PromotionBlock MemoryDynamics WriteStamp EmbedKind EmbeddingError ClaimCertainty ClaimAssessment HypothesisEvidence HypothesisInput BeliefHypothesis ContradictionEdge PreviousWinner BeliefInput BeliefState BeliefResolution BeliefRecordTags BeliefObservation BeliefInspectionInput BeliefVolatilityBands BeliefInstabilitySummary ContradictionCluster BeliefInspection ExperienceSource GeneratedClaimInput GeneratedClaimAssessment ClassificationError AuraClaimClassifier consultClaim AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest GraphConnection GraphConnectionType GraphRecord ConsolidationFailure ConsolidationReport DecayRecord DecayPreview GraphMutationKind GraphMutation GraphFrame AuraGraphWriter appendGraphFrame SynonymPair SimilarMemoryPair MemoryFeedback AuraFeedback recordFeedback memoryFeedback)

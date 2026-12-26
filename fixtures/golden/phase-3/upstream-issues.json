@@ -373,6 +373,66 @@
       },
       "input": { "confidence": 0.75, "conflictMass": 1, "cycles": 2, "supportMass": 2 },
       "issue": "UP-020"
+    },
+    {
+      "expected": { "beliefs": 20, "scoped": 20, "summaryCount": 20, "upTo100": 20 },
+      "input": { "groups": 20 },
+      "issue": "UP-021"
+    },
+    {
+      "expected": { "beliefs": 21, "scoped": 21, "summaryCount": 20, "upTo100": 21 },
+      "input": { "groups": 21 },
+      "issue": "UP-021"
+    },
+    {
+      "expected": { "beliefs": 101, "scoped": 100, "summaryCount": 20, "upTo100": 100 },
+      "input": { "groups": 101 },
+      "issue": "UP-021"
+    },
+    {
+      "expected": { "beliefs": 2, "scoped": 0, "scopedIds": [], "summaryCount": 1, "upTo100": 1 },
+      "input": {
+        "entries": [
+          ["org:west", "pear"],
+          ["org:east", "pear"]
+        ],
+        "query": "org:west"
+      },
+      "issue": "UP-022"
+    },
+    {
+      "expected": {
+        "beliefs": 2,
+        "scoped": 1,
+        "scopedIds": ["r0-0", "r0-1", "r1-0", "r1-1"],
+        "summaryCount": 1,
+        "upTo100": 1
+      },
+      "input": {
+        "entries": [
+          ["org:west", "pear"],
+          ["org:east", "pear"]
+        ],
+        "query": "org"
+      },
+      "issue": "UP-022"
+    },
+    {
+      "expected": {
+        "beliefs": 1,
+        "scoped": 1,
+        "scopedIds": ["r0-0", "r0-1", "r1-0", "r1-1"],
+        "summaryCount": 1,
+        "upTo100": 1
+      },
+      "input": {
+        "entries": [
+          ["org:west", "pear"],
+          ["org", "west:pear"]
+        ],
+        "query": "org"
+      },
+      "issue": "UP-022"
     }
   ],
   "schemaVersion": 1,

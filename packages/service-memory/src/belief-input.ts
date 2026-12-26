@@ -1,6 +1,6 @@
 import { Schema } from "effect"
-import { BeliefInput, HypothesisInput } from "./generated/memory.ts"
-import { isVisible } from "./lexical.ts"
+import { BeliefInput, BeliefInspectionInput, HypothesisInput } from "./generated/memory.ts"
+import { compareUtf8, isVisible } from "./lexical.ts"
 import { hasText } from "./model.ts"
 
 const parseGroup = Schema.decodeUnknownSync(HypothesisInput, { onExcessProperty: "error" })
@@ -96,4 +96,64 @@ export function decodeBelief(input: BeliefInput) {
   )
     throw new TypeError("Invalid previous winner")
   return belief
+}
+
+const parseInspection = Schema.decodeUnknownSync(BeliefInspectionInput, {
+  onExcessProperty: "error",
+})
+
+// @aura-source src/epistemic_runtime.rs:L297-L339
+// @aura-issue UP-022 (docs/references/upstream-issues.md#up-022)
+export function decodeInspection(input: BeliefInspectionInput) {
+  const copy = captureFields(input)
+  if ("limit" in input && !Object.hasOwn(copy, "limit")) throw new TypeError("Expected own limit")
+  copy.records = captureList(copy.records, (item) => {
+    const row = captureFields(item)
+    row.tags = captureList(row.tags, (tag) => tag)
+    return row
+  })
+  copy.beliefs = captureList(copy.beliefs, (item) => {
+    const row = captureFields(item)
+    row.recordIds = captureList(row.recordIds, (id) => id)
+    return row
+  })
+  const inspection = parseInspection(copy)
+  const { namespace } = inspection
+  if (!validId(namespace)) throw new TypeError("Invalid inspection namespace")
+  const recordTags = new Map<string, readonly string[]>()
+  for (const record of inspection.records) {
+    if (record.namespace !== namespace || !validId(record.id) || recordTags.has(record.id))
+      throw new TypeError("Invalid record identity")
+    if (!record.tags.every(hasText)) throw new TypeError("Invalid inspection tag")
+    recordTags.set(record.id, record.tags)
+  }
+  const ids = new Set<string>()
+  const keys = new Set<string>()
+  const beliefs = inspection.beliefs
+    .map((row) => {
+      if (
+        row.namespace !== namespace ||
+        !validId(row.beliefId) ||
+        ids.has(row.beliefId) ||
+        !hasText(row.key) ||
+        keys.has(row.key)
+      )
+        throw new TypeError("Invalid belief identity")
+      ids.add(row.beliefId)
+      keys.add(row.key)
+      if (row.recordIds.some((id) => !recordTags.has(id)))
+        throw new TypeError("Missing belief record")
+      if (
+        row.state === "empty"
+          ? row.recordIds.length !== 0 || row.stability !== 0 || row.conflictMass !== 0
+          : !row.recordIds.length
+      )
+        throw new TypeError("Inconsistent evidence for the belief state")
+      const conflictMass = Math.fround(row.conflictMass)
+      if (!Number.isFinite(conflictMass)) throw new TypeError("Conflict mass overflow")
+      return { ...row, volatility: Math.fround(row.volatility), conflictMass }
+    })
+    .sort((a, b) => compareUtf8(a.beliefId, b.beliefId))
+  const limit = Object.hasOwn(inspection, "limit") ? inspection.limit : undefined
+  return { namespace, beliefs, recordTags, limit: Math.min(limit ?? 20, 100) }
 }

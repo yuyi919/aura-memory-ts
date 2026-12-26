@@ -161,3 +161,27 @@
 - [belief.rs:L456-L481](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L456-L481) 的空数组路径只重置状态、胜者和分数便提前返回。[epistemic_runtime.rs:L251-L274](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/epistemic_runtime.rs#L251-L274) 的统计仍读取稳定性。
 - [直接调用 `Belief::resolve`](../../scripts/fixtures/upstream-issues.rs)，用同一假设连续胜出两次后传空数组。结果为 `Empty`、无胜者、分数 0，置信度仍是 0.75，支持量与冲突量仍为 2 和 1，稳定性仍为 2。未断言常规维护也会走此分支。
 - [ADR 0034](../adr/0034-belief-resolution.md) 根据当次证据生成结果。空组的所有统计归零，即便传入前一赢家也不延续历史。
+
+## UP-021
+
+**总量少报 · 默认展示上限截断了矛盾簇总数**
+
+- [epistemic_runtime.rs:L240-L280](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/epistemic_runtime.rs#L240-L280) 把 `get_contradiction_clusters(None, None)` 返回的长度当总数。[epistemic_runtime.rs:L282-L288](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/epistemic_runtime.rs#L282-L288) 默认只返回 20 个，显式上限最高 100，[epistemic_runtime.rs:L456-L469](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/epistemic_runtime.rs#L456-L469) 在返回前截断。
+- [公开引擎和统计接口](../../scripts/fixtures/README.md#phase-3-信念检查)分别输入 20、21、101 组同域独立标签，每组两条。摘要依次报告 20、20、20 个簇，显式请求 100 个时列表长度依次为 20、21、100。
+- [ADR 0035](../adr/0035-belief-inspection.md) 先计算所有分量，总数与展示窗口分开。`limit=0` 也返回完整统计。
+
+## UP-022
+
+**受限输入边界 · 手工构造的域名可被冒号截断**
+
+- [belief.rs:L635-L648](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L635-L648) 用冒号拼接信念键，[epistemic_runtime.rs:L297-L309](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/epistemic_runtime.rs#L297-L309) 以首个冒号前的部分判断域。[record.rs:L532-L551](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L532-L551) 的验证器拒绝冒号，[aura.rs:L1720-L1728](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L1720-L1728) 等常规写入路径调用该验证器。
+- [直接构造记录](../../scripts/fixtures/upstream-issues.rs)绕过写入校验。`org:west` 和 `org:east` 各有两条带 `pear` 的记录，查询 `org:west` 得到空列表，`org` 却得到含四个 ID 的一簇。把第二组改为 `org` 和标签 `west:pear` 后，在聚类前两组已共用同一信念键。未发现标准写入能触发这一现象。
+- [ADR 0035](../adr/0035-belief-inspection.md) 沿用 TS 显式域，每条记录和信念都校验同域，不从展示键解析权限。拒绝域和身份中的 NUL，参见 [UP-018](#up-018) 与 [epistemic_runtime.rs:L434-L438](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/epistemic_runtime.rs#L434-L438)。
+
+## UP-023
+
+**配对风险 · 排序后的信念 ID 与遍历顺序中的键错位**
+
+- [epistemic_runtime.rs:L341-L383](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/epistemic_runtime.rs#L341-L383) 对 `belief_ids` 单独排序，`belief_keys` 仍按深度优先遍历顺序返回。即使固定映射顺序，三个彼此相连的节点也可能按 `a,c,b` 出栈。
+- [64 个公开运行时进程](../../scripts/fixtures/README.md#phase-3-信念检查)中，仅 11 次能够按位置正确配对。固定五个节点的额外图扫描中，3,144 个键数组与对应 ID 的顺序不同。键集合本身完整，未发现持久化记录因此被修改。
+- [ADR 0035](../adr/0035-belief-inspection.md) 按信念 ID 同步排列两个列表。统计量仍按原遍历顺序进行单精度累加。

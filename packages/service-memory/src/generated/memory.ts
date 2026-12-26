@@ -485,6 +485,77 @@ export const BeliefResolution = Schema.Struct({
 });
 export type BeliefResolution = typeof BeliefResolution.Type;
 
+export const BeliefRecordTags = Schema.Struct({
+  namespace: Schema.String,
+  id: Schema.String,
+  tags: Schema.Array(Schema.String),
+});
+export type BeliefRecordTags = typeof BeliefRecordTags.Type;
+
+export const BeliefObservation = Schema.Struct({
+  namespace: Schema.String,
+  beliefId: Schema.String,
+  key: Schema.String,
+  state: BeliefState,
+  stability: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(16777216)),
+  volatility: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+  conflictMass: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  recordIds: Schema.Array(Schema.String),
+});
+export type BeliefObservation = typeof BeliefObservation.Type;
+
+export const BeliefInspectionInput = Schema.Struct({
+  namespace: Schema.String,
+  beliefs: Schema.Array(BeliefObservation),
+  records: Schema.Array(BeliefRecordTags),
+  limit: Schema.optionalKey(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991))),
+});
+export type BeliefInspectionInput = typeof BeliefInspectionInput.Type;
+
+export const BeliefVolatilityBands = Schema.Struct({
+  low: Schema.Int,
+  medium: Schema.Int,
+  high: Schema.Int,
+});
+export type BeliefVolatilityBands = typeof BeliefVolatilityBands.Type;
+
+export const BeliefInstabilitySummary = Schema.Struct({
+  totalBeliefs: Schema.Int,
+  resolved: Schema.Int,
+  unresolved: Schema.Int,
+  singleton: Schema.Int,
+  empty: Schema.Int,
+  contradictionClusterCount: Schema.Int,
+  highVolatilityCount: Schema.Int,
+  lowStabilityCount: Schema.Int,
+  avgVolatility: Schema.Number,
+  avgStability: Schema.Number,
+  volatilityBands: BeliefVolatilityBands,
+});
+export type BeliefInstabilitySummary = typeof BeliefInstabilitySummary.Type;
+
+export const ContradictionCluster = Schema.Struct({
+  id: Schema.String,
+  namespace: Schema.String,
+  beliefIds: Schema.Array(Schema.String),
+  beliefKeys: Schema.Array(Schema.String),
+  recordIds: Schema.Array(Schema.String),
+  sharedTags: Schema.Array(Schema.String),
+  unresolvedBeliefCount: Schema.Int,
+  highVolatilityBeliefCount: Schema.Int,
+  avgVolatility: Schema.Number,
+  avgStability: Schema.Number,
+  totalConflictMass: Schema.Number,
+  maxConflictMass: Schema.Number,
+});
+export type ContradictionCluster = typeof ContradictionCluster.Type;
+
+export const BeliefInspection = Schema.Struct({
+  summary: BeliefInstabilitySummary,
+  clusters: Schema.Array(ContradictionCluster),
+});
+export type BeliefInspection = typeof BeliefInspection.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

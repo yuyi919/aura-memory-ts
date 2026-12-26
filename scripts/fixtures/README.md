@@ -601,7 +601,7 @@ cmp "$work/formatted.json" "$fixture"
 
 ## Phase 3 上游问题观察
 
-[生成器](upstream-issues.rs)仅用上游公开接口和临时库。36 个确定性观察分别记录四级显式取消固定后两次重开、两个有效期边界、两种其他域标签分布、两种事实在启用或禁用合并时的维护结果，5 次显式规则与身份块观察，[11 次经验观察](#phase-3-经验置信度与重合度)、[5 次信念观察](#phase-3-信念假设)及 [6 次裁决观察](#phase-3-信念裁决)。`expected` 是原版的观察值。见[问题台账](../../docs/references/upstream-issues.md)和[产品侧重开测试](../../packages/infra-storage-node/tests/fact-preservation.test.ts)。
+[生成器](upstream-issues.rs)仅用上游公开接口和临时库。42 个确定性观察分别记录四级显式取消固定后两次重开、两个有效期边界、两种其他域标签分布、两种事实在启用或禁用合并时的维护结果，5 次显式规则与身份块观察，[11 次经验观察](#phase-3-经验置信度与重合度)、[5 次信念观察](#phase-3-信念假设)、[6 次裁决观察](#phase-3-信念裁决)及 [6 次矛盾簇观察](#phase-3-信念检查)。`expected` 是原版的观察值。见[问题台账](../../docs/references/upstream-issues.md)和[产品侧重开测试](../../packages/infra-storage-node/tests/fact-preservation.test.ts)。
 
 ```bash
 set -euo pipefail
@@ -863,3 +863,45 @@ CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
 最后的[流式扫描](resolution-scan.mjs)单独复查 0 到 5 个标号顶点的无向简单图。每个顶点有两种语义标记，每对不同顶点有连边或无边两种选择。第 `n` 层有 `2^(n(n+1)/2)` 种，按层分别比较 1、2、8、64、1024、32768 个 Rust 结果，合计 33,867。只穷举该范围内的图和语义标志，证据分值由顶点下标决定，历史为空。日常 `verify` 仅保留固定样本和独立业务检查。
 
 [原始观察](upstream-issues.rs)通过公开的 `BeliefEngine::update` 比较五种关系名称，再对同一信念调用三次 `resolve` 观察空组残留。见 [UP-019 和 UP-020](../../docs/references/upstream-issues.md#up-019)。
+
+## Phase 3 信念检查
+
+[原函数样本](inspection.rs)仅将外层信念表改为 `BTreeMap`，固定遍历的起始 ID 顺序。两个方法逐行取自固定源码，返回值按原顺序写入。31 组标准输入全部断言 ID 与键一一对应。对其中 25 个不超过两个信念的样本，另调用完整 `EpistemicRuntime`，对多成员簇允许键数组按集合核对，其余逐字段比较。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+mkdir -p "$work/examples/fixed"
+{
+  echo 'impl Ordered {'
+  sed -n '240,469p' "$work/src/epistemic_runtime.rs"
+  echo '}'
+} > "$work/examples/fixed/inspection.rs"
+for name in inspection upstream-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-3/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run inspection upstream-issues
+pnpm run build:packages
+CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+  --frozen --locked --no-default-features --example inspection -- --scan |
+  node scripts/fixtures/inspection-scan.mjs
+for i in $(seq 1 64); do
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run -q --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example upstream-issues -- --observe-clusters
+done | sort | uniq -c
+```
+
+[扩展扫描](inspection-scan.mjs)分别用共享标签、共享记录、混合关联和含健康信念筛选的混合关联构造输入，每种枚举五节点间 1,024 种连边。保留 Rust 的原始键数组，核对键集合，再以原始输入验证 TS 结果按 ID 对应。其余字段严格相等。4,096 组输入观察到 3,144 个原始键数组错位，单独诊断，不计入固定零偏差样本。
+
+[公开 API 实验](upstream-issues.rs)还原总量截断与手工域名反例。`--observe-clusters` 在三个信念中加入相同标签，按排序后的 ID 找出实际键的下标。一次 64 进程复测中，排列 `012/021/102/120/201/210` 依次出现 11、10、14、11、7、11 次。只有 `012` 可以直接配对，出现次数随机。见 [UP-021 至 UP-023](../../docs/references/upstream-issues.md#up-021)。
