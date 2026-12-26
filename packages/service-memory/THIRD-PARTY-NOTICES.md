@@ -36,6 +36,12 @@ DEALINGS IN THE SOFTWARE.
 
 `src/salience-float.ts` adapts `log2f.c`, `log2f_data.c`, `powf.c`, `powf_log2_data.c` and `exp2f_data.c` from [Arm Optimized Routines v23.01](https://github.com/ARM-software/optimized-routines/tree/56e3bf05c19c4e28e1f5edd9093c712f16c5c32a/math) under the same MIT license option.
 
+`src/belief-exp.ts` adapts `exp.c` and `exp_data.c` from [Arm Optimized Routines v23.01](https://github.com/ARM-software/optimized-routines/tree/56e3bf05c19c4e28e1f5edd9093c712f16c5c32a/math) under the same MIT license option.
+
+Copyright (c) 2018-2019, Arm Limited. (exp.c)
+
+Copyright (c) 2018, Arm Limited. (exp_data.c)
+
 Copyright (c) 2017-2023, Arm Limited. (logf.c)
 
 Copyright (c) 2017-2019, Arm Limited. (logf_data.c, powf.c, powf_log2_data.c)

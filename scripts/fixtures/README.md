@@ -601,7 +601,7 @@ cmp "$work/formatted.json" "$fixture"
 
 ## Phase 3 上游问题观察
 
-[生成器](upstream-issues.rs)仅用上游公开接口和临时库。25 个确定性观察分别记录四级显式取消固定后两次重开、两个有效期边界、两种其他域标签分布、两种事实在启用或禁用合并时的维护结果，5 次显式规则与身份块观察，以及 [11 次经验观察](#phase-3-经验置信度与重合度)。`expected` 是原版的观察值。见[问题台账](../../docs/references/upstream-issues.md)和[产品侧重开测试](../../packages/infra-storage-node/tests/fact-preservation.test.ts)。
+[生成器](upstream-issues.rs)仅用上游公开接口和临时库。30 个确定性观察分别记录四级显式取消固定后两次重开、两个有效期边界、两种其他域标签分布、两种事实在启用或禁用合并时的维护结果，5 次显式规则与身份块观察，[11 次经验观察](#phase-3-经验置信度与重合度)及 [5 次信念观察](#phase-3-信念假设)。`expected` 是原版的观察值。见[问题台账](../../docs/references/upstream-issues.md)和[产品侧重开测试](../../packages/infra-storage-node/tests/fact-preservation.test.ts)。
 
 ```bash
 set -euo pipefail
@@ -776,4 +776,47 @@ for i in $(seq 1 64); do
   cmp "$work/repeat.json" "$work/upstream-issues-1.json"
 done
 pnpm exec vp test run experience
+```
+
+## Phase 3 信念假设
+
+[生成器](hypothesis.rs)从固定提交逐行提取 `Hypothesis`、实现和常量，仅在外围注入时钟。输入记录按 Rust 字符串顺序排序。26 组、87 条记录。再用完整 crate 校验 ID 和分数，对仍有时效的记录先把系统时钟路径的 `recency` 换成注入时钟得到的值，再调用 `refresh_score`。单精度字段以等值双精度数写入 JSON。以下命令从仓库根执行，需先备好固定 Rust 依赖缓存。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+mkdir -p "$work/examples/fixed"
+sed -n '40,44p;209,329p' "$work/src/belief.rs" > "$work/examples/fixed/hypothesis.rs"
+for name in hypothesis upstream-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-3/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+for i in $(seq 1 64); do
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run -q --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example upstream-issues -- --observe-belief
+done | sort | uniq -c
+pnpm exec vp test run hypothesis upstream-issues
+```
+
+[5 个上游诊断](upstream-issues.rs)保留两个异常有效期、两种单精度累加顺序和一次 NUL 编码歧义。额外的 `--observe-belief` 实验先从 `BeliefEngine::update` 取实际原型顺序，再固定 `recency=1` 重算分数，仅观察顺序差异。出现次数随机，不作为固定期望。见 [UP-016 至 UP-018](../../docs/references/upstream-issues.md#up-016)。
+
+[数值扫描](hypothesis-float.rs)对已知舍入中点及其邻点、指数区间边界和固定种子样本做逐位比较。`log` 穷举 `[1, 2^56]` 内表示整数的每个 `f32`。单次质量增量最多为 `2^32`，累加至 `2^56` 时下一格宽 `2^33`，向偶数舍入使增量不再生效。`1 + mass` 同样不会越界。约 1.06 GiB 的对数结果经管道传输，仅供复查。
+
+```bash
+set -euo pipefail
+work=$(mktemp -d)
+rustc --edition 2021 -O scripts/fixtures/hypothesis-float.rs -o "$work/probe"
+for mode in midpoint exp log; do
+  "$work/probe" "$mode" | node scripts/fixtures/hypothesis-float.mjs "$mode"
+done
 ```

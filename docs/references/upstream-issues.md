@@ -121,3 +121,27 @@
 - [aura.rs:L12366-L12396](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L12366-L12396) 只在预览时应用冻结策略。[experience.rs:L325-L338](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/experience.rs#L325-L338) 的 `ExperienceCapture` 没有目标域。[aura.rs:L6402-L6427](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L6402-L6427) 出队后重新计算全局策略，[aura.rs:L12710-L12737](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L12710-L12737) 写入时传 `None` 作为命名空间。
 - [四个临时库](../../scripts/fixtures/README.md#phase-3-经验置信度与重合度)分别测试 `default` 和 `lab`，各有冻结与未冻结对照。`Limited` 模式，无会话。冻结的两次预览返回 `policy:no_new_records` 和 0，入队并维护后却各新增一条。四次记录都在 `default`，关闭重开仍能读到，生成置信度均为 `0.4_f32`。与 UP-013 的只读预览分开验证。
 - [ADR 0032](../adr/0032-experience-confidence-and-overlap.md) 提供纯计算，`passesContradictionGuard` 不授予写权限。未来如接入队列，必须携带目标域并在提交时重新验证冻结与授权，缺失时拒绝写入。
+
+## UP-016
+
+**时效漏洞 · 过期和未来事实进入同一假设**
+
+- [belief.rs:L1347-L1352](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1347-L1352) 的无 SDR 更新在 [belief.rs:L1379-L1405](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1379-L1405) 检查 [record.rs:L377-L380](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L377-L380) 的存活状态，未按 [record.rs:L286-L303](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L286-L303) 检查业务有效期。[belief.rs:L263-L284](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L263-L284) 取最新生效时间并将负年龄裁到零。
+- [两个公开接口实验](../../fixtures/golden/phase-3/upstream-issues.json)给纪元时的有效证据各加一条同标签记录。过期于第 1 秒或第 100000000000 秒才生效的记录在当前均无效，却都进入了两条记录的假设。前一组时效和得分均为 0，后一组时效变成 1、得分变成 0.75。实验覆盖 `BeliefEngine::update`，未推断所有维护入口。
+- [ADR 0033](../adr/0033-hypothesis-scoring.md) 要求整组证据在指定时刻已创建、同域且满足半开有效期。任一条越界即拒绝整组。
+
+## UP-017
+
+**进程差异 · 同一假设 ID 对应不同的单精度分数**
+
+- [belief.rs:L1379-L1405](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1379-L1405) 遍历 `HashMap`，无显式边的普通分组在 [belief.rs:L1802-L1817](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1802-L1817) 保留遍历顺序。[belief.rs:L238-L249](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L238-L249) 仅在生成 ID 时排序，[belief.rs:L252-L294](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L252-L294) 按传入顺序累加单精度数。
+- [64 个独立进程](../../scripts/fixtures/README.md#phase-3-信念假设)输入 `a,b,c`，置信度分别为 0.9、0.9、0.4。保留实际分组顺序，统一把时效设为 1 后重算。26 次为 `0.6769230365753174`，38 次为 `0.6769229769706726`。频次随进程随机化，两种确定顺序均有原始样本。
+- [ADR 0033](../adr/0033-hypothesis-scoring.md) 对原型列表、置信度、质量与方差统一按 ID 的 UTF-8 字节序计算，选取 `abc` 的 Rust 结果。
+
+## UP-018
+
+**输入歧义 · 含 NUL 的记录 ID 可产生相同的假设标识**
+
+- [belief.rs:L238-L249](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L238-L249) 用零字节连接信念和排序后的记录 ID，没有编码长度或转义分隔符。
+- [构造输入](../../fixtures/golden/phase-3/upstream-issues.json)中，`orchard` 下的 `["a","b","c"]`、`["a\0b","c"]`、`["a","b\0c"]` 在散列前字节完全相同，均输出 `fad988ea90556b68`。仅证实调用方可构造歧义，未发现自动生成的记录 ID 含 NUL。
+- [ADR 0033](../adr/0033-hypothesis-scoring.md) 在假设入口拒绝含 NUL 的信念和记录 ID。保留合法输入的原编码，身份仅在相应命名空间内使用。

@@ -201,6 +201,12 @@ try {
     const brokenHook = makeClaimClassifierLayer(text => Option.some(text))
     const hidden = await Effect.runPromise(classifyClaim("synthetic").pipe(Effect.provide(brokenHook), Effect.flip))
     assert.deepEqual([hidden._tag,hidden.reason],["ClassificationError","Claim classifier failed"])
+    import { scoreHypothesis } from ${memory}
+    const epochEvidence = {namespace:"lab",id:"epoch",confidence:1,supportMass:0,conflictMass:0,createdAt:0}
+    const atMidpoint = {namespace:"lab",beliefId:"age",at:822747.2105611059,evidence:[epochEvidence]}
+    assert.equal(scoreHypothesis(atMidpoint).recency,0.5065252184867859)
+    assert.throws(()=>scoreHypothesis({...atMidpoint,evidence:[{...epochEvidence,validUntil:atMidpoint.at}]}))
+    assert.throws(()=>scoreHypothesis({...atMidpoint,evidence:[{...epochEvidence,validFrom:undefined}]}))
     import { describeExperienceSource, inspectGeneratedClaim, compareExperienceClaim, ExperienceThresholds } from ${memory}
     assert.equal(describeExperienceSource("human_statement").metadataValue, "human")
     assert.throws(() => describeExperienceSource("constructor"))
@@ -435,6 +441,14 @@ try {
     makeClaimClassifierLayer(() => Effect.succeed(Option.some("undecided")))
     // @ts-expect-error a caller must choose an LLM layer
     Effect.runPromise(classifyClaim("x"))
+    import { scoreHypothesis, type HypothesisInput, type HypothesisEvidence, type BeliefHypothesis } from ${memory}
+    const proofRow: HypothesisEvidence = {namespace:"lab",id:"a",confidence:1,supportMass:0,conflictMass:0,createdAt:0}
+    const proofInput: HypothesisInput = {namespace:"lab",beliefId:"b",at:0,evidence:[proofRow]}
+    const hypothesis: BeliefHypothesis = scoreHypothesis(proofInput)
+    // @ts-expect-error a fixed clock is mandatory
+    scoreHypothesis({namespace:"lab",beliefId:"b",evidence:[proofRow]})
+    // @ts-expect-error omission carries semantics
+    scoreHypothesis({...proofInput,evidence:[{...proofRow,validFrom:undefined}]})
     import { describeExperienceSource, inspectGeneratedClaim, compareExperienceClaim, type GeneratedClaimAssessment, type GeneratedClaimInput } from ${memory}
     const generatedInput: GeneratedClaimInput = { certainty: "hedged", level:3, contradictsRecordedBelief:true }
     const generatedAssessment: GeneratedClaimAssessment = inspectGeneratedClaim(generatedInput)
@@ -524,6 +538,9 @@ try {
       import { previewMemoryDecay } from ${memory}
       import { classifyClaim, RuleClaimClassifierLayer } from ${memory}
       if ((await Effect.runPromise(classifyClaim("maybe\u0558").pipe(Effect.provide(RuleClaimClassifierLayer)))).certainty!=="asserted") throw new Error("Unicode boundary")
+      import { scoreHypothesis } from ${memory}
+      const epoch = {namespace:"lab",id:"epoch",confidence:1,supportMass:0,conflictMass:0,createdAt:0}
+      if (scoreHypothesis({namespace:"lab",beliefId:"age",at:822747.2105611059,evidence:[epoch]}).score!==0.5065252184867859) throw new Error("belief midpoint")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")

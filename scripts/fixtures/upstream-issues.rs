@@ -450,7 +450,89 @@ fn frozen_capture(namespace: &str, freeze: bool) -> Value {
     json!({"issue":"UP-015","input":{"namespace":namespace,"freeze":freeze,"text":text},"expected":expected})
 }
 
+fn witness(id: &str, confidence: f32) -> aura::Record {
+    let mut row = aura::Record::new(format!("Orchard schedule {id}"), Level::Working);
+    row.id = id.to_string();
+    row.created_at = 0.0;
+    row.last_activated = 0.0;
+    row.tags = vec!["orchard".to_string()];
+    row.confidence = confidence;
+    row
+}
+
+fn belief_validity(future: bool) -> Value {
+    let mut other = witness("other", 0.75);
+    other.valid_from = Some(if future { 100_000_000_000.0 } else { 0.0 });
+    other.valid_until = if future { None } else { Some(1.0) };
+    let current = witness("current", 0.75);
+    let input = json!({"validFrom":other.valid_from,"validUntil":other.valid_until});
+    let clock = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_secs_f64();
+    let valid = other.is_valid_at(clock);
+    let records = [current, other]
+        .map(|r| (r.id.clone(), r))
+        .into_iter()
+        .collect();
+    let mut engine = aura::belief::BeliefEngine::new();
+    engine.update(&records);
+    let h = engine.hypothesis_for_record("current").unwrap();
+    let expected = json!({
+        "otherValid":valid,"groupSize":h.prototype_record_ids.len(),
+        "score":f64::from(h.score),"recency":f64::from(h.recency)
+    });
+    json!({"issue":"UP-016","input":input,"expected":expected})
+}
+
+fn ordered_witnesses() -> [aura::Record; 3] {
+    [witness("a", 0.9), witness("b", 0.9), witness("c", 0.4)]
+}
+
+fn order_result(h: &aura::belief::Hypothesis) -> Value {
+    // Hold recency at 1 for this reduction-order experiment only.
+    let mut h = h.clone();
+    h.recency = 1.0;
+    h.refresh_score();
+    json!({"confidence": f64::from(h.confidence), "scoreAtAgeZero": f64::from(h.score)})
+}
+
+fn reduction_order(rotation: usize) -> Value {
+    let mut rows = ordered_witnesses();
+    rows.rotate_left(rotation);
+    let h = aura::belief::Hypothesis::from_records("orchard", &rows.each_ref());
+    let input =
+        json!({"ids":h.prototype_record_ids,"confidences":rows.map(|r|f64::from(r.confidence))});
+    json!({"issue":"UP-017","input":input,"expected":order_result(&h)})
+}
+
+fn observe_belief_order() {
+    let rows = ordered_witnesses()
+        .map(|r| (r.id.clone(), r))
+        .into_iter()
+        .collect();
+    let mut engine = aura::belief::BeliefEngine::new();
+    engine.update(&rows);
+    let h = engine.hypothesis_for_record("a").unwrap();
+    println!("{} {}", h.prototype_record_ids.join(""), order_result(h));
+}
+
+fn hypothesis_ids() -> Value {
+    let id = |ids: &[&str]| {
+        let rows: Vec<_> = ids.iter().map(|id| witness(id, 0.75)).collect();
+        let refs: Vec<_> = rows.iter().collect();
+        aura::belief::Hypothesis::from_records("orchard", &refs).id
+    };
+    let groups = [vec!["a", "b", "c"], vec!["a\0b", "c"], vec!["a", "b\0c"]];
+    let ids = groups.each_ref().map(|g| id(g));
+    json!({"issue":"UP-018","input":{"beliefId":"orchard","groups":groups},"expected":ids})
+}
+
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--observe-belief") {
+        observe_belief_order();
+        return;
+    }
     if std::env::args().nth(1).as_deref() == Some("--observe") {
         observe();
         return;
@@ -489,6 +571,11 @@ fn main() {
             cases.push(frozen_capture(namespace, freeze));
         }
     }
+    cases.push(belief_validity(false));
+    cases.push(belief_validity(true));
+    cases.push(reduction_order(0));
+    cases.push(reduction_order(1));
+    cases.push(hypothesis_ids());
     println!(
         "{}",
         json!({"schemaVersion":1,"upstreamCommit":"739081e6d9c5ed3b1411f97ac27ea663be36e29f","sourceAnchor":"src/aura.rs:L870-L884","cases":cases})

@@ -13,6 +13,9 @@ export {
   ClassificationError,
   type ClaimCertainty,
   type ClaimAssessment,
+  type HypothesisEvidence,
+  type HypothesisInput,
+  type BeliefHypothesis,
   type EmbedKind,
   StorageError,
   type MemoryDynamicsInput,
@@ -69,6 +72,7 @@ export {
 } from "./layers.ts"
 export { createMemory } from "./client.ts"
 export { classifyClaim, makeClaimClassifierLayer } from "./claim-layer.ts"
+export { scoreHypothesis } from "./hypothesis.ts"
 export { parseClaimCertainty } from "./certainty.ts"
 export {
   DefaultNoopLlmLayer,

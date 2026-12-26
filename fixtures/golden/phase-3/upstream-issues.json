@@ -297,6 +297,44 @@
         "text": "The birch orchard probably has seven gates"
       },
       "issue": "UP-015"
+    },
+    {
+      "expected": { "groupSize": 2, "otherValid": false, "recency": 0.0, "score": 0.0 },
+      "input": { "validFrom": 0.0, "validUntil": 1.0 },
+      "issue": "UP-016"
+    },
+    {
+      "expected": { "groupSize": 2, "otherValid": false, "recency": 1.0, "score": 0.75 },
+      "input": { "validFrom": 100000000000.0, "validUntil": null },
+      "issue": "UP-016"
+    },
+    {
+      "expected": { "confidence": 0.7333333492279053, "scoreAtAgeZero": 0.6769230365753174 },
+      "input": {
+        "confidences": [0.8999999761581421, 0.8999999761581421, 0.4000000059604645],
+        "ids": ["a", "b", "c"]
+      },
+      "issue": "UP-017"
+    },
+    {
+      "expected": { "confidence": 0.7333332896232605, "scoreAtAgeZero": 0.6769229769706726 },
+      "input": {
+        "confidences": [0.8999999761581421, 0.4000000059604645, 0.8999999761581421],
+        "ids": ["b", "c", "a"]
+      },
+      "issue": "UP-017"
+    },
+    {
+      "expected": ["fad988ea90556b68", "fad988ea90556b68", "fad988ea90556b68"],
+      "input": {
+        "beliefId": "orchard",
+        "groups": [
+          ["a", "b", "c"],
+          ["a\u0000b", "c"],
+          ["a", "b\u0000c"]
+        ]
+      },
+      "issue": "UP-018"
     }
   ],
   "schemaVersion": 1,
