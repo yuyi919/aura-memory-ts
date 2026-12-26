@@ -2541,3 +2541,30 @@ pnpm exec vp test run archival-pressure maintenance-archival post-discovery main
 ```
 
 [压力测试](../../packages/service-memory/tests/archival-pressure.test.ts) 在同步调用内只统计参数为 `stress-` 前缀 ID 的 `Set.has`，退出时还原。1,024 行在 `eca4026` 为 2,097,152 次，当前为 1,024 次。不把墙钟时间作为门禁。
+
+## Phase 4 批量撤回
+
+[生成器](policy-batch.rs) 复用[单轮撤回](#phase-4-策略撤回)的有序提示和输入，依序调用 `PolicyEngine::retract_hint`。所有请求均为有效、互异的目标。输出撤回顺序、保留身份、行动、状态、因果来源和展示 ID，额外验证 Rust 保存重开后的视图相同。TS 测试只核对内存终态。重复、过时及跨域目标的整批保护见 [ADR 0084](../../docs/adr/0084-atomic-policy-retractions.md)。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+cp scripts/fixtures/policy-retraction.rs "$work/examples/"
+for name in policy-batch; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run policy-batch discovery-work policy-retraction
+```
+
+放大[发现轮次输入](../../packages/service-memory/tests/discovery-work.test.ts)时，将 32 个原因改为 512 个，保持每两个同标签组成一个原因、全部结果同一标签。分别提交前 1、8、16 个不同目标，保留原版两次本轮投影。使用测试中的 `vi.spyOn` 对 `readPolicyInput` 计数，旧版分别是 3、10、18 次，当前均为 3 次。

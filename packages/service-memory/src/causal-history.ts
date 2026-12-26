@@ -5,6 +5,7 @@ import type { CausalTopology } from "./causal-edges.ts"
 import {
   CausalReference,
   CausalRemoval,
+  DiscoveryRetraction,
   PolicyReference,
   type PolicyActionKind,
   type PolicyHint,
@@ -22,6 +23,7 @@ import {
   type SurfacedPolicyHint,
 } from "./generated/memory.ts"
 import { compareUtf8 } from "./lexical.ts"
+import { dataFields, dataList } from "./list-input.ts"
 import { feedbackTargets, feedbackPattern } from "./feedback-input.ts"
 import { applyLayerFeedback } from "./layer-feedback.ts"
 import { readPolicyInput } from "./policy-input.ts"
@@ -31,6 +33,7 @@ import { textOf } from "./semantic-words.ts"
 
 const decodeReference = Schema.decodeUnknownSync(CausalReference)
 const decodeTarget = Schema.decodeUnknownSync(PolicyReference)
+const decodeRequest = Schema.decodeUnknownSync(DiscoveryRetraction)
 const decodeRemoval = Schema.decodeUnknownSync(CausalRemoval, { onExcessProperty: "error" })
 type Source = Omit<CausalInvalidation, "reason" | "invalidatedAt">
 type Correction = {
@@ -39,7 +42,7 @@ type Correction = {
   withdrawn: Map<PolicyActionKind, PolicyRetraction>
 }
 
-// @aura-source src/policy.rs:L371-L397
+// @aura-source src/policy.rs:L613-L633
 function causalIdOf(hint: PolicyHint) {
   const [id] = hint.triggerCausalIds
   if (!id || hint.triggerCausalIds.length !== 1)
@@ -216,18 +219,52 @@ export class CausalHistory {
     reason = "manual_retraction",
     topology?: CausalTopology,
   ): boolean {
+    return this.#update(() =>
+      this.#withdraw(input, [{ target: decodeTarget(captureFields(target)), reason }], topology),
+    )
+  }
+
+  // @aura-source src/policy.rs:L254-L261
+  // @aura-issue UP-065 (docs/references/upstream-issues.md#up-065)
+  retractPolicyHints(
+    input: PolicyInput,
+    requests: readonly DiscoveryRetraction[],
+    topology?: CausalTopology,
+  ): boolean {
     return this.#update(() => {
-      const { namespace, id, key, lastUpdated } = decodeTarget(captureFields(target))
-      this.#checkScope(namespace)
+      const batch = dataList(requests).map((value) => {
+        const row = dataFields(value)
+        row.target = dataFields(row.target)
+        return decodeRequest(row)
+      })
+      return this.#withdraw(input, batch, topology)
+    })
+  }
+
+  #withdraw(
+    input: PolicyInput,
+    requests: readonly DiscoveryRetraction[],
+    topology: CausalTopology | undefined,
+  ) {
+    for (const { target, reason } of requests) {
+      this.#checkScope(target.namespace)
       if (!validId(textOf(reason))) throw new TypeError("Invalid policy correction")
-      const { hints } = this.#policies(input, topology, "audit").policy
-      const hint = hints.find((h) => h.id === id && h.key === key && h.lastUpdated === lastUpdated)
-      if (!hint) return false
+    }
+    const { hints } = this.#policies(input, topology, "audit").policy
+    const available = new Map(hints.map((h) => [h.id, h]))
+    const pending = new Map<string, Correction>()
+    for (const {
+      target: { namespace, id, key, lastUpdated },
+      reason,
+    } of requests) {
+      const hint = available.get(id)
+      if (!hint || hint.key !== key || hint.lastUpdated !== lastUpdated) return false
+      available.delete(id)
       const causalId = causalIdOf(hint)
       const latest = this.#current.get(causalId)
       if (!latest) throw new TypeError("Missing policy source")
-      const prior = this.#corrections.get(causalId)
-      const withdrawn = prior?.withdrawn ?? new Map<PolicyActionKind, PolicyRetraction>()
+      const prior = pending.get(causalId) ?? this.#corrections.get(causalId)
+      const withdrawn = new Map(prior?.withdrawn)
       const { actionKind } = hint
       withdrawn.set(
         actionKind,
@@ -241,9 +278,10 @@ export class CausalHistory {
           reason,
         }),
       )
-      this.#corrections.set(causalId, { latest, audit: prior?.audit ?? null, withdrawn })
-      return true
-    })
+      pending.set(causalId, { latest, audit: prior?.audit ?? null, withdrawn })
+    }
+    for (const [id, entry] of pending) this.#corrections.set(id, entry)
+    return true
   }
 
   policyRetractions(): readonly PolicyRetraction[] {
@@ -288,6 +326,7 @@ export class CausalHistory {
     })
   }
 
+  // @aura-source src/aura.rs:L9622-L9625
   retract(target: CausalReference, at: number): boolean {
     return this.invalidate(target, at, "manual_retraction")
   }

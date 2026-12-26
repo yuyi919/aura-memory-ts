@@ -1036,6 +1036,8 @@ const removed = target ? history.retractPolicyHint(input, target, "outdated") : 
 
 重复或时间不符的引用返回 `false`，跨域或证据不完整会抛错。撤回后重新获取报告与展示列表。
 
+若多个纠正必须同时生效，把普通数据对象组成的 `[{ target, reason }]` 数组交给 `history.retractPolicyHints(input, requests, topology)`。该方法只重建一次审计。整批成功才返回 `true` 并写入纠正，返回 `false` 或抛错时保留此前全部状态。发现轮次也在处理因果失效前完成整批撤回。详见 [ADR 0084](../../docs/adr/0084-atomic-policy-retractions.md)。
+
 `history.policyRetractions()` 返回人工纠正。同一因果模式的新行动可以出现。原行动在重新发现后继续隐藏，仍保留对冲突提示的抑制。需要撤销因果证据时另用 `history.invalidate`。请按 [ADR 0054](../../docs/adr/0054-policy-retraction.md) 维护已删除的记录和信念。丢弃历史实例会丢失撤回，理由中请勿包含敏感内容。
 
 ### 记录健康洞察

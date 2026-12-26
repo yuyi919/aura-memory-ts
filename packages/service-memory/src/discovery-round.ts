@@ -40,10 +40,9 @@ function pressure(current: BeliefRound, previous?: DiscoveryRound) {
 // @aura-source src/causal.rs:L533-L552
 // @aura-source src/policy.rs:L254-L261
 function applyCorrections(history: CausalHistory, current: DiscoveryInput, prior?: PolicyInput) {
-  for (const { target, reason } of ownField(current, "retractions") ?? []) {
-    if (!prior || !history.retractPolicyHint(prior, target, reason))
-      throw new TypeError("Unknown or inactive previous policy")
-  }
+  const retractions = ownField(current, "retractions")
+  if (retractions?.length && (!prior || !history.retractPolicyHints(prior, retractions)))
+    throw new TypeError("Unknown or inactive previous policy")
   const active = new Map(history.active().map((r) => [r.id, r.key]))
   for (const { target, reason } of ownField(current, "invalidations") ?? []) {
     if (active.get(target.id) !== target.key || !history.invalidate(target, current.at, reason))
