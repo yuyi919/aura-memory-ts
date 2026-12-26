@@ -896,3 +896,24 @@ const expanded = hierarchy.expandUpward("courier", 2) // courier driver person
 ```
 
 直接父子用 `getParents` 和 `getChildren`，多跳用 `getAncestors` 和 `getDescendants`。上行和下行均需显式深度，零跳保留原词。按首次发现顺序去重，有更短路径时补齐界内遗漏。该词表与信念聚类独立。见 [ADR 0041](../../docs/adr/0041-bounded-concept-hierarchy.md)。
+
+## 显式组合查询扩展
+
+`SemanticEnhancer` 对每次查询先解析日期，再分别查找同义词和上位词。可以只用解析结果，也可以把新增项交给自己的检索策略。
+
+```ts
+import { Effect } from "effect"
+import { SemanticEnhancer } from "@aura-memory/service-memory"
+
+const enhancer = new SemanticEnhancer({ resolveTemporal: false, maxConceptDepth: 1 })
+enhancer.synonyms.addPair("courier", "messenger")
+enhancer.concepts.addRelation("courier", "person")
+const query = Effect.runSync(enhancer.expandQuery("courier"))
+// query.resolved 为 "courier"
+// query.additions 为 ["messenger", "person"]
+// query.text 为 "courier messenger person"
+```
+
+`expandSynonyms`、`useConcepts` 和 `resolveTemporal` 默认开启。每个原词最多取 5 个同义词，向上最多 3 跳，分别由 `maxSynonymsPerWord` 和 `maxConceptDepth` 控制，零表示无增量。只接受普通对象和无原型字典，构造时校验并冻结配置。每次执行 Effect 时读取该实例当前词表，时间解析使用一次注入时钟，第二个参数指定 UTC 偏移分钟，默认 0。非法文本、时间或偏移产生 `InputError`。
+
+`resolved` 原样保留日期处理后的文本。`text` 去除首尾 Unicode 空白，保留中间空白和手写重复，再按同义词、上位词顺序追加新项。默认召回和存储都不使用此辅助函数。实测有的查询首位改善，有的退化，见 [ADR 0042](../../docs/adr/0042-semantic-query.md)。

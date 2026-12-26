@@ -281,3 +281,11 @@
 - [semantic/concepts.rs:L189-L261](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/concepts.rs#L189-L261) 先沿一条分支深度优先搜索，已展开集合没有记录到达深度。抵达同一节点的新路径即使更短，也无法继续访问邻居。[semantic/concepts.rs:L305-L316](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/concepts.rs#L305-L316) 用祖先列表判断上下位关系，也可能误报为否。
 - [固定版公开 API](../../fixtures/golden/phase-4/semantic-paths.json) 从 `object` 向下三跳，先经 `machine` 到 `vehicle`，后来跳过直达的 `vehicle`。反向 `is_a("car","object",3)` 返回真，向下却找不到 `car`。[默认图扫描](../../scripts/fixtures/README.md#phase-4-语义概念层级)核到该查询遗漏 13 个可达词。自定义图中 `a → x → b → c → d` 加上 `a → b`，原版仍判三跳无法从 `a` 到 `d`。
 - [ADR 0041](../adr/0041-bounded-concept-hierarchy.md) 遇到更短路径时按最短距离补齐范围。保留已有词的首次顺序，缺失项按层追加，不扩大最大深度。
+
+## UP-036
+
+### 无新词时重复原文，改变短查询的 SDR
+
+- [semantic/mod.rs:L78-L118](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/mod.rs#L78-L118) 注释写明对原文和两路扩展做并集，实际把日期解析后的原文与两段完整输出拼接。[semantic/synonym.rs:L196-L213](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/synonym.rs#L196-L213) 与 [semantic/concepts.rs:L267-L282](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/concepts.rs#L267-L282) 各自都已包含原词。即使两项配额均为零，开启两路仍会拼接三份。新增空格与相邻字串会改变 [sdr.rs:L293-L492](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/sdr.rs#L293-L492) 的字符窗口。固定版 `src/` 中仅在该模块和自身测试查到 `SemanticEnhancer` 与 `.expand_query(`，影响范围限定为显式使用该辅助函数的调用方。
+- [公开函数的原始输入输出](../../fixtures/golden/phase-4/semantic-query.json)中，`仓` 变成 `仓 仓 仓`，常规区活跃位从 2 变成 46，[sdr.rs:L217-L245](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/sdr.rs#L217-L245) 相似度为 0。`密钥` 从 2 到 69，相似度仅约 0.0143。`car` 在两项配额都为零时仍从 4 到 92。[重放](../../scripts/fixtures/README.md#phase-4-统一语义查询)同时记录每对文本的相似度位值。
+- [ADR 0042](../adr/0042-semantic-query.md) 保留原文中的重复、顺序和内部空白，只追加未出现的扩展项。没有增量时保留日期解析后的 SDR。有增量时明确返回新增词供调用方选择，不自动用于检索。

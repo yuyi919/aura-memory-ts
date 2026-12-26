@@ -1,0 +1,464 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "baseBits": 0,
+        "expanded": "",
+        "expandedBits": 0,
+        "resolved": "",
+        "similarityHex": "00000000"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": true,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": true,
+          "useConcepts": true
+        },
+        "text": ""
+      },
+      "name": "empty"
+    },
+    {
+      "expected": {
+        "baseBits": 0,
+        "expanded": "",
+        "expandedBits": 0,
+        "resolved": " \t　\r\n",
+        "similarityHex": "00000000"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": true,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": true,
+          "useConcepts": true
+        },
+        "text": " \t　\r\n"
+      },
+      "name": "whitespace"
+    },
+    {
+      "expected": {
+        "baseBits": 142,
+        "expanded": "today car",
+        "expandedBits": 142,
+        "resolved": "today car",
+        "similarityHex": "3f800000"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": false,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": false,
+          "useConcepts": false
+        },
+        "text": "today car"
+      },
+      "name": "literal"
+    },
+    {
+      "expected": {
+        "baseBits": 211,
+        "expanded": "Car\t  dog\n密钥",
+        "expandedBits": 211,
+        "resolved": "Car\t  dog\n密钥",
+        "similarityHex": "3f800000"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": false,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": false,
+          "useConcepts": false
+        },
+        "text": "Car\t  dog\n密钥"
+      },
+      "name": "internal-spacing"
+    },
+    {
+      "expected": {
+        "baseBits": 142,
+        "expanded": "﻿cardog﻿",
+        "expandedBits": 142,
+        "resolved": " ﻿cardog﻿ ",
+        "similarityHex": "3f800000"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": false,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": false,
+          "useConcepts": false
+        },
+        "text": " ﻿cardog﻿ "
+      },
+      "name": "bom-is-content"
+    },
+    {
+      "expected": {
+        "baseBits": 256,
+        "expanded": "2024-02-29 car",
+        "expandedBits": 256,
+        "resolved": "2024-02-29 car",
+        "similarityHex": "3f800000"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": false,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": true,
+          "useConcepts": false
+        },
+        "text": "today car"
+      },
+      "name": "leap-day"
+    },
+    {
+      "expected": {
+        "baseBits": 543,
+        "expanded": "2024-02-28,\t2024-02-29,  2024-03-01!",
+        "expandedBits": 543,
+        "resolved": "  2024-02-28,\t2024-02-29,  2024-03-01!  ",
+        "similarityHex": "3f800000"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": false,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": true,
+          "useConcepts": false
+        },
+        "text": "  Yesterday,\tTODAY,  tomorrow!  "
+      },
+      "name": "offsets"
+    },
+    {
+      "expected": {
+        "baseBits": 436,
+        "expanded": "计划 📆 2024-03-01 to 2024-03-07",
+        "expandedBits": 436,
+        "resolved": "计划 📆 2024-03-01 to 2024-03-07",
+        "similarityHex": "3f800000"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": false,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": true,
+          "useConcepts": false
+        },
+        "text": "计划 📆 NEXT WEEK"
+      },
+      "name": "range"
+    }
+  ],
+  "observations": [
+    {
+      "expected": {
+        "baseBits": 2,
+        "expanded": "仓 仓 仓",
+        "expandedBits": 46,
+        "resolved": "仓",
+        "similarityHex": "00000000"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": true,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": true,
+          "useConcepts": true
+        },
+        "text": "仓"
+      },
+      "issue": "UP-036",
+      "name": "one-scalar"
+    },
+    {
+      "expected": {
+        "baseBits": 2,
+        "expanded": "密钥 密钥 密钥",
+        "expandedBits": 69,
+        "resolved": "密钥",
+        "similarityHex": "3c6a0ea1"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": true,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": true,
+          "useConcepts": true
+        },
+        "text": "密钥"
+      },
+      "issue": "UP-036",
+      "name": "two-scalars"
+    },
+    {
+      "expected": {
+        "baseBits": 96,
+        "expanded": "newword newword newword",
+        "expandedBits": 184,
+        "resolved": "newword",
+        "similarityHex": "3f0590b2"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": true,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": true,
+          "useConcepts": true
+        },
+        "text": "newword"
+      },
+      "issue": "UP-036",
+      "name": "unmatched"
+    },
+    {
+      "expected": {
+        "baseBits": 4,
+        "expanded": "car car auto automobile vehicle car automobile vehicle machine object",
+        "expandedBits": 931,
+        "resolved": "car",
+        "similarityHex": "3b8cc948"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": true,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": true,
+          "useConcepts": true
+        },
+        "text": "car"
+      },
+      "issue": "UP-036",
+      "name": "shared-neighbors"
+    },
+    {
+      "expected": {
+        "baseBits": 50,
+        "expanded": "never never not ever never",
+        "expandedBits": 272,
+        "resolved": "never",
+        "similarityHex": "3e3c3c3c"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": true,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": true,
+          "useConcepts": true
+        },
+        "text": "never"
+      },
+      "issue": "UP-036",
+      "name": "phrase-neighbor"
+    },
+    {
+      "expected": {
+        "baseBits": 256,
+        "expanded": "2024-02-29 car 2024-02-29 car auto automobile vehicle 2024-02-29 car automobile vehicle machine object",
+        "expandedBits": 1182,
+        "resolved": "2024-02-29 car",
+        "similarityHex": "3e5dc7b0"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": true,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": true,
+          "useConcepts": true
+        },
+        "text": "today car"
+      },
+      "issue": "UP-036",
+      "name": "resolved-first"
+    },
+    {
+      "expected": {
+        "baseBits": 4,
+        "expanded": "dog dog dog mammal animal living_thing",
+        "expandedBits": 649,
+        "resolved": "dog",
+        "similarityHex": "3bc9f5bf"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": true,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": true,
+          "useConcepts": true
+        },
+        "text": "dog"
+      },
+      "issue": "UP-036",
+      "name": "ancestor-chain"
+    },
+    {
+      "expected": {
+        "baseBits": 4,
+        "expanded": "car car car",
+        "expandedBits": 92,
+        "resolved": "car",
+        "similarityHex": "3d321643"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": true,
+          "maxConceptDepth": 0,
+          "maxSynonymsPerWord": 0,
+          "resolveTemporal": true,
+          "useConcepts": true
+        },
+        "text": "car"
+      },
+      "issue": "UP-036",
+      "name": "zero-quotas"
+    },
+    {
+      "expected": {
+        "baseBits": 211,
+        "expanded": "Car fast dog Car auto fast quick dog Car automobile vehicle fast dog mammal animal",
+        "expandedBits": 1306,
+        "resolved": "Car fast dog",
+        "similarityHex": "3e257084"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": true,
+          "maxConceptDepth": 2,
+          "maxSynonymsPerWord": 1,
+          "resolveTemporal": false,
+          "useConcepts": true
+        },
+        "text": "Car fast dog"
+      },
+      "issue": "UP-036",
+      "name": "bounded-per-word"
+    },
+    {
+      "expected": {
+        "baseBits": 142,
+        "expanded": "today car today car auto automobile vehicle today car automobile vehicle machine object",
+        "expandedBits": 1075,
+        "resolved": "today car",
+        "similarityHex": "3e074365"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": true,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": false,
+          "useConcepts": true
+        },
+        "text": "today car"
+      },
+      "issue": "UP-036",
+      "name": "synonyms-and-concepts"
+    },
+    {
+      "expected": {
+        "baseBits": 142,
+        "expanded": "today car today car auto automobile vehicle",
+        "expandedBits": 707,
+        "resolved": "today car",
+        "similarityHex": "3e4dab45"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": true,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": false,
+          "useConcepts": false
+        },
+        "text": "today car"
+      },
+      "issue": "UP-036",
+      "name": "synonyms-only"
+    },
+    {
+      "expected": {
+        "baseBits": 142,
+        "expanded": "today car today car automobile vehicle machine object",
+        "expandedBits": 968,
+        "resolved": "today car",
+        "similarityHex": "3e163702"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": false,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": false,
+          "useConcepts": true
+        },
+        "text": "today car"
+      },
+      "issue": "UP-036",
+      "name": "concepts-only"
+    },
+    {
+      "expected": {
+        "baseBits": 256,
+        "expanded": "2024-02-29 car 2024-02-29 car auto automobile vehicle",
+        "expandedBits": 821,
+        "resolved": "2024-02-29 car",
+        "similarityHex": "3e9fa633"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": true,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": true,
+          "useConcepts": false
+        },
+        "text": "today car"
+      },
+      "issue": "UP-036",
+      "name": "dates-and-synonyms"
+    },
+    {
+      "expected": {
+        "baseBits": 256,
+        "expanded": "2024-02-29 car 2024-02-29 car automobile vehicle machine object",
+        "expandedBits": 1083,
+        "resolved": "2024-02-29 car",
+        "similarityHex": "3e720db6"
+      },
+      "input": {
+        "config": {
+          "expandSynonyms": false,
+          "maxConceptDepth": 3,
+          "maxSynonymsPerWord": 5,
+          "resolveTemporal": true,
+          "useConcepts": true
+        },
+        "text": "today car"
+      },
+      "issue": "UP-036",
+      "name": "dates-and-concepts"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/semantic/mod.rs:L24-L149",
+  "today": "2024-02-29",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
