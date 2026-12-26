@@ -29,7 +29,7 @@ export const trustDefaults = Object.freeze({
 const rfc3339 =
   /^(\d{4})-(\d{2})-(\d{2})[Tt ](\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?(?:[Zz]|([+\u2212-])(\d{2}):(\d{2}))$/u
 
-function timestampParts(input: string) {
+export function timestampParts(input: string) {
   const match = rfc3339.exec(input)
   if (!match) return
   const [

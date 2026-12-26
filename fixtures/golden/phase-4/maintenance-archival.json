@@ -1,0 +1,5462 @@
+{
+  "cases": [
+    {
+      "expected": { "archived": 0, "removedIds": [], "retainedIds": [] },
+      "input": { "at": "2026-02-28T12:00:00Z", "namespace": "ops", "records": [] },
+      "name": "empty"
+    },
+    {
+      "expected": {
+        "archived": 1,
+        "removedIds": ["old"],
+        "retainedIds": ["case", "fresh", "other", "plain", "small-group"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "case",
+                  "id": "case",
+                  "namespace": "ops",
+                  "tags": ["Web-Search-Cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "fresh",
+                  "id": "fresh",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2026-02-28T12:00:00Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "old",
+                  "id": "old",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "other",
+                  "id": "other",
+                  "namespace": "ops",
+                  "tags": ["cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "plain", "id": "plain", "namespace": "ops", "tags": [] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "small-group",
+                  "id": "small-group",
+                  "namespace": "ops",
+                  "tags": ["research-finding"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "default-age-tags"
+    },
+    {
+      "expected": {
+        "archived": 1,
+        "removedIds": ["plan-10"],
+        "retainedIds": [
+          "plan-00",
+          "plan-01",
+          "plan-02",
+          "plan-03",
+          "plan-04",
+          "plan-05",
+          "plan-06",
+          "plan-07",
+          "plan-08",
+          "plan-09"
+        ]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "plan-00",
+                  "id": "plan-00",
+                  "namespace": "ops",
+                  "tags": ["action-plan"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "plan-01",
+                  "id": "plan-01",
+                  "namespace": "ops",
+                  "tags": ["action-plan"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "plan-02",
+                  "id": "plan-02",
+                  "namespace": "ops",
+                  "tags": ["action-plan"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "plan-03",
+                  "id": "plan-03",
+                  "namespace": "ops",
+                  "tags": ["action-plan"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "plan-04",
+                  "id": "plan-04",
+                  "namespace": "ops",
+                  "tags": ["action-plan"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "plan-05",
+                  "id": "plan-05",
+                  "namespace": "ops",
+                  "tags": ["action-plan"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "plan-06",
+                  "id": "plan-06",
+                  "namespace": "ops",
+                  "tags": ["action-plan"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "plan-07",
+                  "id": "plan-07",
+                  "namespace": "ops",
+                  "tags": ["action-plan"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "plan-08",
+                  "id": "plan-08",
+                  "namespace": "ops",
+                  "tags": ["action-plan"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "plan-09",
+                  "id": "plan-09",
+                  "namespace": "ops",
+                  "tags": ["action-plan"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "plan-10",
+                  "id": "plan-10",
+                  "namespace": "ops",
+                  "tags": ["action-plan"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "default-action-plan-quota"
+    },
+    {
+      "expected": { "archived": 0, "removedIds": [], "retainedIds": ["cache", "todo"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "cache",
+                  "id": "cache",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "todo",
+                  "id": "todo",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ],
+        "rules": []
+      },
+      "name": "empty-rules"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["todo"], "retainedIds": ["cache"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "cache",
+                  "id": "cache",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "todo",
+                  "id": "todo",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ],
+        "rules": []
+      },
+      "name": "only-disable-age"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["cache"], "retainedIds": ["todo"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "cache",
+                  "id": "cache",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "todo",
+                  "id": "todo",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "only-disable-completed"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["match"], "retainedIds": ["case", "default"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "case",
+                  "id": "case",
+                  "namespace": "ops",
+                  "tags": ["Custom"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "default",
+                  "id": "default",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "match",
+                  "id": "match",
+                  "namespace": "ops",
+                  "tags": ["custom"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 2, "tag": "custom" }]
+      },
+      "name": "replace-age"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["match"], "retainedIds": ["case", "default"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [{ "maxAgeDays": 2, "tag": "ticket" }],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "case",
+                  "id": "case",
+                  "namespace": "ops",
+                  "tags": ["Ticket"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "default",
+                  "id": "default",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "match",
+                  "id": "match",
+                  "namespace": "ops",
+                  "tags": ["ticket"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "replace-completed"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["newer"], "retainedIds": ["older"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 20.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "newer",
+                  "id": "newer",
+                  "namespace": "ops",
+                  "tags": ["alpha", "beta"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "older",
+                  "id": "older",
+                  "namespace": "ops",
+                  "tags": ["beta"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "alpha" },
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "beta" }
+        ]
+      },
+      "name": "age-remove-before-quota"
+    },
+    {
+      "expected": { "archived": 2, "removedIds": ["newer", "older"], "retainedIds": [] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 20.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "newer",
+                  "id": "newer",
+                  "namespace": "ops",
+                  "tags": ["alpha", "beta"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "older",
+                  "id": "older",
+                  "namespace": "ops",
+                  "tags": ["beta"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "beta" },
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "alpha" }
+        ]
+      },
+      "name": "age-quota-before-remove"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["older"], "retainedIds": ["newer"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 20.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "newer",
+                  "id": "newer",
+                  "namespace": "ops",
+                  "tags": ["alpha", "beta"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "older",
+                  "id": "older",
+                  "namespace": "ops",
+                  "tags": ["beta"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "beta" },
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "beta" }
+        ]
+      },
+      "name": "age-repeated"
+    },
+    {
+      "expected": { "archived": 2, "removedIds": ["newer", "older"], "retainedIds": [] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 20.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "newer",
+                  "id": "newer",
+                  "namespace": "ops",
+                  "tags": ["alpha", "beta"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "older",
+                  "id": "older",
+                  "namespace": "ops",
+                  "tags": ["beta"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "beta" },
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "beta" }
+        ]
+      },
+      "name": "age-same-tag-different-quota"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["both"], "retainedIds": [] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [
+          { "maxAgeDays": 30, "tag": "todo-item" },
+          { "maxAgeDays": 30, "tag": "scheduled-task" },
+          { "maxAgeDays": 30, "tag": "todo-item" }
+        ],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "both",
+                  "id": "both",
+                  "namespace": "ops",
+                  "tags": ["todo-item", "scheduled-task"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "completed",
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "completed-overlap"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["both"], "retainedIds": [] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "both",
+                  "id": "both",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache", "todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "completed",
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "removed-once"
+    },
+    {
+      "expected": { "archived": 2, "removedIds": ["both", "older"], "retainedIds": [] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "both",
+                  "id": "both",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache", "todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "completed",
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "older",
+                  "id": "older",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 1, "maxAgeDays": 1, "tag": "web-search-cache" }]
+      },
+      "name": "age-quota-before-completed"
+    },
+    {
+      "expected": { "archived": 2, "removedIds": ["b", "c"], "retainedIds": ["a"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "a",
+                  "id": "a",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2025-06-01T00:00:00Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "b",
+                  "id": "b",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "c",
+                  "id": "c",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 1, "maxAgeDays": 1, "tag": "web-search-cache" }]
+      },
+      "name": "quota-pin"
+    },
+    {
+      "expected": { "archived": 2, "removedIds": ["b", "c"], "retainedIds": ["a"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "a",
+                  "id": "a",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "3f333333",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2025-06-01T00:00:00Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "b",
+                  "id": "b",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "c",
+                  "id": "c",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 1, "maxAgeDays": 1, "tag": "web-search-cache" }]
+      },
+      "name": "quota-salient"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["c"], "retainedIds": ["a", "b"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "a",
+                  "id": "a",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3d4ccccc"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2025-06-01T00:00:00Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "b",
+                  "id": "b",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "c",
+                  "id": "c",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 1, "maxAgeDays": 1, "tag": "web-search-cache" }]
+      },
+      "name": "quota-dead"
+    },
+    {
+      "expected": { "archived": 2, "removedIds": ["b", "c"], "retainedIds": ["a"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "a",
+                  "id": "a",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2026-02-28T12:00:00Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "b",
+                  "id": "b",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "c",
+                  "id": "c",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 1, "maxAgeDays": 1, "tag": "web-search-cache" }]
+      },
+      "name": "quota-recent"
+    },
+    {
+      "expected": { "archived": 0, "removedIds": [], "retainedIds": ["old"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "old",
+                  "id": "old",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 12, "maxAgeDays": 0, "tag": "web-search-cache" }]
+      },
+      "name": "quota-exceeds-count"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["𐀀"], "retainedIds": [""] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "",
+                  "id": "",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2025-06-01T00:00:00Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "𐀀",
+                  "id": "𐀀",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2025-06-01T00:00:00Z"
+          }
+        ],
+        "rules": [{ "keepRecent": 1, "maxAgeDays": 1, "tag": "web-search-cache" }]
+      },
+      "name": "quota-utf8-tie"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["z"], "retainedIds": ["a"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "a",
+                  "id": "a",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2025-05-31T22:00:00-02:00"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "z",
+                  "id": "z",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2025-06-01T00:00:00Z"
+          }
+        ],
+        "rules": [{ "keepRecent": 1, "maxAgeDays": 1, "tag": "web-search-cache" }]
+      },
+      "name": "quota-equivalent-offsets"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["a"], "retainedIds": ["z"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "a",
+                  "id": "a",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2025-06-01T04:00:00+05:00"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "z",
+                  "id": "z",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2025-06-01T00:00:00Z"
+          }
+        ],
+        "rules": [{ "keepRecent": 1, "maxAgeDays": 1, "tag": "web-search-cache" }]
+      },
+      "name": "quota-offset-reversal"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["a"], "retainedIds": ["z"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "a",
+                  "id": "a",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2025-06-01T00:00:00Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "z",
+                  "id": "z",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2025-06-01T00:00:00.000000001Z"
+          }
+        ],
+        "rules": [{ "keepRecent": 1, "maxAgeDays": 1, "tag": "web-search-cache" }]
+      },
+      "name": "quota-nanoseconds"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["before"], "retainedIds": ["after", "equal"] },
+      "input": {
+        "at": "2026-02-28T12:00:00.123456789Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "after",
+                  "id": "after",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2026-02-27T12:00:00.123456790Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "before",
+                  "id": "before",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2026-02-27T12:00:00.123456788Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "equal",
+                  "id": "equal",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2026-02-27T12:00:00.123456789Z"
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 1, "tag": "web-search-cache" }]
+      },
+      "name": "nanosecond-cutoff"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["before"], "retainedIds": ["after", "equal"] },
+      "input": {
+        "at": "2026-02-28T00:00:00.0000000019+01:00",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "after",
+                  "id": "after",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2026-02-26 22:00:00.000000002−01:00"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "before",
+                  "id": "before",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2026-02-26T23:00:00Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "equal",
+                  "id": "equal",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2026-02-27t00:00:00.0000000011+01:00"
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 1, "tag": "web-search-cache" }]
+      },
+      "name": "offset-and-extra-digits"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["before"], "retainedIds": ["after", "equal"] },
+      "input": {
+        "at": "2026-01-01T00:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "after",
+                  "id": "after",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2025-12-31T00:00:00.000000001Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "before",
+                  "id": "before",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2025-12-30T23:59:59.999999999Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "equal",
+                  "id": "equal",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2025-12-31T00:00:00Z"
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 1, "tag": "web-search-cache" }]
+      },
+      "name": "new-year"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["before"], "retainedIds": ["after", "equal"] },
+      "input": {
+        "at": "2024-03-01T00:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "after",
+                  "id": "after",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2024-02-29T00:00:00.000000001Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "before",
+                  "id": "before",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2024-02-28T23:59:59.999999999Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "equal",
+                  "id": "equal",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2024-02-29T00:00:00Z"
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 1, "tag": "web-search-cache" }]
+      },
+      "name": "leap-day"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["before"], "retainedIds": ["after", "equal"] },
+      "input": {
+        "at": "2017-01-02T00:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "after",
+                  "id": "after",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2017-01-01T00:00:00.000000001Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "before",
+                  "id": "before",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2016-12-31T23:59:60.999999999Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "equal",
+                  "id": "equal",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2017-01-01T00:00:00Z"
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 1, "tag": "web-search-cache" }]
+      },
+      "name": "leap-record"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["before"], "retainedIds": ["after", "equal"] },
+      "input": {
+        "at": "2016-12-31T23:59:60.123456789Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "after",
+                  "id": "after",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2017-01-01T00:00:00Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "before",
+                  "id": "before",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2016-12-31T23:59:60.123456788Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "equal",
+                  "id": "equal",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2016-12-31T23:59:60.123456789Z"
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 0, "tag": "web-search-cache" }]
+      },
+      "name": "leap-now-zero"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["before"], "retainedIds": ["after", "equal"] },
+      "input": {
+        "at": "2016-12-31T23:59:60.123456789Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "after",
+                  "id": "after",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2016-12-31T00:00:00.123456790Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "before",
+                  "id": "before",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2016-12-31T00:00:00.123456788Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "equal",
+                  "id": "equal",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2016-12-31T00:00:00.123456789Z"
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 1, "tag": "web-search-cache" }]
+      },
+      "name": "leap-now-day"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["before"], "retainedIds": ["after", "equal"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2026-01-29T12:00:00.000000001Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "after",
+                  "id": "after",
+                  "namespace": "ops",
+                  "tags": ["scheduled-task"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-01-29T11:59:59.999999999Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "before",
+                  "id": "before",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-01-29T12:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "equal",
+                  "id": "equal",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "completed-cutoff"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["min"], "retainedIds": ["completed", "noon"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [{ "maxAgeDays": 96485804, "tag": "todo-item" }],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "completed",
+                  "id": "completed",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": -8334601228800.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "min",
+                  "id": "min",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": -8334601185600.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "noon",
+                  "id": "noon",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 96485804, "tag": "web-search-cache" }]
+      },
+      "name": "last-valid-day"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["min"], "retainedIds": ["completed", "noon"] },
+      "input": {
+        "at": "2016-12-31T23:59:60.123456789Z",
+        "completedRules": [{ "maxAgeDays": 96482459, "tag": "todo-item" }],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "completed",
+                  "id": "completed",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": -8334601228800.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "min",
+                  "id": "min",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": -8334601185600.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "noon",
+                  "id": "noon",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 96482459, "tag": "web-search-cache" }]
+      },
+      "name": "leap-last-valid-day"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["old"], "retainedIds": ["future", "new"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": "2025-06-01T00:00:00Z",
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "future",
+                  "id": "future",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2027-01-01T00:00:00Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": "2025-06-01T00:00:00Z",
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "new",
+                  "id": "new",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2026-02-28T12:00:00Z"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": "2026-02-28T12:00:00Z",
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "old",
+                  "id": "old",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2025-06-01T00:00:00Z"
+          }
+        ]
+      },
+      "name": "timestamp-first"
+    },
+    {
+      "expected": {
+        "archived": 1,
+        "removedIds": ["rollover"],
+        "retainedIds": ["bad", "missing", "offset"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": "2026-02-28T12:00:00Z",
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "bad",
+                  "id": "bad",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "not a timestamp"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": "2026-02-28T12:00:00Z",
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "missing",
+                  "id": "missing",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": "2026-02-28T12:00:00Z",
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "offset",
+                  "id": "offset",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2026-02-28T00:00:00+24:00"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": "2025-06-01T00:00:00Z",
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "rollover",
+                  "id": "rollover",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "2026-02-29T00:00:00Z"
+          }
+        ]
+      },
+      "name": "metadata-created-at-fallback"
+    },
+    {
+      "expected": {
+        "archived": 2,
+        "removedIds": ["old", "override"],
+        "retainedIds": ["invalid", "missing"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 1772280000.0,
+            "createdAtMetadata": "bad",
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "invalid",
+                  "id": "invalid",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "bad"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1772280000.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "missing",
+                  "id": "missing",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": "bad",
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "old",
+                  "id": "old",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": "bad"
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1772280000.0,
+            "createdAtMetadata": "2025-06-01T00:00:00Z",
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "override",
+                  "id": "override",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "canonical-fallback"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["a"], "retainedIds": ["b", "c"] },
+      "input": {
+        "at": "1970-01-01T00:00:00.500000000Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 0.49999999999999994,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "a",
+                  "id": "a",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 0.5,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "b",
+                  "id": "b",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 0.5000000000000001,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "c",
+                  "id": "c",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 0, "tag": "web-search-cache" }]
+      },
+      "name": "canonical-fraction"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["a"], "retainedIds": ["b", "c"] },
+      "input": {
+        "at": "1969-12-31T23:59:59.500000000Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": -0.5000000000000001,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "a",
+                  "id": "a",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": -0.5,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "b",
+                  "id": "b",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": -0.49999999999999994,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "c",
+                  "id": "c",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 0, "tag": "web-search-cache" }]
+      },
+      "name": "canonical-negative"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["a"], "retainedIds": ["b", "c"] },
+      "input": {
+        "at": "1970-01-01T00:00:00.000000002Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 1.9e-9,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "a",
+                  "id": "a",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2e-9,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "b",
+                  "id": "b",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.1e-9,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "c",
+                  "id": "c",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 0, "tag": "web-search-cache" }]
+      },
+      "name": "canonical-truncation"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["a"], "retainedIds": ["b", "c"] },
+      "input": {
+        "at": "1970-01-01T00:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": -1e-12,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "a",
+                  "id": "a",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 0.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "b",
+                  "id": "b",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1e-12,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "c",
+                  "id": "c",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 0, "tag": "web-search-cache" }]
+      },
+      "name": "canonical-pre-epoch"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["old"], "retainedIds": ["new"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2026-02-28T12:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": "2025-06-01T00:00:00Z",
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "new",
+                  "id": "new",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": "2025-06-01T00:00:00Z"
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": "2026-02-28T12:00:00Z",
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "old",
+                  "id": "old",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": "2026-02-28T12:00:00Z"
+          }
+        ]
+      },
+      "name": "completion-first"
+    },
+    {
+      "expected": {
+        "archived": 3,
+        "removedIds": ["case", "domain", "start"],
+        "retainedIds": [
+          "closed",
+          "future",
+          "history",
+          "identity-level",
+          "pinned",
+          "protected",
+          "scar"
+        ]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "case",
+                  "id": "case",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache", "Contact"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "closed",
+                  "id": "closed",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"],
+                  "validUntil": 0.0
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 3,
+                "record": {
+                  "content": "domain",
+                  "id": "domain",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "future",
+                  "id": "future",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"],
+                  "validFrom": 10.0,
+                  "validUntil": 4000000000.0
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "history",
+                  "id": "history",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": 0.0
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 4,
+                "record": {
+                  "content": "identity-level",
+                  "id": "identity-level",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "pinned",
+                  "id": "pinned",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": true,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "protected",
+                  "id": "protected",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache", "contact"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "scar",
+                  "id": "scar",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache", "consequence-refute"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "start",
+                  "id": "start",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"],
+                  "validFrom": 0.0
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "age-guards"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["below"], "retainedIds": ["above", "at"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "above",
+                  "id": "above",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "3f333334",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "at",
+                  "id": "at",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "3f333333",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "below",
+                  "id": "below",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "3f333332",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "age-salience"
+    },
+    {
+      "expected": { "archived": 2, "removedIds": ["above", "at"], "retainedIds": ["below"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "above",
+                  "id": "above",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3d4cccce"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "at",
+                  "id": "at",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3d4ccccd"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "below",
+                  "id": "below",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3d4ccccc"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "age-strength"
+    },
+    {
+      "expected": {
+        "archived": 3,
+        "removedIds": ["case", "domain", "start"],
+        "retainedIds": [
+          "closed",
+          "future",
+          "history",
+          "identity-level",
+          "pinned",
+          "protected",
+          "scar"
+        ]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "case",
+                  "id": "case",
+                  "namespace": "ops",
+                  "tags": ["todo-item", "Contact"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "closed",
+                  "id": "closed",
+                  "namespace": "ops",
+                  "tags": ["todo-item"],
+                  "validUntil": 0.0
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 3,
+                "record": {
+                  "content": "domain",
+                  "id": "domain",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "future",
+                  "id": "future",
+                  "namespace": "ops",
+                  "tags": ["todo-item"],
+                  "validFrom": 10.0,
+                  "validUntil": 4000000000.0
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "history",
+                  "id": "history",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": 0.0
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 4,
+                "record": {
+                  "content": "identity-level",
+                  "id": "identity-level",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "pinned",
+                  "id": "pinned",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": true,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "protected",
+                  "id": "protected",
+                  "namespace": "ops",
+                  "tags": ["todo-item", "contact"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "scar",
+                  "id": "scar",
+                  "namespace": "ops",
+                  "tags": ["todo-item", "consequence-refute"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "start",
+                  "id": "start",
+                  "namespace": "ops",
+                  "tags": ["todo-item"],
+                  "validFrom": 0.0
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "completed-guards"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["below"], "retainedIds": ["above", "at"] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "above",
+                  "id": "above",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "3f333334",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "at",
+                  "id": "at",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "3f333333",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "below",
+                  "id": "below",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "3f333332",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "completed-salience"
+    },
+    {
+      "expected": { "archived": 3, "removedIds": ["above", "at", "below"], "retainedIds": [] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "above",
+                  "id": "above",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3d4cccce"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "at",
+                  "id": "at",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3d4ccccd"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "below",
+                  "id": "below",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3d4ccccc"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "completed-strength"
+    },
+    {
+      "expected": {
+        "archived": 4,
+        "removedIds": ["archived", "cancelled", "completed", "done"],
+        "retainedIds": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "archived",
+                  "id": "archived",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "archived",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "cancelled",
+                  "id": "cancelled",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "cancelled",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "completed",
+                  "id": "completed",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "completed",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "done",
+                  "id": "done",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "exact-status"
+    },
+    {
+      "expected": {
+        "archived": 0,
+        "removedIds": [],
+        "retainedIds": ["capital", "missing", "open", "space", "spelling"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "capital",
+                  "id": "capital",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "Completed",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "missing",
+                  "id": "missing",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "open",
+                  "id": "open",
+                  "namespace": "ops",
+                  "tags": ["scheduled-task"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "pending",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "space",
+                  "id": "space",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done ",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "spelling",
+                  "id": "spelling",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "canceled",
+            "timestamp": null
+          }
+        ]
+      },
+      "name": "other-status"
+    }
+  ],
+  "observations": [
+    {
+      "expected": { "archived": 1, "removedIds": ["task"], "retainedIds": [] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "task",
+                  "id": "task",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "completed",
+            "timestamp": "2025-06-01T00:00:00Z"
+          }
+        ]
+      },
+      "issue": "UP-092",
+      "name": "missing-completed-at"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["task"], "retainedIds": [] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "invalid",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "task",
+                  "id": "task",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "completed",
+            "timestamp": "2025-06-01T00:00:00Z"
+          }
+        ]
+      },
+      "issue": "UP-092",
+      "name": "invalid-completed-at"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["task"], "retainedIds": [] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": "2025-06-01T00:00:00Z",
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "task",
+                  "id": "task",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ]
+      },
+      "issue": "UP-092",
+      "name": "fallback-created-at"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["task"], "retainedIds": [] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "task",
+                  "id": "task",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "completed",
+            "timestamp": null
+          }
+        ]
+      },
+      "issue": "UP-092",
+      "name": "fallback-canonical"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["task"], "retainedIds": [] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "task",
+                  "id": "task",
+                  "namespace": "ops",
+                  "tags": ["scheduled-task"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": "2025-06-01T00:00:00Z"
+          }
+        ]
+      },
+      "issue": "UP-092",
+      "name": "scheduled-done"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["anchor"], "retainedIds": [] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "anchor",
+                  "id": "anchor",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache", "user-profile"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ]
+      },
+      "issue": "UP-088",
+      "name": "profile-age"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["anchor"], "retainedIds": [] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "anchor",
+                  "id": "anchor",
+                  "namespace": "ops",
+                  "tags": ["todo-item", "user-profile"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "completed",
+            "timestamp": null
+          }
+        ]
+      },
+      "issue": "UP-088",
+      "name": "profile-completed"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["anchor"], "retainedIds": [] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "identityTags": ["anchor"],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "anchor",
+                  "id": "anchor",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache", "anchor"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ]
+      },
+      "issue": "UP-088",
+      "name": "custom-age"
+    },
+    {
+      "expected": { "archived": 1, "removedIds": ["anchor"], "retainedIds": [] },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "identityTags": ["anchor"],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "anchor",
+                  "id": "anchor",
+                  "namespace": "ops",
+                  "tags": ["todo-item", "anchor"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "completed",
+            "timestamp": null
+          }
+        ]
+      },
+      "issue": "UP-088",
+      "name": "custom-completed"
+    },
+    {
+      "expected": { "panic": "`DateTime - TimeDelta` overflowed" },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "old",
+                  "id": "old",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 4294967295, "tag": "web-search-cache" }]
+      },
+      "issue": "UP-093",
+      "name": "u32-age"
+    },
+    {
+      "expected": { "panic": "`DateTime - TimeDelta` overflowed" },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [{ "maxAgeDays": 4294967295, "tag": "todo-item" }],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "old",
+                  "id": "old",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ]
+      },
+      "issue": "UP-093",
+      "name": "u32-completed"
+    },
+    {
+      "expected": { "panic": "`DateTime - TimeDelta` overflowed" },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "old",
+                  "id": "old",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 96485805, "tag": "web-search-cache" }]
+      },
+      "issue": "UP-093",
+      "name": "first-invalid-age"
+    },
+    {
+      "expected": { "panic": "`DateTime - TimeDelta` overflowed" },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [{ "maxAgeDays": 96485805, "tag": "todo-item" }],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "old",
+                  "id": "old",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ]
+      },
+      "issue": "UP-093",
+      "name": "first-invalid-completed"
+    },
+    {
+      "expected": { "panic": "`DateTime - TimeDelta` overflowed" },
+      "input": {
+        "at": "2016-12-31T23:59:60.123456789Z",
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "old",
+                  "id": "old",
+                  "namespace": "ops",
+                  "tags": ["web-search-cache"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [{ "keepRecent": 0, "maxAgeDays": 96482460, "tag": "web-search-cache" }]
+      },
+      "issue": "UP-093",
+      "name": "leap-first-invalid-age"
+    },
+    {
+      "expected": { "panic": "`DateTime - TimeDelta` overflowed" },
+      "input": {
+        "at": "2016-12-31T23:59:60.123456789Z",
+        "completedRules": [{ "maxAgeDays": 96482460, "tag": "todo-item" }],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2025-06-01T00:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "old",
+                  "id": "old",
+                  "namespace": "ops",
+                  "tags": ["todo-item"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ]
+      },
+      "issue": "UP-093",
+      "name": "leap-first-invalid-completed"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/background_brain.rs:L1164-L1260",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

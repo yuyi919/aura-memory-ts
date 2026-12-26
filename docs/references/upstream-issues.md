@@ -708,6 +708,7 @@
 - [trust.rs:L18-L26](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/trust.rs#L18-L26) 对身份标签承诺不衰减、不归档。[background_brain.rs:L678-L701](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L678-L701) 仅在修正已有 Identity 级别时读取这组标签。[record.rs:L408-L431](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L408-L431) 按层级和路径衰减，[guards.rs:L123-L144](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/guards.rs#L123-L144) 另读归档标签。默认的 `user-profile` 出现在 [trust.rs:L38-L41](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/trust.rs#L38-L41)，没有出现在 [trust.rs:L86-L96](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/trust.rs#L86-L96)。
 - [原始对照](../../fixtures/golden/phase-4/maintenance-lifecycle.json) 的 `profile-decay-archive` 让强度 0.06 的低层级用户资料在衰减阶段消失。`profile-reflect-archive` 关闭衰减后仍在晋升阶段删除低于生存线的资料。`identity-tag-decay` 保住了记录，强度却从 0.06 衰减到 `3d449ba6`。`custom-anchor-decay` 复现自定义身份标签失效。
 - [ADR 0062](../adr/0062-maintenance-lifecycle.md) 在单轮维护中单独收集永久身份 ID，两处归档都跳过它们，保持原强度。不改变 `pinned`、宿主标签保护位或原始层级。
+- [background_brain.rs:L1219-L1249](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1219-L1249) 在后置归档中也只调用通用保护。[四组归档对照](../../fixtures/golden/phase-4/maintenance-archival.json) 证明默认 `user-profile` 和自定义 `anchor` 的低层级记录，在年龄和完成规则下都被删除。[ADR 0063](../adr/0063-maintenance-archival.md) 对两条路径应用相同的身份保护。
 
 ## UP-089
 
@@ -732,3 +733,19 @@
 - [maintenance_service.rs:L120-L144](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L120-L144) 只遍历权重键清边，且位于晋升之前。[background_brain.rs:L1014-L1025](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1014-L1025) 再次删除死亡记录后没有清理活端。[maintenance_service.rs:L170-L182](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L170-L182) 把这个结果提交给存储。
 - [原始对照](../../fixtures/golden/phase-4/maintenance-lifecycle.json) 的 `reflect-dangling-edge` 关闭衰减后仍归档 `dead`，`live` 的连接和类型都指向它。`decay-dangling-type` 中即使衰减开启，仅有类型的条目也会残留。两组重新读取原版存储结果相同。
 - [ADR 0062](../adr/0062-maintenance-lifecycle.md) 在两处归档结束后，按本轮实际移除的 ID 清掉权重与类型，保留 `causedById` 作为历史来源。未出现在当前授权窗口里的其他目标不据此删除。
+
+## UP-092
+
+### 刚完成的旧任务在下一次维护中被立即删除
+
+- [aura.rs:L4975-L5000](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L4975-L5000) 更新元数据时保留原始 `timestamp`。[background_brain.rs:L1232-L1258](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1232-L1258) 处理终态记录时先查 `completed_at`，缺失或解析失败后用旧 `timestamp`、元数据 `created_at` 或 [background_brain.rs:L1164-L1180](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1164-L1180) 的记录创建时间替代。完成后的保留期因此可能在任务完成前就已结束。
+- [真实更新实验](../../scripts/fixtures/archival-transition.rs) 用 `CognitiveStore` 写入 2020 年创建的活动任务。初次维护归档 0 条。只更新状态为 `completed` 或另带无效完成时间，第二次维护均删除 1 条。写入当前完成时间则保留。[五组固定时钟对照](../../fixtures/golden/phase-4/maintenance-archival.json) 还覆盖 `scheduled-task` 与两种创建时间回退。
+- [ADR 0063](../adr/0063-maintenance-archival.md) 规定完成规则只接受有效完成时刻。缺失时保留并报告待核实 ID。年龄规则仍独立运行，单独的缓存过期条件不受影响。
+
+## UP-093
+
+### 规则天数在允许的整数范围内仍可能使归档中断
+
+- [background_brain.rs:L25-L54](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L25-L54) 允许无符号 32 位天数。[background_brain.rs:L1208-L1212](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1208-L1212) 和 [background_brain.rs:L1232-L1236](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1232-L1236) 在匹配前直接按天做日期减法，结果可能早于 Chrono 0.4.45 支持的最小日期。
+- [六组原始诊断](../../fixtures/golden/phase-4/maintenance-archival.json) 分别运行年龄与完成规则。`2026-02-28T12:00:00Z` 下 96,485,804 天可用，再多一天和 `u32::MAX` 都报 `overflowed`。闰秒 `2016-12-31T23:59:60.123456789Z` 下 96,482,459 天仍可用，再多一天也触发 panic。
+- [ADR 0063](../adr/0063-maintenance-archival.md) 在生成移除名单前检查每条规则减去偏移后的实际日期。越界时整批拒绝，保留输入。

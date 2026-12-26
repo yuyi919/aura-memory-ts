@@ -1113,3 +1113,9 @@ const history = summarizeMaintenanceHistory({
 `identityTags` 和 `nonIdentityTags` 分别替换默认集合，空数组明确清空。各行的 `archiveProtected` 仍由宿主填入。永久身份标签保护强度和存在性，不重写 `pinned`。`previousConfidence` 仅用于当前轮，返回记录不携带该前值。下一次观察置信度有变化时，使用变更前的值重新填入。
 
 预演不提交任何数据。调用方不能按返回位置覆盖输入，不能用部分结果继续晋升。临时标签升入身份层被拦截时查看 `reflect.blockedNonIdentity`。详见 [ADR 0062](../../docs/adr/0062-maintenance-lifecycle.md)。
+
+### 归档预演
+
+`previewMaintenanceArchival({ namespace, at, records })` 返回已授权单域的 `removedIds`、`archived`、筛选和清边后的 `records`，以及缺少有效完成时间的 `missingCompletionIds`。`at` 是显式 RFC3339 时钟。每条 `ArchivalRecord` 提供 `row`、以 Unix 秒表示的 `createdAt`，以及可为空的 `status`、`timestamp`、`createdAtMetadata`、`completedAt`。`row.graph.salience` 必填，`row.archiveProtected` 由宿主传入。标记任务完成时应提供本次实际完成时刻。
+
+`rules` 和 `completedRules` 分别控制按年龄与按完成时间归档。省略采用默认值，传 `[]` 单独关闭。按年龄归档先执行，混有缓存标签的任务可能因此到期。仅按完成时间归档时，缺失或无效的完成时间不会导致误删。预演不写数据，调用方应先核实缺失时间和混用标签。详见 [ADR 0063](../../docs/adr/0063-maintenance-archival.md)。
