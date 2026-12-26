@@ -1,7 +1,8 @@
 import type { PolicyHint, SurfacedPolicyHint } from "./generated/memory.ts"
 import { sourceTypeRank } from "./guard.ts"
 import { compareUtf8 } from "./lexical.ts"
-import { policyActions, policyTextLimit, truncatePolicy } from "./policy-hints.ts"
+import { policyActions, policyTextLimit } from "./policy-hints.ts"
+import { truncateScalars } from "./semantic-words.ts"
 
 // @aura-source src/policy.rs:L887-L897
 export const policyLimit = 10
@@ -90,7 +91,7 @@ export function selectPolicyHints(
     // @aura-issue UP-063 (docs/references/upstream-issues.md#up-063)
     const n = domains.get(hint.domain) ?? 0
     if (n >= perDomain || keys.has(hint.key)) continue
-    const text = truncatePolicy(hint.recommendation, policyTextLimit)
+    const text = truncateScalars(hint.recommendation, policyTextLimit)
     if (texts.has(text)) continue
     keys.add(hint.key)
     texts.add(text)

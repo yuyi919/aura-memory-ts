@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "expected": { "reportedGaps": 1 },
+      "input": { "bridges": 0, "membersPerCluster": 65535, "tags": ["a", "b"] },
+      "issue": "UP-076",
+      "name": "equal-disjoint-65535"
+    },
+    {
+      "expected": { "reportedGaps": 0 },
+      "input": { "bridges": 0, "membersPerCluster": 65536, "tags": ["a", "b"] },
+      "issue": "UP-076",
+      "name": "equal-disjoint-65536"
+    },
+    {
+      "expected": { "reportedGaps": 1 },
+      "input": { "bridges": 0, "membersPerCluster": 65537, "tags": ["a", "b"] },
+      "issue": "UP-076",
+      "name": "equal-disjoint-65537"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/insights.rs:L573-L656",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

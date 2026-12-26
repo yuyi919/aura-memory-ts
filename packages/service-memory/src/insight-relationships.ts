@@ -195,6 +195,8 @@ function chains(nodes: InsightNodes) {
 
 // @aura-source src/insights.rs:L68-L78
 export function detectRelationshipInsights(input: InsightWindow): readonly Insight[] {
-  const nodes = readInsightWindow(input)
+  return relationshipInsights(readInsightWindow(input))
+}
+export function relationshipInsights(nodes: InsightNodes): readonly Insight[] {
   return [...tagInsights(nodes), ...activity(nodes), ...connections(nodes), ...chains(nodes)]
 }

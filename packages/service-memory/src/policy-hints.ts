@@ -11,6 +11,7 @@ import { compareUtf8 } from "./lexical.ts"
 import { hasText } from "./model.ts"
 import { assessPolicyEvidence } from "./policy-evidence.ts"
 import type { PolicySnapshot } from "./policy-input.ts"
+import { truncateScalars } from "./semantic-words.ts"
 import { tieKey } from "./tie-key.ts"
 
 const f32 = Math.fround
@@ -35,17 +36,6 @@ function domainOf(causes: readonly CausalRecord[]) {
     .slice(0, 2)
     .map(([tag]) => tag.replaceAll("%", "%25").replaceAll("/", "%2F"))
     .join("/")
-}
-
-// @aura-source src/policy.rs:L826-L833
-export function truncatePolicy(text: string, max: number) {
-  let result = "",
-    i = 0
-  for (const ch of text) {
-    if (i++ === max) return result + "..."
-    result += ch
-  }
-  return result
 }
 
 // @aura-source src/policy.rs:L685-L725
@@ -81,7 +71,7 @@ function recommend(
   content: string,
   view: "audit" | "surface",
 ) {
-  const prefix = "'" + truncatePolicy(content, 80) + "' in domain ["
+  const prefix = "'" + truncateScalars(content, 80) + "' in domain ["
   const render = (tag: string) => template(assessment, prefix + tag + "]")
   if (view === "surface") {
     const budget = policyTextLimit - Array.from(render("")).length

@@ -33,3 +33,15 @@ export function trimWords(result: string) {
   while (end > start && /\p{White_Space}/u.test(result.charAt(end - 1))) end--
   return result.slice(start, end)
 }
+
+// @aura-source src/insights.rs:L778-L786
+// @aura-source src/policy.rs:L826-L833
+export function truncateScalars(text: string, max: number) {
+  let result = "",
+    i = 0
+  for (const ch of text) {
+    if (i++ === max) return result + "..."
+    result += ch
+  }
+  return result
+}

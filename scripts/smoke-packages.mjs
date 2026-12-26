@@ -136,6 +136,13 @@ try {
     const insightSnapshot={namespace:"lab",at:100,records:[{row:atRisk,semanticType:"contradiction",lastActivated:1,activationVelocity:0}]}
     assert.deepEqual(detectRelationshipInsights(insightSnapshot)[0].recordIds,["p"])
     assert.throws(()=>detectRelationshipInsights({...insightSnapshot,at:0}))
+    import { detectCrossDomainInsights,detectInsights } from ${memory}
+    const crossView=detectCrossDomainInsights(insightSnapshot)
+    assert.deepEqual(crossView.insights,[])
+    assert.deepEqual(crossView.knowledgeGaps,{checked:0,complete:true})
+    assert.deepEqual(detectInsights(insightSnapshot).insights.slice(0,2).map(h=>h.phase),["RecordHealth","Relationships"])
+    for(const k of ["indexLiveNodes","serendipity","knowledgeGaps","decisionConflicts","healthRows","relationshipInsights","truncateScalars"]) assert.equal(k in (await import(${memory})),false)
+
     assert.equal("readInsightWindow" in (await import(${memory})),false)
 
     for (const name of ["insight","insightFields","lifecycleProtected","readDecayRows","promotionBlock","captureInsightRow"]) assert.equal(name in (await import(${memory})),false)
@@ -522,6 +529,14 @@ try {
     const insightRows:readonly InsightRecord[]=decayInput.map(row=>({row,semanticType:"event",activationVelocity:0,lastActivated:1}))
     const insightSnapshot:InsightWindow={at:1,namespace:"lab",records:insightRows}
     const relationshipReports:readonly Insight[]=detectRelationshipInsights(insightSnapshot)
+    import { detectInsights,detectCrossDomainInsights,type InsightBudget,type InsightReport } from ${memory}
+    const insightReports:InsightReport=detectInsights(insightSnapshot)
+    const decisionBudget:InsightBudget=detectCrossDomainInsights(insightSnapshot).decisions
+    // @ts-expect-error the report cannot be marked complete by a caller
+    decisionBudget.complete=true
+    // @ts-expect-error a report cannot be used to generate new insights
+    detectInsights(insightReports)
+
     // @ts-expect-error no implicit current time
     detectRelationshipInsights({namespace:"lab",records:insightRows})
     // @ts-expect-error relationship inputs include activity
@@ -950,6 +965,10 @@ try {
       if(detectHealthInsights("lab",[]).length) throw new Error("unexpected health report")
       import {detectRelationshipInsights} from ${memory}
       if(detectRelationshipInsights({namespace:"lab",at:1,records:[]}).length) throw new Error("unexpected relationship report")
+      import { detectInsights,detectCrossDomainInsights } from ${memory}
+      const emptyWindow={namespace:"lab",at:1,records:[]}
+      if(detectInsights(emptyWindow).insights.length||!detectCrossDomainInsights(emptyWindow).serendipity.complete) throw new Error("unexpected aggregate report")
+
 
 
       const maintenance = makeMaintenanceGraph("lab",[],()=>Effect.void)
