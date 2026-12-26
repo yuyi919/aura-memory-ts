@@ -1041,3 +1041,9 @@ const removed = target ? history.retractPolicyHint(input, target, "outdated") : 
 `detectHealthInsights(namespace, rows)` 与 `previewMemoryDecay` 使用相同的单域 `DecayRecord` 快照。只传普通数据对象和稠密数组，不使用 getter 或代理。宿主须明确给出置顶、替代时间和按当前标签体系计算的归档保护。返回只读 `Insight` 列表，先列 `decay_risks`，再列 `promotion_candidates`。空组省略。记录 ID 按 UTF-8 排序，字符串证据以 `{ key, value }` 数组表示。
 
 强度在 `[0.05, 0.15)` 且无归档保护才进入预警。预警可能早于实际归档多轮。基本晋升候选不代表获准自动晋升，需要另查 `inspectMemoryDynamics(...).canAutoPromote`。本入口不写入记录。见 [ADR 0055](../../docs/adr/0055-record-health-insights.md)。
+
+### 关系洞察
+
+同一时刻、同一命名空间的完整授权窗口可交给 `detectRelationshipInsights(window)`。`window` 包含 `namespace`、Unix 秒 `at` 和 `records`。每项提供 `row`（上面的 `DecayRecord`）、`semanticType`、`lastActivated`（Unix 秒）和 `activationVelocity`。所有字段使用普通数据。未来激活时间、重复 ID 或混域将拒绝整批。
+
+检测结果依次涵盖标签簇、潜在层级冲突和明确矛盾、长期未访问与近期活跃、共激活、枢纽和因果链。共激活须有明确类型。只统计当前窗口内存在的另一端，缺失引用不会出现在输出里。因果链只展示每个根的一条路径，最多十跳。请把描述和标签当作待核查的数据。见 [ADR 0056](../../docs/adr/0056-relationship-insights.md)。

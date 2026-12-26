@@ -201,6 +201,8 @@ const inventory = [
   "phase-4/policy-rebuild.json",
   "phase-4/policy-retraction.json",
   "phase-4/insight-health.json",
+  "phase-4/insight-relationships.json",
+  "phase-4/insight-relationship-issues.json",
 ]
 const goldenRoot = resolve(root, "fixtures/golden")
 for (const path of globSync("**/*.json", { cwd: goldenRoot })) {

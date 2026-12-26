@@ -531,3 +531,43 @@
 - [insights.rs:L94-L118](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L94-L118) 只判断 `0.05 ≤ strength < 0.15`。[record.rs:L420-L431](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L420-L431) 对部分记录保持强度，[maintenance_service.rs:L97-L119](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L97-L119) 还要核对 [guards.rs:L131-L144](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/guards.rs#L131-L144) 的六类保护。预警遗漏了这个条件。
 - [原始对照](../../fixtures/golden/phase-4/insight-health.json) 的六个强度 0.06 单例均收到风险提示，实际保护均为真，衰减一步均不会归档。`mixed` 提示 8 条风险，其中只有 `ordinary-a` 和 `ordinary-b` 会归档。两条晋升候选不受影响。
 - [ADR 0055](../adr/0055-record-health-insights.md) 在原始强度区间内排除置顶、Identity、Refuted、有截止时间、被替代和标签保护的记录，再计算 ID、数量与文案。保留普通低强度预警，即使一次衰减尚不会归档。
+
+## UP-067
+
+### 同一记录重复列出标签即可凑出三条记录的簇
+
+- [insights.rs:L149-L178](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L149-L178) 与 [insights.rs:L185-L220](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L185-L220) 按每次出现的标签累加 ID，未核实成员唯一性或标签内容。
+- [原始对照](../../fixtures/golden/phase-4/insight-relationship-issues.json) 中 `one-member` 返回三次 `a`。`duplicate-conflict` 产生额外的簇和重复的冲突票，`blank-domain` 将三个空白标签当成主题。
+- [ADR 0056](../adr/0056-relationship-insights.md) 只用非空白标签，每条记录对每个原样标签只计一次。保持大小写和非空标签原有空格。
+
+## UP-068
+
+### 关系洞察会报告跨域成员、缺失端点与虚假度数
+
+- [aura.rs:L5691-L5694](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L5691-L5694) 将整个记录集交给检测器。[insights.rs:L149-L178](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L149-L178) 不区分命名空间，[insights.rs:L301-L350](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L301-L350) 不校验目标存在性，且直接取原始边数计算枢纽。
+- [`foreign`、`dangling` 与 `missing-hub`](../../fixtures/golden/phase-4/insight-relationship-issues.json) 分别将异域成员凑入簇、报告未提供的目标 ID、把自连与九条悬空边计成十个连接。全库调用本就可读这些域，不能据此推断宿主存在越权读取。
+- [ADR 0056](../adr/0056-relationship-insights.md) 对混域输入整体拒绝，只计算当前授权窗口里的非自身端点。记录本身的访问授权仍由宿主验证。
+
+## UP-069
+
+### 只靠标签生成的关联边被解释成共同召回
+
+- [graph.rs:L173-L224](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/graph.rs#L173-L224) 仅凭共享标签创建 `associative` 边。[insights.rs:L300-L325](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L300-L325) 只要求权重至少 0.5 并按 ID 取向，不检查关系类型。
+- [`auto-association`](../../fixtures/golden/phase-4/insight-relationship-issues.json) 让两条激活次数为零的记录共享两个标签。原版 `auto_connect` 建立 0.5 关联边，检测器随即声称存在强共激活。`untyped` 与 `causal` 也会触发同一文案。
+- [ADR 0056](../adr/0056-relationship-insights.md) 仅让同向明确标为 `coactivation` 的有效权重参与判断。[graph.rs:L117-L132](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/graph.rs#L117-L132) 会保留已有标签，因而旧记录即使后来共同召回，也可能缺乏可辨识的共激活类型。接受少报，避免把普通关联解释成实际共同召回。
+
+## UP-070
+
+### 单向强共激活边因 ID 字典序丢失
+
+- [record.rs:L505-L517](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L505-L517) 只写当前记录。[insights.rs:L301-L324](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L301-L324) 用起点 ID 小于终点 ID 作为去重条件，默认双向权重对称，缺失或不对称的方向会影响提示。
+- [原始对照](../../fixtures/golden/phase-4/insight-relationship-issues.json) 中 `reverse-only` 只有 `b → a` 权重 0.625，`weaker-first` 正向 0.25、反向 0.75，两组原版均无提示。
+- [ADR 0056](../adr/0056-relationship-insights.md) 先核对各方向的关系类型，按两个完整 ID 去重，取实际标为共激活的最大权重。两组各输出一次，显示 `0.62` 和 `0.75`。
+
+## UP-071
+
+### 分叉后的因果链由散列表顺序决定
+
+- [insights.rs:L353-L405](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L353-L405) 从无父节点的根出发，每跳都用 `values().find` 取遇到的第一个子节点，记录不变时也可能走向不同分支。
+- [`branches`](../../fixtures/golden/phase-4/insight-relationship-issues.json) 在同一根下放入 U+E000 与 U+10000 两个子节点。重建 256 次观察到两种路径，仅规范化结果集合，不重排路径。
+- [ADR 0056](../adr/0056-relationship-insights.md) 保留每个根一条链与十跳上限，每一步取 UTF-8 顺序首个子节点，即本例的 U+E000。此链不代表所有分支。
