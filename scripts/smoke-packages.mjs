@@ -80,6 +80,14 @@ try {
     assert.deepEqual(pairs,[{left:"m",right:"p",score:1}])
     assert.throws(()=>findSimilarMemoryPairs("other",scoped.map(({record})=>record),1))
     import { describeMemoryLevel, inspectMemoryDynamics } from ${memory}
+    import { GateRegistry, isRetentionActive } from ${memory}
+    assert.equal(GateRegistry.BELIEF_CHURN_STABLE_MAX,Math.fround(0.1))
+    assert.equal(Object.isFrozen(GateRegistry),true)
+    assert.equal(isRetentionActive(),false)
+    assert.equal(isRetentionActive({maxRecords:0xffff_ffff_ffff_ffffn}),true)
+    assert.throws(()=>isRetentionActive({maxRecords:2**53}))
+    assert.equal(isRetentionActive(Object.create({maxRecords:1})),false)
+    assert.throws(()=>isRetentionActive({maxRecords:undefined}))
     assert.equal(describeMemoryLevel(3).tier,"core")
     assert.equal(describeMemoryLevel(4).next,null)
     const review = {level:3,pinned:false,activationCount:20,connectionCount:0,strength:0.9,
@@ -284,6 +292,14 @@ try {
     findSimilarMemoryPairs("lab",[],1,[{left:"start"}])
     import { makeMaintenanceGraph, type GraphFrame, type GraphRecord, type GraphSnapshot, type GraphChange, type ConsolidationReport } from ${memory}
     import { inspectMemoryDynamics, describeMemoryLevel, type MemoryDynamicsInput, type MemoryDynamics, type MemoryLevel, type PromotionBlock, type RouteStateClass } from ${memory}
+    import { GateRegistry, isRetentionActive, type RetentionPolicy } from ${memory}
+    const retention: RetentionPolicy = {maxAgeDays:1, maxRecords:0xffff_ffff_ffff_ffffn}
+    const active: boolean = isRetentionActive(retention)
+    const threshold: number = GateRegistry.CONCEPT_FALSE_MERGE_MAX
+    // @ts-expect-error the shared thresholds are immutable
+    GateRegistry.CONCEPT_FALSE_MERGE_MAX = 1
+    // @ts-expect-error maxRecords must be an integer value, not a decimal string
+    isRetentionActive({maxRecords:"1"})
     const trusted: MemoryDynamicsInput = {level:1,activationCount:5,strength:1,connectionCount:0,
       tags:[],pinned:false,volatility:0,semanticType:"fact",salience:0,conflictMass:0}
     const level: MemoryLevel | null = describeMemoryLevel(trusted.level)
@@ -441,6 +457,8 @@ try {
       import { Layer, Effect } from "effect"
       findSimilarMemoryPairs("lab",[{namespace:"lab",id:"p",content:"start"}],1,[{left:"start",right:"begin"}])
       import { describeMemoryLevel, inspectMemoryDynamics } from ${memory}
+      import { GateRegistry, isRetentionActive } from ${memory}
+      if (GateRegistry.RECALL_LATENCY_MAX_MS!==2 || !isRetentionActive({maxRecords:1n})) throw new Error("gate values")
       if (!inspectMemoryDynamics({level:describeMemoryLevel().value,pinned:false,strength:1,activationCount:5,
         connectionCount:0,tags:[],salience:0,semanticType:"fact",conflictMass:0,volatility:0}).canAutoPromote) throw new Error("promotion")
       import { recordFeedback, memoryFeedback } from ${memory}

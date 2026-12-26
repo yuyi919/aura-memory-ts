@@ -594,3 +594,25 @@ fixture=fixtures/golden/phase-3/consolidation.json
 pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
 cmp "$work/formatted.json" "$fixture"
 ```
+
+## Phase 3 稳定性阈值与保留策略
+
+[阈值生成器](gates.rs)逐一读取上游的 22 个常量，把 `f32` 扩为 `f64` 后再输出。[策略生成器](retention.rs)直接调用 `RetentionPolicy::default` 与 `is_active`。输入采用十进制文本，能无损携带 64 位计数、半个最小正 `f32` 两侧的 `f64`，以及 JSON 数值无法表达的非有限值。下列命令需要 64 位 Rust 宿主和已缓存的锁定依赖。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for example in gates retention; do
+  cp "scripts/fixtures/$example.rs" "$work/examples/"
+  for run in 1 2; do
+    CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+      --frozen --locked --no-default-features --example "$example" > "$work/$run.json"
+  done
+  cmp "$work/1.json" "$work/2.json"
+  fixture="fixtures/golden/phase-3/$example.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```

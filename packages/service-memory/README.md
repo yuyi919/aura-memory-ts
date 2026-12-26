@@ -427,6 +427,19 @@ function preview(graphs: readonly GraphRecord[]) {
 
 每轮返回处理数 `decayed`、归档数 `archived`、本轮归档名单 `archivedIds` 和保留快照 `records`。第三个参数传 `false` 时仍校验并将强度和边权归一到 `f32`，保留该快照且不衰减。保护事实缺失会报错。结果仅供预演，勿据此直接删除在线记录。冲突刷新、晋升及原子提交需在完整维护流程中处理。见 [ADR 0025](../../docs/adr/0025-maintenance-decay.md)。
 
+## 检查保留策略与回放阈值
+
+```ts
+import { GateRegistry, isRetentionActive } from "@aura-memory/service-memory"
+
+const disabled = isRetentionActive() // false
+const ageOrCount = isRetentionActive({ maxAgeDays: 30, maxRecords: 1000 }) // true
+const rounded = isRetentionActive({ autoDeleteBelowStrength: 2 ** -150 }) // false
+const referenceMs = GateRegistry.RECALL_LATENCY_MAX_MS // 2
+```
+
+只读取普通选项对象的可枚举自有字段。任一字段大于零即启用，天数使用双精度，强度按单精度比较。计数接受非负安全整数和 64 位无符号 `bigint`。无效计数或拼错的选项会抛错。此查询不会触发删除。冻结的阈值表供回放评估使用。见 [ADR 0028](../../docs/adr/0028-stability-and-retention.md)。
+
 ## 从家庭与项目关系构建节点
 
 `makeStructuralGraph` 只读取宿主提供的同域记录。每个元素包含 `record`，可另带 `familyRelation`、`projectId`。先检查返回的 `relations`、`family` 和 `persons`，再决定是否装配 `nodes`。
