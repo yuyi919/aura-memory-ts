@@ -3,14 +3,6 @@ import { boostConnection } from "./activation.ts"
 import type { GraphEdges } from "./association.ts"
 import type { RecallSessionStats } from "./generated/memory.ts"
 
-// @aura-source src/graph.rs:L407-L412
-export function sessionSeconds(ms: number) {
-  // Duration::as_secs_f64 adds the fractional part to whole seconds.
-  // Dividing total milliseconds by 1000 can differ by one binary64 unit.
-  const part = ms % 1000
-  return (ms - part) / 1000 + part / 1000
-}
-
 type SessionBuffer = {
   readonly startedAt: number
   lastActivity: number

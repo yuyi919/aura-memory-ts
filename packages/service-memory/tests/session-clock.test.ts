@@ -7,7 +7,7 @@ import {
   makeRecallSession,
   makeTemporalMemory,
 } from "../src/index.ts"
-import { sessionSeconds } from "../src/session.ts"
+import { unixSeconds } from "../src/time.ts"
 import { clockAt } from "./clock.ts"
 
 test("at exactly 1,800,000 ms Rust rounds two of the nine elapsed times above 1,800 seconds", () => {
@@ -24,8 +24,8 @@ test.each(golden.cases)(
   ({ input, expected }) => {
     const start = Number(input.startMillis)
     const end = start + input.elapsedMillis
-    expect(sessionSeconds(start)).toBe(expected.last)
-    expect(sessionSeconds(end)).toBe(expected.now)
+    expect(unixSeconds(start)).toBe(expected.last)
+    expect(unixSeconds(end)).toBe(expected.now)
     const visit = makeRecallSession("visit")
     return Effect.runPromise(
       Effect.gen(function* () {

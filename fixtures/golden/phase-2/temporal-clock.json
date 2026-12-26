@@ -1,0 +1,1042 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "final": {
+          "activationCount": 4,
+          "activationVelocity": 75.99000549316406,
+          "createdAt": 1.1179999999999999,
+          "lastActivated": 1.1179999999999999,
+          "strength": 1.0
+        },
+        "initial": {
+          "activationCount": 0,
+          "activationVelocity": 0.0,
+          "createdAt": 1.1179999999999999,
+          "lastActivated": 1.1179999999999999,
+          "strength": 1.0
+        },
+        "ranked": [
+          {
+            "baseScore": 0.42499998211860657,
+            "kind": "external_source",
+            "score": 0.42499998211860657
+          }
+        ],
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 1.1179999999999999,
+              "lastActivated": 1.1179999999999999,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 1.1179999999999999,
+              "lastActivated": 1.1179999999999999,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 51.000003814697266,
+              "createdAt": 1.1179999999999999,
+              "lastActivated": 1.1179999999999999,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 3,
+              "activationVelocity": 65.70000457763672,
+              "createdAt": 1.1179999999999999,
+              "lastActivated": 1.1179999999999999,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "read": "1118",
+        "times": [1.1179999999999997, 1.1179999999999999, 1.118, 1.118],
+        "validFrom": null,
+        "validUntil": null,
+        "written": "1118"
+      },
+      "name": "1118 ms, open"
+    },
+    {
+      "expected": {
+        "final": {
+          "activationCount": 2,
+          "activationVelocity": 51.000003814697266,
+          "createdAt": 0.0,
+          "lastActivated": 1.1179999999999999,
+          "strength": 1.0
+        },
+        "initial": {
+          "activationCount": 0,
+          "activationVelocity": 0.0,
+          "createdAt": 0.0,
+          "lastActivated": 0.0,
+          "strength": 1.0
+        },
+        "ranked": [],
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 1.0
+            },
+            "business": [],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 1.0
+            },
+            "business": [],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 0.0,
+              "lastActivated": 1.1179999999999999,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 51.000003814697266,
+              "createdAt": 0.0,
+              "lastActivated": 1.1179999999999999,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "read": "1118",
+        "times": [1.1179999999999997, 1.1179999999999999, 1.118, 1.118],
+        "validFrom": 1.118,
+        "validUntil": null,
+        "written": "0"
+      },
+      "name": "1118 ms, start"
+    },
+    {
+      "expected": {
+        "final": {
+          "activationCount": 3,
+          "activationVelocity": 65.70000457763672,
+          "createdAt": 0.0,
+          "lastActivated": 1.1179999999999999,
+          "strength": 1.0
+        },
+        "initial": {
+          "activationCount": 0,
+          "activationVelocity": 0.0,
+          "createdAt": 0.0,
+          "lastActivated": 0.0,
+          "strength": 1.0
+        },
+        "ranked": [
+          {
+            "baseScore": 0.42499998211860657,
+            "kind": "external_source",
+            "score": 0.42499998211860657
+          }
+        ],
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 0.0,
+              "lastActivated": 1.1179999999999999,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 51.000003814697266,
+              "createdAt": 0.0,
+              "lastActivated": 1.1179999999999999,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 51.000003814697266,
+              "createdAt": 0.0,
+              "lastActivated": 1.1179999999999999,
+              "strength": 1.0
+            },
+            "business": [],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 51.000003814697266,
+              "createdAt": 0.0,
+              "lastActivated": 1.1179999999999999,
+              "strength": 1.0
+            },
+            "business": [],
+            "system": []
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "read": "1118",
+        "times": [1.1179999999999997, 1.1179999999999999, 1.118, 1.118],
+        "validFrom": null,
+        "validUntil": 1.118,
+        "written": "0"
+      },
+      "name": "1118 ms, end"
+    },
+    {
+      "expected": {
+        "final": {
+          "activationCount": 3,
+          "activationVelocity": 65.70000457763672,
+          "createdAt": 1.1280000000000001,
+          "lastActivated": 1.1280000000000001,
+          "strength": 1.0
+        },
+        "initial": {
+          "activationCount": 0,
+          "activationVelocity": 0.0,
+          "createdAt": 1.1280000000000001,
+          "lastActivated": 1.1280000000000001,
+          "strength": 1.0
+        },
+        "ranked": [
+          {
+            "baseScore": 0.42499998211860657,
+            "kind": "external_source",
+            "score": 0.42499998211860657
+          }
+        ],
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 1.1280000000000001,
+              "lastActivated": 1.1280000000000001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 1.1280000000000001,
+              "lastActivated": 1.1280000000000001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 1.1280000000000001,
+              "lastActivated": 1.1280000000000001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 51.000003814697266,
+              "createdAt": 1.1280000000000001,
+              "lastActivated": 1.1280000000000001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "read": "1128",
+        "times": [1.128, 1.1280000000000001, 1.128, 1.1280000000000003],
+        "validFrom": null,
+        "validUntil": null,
+        "written": "1128"
+      },
+      "name": "1128 ms, open"
+    },
+    {
+      "expected": {
+        "final": {
+          "activationCount": 5,
+          "activationVelocity": 83.19300842285156,
+          "createdAt": 0.0,
+          "lastActivated": 1.1280000000000001,
+          "strength": 1.0
+        },
+        "initial": {
+          "activationCount": 0,
+          "activationVelocity": 0.0,
+          "createdAt": 0.0,
+          "lastActivated": 0.0,
+          "strength": 1.0
+        },
+        "ranked": [
+          {
+            "baseScore": 0.42499998211860657,
+            "kind": "external_source",
+            "score": 0.42499998211860657
+          }
+        ],
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 0.0,
+              "lastActivated": 1.1280000000000001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 51.000003814697266,
+              "createdAt": 0.0,
+              "lastActivated": 1.1280000000000001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 3,
+              "activationVelocity": 65.70000457763672,
+              "createdAt": 0.0,
+              "lastActivated": 1.1280000000000001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 4,
+              "activationVelocity": 75.99000549316406,
+              "createdAt": 0.0,
+              "lastActivated": 1.1280000000000001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "read": "1128",
+        "times": [1.128, 1.1280000000000001, 1.128, 1.1280000000000003],
+        "validFrom": 1.128,
+        "validUntil": null,
+        "written": "0"
+      },
+      "name": "1128 ms, start"
+    },
+    {
+      "expected": {
+        "final": {
+          "activationCount": 0,
+          "activationVelocity": 0.0,
+          "createdAt": 0.0,
+          "lastActivated": 0.0,
+          "strength": 1.0
+        },
+        "initial": {
+          "activationCount": 0,
+          "activationVelocity": 0.0,
+          "createdAt": 0.0,
+          "lastActivated": 0.0,
+          "strength": 1.0
+        },
+        "ranked": [],
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 1.0
+            },
+            "business": [],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 1.0
+            },
+            "business": [],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 1.0
+            },
+            "business": [],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 1.0
+            },
+            "business": [],
+            "system": []
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "read": "1128",
+        "times": [1.128, 1.1280000000000001, 1.128, 1.1280000000000003],
+        "validFrom": null,
+        "validUntil": 1.128,
+        "written": "0"
+      },
+      "name": "1128 ms, end"
+    },
+    {
+      "expected": {
+        "final": {
+          "activationCount": 4,
+          "activationVelocity": 75.99000549316406,
+          "createdAt": 1.347,
+          "lastActivated": 1.347,
+          "strength": 1.0
+        },
+        "initial": {
+          "activationCount": 0,
+          "activationVelocity": 0.0,
+          "createdAt": 1.347,
+          "lastActivated": 1.347,
+          "strength": 1.0
+        },
+        "ranked": [
+          {
+            "baseScore": 0.42499998211860657,
+            "kind": "external_source",
+            "score": 0.42499998211860657
+          }
+        ],
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 1.347,
+              "lastActivated": 1.347,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 1.347,
+              "lastActivated": 1.347,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 51.000003814697266,
+              "createdAt": 1.347,
+              "lastActivated": 1.347,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 3,
+              "activationVelocity": 65.70000457763672,
+              "createdAt": 1.347,
+              "lastActivated": 1.347,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "read": "1347",
+        "times": [1.3469999999999998, 1.347, 1.347, 1.3470000000000002],
+        "validFrom": null,
+        "validUntil": null,
+        "written": "1347"
+      },
+      "name": "1347 ms, open"
+    },
+    {
+      "expected": {
+        "final": {
+          "activationCount": 4,
+          "activationVelocity": 75.99000549316406,
+          "createdAt": 0.0,
+          "lastActivated": 1.347,
+          "strength": 1.0
+        },
+        "initial": {
+          "activationCount": 0,
+          "activationVelocity": 0.0,
+          "createdAt": 0.0,
+          "lastActivated": 0.0,
+          "strength": 1.0
+        },
+        "ranked": [
+          {
+            "baseScore": 0.42499998211860657,
+            "kind": "external_source",
+            "score": 0.42499998211860657
+          }
+        ],
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 1.0
+            },
+            "business": [],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 0.0,
+              "lastActivated": 1.347,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 51.000003814697266,
+              "createdAt": 0.0,
+              "lastActivated": 1.347,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 3,
+              "activationVelocity": 65.70000457763672,
+              "createdAt": 0.0,
+              "lastActivated": 1.347,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "read": "1347",
+        "times": [1.3469999999999998, 1.347, 1.347, 1.3470000000000002],
+        "validFrom": 1.347,
+        "validUntil": null,
+        "written": "0"
+      },
+      "name": "1347 ms, start"
+    },
+    {
+      "expected": {
+        "final": {
+          "activationCount": 1,
+          "activationVelocity": 30.000001907348633,
+          "createdAt": 0.0,
+          "lastActivated": 1.347,
+          "strength": 1.0
+        },
+        "initial": {
+          "activationCount": 0,
+          "activationVelocity": 0.0,
+          "createdAt": 0.0,
+          "lastActivated": 0.0,
+          "strength": 1.0
+        },
+        "ranked": [],
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 0.0,
+              "lastActivated": 1.347,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 0.0,
+              "lastActivated": 1.347,
+              "strength": 1.0
+            },
+            "business": [],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 0.0,
+              "lastActivated": 1.347,
+              "strength": 1.0
+            },
+            "business": [],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 0.0,
+              "lastActivated": 1.347,
+              "strength": 1.0
+            },
+            "business": [],
+            "system": []
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "read": "1347",
+        "times": [1.3469999999999998, 1.347, 1.347, 1.3470000000000002],
+        "validFrom": null,
+        "validUntil": 1.347,
+        "written": "0"
+      },
+      "name": "1347 ms, end"
+    },
+    {
+      "expected": {
+        "final": {
+          "activationCount": 3,
+          "activationVelocity": 65.70000457763672,
+          "createdAt": 1.9100000000000001,
+          "lastActivated": 1.9100000000000001,
+          "strength": 1.0
+        },
+        "initial": {
+          "activationCount": 0,
+          "activationVelocity": 0.0,
+          "createdAt": 1.9100000000000001,
+          "lastActivated": 1.9100000000000001,
+          "strength": 1.0
+        },
+        "ranked": [
+          {
+            "baseScore": 0.42499998211860657,
+            "kind": "external_source",
+            "score": 0.42499998211860657
+          }
+        ],
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 1.9100000000000001,
+              "lastActivated": 1.9100000000000001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 1.9100000000000001,
+              "lastActivated": 1.9100000000000001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 1.9100000000000001,
+              "lastActivated": 1.9100000000000001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 51.000003814697266,
+              "createdAt": 1.9100000000000001,
+              "lastActivated": 1.9100000000000001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "read": "1910",
+        "times": [1.91, 1.9100000000000001, 1.91, 1.9100000000000004],
+        "validFrom": null,
+        "validUntil": null,
+        "written": "1910"
+      },
+      "name": "1910 ms, open"
+    },
+    {
+      "expected": {
+        "final": {
+          "activationCount": 4,
+          "activationVelocity": 75.99000549316406,
+          "createdAt": 1000.001,
+          "lastActivated": 1000.001,
+          "strength": 1.0
+        },
+        "initial": {
+          "activationCount": 0,
+          "activationVelocity": 0.0,
+          "createdAt": 1000.001,
+          "lastActivated": 1000.001,
+          "strength": 1.0
+        },
+        "ranked": [
+          {
+            "baseScore": 0.42499998211860657,
+            "kind": "external_source",
+            "score": 0.42499998211860657
+          }
+        ],
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 1000.001,
+              "lastActivated": 1000.001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 1000.001,
+              "lastActivated": 1000.001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 51.000003814697266,
+              "createdAt": 1000.001,
+              "lastActivated": 1000.001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 3,
+              "activationVelocity": 65.70000457763672,
+              "createdAt": 1000.001,
+              "lastActivated": 1000.001,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "read": "1000001",
+        "times": [1000.0009999999999, 1000.001, 1000.001, 1000.0010000000001],
+        "validFrom": null,
+        "validUntil": null,
+        "written": "1000001"
+      },
+      "name": "1000001 ms, open"
+    },
+    {
+      "expected": {
+        "final": {
+          "activationCount": 4,
+          "activationVelocity": 75.99000549316406,
+          "createdAt": 1700000000.118,
+          "lastActivated": 1700000000.118,
+          "strength": 1.0
+        },
+        "initial": {
+          "activationCount": 0,
+          "activationVelocity": 0.0,
+          "createdAt": 1700000000.118,
+          "lastActivated": 1700000000.118,
+          "strength": 1.0
+        },
+        "ranked": [
+          {
+            "baseScore": 0.42499998211860657,
+            "kind": "external_source",
+            "score": 0.42499998211860657
+          }
+        ],
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 1700000000.118,
+              "lastActivated": 1700000000.118,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 1700000000.118,
+              "lastActivated": 1700000000.118,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 51.000003814697266,
+              "createdAt": 1700000000.118,
+              "lastActivated": 1700000000.118,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 3,
+              "activationVelocity": 65.70000457763672,
+              "createdAt": 1700000000.118,
+              "lastActivated": 1700000000.118,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "read": "1700000000118",
+        "times": [1700000000.1179998, 1700000000.118, 1700000000.118, 1700000000.1180003],
+        "validFrom": null,
+        "validUntil": null,
+        "written": "1700000000118"
+      },
+      "name": "1700000000118 ms, open"
+    },
+    {
+      "expected": {
+        "final": {
+          "activationCount": 4,
+          "activationVelocity": 75.99000549316406,
+          "createdAt": 2147483000.004,
+          "lastActivated": 2147483000.004,
+          "strength": 1.0
+        },
+        "initial": {
+          "activationCount": 0,
+          "activationVelocity": 0.0,
+          "createdAt": 2147483000.004,
+          "lastActivated": 2147483000.004,
+          "strength": 1.0
+        },
+        "ranked": [
+          {
+            "baseScore": 0.42499998211860657,
+            "kind": "external_source",
+            "score": 0.42499998211860657
+          }
+        ],
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 2147483000.004,
+              "lastActivated": 2147483000.004,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": []
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 2147483000.004,
+              "lastActivated": 2147483000.004,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 51.000003814697266,
+              "createdAt": 2147483000.004,
+              "lastActivated": 2147483000.004,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          },
+          {
+            "activity": {
+              "activationCount": 3,
+              "activationVelocity": 65.70000457763672,
+              "createdAt": 2147483000.004,
+              "lastActivated": 2147483000.004,
+              "strength": 1.0
+            },
+            "business": [0.42499998211860657],
+            "system": [0.42499998211860657]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "read": "2147483000004",
+        "times": [2147483000.0039997, 2147483000.004, 2147483000.004, 2147483000.0040002],
+        "validFrom": null,
+        "validUntil": null,
+        "written": "2147483000004"
+      },
+      "name": "2147483000004 ms, open"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/record.rs:L214-L230",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
