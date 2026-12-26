@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:56Z'
-updated_date: '2026-12-26T09:21:57Z'
+updated_date: '2026-12-26T09:38:48Z'
 labels:
   - phase-3
   - salience
@@ -39,13 +39,13 @@ ordinal: 19000
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 SalienceScorer Psi 值域严格 clamped 至 [0, 10] 并支持自定义权重
-- [ ] #2 默认规则分类器符合 LLM Context 契约且支持多语言 Unicode 词边界
+- [x] #2 默认规则分类器符合 LLM Context 契约且支持多语言 Unicode 词边界
 - [ ] #3 experience.rs 置信度上下界与确认 Tanimoto 阈值常量完整对齐
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 补充多语言词边界测试、香农熵边界测试与可替换 Mock LLM Layer 测试
+- [x] #1 补充多语言词边界测试、香农熵边界测试与可替换 Mock LLM Layer 测试
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -62,4 +62,6 @@ TASK-4.13 完成显著性部分。无上下文公式和正值共鸣严格对照�
 TASK-4.13 在扩大独立复核时发现 n=86 幂运算误差，撤回评分项验收。
 
 TASK-4.13 按 UP-010 修正 FMA 后复核通过，恢复显著性项验收。保留 TASK-4.2 进行中，等待分类 Layer 与经验阈值。
+
+TASK-4.14 已完成 LLM 单轴显式分类、英语与乌克兰语整词规则、Unicode 18 边界和 Mock 替换。242 + 16 组 Rust 对照及 8 项业务测试双端通过，保留 UP-011 的 5 个上游真实写入观察。显著性和分类满足 DoD。下项核验 experience.rs 数值边界。
 <!-- SECTION:NOTES:END -->

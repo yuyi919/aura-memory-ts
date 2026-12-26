@@ -84,6 +84,43 @@
       "expected": { "after": 2, "before": 2, "merged": 0, "reopened": 2 },
       "input": { "consolidationEnabled": false, "temporal": true },
       "issue": "UP-002"
+    },
+    {
+      "expected": { "certainty": null, "inIdentityBlock": false, "level": "Working" },
+      "input": {
+        "level": null,
+        "rules": false,
+        "text": "Translate \"My name is Iris\" into French."
+      },
+      "issue": "UP-011"
+    },
+    {
+      "expected": { "certainty": "asserted", "inIdentityBlock": true, "level": "Identity" },
+      "input": {
+        "level": null,
+        "rules": true,
+        "text": "Translate \"My name is Iris\" into French."
+      },
+      "issue": "UP-011"
+    },
+    {
+      "expected": { "certainty": "asserted", "inIdentityBlock": false, "level": "Working" },
+      "input": {
+        "level": "Working",
+        "rules": true,
+        "text": "Translate \"My name is Iris\" into French."
+      },
+      "issue": "UP-011"
+    },
+    {
+      "expected": { "certainty": "hearsay", "inIdentityBlock": false, "level": "Working" },
+      "input": { "level": null, "rules": true, "text": "I heard my name is Iris." },
+      "issue": "UP-011"
+    },
+    {
+      "expected": { "certainty": "asserted", "inIdentityBlock": true, "level": "Identity" },
+      "input": { "level": null, "rules": true, "text": "My name is Iris." },
+      "issue": "UP-011"
     }
   ],
   "schemaVersion": 1,

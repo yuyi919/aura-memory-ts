@@ -35,6 +35,8 @@ createMemory() 或调用方提供的 Effect Layer
 
 [ADR 0010](adr/0010-in-memory-multisignal.md) 允许显式装配 `MultiSignalMemory`。内存 `Algorithm.rank` 在可见记录中收集 SDR、BM25、字节 3-gram 及[可选标签](adr/0012-tag-jaccard.md)候选并按 RRF 融合，保持默认 BM25。[ADR 0014](adr/0014-recall-expansion.md) 允许在可见集内通过可信节点快照显式启用两跳关联与三跳因果追溯。[ADR 0015](adr/0015-recall-trust.md) 通过 Effect 时钟和受信来源快照控制候选保护、时效与重复折减。[ADR 0011](adr/0011-scoped-lexical-index.md) 规定两种路径各自按算法实例维护可见 BM25 倒排索引。实现与索引全部在平台中立的记忆服务内。提供 `Storage.search` 时仍由宿主返回完整页面。
 
+[ADR 0031](adr/0031-explicit-claim-classification.md) 在同一 `LLM` 上提供显式陈述分类。默认规则离线运行，写入和召回不调用分类器，身份短语命中不触发晋升。
+
 [ADR 0016](adr/0016-temporal-recall.md) 允许显式装配 `makeTemporalMemory`。独立内存实例持有写入时间与活动状态。同域索引保留全量统计，`recallAsOf` 只查业务有效性，`recallAt` 再检查系统写入时间并在命中后激活前十条。
 
 [ADR 0017](adr/0017-provenance-credibility.md) 在时态层显式提供来源重排。先按原页激活再调分，已有结果可只读重排。域名信誉独立计算。

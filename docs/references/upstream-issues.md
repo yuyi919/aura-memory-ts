@@ -81,3 +81,11 @@
 - [salience.rs:L253-L267](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/salience.rs#L253-L267) 使用 `f32::powf`，[salience.rs:L153-L159](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/salience.rs#L153-L159) 将总分按百分位舍入。原始独立共鸣输入为 `f32::from_bits(0x1fc17ed9)` 后接 85 个 1。在同一 Linux x86-64 二进制上，glibc 2.41 启用融合乘加时得到 `0x3f1991bd`，禁用后为 `0x3f1991be`。见[复现步骤](../../scripts/fixtures/README.md#融合乘加的宿主差异)。这是数学库分派差异。
 - 第一版 TS 在多个多项式中分别做乘法与加法，多一次舍入，命中后一个值。[修正公式](../adr/0030-contextual-salience.md) 在权重 `(0, 0, 0.023337997496128082)` 下会把总分从 0.03 推到 0.04。此处影响的是已接入上下文的 TS 公式。原始无上下文总分不读取相似度。
 - 选定参考 FMA 路径，TS 用精确整数对齐后一次舍入，保持两端一致。[固定样本](../../fixtures/golden/phase-3/salience.json) `fma-reciprocal-86` 和独立的百分位边界断言同时纳入 `verify`。更换参考平台需重跑原始对照。
+
+## UP-011
+
+**规则误判 · 翻译请求被纳入身份上下文**
+
+- [certainty.rs:L178-L218](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/certainty.rs#L178-L218) 在规范化时丢失双引号。[certainty.rs:L239-L257](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/certainty.rs#L239-L257) 未识别其他信号时返回 `asserted`，按子短语识别个人信息。[aura.rs:L1828-L1836](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L1828-L1836) 在未指定级别时据此升为 `Identity`，[recall.rs:L1159-L1205](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L1159-L1205) 可将这条记录纳入身份块。
+- [五组写入观察](../../fixtures/golden/phase-3/upstream-issues.json)在各自的临时库用 `recorded` 写入，直接对已保存的记录调用 `identity_block`。`Translate "My name is Iris" into French.` 在默认关闭规则时留在 `Working`，开启规则且未指定级别时与真实自述一样进入身份块。指定 `Working` 或改成 `I heard my name is Iris.` 均未进入。没有证据表明关闭规则的默认写入也会触发。
+- [ADR 0031](../adr/0031-explicit-claim-classification.md) 保留词表、分类和系数。`identityPhrase` 仅表示短语出现，调用分类不产生写入或身份晋升。[业务反例](../../packages/service-memory/tests/certainty-layer.test.ts)与上游观察分开验收。

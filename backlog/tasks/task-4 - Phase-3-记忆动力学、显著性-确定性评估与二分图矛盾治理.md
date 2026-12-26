@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:56Z'
-updated_date: '2026-12-26T07:37:05Z'
+updated_date: '2026-12-26T09:38:49Z'
 labels:
   - phase-3
   - dynamics
@@ -31,7 +31,7 @@ ordinal: 17000
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 激活、共召回、自适应衰减（含 Refuted 永久伤疤 1.0）与受控晋升门禁完整实现
-- [ ] #2 SalienceScorer 与 RuleClaimClassifierLayer 纯规则实现且支持 Unicode 词边界
+- [x] #2 SalienceScorer 与 RuleClaimClassifierLayer 纯规则实现且支持 Unicode 词边界
 - [ ] #3 Belief 假设打分与 BFS 二分图冲突消解通过奇环/边界测试及门禁 TASK-4.4
 <!-- AC:END -->
 
@@ -50,4 +50,6 @@ ordinal: 17000
 
 <!-- SECTION:NOTES:BEGIN -->
 TASK-4.1 已完成专门验收，含 TASK-4.5 至 TASK-4.10 的记录动力学、维护、反馈、合并、阈值与计数边界。下一步按 TASK-4.2 先对照显著性评分的 Unicode 与单精度边界。
+
+TASK-4.13 和 TASK-4.14 覆盖显著性与离线规则分类。TASK-4.2 仍待经验阈值，未开始信念冲突的签收。
 <!-- SECTION:NOTES:END -->

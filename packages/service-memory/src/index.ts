@@ -10,6 +10,9 @@ export {
   AlgorithmError,
   AuraLLM as LLM,
   EmbeddingError,
+  ClassificationError,
+  type ClaimCertainty,
+  type ClaimAssessment,
   type EmbedKind,
   StorageError,
   type MemoryDynamicsInput,
@@ -65,7 +68,13 @@ export {
   MultiSignalMemory,
 } from "./layers.ts"
 export { createMemory } from "./client.ts"
-export { DefaultNoopLlmLayer, withEmbeddings } from "./embedding-layer.ts"
+export { classifyClaim, makeClaimClassifierLayer } from "./claim-layer.ts"
+export { parseClaimCertainty } from "./certainty.ts"
+export {
+  DefaultNoopLlmLayer,
+  DefaultNoopLlmLayer as RuleClaimClassifierLayer,
+  withEmbeddings,
+} from "./embedding-layer.ts"
 export type { FusionMode } from "./fusion.ts"
 export type { MultiSignalOptions, RecallNode, RecallProvenance } from "./expansion.ts"
 export type { TrustSettings } from "./trust.ts"

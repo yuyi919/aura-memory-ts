@@ -1,0 +1,3477 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "чув"
+      },
+      "name": "HEARSAY_PHRASES-чув"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "чула"
+      },
+      "name": "HEARSAY_PHRASES-чула"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "чули"
+      },
+      "name": "HEARSAY_PHRASES-чули"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "кажуть"
+      },
+      "name": "HEARSAY_PHRASES-кажуть"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "говорять"
+      },
+      "name": "HEARSAY_PHRASES-говорять"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "подейкують"
+      },
+      "name": "HEARSAY_PHRASES-подейкують"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "за словами"
+      },
+      "name": "HEARSAY_PHRASES-за словами"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "згідно з"
+      },
+      "name": "HEARSAY_PHRASES-згідно з"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "як пишуть"
+      },
+      "name": "HEARSAY_PHRASES-як пишуть"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "пишуть що"
+      },
+      "name": "HEARSAY_PHRASES-пишуть що"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "із чуток"
+      },
+      "name": "HEARSAY_PHRASES-із чуток"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "з чуток"
+      },
+      "name": "HEARSAY_PHRASES-з чуток"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "ходять чутки"
+      },
+      "name": "HEARSAY_PHRASES-ходять чутки"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "нібито"
+      },
+      "name": "HEARSAY_PHRASES-нібито"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "начебто"
+      },
+      "name": "HEARSAY_PHRASES-начебто"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "мені казали"
+      },
+      "name": "HEARSAY_PHRASES-мені казали"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "мені сказали"
+      },
+      "name": "HEARSAY_PHRASES-мені сказали"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "мені розповіли"
+      },
+      "name": "HEARSAY_PHRASES-мені розповіли"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "мені розповідали"
+      },
+      "name": "HEARSAY_PHRASES-мені розповідали"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "нам сказали"
+      },
+      "name": "HEARSAY_PHRASES-нам сказали"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "нам казали"
+      },
+      "name": "HEARSAY_PHRASES-нам казали"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "стверджують"
+      },
+      "name": "HEARSAY_PHRASES-стверджують"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "повідомляють"
+      },
+      "name": "HEARSAY_PHRASES-повідомляють"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "i heard"
+      },
+      "name": "HEARSAY_PHRASES-i heard"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "we heard"
+      },
+      "name": "HEARSAY_PHRASES-we heard"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "heard that"
+      },
+      "name": "HEARSAY_PHRASES-heard that"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "they say"
+      },
+      "name": "HEARSAY_PHRASES-they say"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "people say"
+      },
+      "name": "HEARSAY_PHRASES-people say"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "everyone says"
+      },
+      "name": "HEARSAY_PHRASES-everyone says"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "according to"
+      },
+      "name": "HEARSAY_PHRASES-according to"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "apparently"
+      },
+      "name": "HEARSAY_PHRASES-apparently"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "reportedly"
+      },
+      "name": "HEARSAY_PHRASES-reportedly"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "allegedly"
+      },
+      "name": "HEARSAY_PHRASES-allegedly"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "rumor"
+      },
+      "name": "HEARSAY_PHRASES-rumor"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "rumour"
+      },
+      "name": "HEARSAY_PHRASES-rumour"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "word is"
+      },
+      "name": "HEARSAY_PHRASES-word is"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "as per"
+      },
+      "name": "HEARSAY_PHRASES-as per"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "i was told"
+      },
+      "name": "HEARSAY_PHRASES-i was told"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "we were told"
+      },
+      "name": "HEARSAY_PHRASES-we were told"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "told me"
+      },
+      "name": "HEARSAY_PHRASES-told me"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "told us"
+      },
+      "name": "HEARSAY_PHRASES-told us"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "is said to"
+      },
+      "name": "HEARSAY_PHRASES-is said to"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "сказав"
+      },
+      "name": "SPEECH_VERBS-сказав"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "сказала"
+      },
+      "name": "SPEECH_VERBS-сказала"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "сказали"
+      },
+      "name": "SPEECH_VERBS-сказали"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "казав"
+      },
+      "name": "SPEECH_VERBS-казав"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "казала"
+      },
+      "name": "SPEECH_VERBS-казала"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "казали"
+      },
+      "name": "SPEECH_VERBS-казали"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "розповів"
+      },
+      "name": "SPEECH_VERBS-розповів"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "розповіла"
+      },
+      "name": "SPEECH_VERBS-розповіла"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "розповідав"
+      },
+      "name": "SPEECH_VERBS-розповідав"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "розповідала"
+      },
+      "name": "SPEECH_VERBS-розповідала"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "розповіли"
+      },
+      "name": "SPEECH_VERBS-розповіли"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "говорив"
+      },
+      "name": "SPEECH_VERBS-говорив"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "говорила"
+      },
+      "name": "SPEECH_VERBS-говорила"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "пише"
+      },
+      "name": "SPEECH_VERBS-пише"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "писав"
+      },
+      "name": "SPEECH_VERBS-писав"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "писала"
+      },
+      "name": "SPEECH_VERBS-писала"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "повідомив"
+      },
+      "name": "SPEECH_VERBS-повідомив"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "повідомила"
+      },
+      "name": "SPEECH_VERBS-повідомила"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "повідомили"
+      },
+      "name": "SPEECH_VERBS-повідомили"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "стверджує"
+      },
+      "name": "SPEECH_VERBS-стверджує"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "стверджував"
+      },
+      "name": "SPEECH_VERBS-стверджував"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "said"
+      },
+      "name": "SPEECH_VERBS-said"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "say"
+      },
+      "name": "SPEECH_VERBS-say"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "says"
+      },
+      "name": "SPEECH_VERBS-says"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "told"
+      },
+      "name": "SPEECH_VERBS-told"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "mentioned"
+      },
+      "name": "SPEECH_VERBS-mentioned"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "wrote"
+      },
+      "name": "SPEECH_VERBS-wrote"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "writes"
+      },
+      "name": "SPEECH_VERBS-writes"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "reported"
+      },
+      "name": "SPEECH_VERBS-reported"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "claims"
+      },
+      "name": "SPEECH_VERBS-claims"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "claimed"
+      },
+      "name": "SPEECH_VERBS-claimed"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "може бути"
+      },
+      "name": "SPECULATIVE_PHRASES-може бути"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "можливо"
+      },
+      "name": "SPECULATIVE_PHRASES-можливо"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "не виключено"
+      },
+      "name": "SPECULATIVE_PHRASES-не виключено"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "не знаю чи"
+      },
+      "name": "SPECULATIVE_PHRASES-не знаю чи"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "важко сказати"
+      },
+      "name": "SPECULATIVE_PHRASES-важко сказати"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "може статися"
+      },
+      "name": "SPECULATIVE_PHRASES-може статися"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "припускаю"
+      },
+      "name": "SPECULATIVE_PHRASES-припускаю"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "теоретично"
+      },
+      "name": "SPECULATIVE_PHRASES-теоретично"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "якщо пощастить"
+      },
+      "name": "SPECULATIVE_PHRASES-якщо пощастить"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "maybe"
+      },
+      "name": "SPECULATIVE_PHRASES-maybe"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "might"
+      },
+      "name": "SPECULATIVE_PHRASES-might"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "could be"
+      },
+      "name": "SPECULATIVE_PHRASES-could be"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "possibly"
+      },
+      "name": "SPECULATIVE_PHRASES-possibly"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "perhaps"
+      },
+      "name": "SPECULATIVE_PHRASES-perhaps"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "not sure"
+      },
+      "name": "SPECULATIVE_PHRASES-not sure"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "may be"
+      },
+      "name": "SPECULATIVE_PHRASES-may be"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "there may"
+      },
+      "name": "SPECULATIVE_PHRASES-there may"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "i wonder"
+      },
+      "name": "SPECULATIVE_PHRASES-i wonder"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "hard to say"
+      },
+      "name": "SPECULATIVE_PHRASES-hard to say"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "who knows"
+      },
+      "name": "SPECULATIVE_PHRASES-who knows"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "theoretically"
+      },
+      "name": "SPECULATIVE_PHRASES-theoretically"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "мабуть"
+      },
+      "name": "HEDGE_PHRASES-мабуть"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "здається"
+      },
+      "name": "HEDGE_PHRASES-здається"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "схоже"
+      },
+      "name": "HEDGE_PHRASES-схоже"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "напевно"
+      },
+      "name": "HEDGE_PHRASES-напевно"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "ймовірно"
+      },
+      "name": "HEDGE_PHRASES-ймовірно"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "скоріш за все"
+      },
+      "name": "HEDGE_PHRASES-скоріш за все"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "скоріше за все"
+      },
+      "name": "HEDGE_PHRASES-скоріше за все"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "думаю"
+      },
+      "name": "HEDGE_PHRASES-думаю"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "вважаю"
+      },
+      "name": "HEDGE_PHRASES-вважаю"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "видно"
+      },
+      "name": "HEDGE_PHRASES-видно"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "вочевидь"
+      },
+      "name": "HEDGE_PHRASES-вочевидь"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "певно"
+      },
+      "name": "HEDGE_PHRASES-певно"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "probably"
+      },
+      "name": "HEDGE_PHRASES-probably"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "likely"
+      },
+      "name": "HEDGE_PHRASES-likely"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "seems"
+      },
+      "name": "HEDGE_PHRASES-seems"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "it seems"
+      },
+      "name": "HEDGE_PHRASES-it seems"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "looks"
+      },
+      "name": "HEDGE_PHRASES-looks"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "appears"
+      },
+      "name": "HEDGE_PHRASES-appears"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "i think"
+      },
+      "name": "HEDGE_PHRASES-i think"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "i believe"
+      },
+      "name": "HEDGE_PHRASES-i believe"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "i guess"
+      },
+      "name": "HEDGE_PHRASES-i guess"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "i suppose"
+      },
+      "name": "HEDGE_PHRASES-i suppose"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "presumably"
+      },
+      "name": "HEDGE_PHRASES-presumably"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "chances are"
+      },
+      "name": "HEDGE_PHRASES-chances are"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "arguably"
+      },
+      "name": "HEDGE_PHRASES-arguably"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "я народився"
+      },
+      "name": "IDENTITY_PHRASES-я народився"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "я народилася"
+      },
+      "name": "IDENTITY_PHRASES-я народилася"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "мій день народження"
+      },
+      "name": "IDENTITY_PHRASES-мій день народження"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "мене звати"
+      },
+      "name": "IDENTITY_PHRASES-мене звати"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "моє ім'я"
+      },
+      "name": "IDENTITY_PHRASES-моє ім'я"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "у мене алергія"
+      },
+      "name": "IDENTITY_PHRASES-у мене алергія"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "i was born"
+      },
+      "name": "IDENTITY_PHRASES-i was born"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "my birthday"
+      },
+      "name": "IDENTITY_PHRASES-my birthday"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "my name is"
+      },
+      "name": "IDENTITY_PHRASES-my name is"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "i am allergic"
+      },
+      "name": "IDENTITY_PHRASES-i am allergic"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "i'm allergic"
+      },
+      "name": "IDENTITY_PHRASES-i'm allergic"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I мені казали"
+      },
+      "name": "phrase-before-verb-мені казали"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I мені сказали"
+      },
+      "name": "phrase-before-verb-мені сказали"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I мені розповіли"
+      },
+      "name": "phrase-before-verb-мені розповіли"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I нам сказали"
+      },
+      "name": "phrase-before-verb-нам сказали"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I нам казали"
+      },
+      "name": "phrase-before-verb-нам казали"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I they say"
+      },
+      "name": "phrase-before-verb-they say"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I people say"
+      },
+      "name": "phrase-before-verb-people say"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I everyone says"
+      },
+      "name": "phrase-before-verb-everyone says"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I i was told"
+      },
+      "name": "phrase-before-verb-i was told"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I we were told"
+      },
+      "name": "phrase-before-verb-we were told"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I told me"
+      },
+      "name": "phrase-before-verb-told me"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I told us"
+      },
+      "name": "phrase-before-verb-told us"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I is said to"
+      },
+      "name": "phrase-before-verb-is said to"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "я said"
+      },
+      "name": "subject-я-1"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "я just said"
+      },
+      "name": "subject-я-2"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "я only just said"
+      },
+      "name": "subject-я-3"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "ми said"
+      },
+      "name": "subject-ми-1"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "ми just said"
+      },
+      "name": "subject-ми-2"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "ми only just said"
+      },
+      "name": "subject-ми-3"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "i said"
+      },
+      "name": "subject-i-1"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "i just said"
+      },
+      "name": "subject-i-2"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "i only just said"
+      },
+      "name": "subject-i-3"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "we said"
+      },
+      "name": "subject-we-1"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "we just said"
+      },
+      "name": "subject-we-2"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "we only just said"
+      },
+      "name": "subject-we-3"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": ""
+      },
+      "name": "empty"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": " … !\n—🪐 "
+      },
+      "name": "punctuation"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "Я сказав, що не прийду."
+      },
+      "name": "first-person-uk"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "Мама сказала, що прийде."
+      },
+      "name": "third-person-uk"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "МИ — вже — КАЗАЛИ!"
+      },
+      "name": "first-person-plural-uk"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I. She said no."
+      },
+      "name": "first-person-other-sentence"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "Said I"
+      },
+      "name": "first-person-after-verb"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "nothing TO say"
+      },
+      "name": "infinitive"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "to пише"
+      },
+      "name": "infinitive-uk-verb"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "to just say"
+      },
+      "name": "not-immediately-to"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I said no but she claimed otherwise."
+      },
+      "name": "second-verb-reports"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "Hard to say what they wrote."
+      },
+      "name": "after-infinitive"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "to say, according to Ada"
+      },
+      "name": "infinitive-hearsay-phrase"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "Probably, maybe… I heard it."
+      },
+      "name": "hearsay-beats-both"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "My doctor said it might, probably."
+      },
+      "name": "verb-beats-both"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "Може, мабуть, кажуть."
+      },
+      "name": "hearsay-beats-start"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I think it could be blue"
+      },
+      "name": "speculative-beats-hedge"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "Думаю, можливо."
+      },
+      "name": "speculative-beats-hedge-uk"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I said it seems right."
+      },
+      "name": "speech-falls-through-to-hedge"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "… Може, завтра?"
+      },
+      "name": "starts-with-mozhe"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "МОЖЕ"
+      },
+      "name": "only-mozhe"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "Вона може"
+      },
+      "name": "later-mozhe"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "Це може бути"
+      },
+      "name": "later-mozhe-phrase"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "Це може статися"
+      },
+      "name": "later-mozhe-event"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "можемо"
+      },
+      "name": "mozhe-prefix"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "May the mayor agree"
+      },
+      "name": "may-is-not-maybe"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "maybeish"
+      },
+      "name": "word-prefix"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "unlikely"
+      },
+      "name": "word-suffix"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "unsaid"
+      },
+      "name": "speech-substring"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "my name isn't"
+      },
+      "name": "phrase-boundaries"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "my birthdays"
+      },
+      "name": "identity-substring"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I heard my name is Alice"
+      },
+      "name": "identity-and-hearsay"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "My doctor asked if I was born today"
+      },
+      "name": "identity-indirect-question"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "It is false that I was born in May"
+      },
+      "name": "identity-negated"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "Можливо, я народилася тут"
+      },
+      "name": "identity-and-speculation"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "Probably, I was born here"
+      },
+      "name": "identity-and-hedge"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "mY—NaMe, \n\tIS… Ada"
+      },
+      "name": "punctuation-mixed-case"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "_i_was_born_"
+      },
+      "name": "underscore-separates"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "🪐Maybe🪐"
+      },
+      "name": "emoji-separates"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "𐐀maybe"
+      },
+      "name": "non-bmp-letter"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "maybe՘"
+      },
+      "name": "unicode-18-letter"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "maybe2"
+      },
+      "name": "numeric-suffix"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "²probably"
+      },
+      "name": "numeric-nondecimal"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "maybeͅ"
+      },
+      "name": "alphabetic-mark"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "maybéx"
+      },
+      "name": "accent-separates"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "maýbecome"
+      },
+      "name": "accent-inside"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "İthink"
+      },
+      "name": "dotted-i-expansion"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I’M ALLERGIC"
+      },
+      "name": "apostrophe-curly"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": true
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "МОЄ ІМ’Я"
+      },
+      "name": "apostrophe-curly-uk"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "I‘m allergic"
+      },
+      "name": "apostrophe-left"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "‘probably"
+      },
+      "name": "left-quote-separates"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "моє імʼя"
+      },
+      "name": "apostrophe-modifier"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "'maybe'"
+      },
+      "name": "apostrophe-quoted"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "maybe’"
+      },
+      "name": "apostrophe-trailing"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "\"maybe\""
+      },
+      "name": "double-quoted"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "blue"
+      },
+      "name": "source-recorded-false-blue"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "recorded",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "probably blue"
+      },
+      "name": "source-recorded-false-probably blue"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "maybe blue"
+      },
+      "name": "source-recorded-false-maybe blue"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "recorded",
+        "text": "apparently blue"
+      },
+      "name": "source-recorded-false-apparently blue"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "retrieved",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "recorded",
+        "text": "blue"
+      },
+      "name": "source-recorded-true-blue"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "retrieved",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "recorded",
+        "text": "probably blue"
+      },
+      "name": "source-recorded-true-probably blue"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "recorded",
+        "text": "maybe blue"
+      },
+      "name": "source-recorded-true-maybe blue"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "recorded",
+        "text": "apparently blue"
+      },
+      "name": "source-recorded-true-apparently blue"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "retrieved",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "retrieved",
+        "text": "blue"
+      },
+      "name": "source-retrieved-false-blue"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "retrieved",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "retrieved",
+        "text": "probably blue"
+      },
+      "name": "source-retrieved-false-probably blue"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "retrieved",
+        "text": "maybe blue"
+      },
+      "name": "source-retrieved-false-maybe blue"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "retrieved",
+        "text": "apparently blue"
+      },
+      "name": "source-retrieved-false-apparently blue"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "retrieved",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "retrieved",
+        "text": "blue"
+      },
+      "name": "source-retrieved-true-blue"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "retrieved",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "retrieved",
+        "text": "probably blue"
+      },
+      "name": "source-retrieved-true-probably blue"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "retrieved",
+        "text": "maybe blue"
+      },
+      "name": "source-retrieved-true-maybe blue"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "retrieved",
+        "text": "apparently blue"
+      },
+      "name": "source-retrieved-true-apparently blue"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "inferred",
+        "text": "blue"
+      },
+      "name": "source-inferred-false-blue"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "inferred",
+        "text": "probably blue"
+      },
+      "name": "source-inferred-false-probably blue"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "inferred",
+        "text": "maybe blue"
+      },
+      "name": "source-inferred-false-maybe blue"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "inferred",
+        "text": "apparently blue"
+      },
+      "name": "source-inferred-false-apparently blue"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "inferred",
+        "text": "blue"
+      },
+      "name": "source-inferred-true-blue"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "inferred",
+        "text": "probably blue"
+      },
+      "name": "source-inferred-true-probably blue"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "inferred",
+        "text": "maybe blue"
+      },
+      "name": "source-inferred-true-maybe blue"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "inferred",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "inferred",
+        "text": "apparently blue"
+      },
+      "name": "source-inferred-true-apparently blue"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "generated",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "generated",
+        "text": "blue"
+      },
+      "name": "source-generated-false-blue"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "generated",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "generated",
+        "text": "probably blue"
+      },
+      "name": "source-generated-false-probably blue"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "generated",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "generated",
+        "text": "maybe blue"
+      },
+      "name": "source-generated-false-maybe blue"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "generated",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": false,
+        "sourceType": "generated",
+        "text": "apparently blue"
+      },
+      "name": "source-generated-false-apparently blue"
+    },
+    {
+      "expected": {
+        "certainty": "asserted",
+        "confidenceFactor": 1.0,
+        "effectiveSourceType": "generated",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "generated",
+        "text": "blue"
+      },
+      "name": "source-generated-true-blue"
+    },
+    {
+      "expected": {
+        "certainty": "hedged",
+        "confidenceFactor": 0.8500000238418579,
+        "effectiveSourceType": "generated",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "generated",
+        "text": "probably blue"
+      },
+      "name": "source-generated-true-probably blue"
+    },
+    {
+      "expected": {
+        "certainty": "speculative",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "generated",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "generated",
+        "text": "maybe blue"
+      },
+      "name": "source-generated-true-maybe blue"
+    },
+    {
+      "expected": {
+        "certainty": "hearsay",
+        "confidenceFactor": 0.699999988079071,
+        "effectiveSourceType": "generated",
+        "identityFact": false
+      },
+      "input": {
+        "relayedByModel": true,
+        "sourceType": "generated",
+        "text": "apparently blue"
+      },
+      "name": "source-generated-true-apparently blue"
+    }
+  ],
+  "parse": [
+    {
+      "expected": "asserted",
+      "input": "asserted",
+      "name": "asserted"
+    },
+    {
+      "expected": "hedged",
+      "input": "hedged",
+      "name": "hedged"
+    },
+    {
+      "expected": "speculative",
+      "input": "speculative",
+      "name": "speculative"
+    },
+    {
+      "expected": "hearsay",
+      "input": "hearsay",
+      "name": "hearsay"
+    },
+    {
+      "expected": "asserted",
+      "input": "\t AsSeRtEd \r\n",
+      "name": "ascii-whitespace"
+    },
+    {
+      "expected": "hedged",
+      "input": " HEDGED　",
+      "name": "unicode-whitespace"
+    },
+    {
+      "expected": "speculative",
+      "input": "Speculative",
+      "name": "next-line"
+    },
+    {
+      "expected": "hearsay",
+      "input": "\u000bHEARSAY\f",
+      "name": "vertical-tab"
+    },
+    {
+      "expected": null,
+      "input": "﻿asserted",
+      "name": "byte-order-mark"
+    },
+    {
+      "expected": null,
+      "input": "hedged​",
+      "name": "zero-width-space"
+    },
+    {
+      "expected": null,
+      "input": "hear say",
+      "name": "interior-space"
+    },
+    {
+      "expected": null,
+      "input": "speculatİve",
+      "name": "non-ascii"
+    },
+    {
+      "expected": null,
+      "input": "",
+      "name": "empty"
+    },
+    {
+      "expected": null,
+      "input": "  \t",
+      "name": "whitespace-only"
+    },
+    {
+      "expected": null,
+      "input": "unknown",
+      "name": "unknown"
+    },
+    {
+      "expected": null,
+      "input": "constructor",
+      "name": "prototype-key"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/certainty.rs:L19-L307",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
