@@ -2124,3 +2124,41 @@ for name in post-discovery post-discovery-issues; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 4 维护全周期
+
+[全周期生成器](maintenance-cycle.rs) 固定单域 `ops` 和 2026-02-28 12:00 UTC，使用真实维护服务、四个发现引擎、临时日志和索引。入口按[上游维护顺序](../../docs/adr/0072-maintenance-cycle.md)调用，省去宿主注入、外部嵌入和学习拓扑。临时归档仅公开维护入口并固定读取时点。以 `unmeasured` 和 0 毫秒代替墙钟观测，纠错累计值为 0。判定为待核实。每组独立重建 4 次，组内滚动执行，不用 Rust 的期望输出回填 TS 状态。
+
+22 组共 68 步。`switches-off` 的 2 步保留 [UP-078](../../docs/references/upstream-issues.md#up-078) 原始当日阻塞项，仅按产品约定检查差异，另 21 组对齐完整投影。[有效期重放](maintenance-cycle-issues.rs) 每组独立重建 8 次，两组正常，四组为 [UP-113](../../docs/references/upstream-issues.md#up-113)。f32 用大端十六进制位型，移除 ID、存留记录按 ID 排序。输入均为 `fact`（显式矛盾行除外）、`recorded`、未固定、零初始冲突与波动，常规组初始支持量 2，时效组为 0。激活速度为 0，最后激活时点等于创建时点。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+export CARGO_TARGET_DIR="$work/target"
+sed -i 's/^mod maintenance_service;$/pub mod maintenance_service;/' "$work/src/lib.rs"
+sed -i '36,59s/pub(crate)/pub/;69s/pub(crate)/pub/;78s/pub(crate)/pub/;204s/pub(crate)/pub/;244s/pub(crate)/pub/;314s/pub(crate)/pub/;518s/pub(crate)/pub/;685,1000s/pub(crate)/pub/;786s/chrono::Utc::now()/crate::background_brain::fixture_clock()/' "$work/src/maintenance_service.rs"
+sed -i '1103s/chrono::Utc::now()/fixture_clock()/;1179s/chrono::Utc::now/fixture_clock/;1188s/chrono::Utc::now()/fixture_clock()/' "$work/src/background_brain.rs"
+printf '\npub(crate) fn fixture_clock() -> chrono::DateTime<chrono::Utc> {\n  chrono::DateTime::parse_from_rfc3339("2026-02-28T12:00:00Z").unwrap().to_utc()\n}\n' >> "$work/src/background_brain.rs"
+test "$(grep -c fixture_clock "$work/src/background_brain.rs")" -eq 4
+cp scripts/fixtures/clocks/mod.rs "$work/src/clocks.rs"
+printf '\npub mod clocks;\n' >> "$work/src/lib.rs"
+for name in belief record; do
+  path="$work/src/$name.rs"
+  sed -i 's/^use std::time::{SystemTime, UNIX_EPOCH};$/use crate::clocks::SystemTime; use std::time::UNIX_EPOCH;/' "$path"
+  grep -q '^use crate::clocks::SystemTime;' "$path"
+done
+for name in maintenance-cycle maintenance-cycle-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```

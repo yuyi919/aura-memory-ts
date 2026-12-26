@@ -1577,6 +1577,49 @@ export const GeneratedClaimAssessment = Schema.Struct({
 });
 export type GeneratedClaimAssessment = typeof GeneratedClaimAssessment.Type;
 
+export const MaintenanceRequest = Schema.Struct({
+  window: PostDiscoveryWindow,
+  cycle: Schema.String,
+  levelFixInterval: Schema.optionalKey(Schema.String),
+  decayEnabled: Schema.optionalKey(Schema.Boolean),
+  reflectEnabled: Schema.optionalKey(Schema.Boolean),
+  insightsEnabled: Schema.optionalKey(Schema.Boolean),
+  nonIdentityTags: Schema.optionalKey(Schema.Array(Schema.String)),
+  invalidations: Schema.optionalKey(Schema.Array(DiscoveryInvalidation)),
+  retractions: Schema.optionalKey(Schema.Array(DiscoveryRetraction)),
+});
+export type MaintenanceRequest = typeof MaintenanceRequest.Type;
+
+export const MaintenanceInitial = Schema.Struct({
+  current: PostDiscoveryWindow,
+  lifecycle: LifecyclePreview,
+  insights: Schema.Union([InsightReport, Schema.Null]),
+});
+export type MaintenanceInitial = typeof MaintenanceInitial.Type;
+
+export const MaintenanceDiscovery = Schema.Struct({
+  belief: BeliefRoundReport,
+  concept: WinnerConceptReport,
+  causal: CausalDiscovery,
+  policy: PolicyDiscovery,
+  feedback: FeedbackReview,
+  stability: LayerStability,
+});
+export type MaintenanceDiscovery = typeof MaintenanceDiscovery.Type;
+
+export const MaintenanceReport = Schema.Struct({
+  lifecycle: LifecyclePreview,
+  insights: Schema.Union([InsightReport, Schema.Null]),
+  discovery: MaintenanceDiscovery,
+  post: PostDiscoveryPreview,
+  removedIds: Schema.Array(Schema.String),
+  inspection: BeliefInspection,
+  hints: Schema.Array(SurfacedPolicyHint),
+  current: MaintenanceCycle,
+  history: MaintenanceHistoryReport,
+});
+export type MaintenanceReport = typeof MaintenanceReport.Type;
+
 export class ClassificationError extends Schema.TaggedError<ClassificationError>()("ClassificationError", {
   reason: Schema.String,
 }) {}
@@ -1599,6 +1642,16 @@ export class AuraLLM extends Context.Service<
     readonly embed: (arg0: string, arg1: EmbedKind) => Effect.Effect<Option.Option<ReadonlyArray<number>>, EmbeddingError>;
   }
 >()("AuraLLM") {}
+
+export class AuraMaintenance extends Context.Service<
+  AuraMaintenance,
+  {
+    readonly initializeCycle: (arg0: MaintenanceRequest) => Effect.Effect<MaintenanceInitial, AlgorithmError>;
+    readonly discoverCycle: (arg0: MaintenanceInitial) => Effect.Effect<MaintenanceDiscovery, AlgorithmError>;
+    readonly finishCycle: (arg0: MaintenanceInitial) => Effect.Effect<PostDiscoveryPreview, AlgorithmError>;
+    readonly summarizeCycle: (arg0: MaintenanceInitial, arg1: MaintenanceDiscovery, arg2: PostDiscoveryPreview) => Effect.Effect<MaintenanceReport, AlgorithmError>;
+  }
+>()("AuraMaintenance") {}
 
 export class AuraClaimClassifier extends Context.Service<
   AuraClaimClassifier,
@@ -1664,6 +1717,17 @@ export class AuraAlgorithm extends Context.Service<
     readonly pack: (arg0: ReadonlyArray<Hit>, arg1: string, arg2: number) => Effect.Effect<Capsule, AlgorithmError>;
   }
 >()("AuraAlgorithm") {}
+
+export const maintenancePass = (
+  input: MaintenanceRequest,
+): Effect.Effect<MaintenanceReport, AlgorithmError, AuraMaintenance> =>
+  Effect.gen(function* () {
+    const auraMaintenance = yield* AuraMaintenance;
+    const initial = yield* auraMaintenance.initializeCycle(input);
+    const discovery = yield* auraMaintenance.discoverCycle(initial);
+    const post = yield* auraMaintenance.finishCycle(initial);
+    return yield* auraMaintenance.summarizeCycle(initial, discovery, post);
+  });
 
 export const consultClaim = (
   text: string,

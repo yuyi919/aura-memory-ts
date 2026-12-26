@@ -24,6 +24,11 @@ export function readDiscovery(input: unknown, check?: (row: DecayRecord) => void
   const fields = dataFields(input)
   fields.records = dataList(fields.records).map(dataFields)
   fields.contradictions = dataList(fields.contradictions).map(dataFields)
+  captureCorrections(fields)
+  return decodeDiscovery(fields, check)
+}
+
+export function captureCorrections(fields: Record<string, unknown>) {
   for (const key of ["retractions", "invalidations"]) {
     if (Object.hasOwn(fields, key))
       fields[key] = dataList(fields[key]).map((item) => {
@@ -32,6 +37,9 @@ export function readDiscovery(input: unknown, check?: (row: DecayRecord) => void
         return value
       })
   }
+}
+
+function decodeDiscovery(fields: Record<string, unknown>, check?: (row: DecayRecord) => void) {
   const snapshot = parse(fields)
   const { records, namespace, at } = snapshot
   const rows = decodeEpistemicRows(

@@ -1,0 +1,115 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "conflictMass": 0,
+        "level": 3,
+        "promoted": 1,
+        "totalConflictLinks": 0,
+        "visible": true,
+        "volatility": "00000000"
+      },
+      "input": {
+        "conflict": false,
+        "end": null,
+        "peerEnd": null,
+        "peerStart": null,
+        "start": 1772280000.0
+      },
+      "issue": "UP-113",
+      "name": "live"
+    },
+    {
+      "expected": {
+        "conflictMass": 0,
+        "level": 3,
+        "promoted": 1,
+        "totalConflictLinks": 0,
+        "visible": false,
+        "volatility": "00000000"
+      },
+      "input": {
+        "conflict": false,
+        "end": 1772280000.0,
+        "peerEnd": null,
+        "peerStart": null,
+        "start": null
+      },
+      "issue": "UP-113",
+      "name": "retired"
+    },
+    {
+      "expected": {
+        "conflictMass": 0,
+        "level": 3,
+        "promoted": 1,
+        "totalConflictLinks": 0,
+        "visible": false,
+        "volatility": "00000000"
+      },
+      "input": {
+        "conflict": false,
+        "end": null,
+        "peerEnd": null,
+        "peerStart": null,
+        "start": 1772280001.0
+      },
+      "issue": "UP-113",
+      "name": "future"
+    },
+    {
+      "expected": {
+        "conflictMass": 1,
+        "level": 2,
+        "promoted": 0,
+        "totalConflictLinks": 2,
+        "visible": true,
+        "volatility": "3e75c290"
+      },
+      "input": { "conflict": true, "end": null, "peerEnd": null, "peerStart": null, "start": null },
+      "issue": "UP-113",
+      "name": "hot-conflict"
+    },
+    {
+      "expected": {
+        "conflictMass": 1,
+        "level": 2,
+        "promoted": 0,
+        "totalConflictLinks": 2,
+        "visible": true,
+        "volatility": "3e75c290"
+      },
+      "input": {
+        "conflict": true,
+        "end": null,
+        "peerEnd": 1772280000.0,
+        "peerStart": null,
+        "start": null
+      },
+      "issue": "UP-113",
+      "name": "expired-conflict"
+    },
+    {
+      "expected": {
+        "conflictMass": 1,
+        "level": 2,
+        "promoted": 0,
+        "totalConflictLinks": 2,
+        "visible": true,
+        "volatility": "3e75c290"
+      },
+      "input": {
+        "conflict": true,
+        "end": null,
+        "peerEnd": null,
+        "peerStart": 1772280001.0,
+        "start": null
+      },
+      "issue": "UP-113",
+      "name": "future-conflict"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/maintenance_service.rs:L147-L161",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

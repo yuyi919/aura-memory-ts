@@ -3,7 +3,7 @@ import { validId } from "./belief-input.ts"
 import { readDecayRows } from "./decay.ts"
 import { InsightWindow, InsightRecord } from "./generated/memory.ts"
 import { compareUtf8 } from "./lexical.ts"
-import { dataFields, dataList } from "./list-input.ts"
+import { dataFields, dataList, ownField } from "./list-input.ts"
 import { hasText } from "./model.ts"
 import { textOf } from "./semantic-words.ts"
 
@@ -44,7 +44,7 @@ export function readInsightWindow(input: InsightWindow) {
     // @aura-source src/record.rs:L636-L642
     const days = (at - item.lastActivated) / 86400
     // @aura-issue UP-067 (docs/references/upstream-issues.md#up-067)
-    const tags = [...new Set((record.tags ?? []).filter(hasText))]
+    const tags = [...new Set((ownField(record, "tags") ?? []).filter(hasText))]
     return {
       id,
       row,
@@ -54,6 +54,8 @@ export function readInsightWindow(input: InsightWindow) {
       semanticType: textOf(item.semanticType),
       edges,
       types,
+      parent: ownField(row.graph, "causedById"),
+      salience: ownField(row.graph, "salience") ?? 0,
     }
   })
   return nodes.sort((a, b) => compareUtf8(a.id, b.id))

@@ -1159,3 +1159,26 @@ const history = summarizeMaintenanceHistory({
 `previewPostDiscovery(input)` 在同一授权域内只读计算。`PostDiscoveryWindow` 要求 `namespace`、RFC3339 时点 `at`、完整 `records` 和 `contradictions`。每条 `MaintenanceRecord` 包含 `evidence: DiscoveryRecord`、激活时点与速度、任务和归档元数据。没有的元数据显式填 `null`，图中必须提供显著性。非负 Unix 时点需能无跨秒舍入地投影到记录使用的 f64。
 
 `consolidationEnabled`、`archivalEnabled`、`synthesisEnabled` 默认开启。安全合并只考虑明确未固定、无引用且语义和元数据相同的孤立副本。宿主无法确认其他字段可互换时，请关闭合并。任务或带缓存标签的记录若不应按年龄归档，请设置 `archiveProtected` 或调整 `rules`。`records` 是完整幸存投影，可能包含失效记录。当前 `tasks` 和 `connections` 只从有效幸存者计算。`consolidation.mergedIds`、`archivedIds` 及 `removedIds` 分别给出去重、归档和全部移除项。预演结果不能直接作为并发删除授权。详见 [ADR 0071](../../docs/adr/0071-post-discovery.md)。
+
+### 单域维护全周期
+
+`previewMaintenance(request, decide, previous?)` 在创建 Effect 前复制输入，求值时只读预演完整流程。`window` 是上述 `PostDiscoveryWindow`，`cycle` 是无前导零的十进制 u64 字符串。首次可传 `"0"`，之后必须严格递增。`decide` 和四层发现的判定约束相同。宿主只应交付同一授权域的完整快照。未核实时可以明确返回 `EvidenceDebt`。
+
+```ts
+import { Effect } from "effect"
+import { previewMaintenance, type PostDiscoveryWindow } from "@aura-memory/service-memory"
+
+function inspect(window: PostDiscoveryWindow) {
+  return Effect.runPromise(
+    previewMaintenance({ window, cycle: "1" }, ({ beliefs }) =>
+      beliefs.flatMap(({ namespace, beliefId, winnerId }) =>
+        winnerId ? [{ namespace, beliefId, winnerId, worldVerdict: "EvidenceDebt" as const }] : [],
+      ),
+    ),
+  )
+}
+```
+
+下一次调用传入新快照和上次成功的 `MaintenanceRun`，无内部写库。`levelFixInterval` 默认 `"10"`，`decayEnabled`、`reflectEnabled` 和 `insightsEnabled` 默认开启。`reflectEnabled` 控制晋升和弱记录清退。`report.current.reflection` 每轮仍会构建，`report.history.digest` 是最近 8 轮的历史汇总。
+
+只有检查时点有效的记录参与晋升、洞察与归档名额分配。`report.post.records` 包含其他时段的存留记录。`report.removedIds` 汇总所有移除。传入下一轮前同步过滤已移除的矛盾端点。`discovery` 供审计，只展示 `hints` 中的当前建议。末段实际移除时清空活动发现状态以防沿用失效依据，下一轮重新发现。显式 `invalidations`、`retractions` 分别作用于前轮仍活动的模式和提示，结果可从 `invalidations()`、`policyRetractions()` 查询。详见 [ADR 0072](../../docs/adr/0072-maintenance-cycle.md)。

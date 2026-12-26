@@ -6,6 +6,7 @@ import {
   LifecycleWindow,
   type EpistemicRecord,
   type LifecyclePreview,
+  type ContradictionEdge,
   type DecayRecord,
 } from "./generated/memory.ts"
 import { describeMemoryLevel } from "./levels.ts"
@@ -21,7 +22,7 @@ const decode = Schema.decodeUnknownSync(
 const defaults = makeTaxonomy()
 
 // @aura-source src/background_brain.rs:L69-L97
-function cycleValue(raw: string) {
+export function cycleValue(raw: string) {
   if (!/^(0|[1-9][0-9]{0,19})$/u.test(raw)) throw new TypeError("Expected a decimal u64 cycle")
   const value = BigInt(raw)
   if (value > 0xffff_ffff_ffff_ffffn) throw new RangeError("Cycle exceeds u64")
@@ -93,14 +94,18 @@ function fixLevels({ evidence, permanent, transient, fix }: Window) {
 }
 
 // @aura-source src/maintenance_service.rs:L147-L156
-function refresh(rows: readonly DecayRecord[], evidence: readonly EpistemicRecord[]) {
+function refresh(
+  rows: readonly DecayRecord[],
+  evidence: readonly EpistemicRecord[],
+  contradictions: readonly ContradictionEdge[],
+) {
   const input = new Map(evidence.map((entry) => [entry.row.graph.record.id, entry]))
   const afterDecay = rows.map((row) => {
     const original = input.get(row.graph.record.id)
     if (!original) throw new Error("Missing lifecycle evidence")
     return { ...original, row }
   })
-  const { report, records } = reviewEpistemicRows(afterDecay)
+  const { report, records } = reviewEpistemicRows(afterDecay, contradictions)
   const updated = afterDecay.map(({ row, semanticType, confidence }, i) => {
     const signal = records[i]
     if (!signal || signal.id !== row.graph.record.id) throw new Error("Missing lifecycle signal")
@@ -170,6 +175,13 @@ export function pruneRemovedEdges(row: DecayRecord, removed: ReadonlySet<string>
 
 // @aura-source src/maintenance_service.rs:L78-L202
 export function previewMaintenanceLifecycle(input: LifecycleWindow): LifecyclePreview {
+  return currentLifecycle(input, [])
+}
+
+export function currentLifecycle(
+  input: LifecycleWindow,
+  contradictions: readonly ContradictionEdge[],
+): LifecyclePreview {
   const window = prepare(input)
   const { rows, levelFix } = fixLevels(window)
   const { decayed, archived, archivedIds, records } = decayRows(
@@ -177,7 +189,7 @@ export function previewMaintenanceLifecycle(input: LifecycleWindow): LifecyclePr
     window.decay,
     window.permanent,
   )
-  const { updated, epistemic } = refresh(records, window.evidence)
+  const { updated, epistemic } = refresh(records, window.evidence, contradictions)
   const removed = new Set(archivedIds)
   const { kept, reflect } = reflectRows(window, updated, removed)
   return {

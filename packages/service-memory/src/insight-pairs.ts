@@ -26,7 +26,7 @@ export function indexLiveNodes(nodes: InsightNodes): LiveNodes {
     const score = importance({
       ...graph,
       connectionCount: node.edges.size,
-      salience: graph.salience ?? 0,
+      salience: node.salience,
     })
     live.set(node.id, { ...node, score, terms: new Set(node.tags), neighbours: new Map() })
   }
@@ -71,8 +71,8 @@ export function serendipity(nodes: LiveNodes, results: Insight[]) {
       if (
         left.types.get(id) === "causal" ||
         right.types.get(left.id) === "causal" ||
-        left.row.graph.causedById === id ||
-        right.row.graph.causedById === left.id
+        left.parent === id ||
+        right.parent === left.id
       )
         continue
       const forward = relation(left, right),
