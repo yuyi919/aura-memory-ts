@@ -1222,3 +1222,26 @@ done
 pnpm run build:packages
 pnpm exec vp test run topology neighbor
 ```
+
+## Phase 1 结果信号
+
+[生成器](outcome.rs) 在固定版 Rust 上调用 `Outcome::parse`、`Outcome::as_str`、`record_signals` 和 `signal_counts`。`OutcomeClassifier` 使用解析函数作为示例。批次按下标取原始记录，故意保留重复引用。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in outcome; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-1/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```

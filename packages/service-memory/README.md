@@ -961,3 +961,7 @@ const removed = topology.weakenEdge(right, shared, 0.5, 0.1) // 2 条有向边
 重复连接不覆盖权重。`reinforceEdge` 对缺边建立连接，权重上限为 1。`weakenEdge` 减去指定值，`decayEdges` 乘以保留比例，均只剪掉严格低于阈值的边。`nodeCount` 为非空源节点数，`edgeCount` 和剪枝数均计两个方向。`edgeWeight` 对缺边返回 `undefined`，零权重仍有连接。`sourceIds`、`neighborSet` 升序，`neighborEdges` 保留登记顺序。
 
 `removeNode` 清理关联边。`mergeNodes(keep, remove)` 只在调用方确认后重接这两个图节点，去掉二者之间的边，冲突时保留更大权重。没有剩余边的节点会消失。操作不改变对应记录。图只保存在内存中，进程重启会丢失。见 [ADR 0044](../../docs/adr/0044-ordered-topology.md)。
+
+## 结果信号
+
+`parseOutcome` 将元数据键 `outcomeMetadataKey`（`"outcome"`）的值解析为 `"positive"`、`"negative"` 或 `undefined`。将可信内部记录的标签、语义类型和可选元数据值投影给 `recordOutcomeSignals`，批量用 `countOutcomeSignals`。例如 `{ tags: ["consequence-support"], semanticType: "contradiction", metadataOutcome: "negative" }` 得到 `{ positive: 1, negative: 3 }`。同一个标签出现两次就计两次，调用方应另行核对独立证据数量。正文不参与判断，`remember` 保留写入限制。见 [ADR 0045](../../docs/adr/0045-outcome-signals.md)。

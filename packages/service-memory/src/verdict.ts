@@ -1,4 +1,5 @@
 import { Schema } from "effect"
+import { asciiLabel } from "./ascii-label.ts"
 import { captureFields } from "./belief-input.ts"
 import {
   LinkedConsequence,
@@ -39,8 +40,7 @@ const refutes = new Set(["refute", "refutes", "refuted", "failure", "fail", "fai
 // @aura-issue UP-025 (docs/references/upstream-issues.md#up-025)
 function classify({ consequence, trust }: LinkedConsequence): ConsequencePolarity {
   if (!hasText(consequence)) throw new TypeError("Expected a nonblank consequence")
-  const word =
-    /^\p{White_Space}*([A-Za-z]+)\p{White_Space}*$/u.exec(consequence)?.[1]?.toLowerCase() ?? ""
+  const word = asciiLabel(consequence) ?? ""
   const positive = supports.has(word)
   const negative = refutes.has(word)
   if ((positive && trust < 0) || (negative && trust > 0))
