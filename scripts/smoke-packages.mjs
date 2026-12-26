@@ -97,6 +97,16 @@ try {
     assert.deepEqual(batches[0].deletes,["m"])
     assert.equal(batches[0].upserts[0].activationCount,2)
     assert.deepEqual([...maintenance.snapshot().ngram],["p"])
+    import { previewMemoryDecay } from ${memory}
+    const original = maintenance.snapshot().records[0]
+    const historical = {graph:original,pinned:false,supersededAt:null,archiveProtected:false}
+    const weak = {...historical,graph:{...original,strength:0.01}}
+    const pending = previewMemoryDecay("lab",[weak])
+    assert.deepEqual(pending.archivedIds,["p"])
+    assert.equal(previewMemoryDecay("lab",[{...weak,supersededAt:0}]).archived,0)
+    assert.throws(()=>previewMemoryDecay("other",[weak]))
+    assert.deepEqual(maintenance.snapshot().records,[original])
+    assert.equal(batches.length,1)
     await Effect.runPromise(maintenance.apply({kind:"remove",removeId:"p"}))
     assert.deepEqual(batches[1], {namespace:"lab",upserts:[],deletes:["p"]})
     assert.equal(maintenance.snapshot().records.length,0)
@@ -270,6 +280,18 @@ try {
     const deletion: GraphChange = {kind:"remove",removeId:"p"}
     await Effect.runPromise(maintenance.apply(deletion))
     const currentGraph: GraphSnapshot = maintenance.snapshot()
+    import { previewMemoryDecay, type DecayPreview, type DecayRecord } from ${memory}
+    const decayInput:readonly DecayRecord[]=currentGraph.records.map(graph=>({
+      graph,pinned:false,supersededAt:null,archiveProtected:false
+    }))
+    const preview:DecayPreview=previewMemoryDecay("lab",decayInput)
+    const archivedIds:readonly string[]=preview.archivedIds
+    for(const graph of documents){
+      // @ts-expect-error the tag policy decision must be supplied
+      previewMemoryDecay("lab",[{graph,pinned:false,supersededAt:null}])
+    }
+    // @ts-expect-error a string does not switch maintenance on or off
+    previewMemoryDecay("lab",decayInput,"false")
     makeMultiSignalAlgorithm({nodes:currentGraph.nodes})
     // @ts-expect-error a merge requires a survivor
     maintenance.apply({kind:"merge",removeId:"m"})
@@ -391,6 +413,8 @@ try {
       import { describeMemoryLevel, inspectMemoryDynamics } from ${memory}
       if (!inspectMemoryDynamics({level:describeMemoryLevel().value,pinned:false,strength:1,activationCount:5,
         connectionCount:0,tags:[],salience:0,semanticType:"fact",conflictMass:0,volatility:0}).canAutoPromote) throw new Error("promotion")
+      import { previewMemoryDecay } from ${memory}
+      if(previewMemoryDecay("lab",[]).archived!==0) throw new Error("unexpected archive")
       const maintenance = makeMaintenanceGraph("lab",[],()=>Effect.void)
       await Effect.runPromise(maintenance.apply({kind:"remove",removeId:"missing"}))
       const {nodes} = makeStructuralGraph("lab",[])

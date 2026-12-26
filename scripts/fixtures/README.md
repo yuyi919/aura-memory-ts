@@ -495,3 +495,45 @@ for example in levels dynamics; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 3 单域维护衰减
+
+[生成器](maintenance-decay.rs)在独立归档里直接包含固定提交的衰减段。它用原生 `guards::is_archive_protected` 产生宿主输入，以 ID 排序消除散列表枚举差异。每步比较计数、删除名单和保留图，下一步沿用上一步的状态。以配置开关和相邻 `f32` 输入覆盖归档、保护与边清理顺序。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+cp scripts/fixtures/maintenance-decay.rs "$work/examples/"
+mkdir -p "$work/examples/decay"
+{ echo '{'; sed -n '98,144p' "$work/src/maintenance_service.rs"; echo 'decay }'; } > "$work/examples/decay/body.rs"
+run_decay() {
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example maintenance-decay
+}
+run_decay > "$work/1.json"
+run_decay > "$work/2.json"
+cmp "$work/1.json" "$work/2.json"
+fixture=fixtures/golden/phase-3/maintenance-decay.json
+pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+cmp "$work/formatted.json" "$fixture"
+```
+
+交叉验证沿用上面的临时目录。仅在该归档加入[可见性桥接](decay/replay.rs)，调原始 `run_initial_phases`。每步使用新的 `CognitiveStore` 并读回，周期为 1，不触发级别修正，关闭反思和洞察。`epistemic` 的诊断输出只用于识别投影之外的变化。
+
+```bash
+cat scripts/fixtures/decay/replay.rs >> "$work/src/lib.rs"
+cat > "$work/examples/decay/body.rs" <<'RS'
+{
+    let dir = tempfile::tempdir().unwrap();
+    let store = aura::cognitive_store::CognitiveStore::new(dir.path()).unwrap();
+    store.append_atomic_upserts(&records.values().cloned().collect::<Vec<_>>()).unwrap();
+    let report = aura::run_fixture_initial(records, config, taxonomy, &store);
+    assert_eq!(snapshot(&store.load_all().unwrap(), taxonomy), snapshot(records, taxonomy));
+    report
+}
+RS
+run_decay > "$work/full.json"
+cmp "$work/1.json" "$work/full.json"
+```

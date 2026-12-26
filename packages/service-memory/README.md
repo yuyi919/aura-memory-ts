@@ -342,6 +342,27 @@ console.log(report.canPromote, report.autoPromotionBlock) // true high_volatilit
 
 `level.next` 提供下一档编号，自动晋升须另看 `canAutoPromote`。`alive` 只比较当前强度，不能据此删除记录。路由衰减会保留 Refuted 的强度，旧版仍可能衰减。保留标签限可信数据使用。详见 [ADR 0024](../../docs/adr/0024-record-dynamics.md)。
 
+## 预演维护衰减
+
+由宿主提供经过授权、已修正级别的完整同域图，以及每条记录的固定状态、替代时间和标签保护结论。下面假设当前仅保护 `vault` 标签，并已确认所有记录均未固定也没有替代时间。
+
+```ts
+import { previewMemoryDecay, type GraphRecord } from "@aura-memory/service-memory"
+
+function preview(graphs: readonly GraphRecord[]) {
+  const rows = graphs.map((graph) => ({
+    graph,
+    pinned: false,
+    supersededAt: null,
+    archiveProtected: graph.record.tags?.includes("vault") ?? false,
+  }))
+  const first = previewMemoryDecay("lab", rows)
+  return previewMemoryDecay("lab", first.records)
+}
+```
+
+每轮返回处理数 `decayed`、归档数 `archived`、本轮归档名单 `archivedIds` 和保留快照 `records`。第三个参数传 `false` 时仍校验并将强度和边权归一到 `f32`，保留该快照且不衰减。保护事实缺失会报错。结果仅供预演，勿据此直接删除在线记录。冲突刷新、晋升及原子提交需在完整维护流程中处理。见 [ADR 0025](../../docs/adr/0025-maintenance-decay.md)。
+
 ## 从家庭与项目关系构建节点
 
 `makeStructuralGraph` 只读取宿主提供的同域记录。每个元素包含 `record`，可另带 `familyRelation`、`projectId`。先检查返回的 `relations`、`family` 和 `persons`，再决定是否装配 `nodes`。
