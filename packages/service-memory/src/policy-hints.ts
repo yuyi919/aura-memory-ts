@@ -226,7 +226,8 @@ export function buildPolicyHints(
   const seen = new Set<string>()
   for (const p of patterns) {
     const hint = makeHint(snapshot, p, view)
-    if (!hint) continue
+    // @aura-issue UP-109 (docs/references/upstream-issues.md#up-109)
+    if (!hint || (snapshot.blocked.has(p.id) && positive(hint))) continue
     if (seen.has(hint.id)) throw new TypeError("Colliding policy identity")
     seen.add(hint.id)
     raw.push(hint)

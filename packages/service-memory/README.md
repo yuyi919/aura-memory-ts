@@ -1015,6 +1015,8 @@ function inspectHints(history: CausalHistory, input: PolicyInput) {
 }
 ```
 
+有当前世界判定时，把同一份 `WinnerVerdict[]` 交给 `round.discoverConcepts(verdicts)` 和 `PolicyInput.verdicts`。每个赢家一项。省略时服务只能检查记录自身的反驳标记。已证伪的原因或结果不会产生正向建议及加分，风险提示、负向反馈和原始因果仍保留。详见 [ADR 0069](../../docs/adr/0069-policy-verdicts.md)。
+
 使用历史实例上的人工撤销记录。内容、标签或连边有任何变化都先重新发现。仅凭相同记录 ID 无法识别这些变化。概念来自同次可信 `discoverConcepts`，调用方须保证世界判定、内聚度和簇签名真实。授权、数据完整性、时间和可见性由宿主负责。提示含原文、实际原因、参与打分的支持来源、最低信任度及关联的因果、信念、稳定概念 ID。`Suppressed` 与 `Rejected` 也出现在审计结果中。请勿把整个列表直接交给用户或模型。见 [ADR 0052](../../docs/adr/0052-policy-hints.md)。
 
 ## 只展示通过筛选的策略
