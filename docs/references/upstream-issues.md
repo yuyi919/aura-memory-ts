@@ -910,3 +910,35 @@
 - [maintenance_service.rs:L78-L169](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L78-L169) 把全表传给 [background_brain.rs:L744-L800](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L744-L800) 刷新支持与冲突，再由 [background_brain.rs:L970-L1034](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L970-L1034) 晋升。[maintenance_service.rs:L170-L200](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L170-L200) 已把更新写入认知日志。直到 [aura.rs:L6452-L6476](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L6452-L6476) 构建信念快照才按 [record.rs:L286-L303](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L286-L303) 筛选有效期。
 - [原始重放](../../fixtures/golden/phase-4/maintenance-cycle-issues.json) 在 2026-02-28 12:00 UTC 关闭衰减。强度 0.95、激活 23 次的 L2 记录即使刚到有效期终点或还差 1 秒生效也被写为 L3。对另一条有效记录，失效或尚未生效的同标签矛盾记录仍制造一票冲突、双向共两条冲突链接、波动位型 `3e75c290`，阻止其晋升。每组 8 次均刷新并回读真实临时日志。
 - [ADR 0072](../adr/0072-maintenance-cycle.md) 先按半开有效期取本轮证据。非当前记录保留在完整快照中，不参与认知更新、晋升、提示或争用归档保留名额。实测在 TS 末段让未来记录参与年龄排序会挤掉唯一当前记录，已加[独立反例](../../packages/service-memory/tests/maintenance-cycle-safety.test.ts)。
+
+## UP-114
+
+### 满载后更新已有锚点也会淘汰一千项
+
+- [cortex.rs:L40-L42](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cortex.rs#L40-L42) 容量为 10,000。[cortex.rs:L106-L118](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cortex.rs#L106-L118) 在计算签名、判断是否为覆盖前直接调用 [cortex.rs:L152-L171](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cortex.rs#L152-L171) 的 10% 批量淘汰。
+- [原始重放](../../fixtures/golden/phase-4/cortex-issues.json) 顺序插入再访问所有条目。新增第 10,001 项后剩 9,001 项。单独重建，改为只更新最后一项，前 1,000 个无关条目仍被清理，剩 9,000 项。影响内存命中，未观察到删除持久记录。
+- [ADR 0073](../adr/0073-scoped-reflex-cache.md) 以授权域内的记录 ID 更新。完整校验后先去掉旧映射，仅在真正新增且仍满载时淘汰。
+
+## UP-115
+
+### 第一次命中与从未命中无法区分
+
+- [cortex.rs:L60-L69](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cortex.rs#L60-L69) 新项访问标记为零。[cortex.rs:L89-L96](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cortex.rs#L89-L96) 从零开始，[cortex.rs:L124-L135](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cortex.rs#L124-L135) 将 `fetch_add` 的旧值赋给条目。[cortex.rs:L154-L171](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cortex.rs#L154-L171) 在带随机遍历顺序的表上只按这个数排序。
+- [原始字段](../../fixtures/golden/phase-4/cortex-issues.json) 中第一次命中与未命中均为 0，第二次命中才为 1。填满后只读第一项再新增一项，[重建实验](../../scripts/fixtures/README.md#phase-4-锚点缓存)两批各 64 次分别有 6、9 次把刚读过的第一项淘汰。具体次数依次重建会变化。
+- [ADR 0073](../adr/0073-scoped-reflex-cache.md) 先按写入顺序清理未命中项，再按最近命中顺序淘汰，第一次命中即进入后者。`contains` 只探测。
+
+## UP-116
+
+### 不同原文的 SDR 相同，锚点能相互覆盖
+
+- [sdr.rs:L293-L304](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/sdr.rs#L293-L304) 去除首尾空白，[sdr.rs:L405-L415](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/sdr.rs#L405-L415) 转小写。[cortex.rs:L100-L150](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cortex.rs#L100-L150) 将 SDR 的签名作为唯一键。[aura.rs:L1979-L1989](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L1979-L1989) 只把正文、强度和常量文档号 0 放入缓存，没有记录 ID 和域隔离。
+- [同投影重放](../../fixtures/golden/phase-4/cortex-issues.json) 的 `PIN AbC123` 与 `pin abc123` 都有 165 个相同位，签名均为 `0x05dc802501ea978e`。只写前者，用后者查询也命中，写入后者再查前者则取到后者。空白和希腊字母对照结果相同。实验直接调用缓存，未证明上游默认召回会展示错误记录。
+- [ADR 0073](../adr/0073-scoped-reflex-cache.md) 保留有序 SDR 和签名。将缓存限制为单一授权域，额外核对分区、完整正文和半开有效期。多个当前来源匹配时回退。
+
+## UP-117
+
+### 签名注释与实际哈希函数不同
+
+- [cortex.rs:L98-L104](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cortex.rs#L98-L104) 注释称内部用 xxHash，实际调用 Rust `DefaultHasher::new()`，并对整个 u32 切片执行 `Hash`。
+- [签名样本](../../fixtures/golden/phase-4/cortex.json) 中空切片为 `0xbd60acb658c79e45`，含长度前缀恰好 256 字节的样本为 `0x9c110ccd0eac0583`。另验证顺序、重复和无符号上界。
+- [ADR 0073](../adr/0073-scoped-reflex-cache.md) 对齐 Rust 1.100.1 的 64 位小端结果，升级前重放。签名不作持久身份。

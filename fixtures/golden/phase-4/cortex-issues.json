@@ -1,0 +1,77 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "docId": "4294967295",
+        "first": 1000,
+        "last": 10000,
+        "len": 9001,
+        "stats": "ActiveCortex | Entries: 9001 | Hits: 10000 | Misses: 0 | HitRate: 100.0%"
+      },
+      "input": { "target": 10000 },
+      "issue": "UP-114",
+      "name": "new"
+    },
+    {
+      "expected": {
+        "docId": "4294967295",
+        "first": 1000,
+        "last": 9999,
+        "len": 9000,
+        "stats": "ActiveCortex | Entries: 9000 | Hits: 10000 | Misses: 0 | HitRate: 100.0%"
+      },
+      "input": { "target": 9999 },
+      "issue": "UP-114",
+      "name": "replace"
+    },
+    {
+      "expected": {
+        "first": "ReflexPayload { text: \"anchor\", intensity: 0.75, coords: None, access_count: 0, doc_id: 0 }",
+        "never": "ReflexPayload { text: \"anchor\", intensity: 0.75, coords: None, access_count: 0, doc_id: 1 }",
+        "second": "ReflexPayload { text: \"anchor\", intensity: 0.75, coords: None, access_count: 1, doc_id: 0 }"
+      },
+      "input": { "order": [0, 0] },
+      "issue": "UP-115",
+      "name": "first-access"
+    },
+    {
+      "expected": {
+        "after": "pin abc123",
+        "before": "PIN AbC123",
+        "bits": 165,
+        "len": 1,
+        "signature": "0x05dc802501ea978e"
+      },
+      "input": { "left": "PIN AbC123", "right": "pin abc123" },
+      "issue": "UP-116",
+      "name": "PIN AbC123"
+    },
+    {
+      "expected": {
+        "after": "USD vs USd",
+        "before": " USD vs USd ",
+        "bits": 161,
+        "len": 1,
+        "signature": "0xeb06fd14f313e95a"
+      },
+      "input": { "left": " USD vs USd ", "right": "USD vs USd" },
+      "issue": "UP-116",
+      "name": " USD vs USd "
+    },
+    {
+      "expected": {
+        "after": "ω",
+        "before": "Ω",
+        "bits": 2,
+        "len": 1,
+        "signature": "0x7d983422e3cc78b0"
+      },
+      "input": { "left": "Ω", "right": "ω" },
+      "issue": "UP-116",
+      "name": "Ω"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/cortex.rs:L100-L172",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

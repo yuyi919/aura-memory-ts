@@ -144,6 +144,9 @@ export type {
   EpistemicPhaseReport,
   EpistemicReview,
 } from "./generated/memory.ts"
+export { cortexSignature } from "./cortex-signature.ts"
+export { ActiveCortex } from "./cortex.ts"
+export type { ReflexPayload, ReflexQuery, ReflexCoordinates } from "./generated/memory.ts"
 export { previewMaintenanceLifecycle } from "./maintenance-lifecycle.ts"
 export type {
   LifecycleWindow,

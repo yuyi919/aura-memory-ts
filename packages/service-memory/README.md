@@ -1182,3 +1182,13 @@ function inspect(window: PostDiscoveryWindow) {
 下一次调用传入新快照和上次成功的 `MaintenanceRun`，无内部写库。`levelFixInterval` 默认 `"10"`，`decayEnabled`、`reflectEnabled` 和 `insightsEnabled` 默认开启。`reflectEnabled` 控制晋升和弱记录清退。`report.current.reflection` 每轮仍会构建，`report.history.digest` 是最近 8 轮的历史汇总。
 
 只有检查时点有效的记录参与晋升、洞察与归档名额分配。`report.post.records` 包含其他时段的存留记录。`report.removedIds` 汇总所有移除。传入下一轮前同步过滤已移除的矛盾端点。`discovery` 供审计，只展示 `hints` 中的当前建议。末段实际移除时清空活动发现状态以防沿用失效依据，下一轮重新发现。显式 `invalidations`、`retractions` 分别作用于前轮仍活动的模式和提示，结果可从 `invalidations()`、`policyRetractions()` 查询。详见 [ADR 0072](../../docs/adr/0072-maintenance-cycle.md)。
+
+### 可选锚点缓存
+
+`new ActiveCortex(namespace)` 每个已授权域单独建立，默认召回不使用它。`insert({ record, identity, intensity, coords, docId })` 接收可信宿主确认的身份记录或显式置顶项。`docId` 是十进制 u64 字符串，`coords` 为 `{ x, y, z }` 或 `null`。相同记录 ID 更新时旧投影立即失效。非身份项显式 `pinned: false` 只撤下缓存并返回 `false`，缺少固定判定则拒绝。
+
+用 `getReflex({ namespace, text, identity, at })` 在指定 Unix 秒查询完整原文，`identity` 选择 SDR 分区。没有唯一有效结果就返回 `null`，此时交给正常召回。`contains` 不记访问。`remove(namespace, id)` 返回被移除的完整载荷，限持有该域管理权限的宿主调用。`clear()` 清空条目和计数。宿主应在更新、失效、删除或撤权时同步更新或销毁缓存，不能以缓存命中代替权限检查。
+
+`cortexSignature(indices)` 只用于有序 u32 序列的 Rust 兼容性对照，返回 `bigint`。详见 [ADR 0073](../../docs/adr/0073-scoped-reflex-cache.md)。
+
+只在完整授权快照已就绪后提供查询。返回记录已冻结且无原型，请用 `Object.hasOwn` 判断可选字段。容量淘汰会使相关签名回退到常规检索，避免把部分幸存的来源误认成唯一有效记录。首次淘汰会分配 128 KiB，可能导致额外的未命中。长时间高周转时，可用最新完整快照重建缓存。
