@@ -10,7 +10,7 @@ type Group = Identity & { tags: readonly string[]; members: Neighbor[] }
 type Tally = { supportMass: number; conflictMass: number }
 const small = 32
 
-// @aura-source src/background_brain.rs:L813-L821
+// @aura-source src/background_brain.rs:L811-L814
 function disputes(kind: string | undefined) {
   return kind?.includes("conflict") || kind?.includes("contradict")
 }

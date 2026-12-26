@@ -64,6 +64,7 @@ function readRequest(input: unknown, previous: MaintenanceRun | undefined) {
   return { ...req, window }
 }
 
+// @aura-source src/maintenance_service.rs:L36-L59
 // @aura-source src/maintenance_service.rs:L78-L202
 // @aura-issue UP-113 (docs/references/upstream-issues.md#up-113)
 function initialize(request: MaintenanceRequest): MaintenanceInitial {

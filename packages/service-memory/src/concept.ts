@@ -23,6 +23,7 @@ type Seed = {
   centroid: Uint16Array
 }
 
+// @aura-source src/concept.rs:L403-L414
 // @aura-source src/concept.rs:L804-L831
 // @aura-source src/concept.rs:L1793-L1811
 function seedBuilder(records: ReadonlyMap<string, MemoryRecord>) {
@@ -60,7 +61,7 @@ function related(left: Set<string>, right: Set<string>) {
 
 // @aura-source src/concept.rs:L53-L58
 // @aura-source src/concept.rs:L502-L532
-// @aura-source src/concept.rs:L891-L1001
+// @aura-source src/concept.rs:L891-L1003
 function cluster(seeds: Seed[]) {
   const parents = new Map<Seed, Seed>()
   function root(seed: Seed) {
@@ -112,6 +113,7 @@ function cohesionOf(group: Seed[]) {
 }
 
 // @aura-source src/concept.rs:L41-L48
+// @aura-source src/concept.rs:L167-L174
 // @aura-source src/concept.rs:L647-L672
 function metrics(
   group: readonly Pick<ConceptBelief, "confidence" | "supportMass" | "stability">[],
@@ -138,7 +140,7 @@ function metrics(
   return { supportMass, confidence, stability, cohesion, abstractionScore: score, state } as const
 }
 
-// @aura-source src/concept.rs:L1352-L1370
+// @aura-source src/concept.rs:L1352-L1371
 function stableTags(group: Seed[]) {
   const count = new Map<string, number>()
   for (const { belief } of group)
@@ -257,7 +259,7 @@ function candidate(group: Seed[], records: ReadonlyMap<string, MemoryRecord>): C
 }
 
 // @aura-source src/concept.rs:L357-L399
-// @aura-source src/concept.rs:L460-L553
+// @aura-source src/concept.rs:L460-L560
 // @aura-source src/concept.rs:L707-L731
 export function discoverConcepts(input: ConceptInput): ConceptDiscovery {
   const { records, partitions, seedsFound, seedsCapped } = prepareConcepts(input)

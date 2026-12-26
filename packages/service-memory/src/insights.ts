@@ -5,6 +5,7 @@ import type { DecayRecord, Insight } from "./generated/memory.ts"
 import { compareUtf8 } from "./lexical.ts"
 import { textOf } from "./semantic-words.ts"
 
+// @aura-source src/insights.rs:L14-L30
 // @aura-source src/insights.rs:L34-L47
 export function insight(
   phase: Insight["phase"],

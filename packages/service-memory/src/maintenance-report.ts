@@ -57,6 +57,8 @@ function inspectCurrent(round: DiscoveryRound, visible: readonly MaintenanceReco
   })
 }
 
+// @aura-source src/background_brain.rs:L625-L655
+// @aura-source src/maintenance_service.rs:L621-L654
 // @aura-source src/aura.rs:L6561-L6636
 // @aura-source src/maintenance_service.rs:L685-L740
 export function summarizeCycle(

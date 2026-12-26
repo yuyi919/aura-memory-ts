@@ -9,7 +9,10 @@ export type RankSignal = {
   readonly factors: ReadonlyMap<string, number>
 }
 
-// @aura-source src/recall.rs:L1931-L1945
+// @aura-source src/recall.rs:L1910-L1945
+// @aura-source src/recall.rs:L2352-L2387
+// @aura-source src/recall.rs:L2592-L2627
+// @aura-source src/recall.rs:L2846-L2881
 function skipped(layer: RerankReport["layer"], skipReason: string): RerankReport {
   return Object.freeze({
     layer,

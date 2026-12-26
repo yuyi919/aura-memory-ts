@@ -29,7 +29,7 @@ function extractDate(text: string) {
   return first && parseDay(first) !== null ? first : null
 }
 
-// @aura-source src/semantic/temporal.rs:L53-L118
+// @aura-source src/semantic/temporal.rs:L53-L139
 const offsets = new Map<string, number>([
   ["today", 0],
   ["now", 0],
@@ -52,6 +52,7 @@ const ranges = new Map<string, readonly [number, number]>([
 ])
 const weekdays = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"]
 const parts = ["morning", "afternoon", "evening"]
+// @aura-source src/semantic/temporal.rs:L270-L273
 export const temporalPatternCount =
   offsets.size + ranges.size + weekdays.length * 2 + parts.length * 2 + 2
 

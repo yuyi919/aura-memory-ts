@@ -19,6 +19,7 @@ function velocityText(f32: number) {
   return (tenths / 10).toFixed(1)
 }
 
+// @aura-source src/insights.rs:L414-L415
 // @aura-source src/insights.rs:L520-L567
 // @aura-issue UP-075 (docs/references/upstream-issues.md#up-075)
 function trending(live: LiveNodes, results: Insight[]) {
