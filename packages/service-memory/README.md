@@ -917,3 +917,24 @@ const query = Effect.runSync(enhancer.expandQuery("courier"))
 `expandSynonyms`、`useConcepts` 和 `resolveTemporal` 默认开启。每个原词最多取 5 个同义词，向上最多 3 跳，分别由 `maxSynonymsPerWord` 和 `maxConceptDepth` 控制，零表示无增量。只接受普通对象和无原型字典，构造时校验并冻结配置。每次执行 Effect 时读取该实例当前词表，时间解析使用一次注入时钟，第二个参数指定 UTC 偏移分钟，默认 0。非法文本、时间或偏移产生 `InputError`。
 
 `resolved` 原样保留日期处理后的文本。`text` 去除首尾 Unicode 空白，保留中间空白和手写重复，再按同义词、上位词顺序追加新项。默认召回和存储都不使用此辅助函数。实测有的查询首位改善，有的退化，见 [ADR 0042](../../docs/adr/0042-semantic-query.md)。
+
+## 比较邻域足迹
+
+在应用已授权的同一个图内，`nodeIdFor` 将记录 ID 的完整 UTF-8 字节映射为无符号 64 位 `bigint`。不折叠大小写，不去空白，不引入命名空间。各域应使用独立的节点集合。传输层如需 JSON，可用带 `0x` 前缀的 16 位十六进制字符串表示，勿转成 JS `number`。
+
+```ts
+import {
+  NeighborMassFootprint,
+  neighborMassRoleSimilarity,
+  nodeIdFor,
+} from "@aura-memory/service-memory"
+
+const first = [nodeIdFor("left"), nodeIdFor("shared")]
+const second = [nodeIdFor("shared"), nodeIdFor("right")]
+const estimate = neighborMassRoleSimilarity(first, second)
+const footprint = new NeighborMassFootprint(first)
+const words = footprint.words // 8 个 bigint 的独立副本
+const sharedBits = footprint.intersectionCount(new NeighborMassFootprint(second))
+```
+
+`popcount()`、`intersectionCount` 和 `unionCount` 返回亮位数，`overlap` 返回这些位的交并比，空并集返回 0。只接受普通数组中的无符号 64 位 `bigint`。重复 ID 不会增加权重。不同的邻居集合可能点亮相同位置，甚至得到 1 分。判断是否有共同邻居须比较原始 ID。详见 [UP-037](../../docs/references/upstream-issues.md#up-037) 和 [ADR 0043](../../docs/adr/0043-neighbor-mass.md)。

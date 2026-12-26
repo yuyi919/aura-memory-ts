@@ -252,6 +252,14 @@ try {
     assert.equal(Effect.runSync(queryEngine.expandQuery("仓")).text,"仓")
     assert.deepEqual(Effect.runSync(queryEngine.expandQuery("Car")).additions,["auto","automobile","vehicle","machine","object"])
     assert.throws(()=>new SemanticEnhancer({useConcepts:undefined}))
+    import { nodeIdFor, NeighborMassFootprint, neighborMassRoleSimilarity } from ${memory}
+    const recordNode=nodeIdFor("rec-a")
+    assert.equal(recordNode,0x98b704f30e37bbb7n)
+    const footprint=new NeighborMassFootprint([recordNode,recordNode])
+    assert.equal(footprint.popcount(),3)
+    assert.equal(footprint.words.length,8)
+    assert.equal(neighborMassRoleSimilarity([recordNode],[recordNode]),1)
+    assert.throws(()=>new NeighborMassFootprint([-1n]))
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -569,6 +577,15 @@ try {
     expandedQuery.additions.push("bus")
     // @ts-expect-error optional flags must be omitted or explicitly boolean
     new SemanticEnhancer({useConcepts:undefined})
+    import { nodeIdFor, type NodeId, NeighborMassFootprint, neighborMassRoleSimilarity } from ${memory}
+    const recordNode:NodeId=nodeIdFor("rec-a")
+    const footprint=new NeighborMassFootprint([recordNode])
+    const roleScore:number=neighborMassRoleSimilarity([recordNode],[0xffffffffffffffffn])
+    const presence:readonly bigint[]=footprint.words
+    // @ts-expect-error no implicit conversion from a number
+    new NeighborMassFootprint([Number(recordNode)])
+    // @ts-expect-error public snapshot is read-only
+    presence[0]=0n
     // @ts-expect-error require an explicit world verdict even when consensus is strong
     discoverConcepts({...conceptInput,beliefs:[{...seedInput,worldVerdict:undefined}]})
     // @ts-expect-error a single view requires an explicit time
@@ -706,6 +723,9 @@ try {
       import { SemanticEnhancer } from ${memory}
       const queryEngine=new SemanticEnhancer()
       if(Effect.runSync(queryEngine.expandQuery("仓")).text!=="仓")throw new Error("unexpected query expansion")
+      import { nodeIdFor, NeighborMassFootprint } from ${memory}
+      const footprint=new NeighborMassFootprint([nodeIdFor("rec-a")])
+      if(footprint.popcount()!==3||footprint.overlap(footprint)!==1) throw new Error("neighbor mass")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")
