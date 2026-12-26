@@ -4,6 +4,11 @@ import { dataList } from "./list-input.ts"
 import { defaultSynonymGroups } from "./semantic-lexicon.ts"
 import { expandWords, member, textOf } from "./semantic-words.ts"
 
+function checkLimit(limit: number) {
+  if (!Number.isSafeInteger(limit) || limit < 0)
+    throw new RangeError("Invalid per-word synonym limit")
+}
+
 export class SemanticSynonyms {
   readonly #memberships = new Map<string, string[][]>()
   readonly #registered = new Set<string>()
@@ -54,9 +59,14 @@ export class SemanticSynonyms {
   }
 
   // @aura-source src/semantic/synonym.rs:L190-L213
+  takeSynonyms(word: string, limit: number): readonly string[] {
+    checkLimit(limit)
+    const value = textOf(word)
+    return limit === 0 ? [] : [...this.#neighbors(lowercase(value), limit)]
+  }
+
   expandText(text: string, maxPerWord: number) {
-    if (!Number.isSafeInteger(maxPerWord) || maxPerWord < 0)
-      throw new RangeError("Invalid per-word synonym limit")
+    checkLimit(maxPerWord)
     if (maxPerWord === 0) return expandWords(text)
     return expandWords(text, (key) => this.#neighbors(key, maxPerWord))
   }

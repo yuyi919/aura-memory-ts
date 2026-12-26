@@ -691,6 +691,22 @@ export const TemporalResolution = Schema.Struct({
 });
 export type TemporalResolution = typeof TemporalResolution.Type;
 
+export const SemanticConfig = Schema.Struct({
+  expandSynonyms: Schema.optionalKey(Schema.Boolean),
+  useConcepts: Schema.optionalKey(Schema.Boolean),
+  resolveTemporal: Schema.optionalKey(Schema.Boolean),
+  maxConceptDepth: Schema.optionalKey(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991))),
+  maxSynonymsPerWord: Schema.optionalKey(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991))),
+});
+export type SemanticConfig = typeof SemanticConfig.Type;
+
+export const SemanticExpansion = Schema.Struct({
+  resolved: Schema.String,
+  additions: Schema.Array(Schema.String),
+  text: Schema.String,
+});
+export type SemanticExpansion = typeof SemanticExpansion.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

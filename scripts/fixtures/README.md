@@ -1095,3 +1095,70 @@ pnpm exec vp test run semantic-hierarchy semantic-paths synonym
 ```
 
 `--scan` 为全部 120 个起点、两个方向、深度 0 到 6 分别输出原始序列。[检查脚本](semantic-paths.mjs)独立用直接边迭代得到可达集合，并核对 TS 的范围、顺序和数量。1,648 项与原版逐项一致，32 项有意改变，见 [UP-034](../../docs/references/upstream-issues.md#up-034) 和 [UP-035](../../docs/references/upstream-issues.md#up-035)。
+
+## Phase 4 统一语义查询
+
+从仓库根目录重放。仅在示例副本中固定 4 处本地日期为 2024-02-29，语义模块、词表和 SDR 算法均来自固定提交。7 条不开启日期解析的输入同时与未改动的公开库交叉核对。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+mkdir -p "$work/examples/fixed"
+cp -R "$work/src/semantic" "$work/examples/fixed/semantic"
+source_file="$work/src/semantic/temporal.rs"
+test "$(grep -Fc 'Local::now().date_naive()' "$source_file")" = 4
+sed 's/Local::now()\.date_naive()/crate::today()/g' "$source_file" > "$work/examples/fixed/semantic/temporal.rs"
+for name in semantic-query; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm run build:packages
+pnpm exec vp test run semantic-query
+```
+
+8 条 `cases` 验证完整组合的正常结果。14 条 `observations` 保留 [UP-036](../../docs/references/upstream-issues.md#up-036) 的拼接结果。两类都按原始文本核对普通区活跃位数和 Tanimoto 的 f32 十六进制位值，业务断言另测去重后的增量。
+
+另用[原有语料](../../fixtures/evaluation/lexical-quality.json)比较原始查询和显式扩展查询。关闭日期解析，保持 40 条记录不变。每个检索方案分别输出变动查询的两行排名和汇总。0 为原文，1 为扩展。汇总按直答数、Recall@3、nDCG@3 排列。
+
+```bash
+(cd packages/service-memory && node --input-type=module <<'NODE'
+import corpus from "../../fixtures/evaluation/lexical-quality.json" with { type: "json" }
+import { Effect } from "effect"
+import { Bm25Memory, createMemory, MultiSignalMemory, SemanticEnhancer } from "./dist/index.mjs"
+import { scoreTop3 } from "./evaluation/metrics.ts"
+const engine = new SemanticEnhancer({ resolveTemporal: false })
+const namespace = "lab", at = 100
+for (const layer of [Bm25Memory, MultiSignalMemory]) {
+  const client = createMemory(layer)
+  const sum = [[0,0,0], [0,0,0]]
+  try {
+    for (const doc of corpus.documents)
+      await client.remember({ ...doc, namespace, validFrom: at, validUntil: 200 })
+    for (const labels of corpus.queries) {
+      const { text } = Effect.runSync(engine.expandQuery(labels.query))
+      for (const [i,query] of [labels.query, text].entries()) {
+        const hits = await client.recall({ namespace, at, query, limit:3 })
+        const ids = hits.map(hit => hit.record.id)
+        const { top1, recall, ndcg } = scoreTop3(ids,labels)
+        if (text !== labels.query) console.log(labels.id, i, ids.join(), top1, ndcg)
+        sum[i][0] += top1
+        sum[i][1] += recall / corpus.queries.length
+        sum[i][2] += ndcg / corpus.queries.length
+      }
+    }
+    console.log(sum)
+  } finally { await client.close() }
+}
+NODE
+)
+```

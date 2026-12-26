@@ -119,6 +119,10 @@ function resolveOnDay(text: string, day: number): TemporalResolution {
   return { today, resolved, dates, date: extractDate(resolved) }
 }
 
+export function validUtcOffset(minutes: number) {
+  return Number.isInteger(minutes) && Math.abs(minutes) < 1440
+}
+
 // @aura-source src/semantic/temporal.rs:L141-L145
 // @aura-source src/semantic/temporal.rs:L222-L225
 export function resolveTemporal(text: string, offsetMinutes = 0) {
@@ -127,11 +131,7 @@ export function resolveTemporal(text: string, offsetMinutes = 0) {
       try: () => {
         if (typeof text !== "string" || /[\ud800-\udfff]/u.test(text))
           throw new TypeError("Expected Unicode text")
-        if (
-          !Number.isFinite(ms) ||
-          !Number.isInteger(offsetMinutes) ||
-          Math.abs(offsetMinutes) >= 1440
-        )
+        if (!Number.isFinite(ms) || !validUtcOffset(offsetMinutes))
           throw new RangeError("Invalid time or UTC offset")
         const day = Math.floor((Math.floor(ms) + offsetMinutes * 60000) / dayMillis)
         return resolveOnDay(text, day)

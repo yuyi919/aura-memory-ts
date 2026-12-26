@@ -23,8 +23,13 @@ export function expandWords(text: string, expand?: (key: string) => Iterable<str
     out.push(word)
     for (const peer of expand(lowercase(word))) out.push(peer)
   }
-  const result = out.join(" ")
+  return trimWords(out.join(" "))
+}
+
+export function trimWords(result: string) {
+  let start = 0
   let end = result.length
-  while (end && /\p{White_Space}/u.test(result.charAt(end - 1))) end--
-  return result.slice(0, end)
+  while (start < end && /\p{White_Space}/u.test(result.charAt(start))) start++
+  while (end > start && /\p{White_Space}/u.test(result.charAt(end - 1))) end--
+  return result.slice(start, end)
 }

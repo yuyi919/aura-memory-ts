@@ -44,6 +44,8 @@ export {
   type ConceptSurfaceOptions,
   type SurfacedConcept,
   type TemporalResolution,
+  type SemanticConfig,
+  type SemanticExpansion,
   type EmbedKind,
   StorageError,
   type MemoryDynamicsInput,
@@ -102,6 +104,7 @@ export { createMemory } from "./client.ts"
 export { classifyClaim, makeClaimClassifierLayer } from "./claim-layer.ts"
 export { previewConsequence, previewRefutationClear } from "./verdict.ts"
 export { discoverConcepts } from "./concept.ts"
+export { SemanticEnhancer } from "./semantic-query.ts"
 export { ConceptHierarchy } from "./semantic-hierarchy.ts"
 export { SemanticSynonyms } from "./semantic-synonyms.ts"
 export { resolveTemporal, temporalRecencyWeight } from "./semantic-temporal.ts"

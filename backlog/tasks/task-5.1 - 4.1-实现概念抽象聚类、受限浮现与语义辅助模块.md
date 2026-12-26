@@ -1,11 +1,11 @@
 ---
 id: TASK-5.1
 title: 4.1 实现概念抽象聚类、受限浮现与语义辅助模块
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:57Z'
-updated_date: '2026-12-26T11:46:58Z'
+updated_date: '2026-12-26T12:23:25Z'
 labels:
   - phase-4
   - concept
@@ -24,6 +24,7 @@ documentation:
   - >-
     backlog/docs/plans/doc-1 -
     Aura-Memory-Pure-TS-Rewrite-Roadmap-and-Source-Position-Manifest.md
+  - docs/adr/0042-semantic-query.md
 parent_task_id: TASK-5
 priority: medium
 ordinal: 23000
@@ -59,4 +60,12 @@ ordinal: 23000
 TASK-5.6 与 TASK-5.7 交付标准发现与只读展示，已覆盖分区上限、打分、证伪来源、配额和拥挤反例。继续检查来源数组、相对日期时钟及语义辅助。
 
 TASK-5.9 已完成相对日期和时钟验证。父任务仍保留 In Progress，等待同义扩展、上下位关系及统一查询辅助完成。
+
+TASK-5.10 至 TASK-5.12 补齐语义同义词、概念层级与组合查询。缺陷修正见 UP-029 至 UP-036。组合查询明确选择后才使用，默认召回保留。
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+完成信念概念发现、配额展示、相对日期与权重、语义词表、层级和统一查询辅助。分片验收见 TASK-5.6 至 TASK-5.12，保持现有存储、召回和 ES2023 边界。
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -247,6 +247,11 @@ try {
     assert.equal(taxonomy.isA("Car","object",3),true)
     assert.equal(taxonomy.getDescendants("object",3).includes("car"),true)
     assert.throws(()=>taxonomy.getAncestors("car",-1))
+    import { SemanticEnhancer } from ${memory}
+    const queryEngine=new SemanticEnhancer({resolveTemporal:false})
+    assert.equal(Effect.runSync(queryEngine.expandQuery("仓")).text,"仓")
+    assert.deepEqual(Effect.runSync(queryEngine.expandQuery("Car")).additions,["auto","automobile","vehicle","machine","object"])
+    assert.throws(()=>new SemanticEnhancer({useConcepts:undefined}))
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -554,6 +559,16 @@ try {
     taxonomy.getDescendants("pet")
     // @ts-expect-error parents are a read-only snapshot
     parents.push("canine")
+    import { SemanticEnhancer, type SemanticConfig, type SemanticExpansion } from ${memory}
+    const queryRules:SemanticConfig={maxSynonymsPerWord:2}
+    const queryEngine=new SemanticEnhancer(queryRules)
+    const expandedQuery:SemanticExpansion=Effect.runSync(queryEngine.expandQuery("car"))
+    // @ts-expect-error config is read-only
+    queryEngine.config.useConcepts=false
+    // @ts-expect-error additions are read-only
+    expandedQuery.additions.push("bus")
+    // @ts-expect-error optional flags must be omitted or explicitly boolean
+    new SemanticEnhancer({useConcepts:undefined})
     // @ts-expect-error require an explicit world verdict even when consensus is strong
     discoverConcepts({...conceptInput,beliefs:[{...seedInput,worldVerdict:undefined}]})
     // @ts-expect-error a single view requires an explicit time
@@ -688,6 +703,9 @@ try {
       import { ConceptHierarchy } from ${memory}
       const taxonomy=new ConceptHierarchy()
       if(!taxonomy.getDescendants("object",3).includes("car")||taxonomy.getAncestors("device",2).length!==2)throw new Error("semantic hierarchy")
+      import { SemanticEnhancer } from ${memory}
+      const queryEngine=new SemanticEnhancer()
+      if(Effect.runSync(queryEngine.expandQuery("仓")).text!=="仓")throw new Error("unexpected query expansion")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")
