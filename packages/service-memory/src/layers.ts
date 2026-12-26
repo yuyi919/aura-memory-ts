@@ -1,4 +1,5 @@
 import { Clock, Effect, Layer } from "effect"
+import { unixSeconds } from "./time.ts"
 import { Storage } from "./storage.ts"
 import { pack } from "./algorithm.ts"
 import { createBm25Ranker } from "./bm25.ts"
@@ -86,7 +87,9 @@ export function rankAtClock(
   rank: (nowUnix?: number) => readonly Hit[],
 ) {
   return plan?.guard
-    ? Effect.flatMap(Clock.currentTimeMillis, (ms) => tryRank(() => rank(Math.max(0, ms) / 1000)))
+    ? Effect.flatMap(Clock.currentTimeMillis, (ms) =>
+        tryRank(() => rank(unixSeconds(Math.max(0, ms)))),
+      )
     : tryRank(() => rank())
 }
 

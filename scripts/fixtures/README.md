@@ -293,6 +293,36 @@ for example in temporal activation; do
 done
 ```
 
+### 记录时钟与等号边界
+
+[固定时钟](clocks/mod.rs)只在独立归档中替换三个文件对 `SystemTime` 的导入。它返回标准库的时间点。换算秒、写入、两类历史读、结构化查询与激活均执行原函数。[样本](temporal-clock.rs)使用 7 个毫秒时点，其中 3 个还各测起点含等号和终点排除等号。每组依次使用精确秒的前一浮点数、精确秒、直接除法的结果及后一浮点数。`written` 与 `read` 是十进制毫秒字符串。以实时内存读数生成期望值。另在两个反例上独立断言 `serde_json` 及 `CognitiveStore` 写入重开产生的差异。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+clock=$(mktemp -d)
+git -C ../aura-memory archive "$commit" | tar -x -C "$clock"
+cp scripts/fixtures/clocks/mod.rs "$clock/src/clocks.rs"
+printf '\npub mod clocks;\n' >> "$clock/src/lib.rs"
+for file in record consequence recall; do
+  path="$clock/src/$file.rs"
+  sed 's/^use std::time::{SystemTime, UNIX_EPOCH};$/use crate::clocks::SystemTime; use std::time::UNIX_EPOCH;/' "$path" > "$path.new"
+  grep -q '^use crate::clocks::SystemTime;' "$path.new"
+  mv "$path.new" "$path"
+done
+cp scripts/fixtures/temporal-clock.rs "$clock/examples/"
+for run in 1 2; do
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$clock/Cargo.toml" \
+    --frozen --locked --no-default-features --example temporal-clock \
+    > "$clock/$run.json" 2> "$clock/$run.log" || { cat "$clock/$run.log"; exit 1; }
+  if grep -F 'failed to close on drop' "$clock/$run.log"; then exit 1; fi
+done
+cmp "$clock/1.json" "$clock/2.json"
+fixture=fixtures/golden/phase-2/temporal-clock.json
+pnpm exec vp fmt --stdin-filepath="$fixture" < "$clock/1.json" > "$clock/formatted.json"
+cmp "$clock/formatted.json" "$fixture"
+```
+
 ## Phase 2 域名信誉与证据重排
 
 沿用开头的固定提交和 `work`。[域名与来源](credibility.rs)直接调用上游的 `SourceCredibility`、`ProvenanceKind` 和 `effective_credibility`。将覆盖表按键排序，评分、记录标签与分行规则均由 Rust 产生。

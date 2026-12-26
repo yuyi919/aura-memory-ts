@@ -24,7 +24,8 @@ import {
 import { makeWriteStamper, validateWriteEvidence, type WriteSettings } from "./stamp.ts"
 import { rankByProvenance, structuredLimit } from "./provenance.ts"
 import { InMemoryStorage, tryRank } from "./layers.ts"
-import { SessionTracker, sessionSeconds } from "./session.ts"
+import { SessionTracker } from "./session.ts"
+import { unixSeconds } from "./time.ts"
 import { trustDefaults } from "./trust.ts"
 import { Storage } from "./storage.ts"
 
@@ -49,7 +50,7 @@ const systemMillis = /* @__PURE__ */ Effect.flatMap(commitMillis, (ms) =>
     : Effect.fail(new StorageError({ reason: "invalid system clock" })),
 )
 
-const systemTime = /* @__PURE__ */ Effect.map(systemMillis, (ms) => ms / 1000)
+const systemTime = /* @__PURE__ */ Effect.map(systemMillis, unixSeconds)
 
 function snapshot(row: Timed): MemoryActivity {
   const { createdAt, lastActivated, strength, activationCount, activationVelocity } = row
@@ -113,7 +114,7 @@ export function makeTemporalMemory(
         save: (record) =>
           Effect.flatMap(systemMillis, (millis) =>
             Effect.map(base.save(record), (saved) => {
-              const createdAt = millis / 1000
+              const createdAt = unixSeconds(millis)
               const { namespace, id } = saved
               const initial = config.metadata(saved)
               const bucket = states.get(namespace) ?? new Map<string, Timed>()
@@ -134,7 +135,7 @@ export function makeTemporalMemory(
                 ...(origin ?? {
                   provenance: {
                     source: "agent",
-                    createdAt: new Date(createdAt * 1000).toISOString(),
+                    createdAt: new Date(millis).toISOString(),
                     ...initial.provenance,
                   },
                 }),
@@ -188,7 +189,7 @@ export function makeTemporalMemory(
         endSession: (id) => Effect.sync(() => Option.fromNullishOr(sessions.end(id))).pipe(commit),
         // @aura-source src/graph.rs:L144-L158
         cleanupStaleSessions: () =>
-          Effect.map(systemMillis, (ms) => sessions.cleanup(sessionSeconds(ms))).pipe(commit),
+          Effect.map(systemTime, (now) => sessions.cleanup(now)).pipe(commit),
         // @aura-source src/recall_service.rs:L201-L213
         // @aura-source src/recall.rs:L857-L899
         // Compute against current state after ranking, then publish the whole patch without yielding.
@@ -197,11 +198,11 @@ export function makeTemporalMemory(
           if (!first && Option.isNone(session)) return Effect.succeed(hits)
           // Hand off after the potentially expensive read. Cancellation is accepted
           // here, before taking the commit timestamp or changing any live row.
-          const publish = Effect.flatMap(systemMillis, (ms) =>
+          const publish = Effect.flatMap(systemTime, (now) =>
             Effect.try({
               try: () => {
                 if (!first) {
-                  if (Option.isSome(session)) sessions.track(session.value, sessionSeconds(ms))
+                  if (Option.isSome(session)) sessions.track(session.value, now)
                   return hits
                 }
                 const { namespace } = first.record
@@ -210,7 +211,7 @@ export function makeTemporalMemory(
                 const patch = activateAndStrengthen(
                   bucket,
                   hits.map((hit) => hit.record.id),
-                  ms / 1000,
+                  now,
                 )
                 for (const [id, change] of patch) {
                   const row = bucket.get(id)
@@ -218,7 +219,7 @@ export function makeTemporalMemory(
                   bucket.set(id, { ...row, ...change })
                 }
                 if (Option.isSome(session)) {
-                  sessions.track(session.value, sessionSeconds(ms), {
+                  sessions.track(session.value, now, {
                     namespace,
                     ids: patch.keys(),
                   })

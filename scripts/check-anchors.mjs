@@ -124,6 +124,7 @@ const inventory = [
   "phase-2/guard.json",
   "phase-2/trust-pipeline.json",
   "phase-2/temporal.json",
+  "phase-2/temporal-clock.json",
   "phase-2/activation.json",
   "phase-2/graph-mutations.json",
   "phase-2/associative.json",
