@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:57Z'
-updated_date: '2026-12-26T12:25:52Z'
+updated_date: '2026-12-26T12:44:34Z'
 labels:
   - phase-4
   - causal
@@ -24,6 +24,8 @@ documentation:
   - >-
     backlog/docs/plans/doc-1 -
     Aura-Memory-Pure-TS-Rewrite-Roadmap-and-Source-Position-Manifest.md
+  - docs/adr/0043-neighbor-mass.md
+  - docs/adr/0044-ordered-topology.md
 parent_task_id: TASK-5
 priority: medium
 ordinal: 24000
@@ -39,7 +41,7 @@ ordinal: 24000
 <!-- AC:BEGIN -->
 - [ ] #1 严格限定同命名空间内因果挖掘，MAX_EDGES_PER_NAMESPACE=5000 与 MAX_TEMPORAL_SUCCESSORS_PER_RECORD=16 生效
 - [ ] #2 support < 2 或反事实比例超限时正确降级或拒绝
-- [ ] #3 topology 边权上限与 neighbor_mass 位图重叠计算结果与原逻辑一致
+- [x] #3 topology 边权上限与 neighbor_mass 位图重叠计算结果与原逻辑一致
 <!-- AC:END -->
 
 ## Definition of Done
@@ -52,3 +54,9 @@ ordinal: 24000
 <!-- SECTION:PLAN:BEGIN -->
 先用 TASK-5.13 验证确定性节点 ID、512 位邻域足迹及饱和边界。后续独立对照拓扑边变更和精确集合相似度、因果候选及时间配额、因果强度与反例门控。每片保留 Rust 真值与产品不变量，单独运行完整验证和审查。
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+TASK-5.13 和 TASK-5.14 完成有界边权与邻域计算，明确区分精确集合和近似足迹。继续补结构化极性、因果证据门控与窗口挖掘。宿主磁盘持久化仍未交付。
+<!-- SECTION:NOTES:END -->

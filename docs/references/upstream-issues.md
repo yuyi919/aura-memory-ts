@@ -297,3 +297,11 @@
 - [neighbor_mass.rs:L130-L141](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/neighbor_mass.rs#L130-L141) 的方法注释称无共同邻居时得分为 0。但 [neighbor_mass.rs:L14-L34](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/neighbor_mass.rs#L14-L34) 和 [neighbor_mass.rs:L241-L260](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/neighbor_mass.rs#L241-L260) 已明确警告高连接度会使近似值偏高。这里记录方法注释的限制。[neighbor_mass.rs:L81-L105](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/neighbor_mass.rs#L81-L105) 将任意数量的 ID 投影到 512 位，每个 ID 设置三个位。不同 ID 可能设置相同位置。方法计算的是亮位交并比，实际共享 ID 数量无法从中恢复。
 - [两类不相交邻域](../../fixtures/golden/phase-4/neighbor-mass.json)先在 Rust 核对两组 ID 的确互不相交。`[0,120)` 与 `[2000,2120)` 仍有 243 位重合，亮位并集为 414，得分约 0.587。两边各 500 个时都点亮 512 位，得分 1。改用 `lab-a-i` 与 `lab-b-i` 经 [topology.rs:L53-L76](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/topology.rs#L53-L76) 生成 ID，各 500 个时仍有 462/512 的重叠。
 - [ADR 0043](../adr/0043-neighbor-mass.md) 保持低层原语逐位一致，标明其近似性质。相似度不能证明邻居相同、记录同一或存在因果边，禁止用来授权合并。需要确证共享邻居时直接比较原始 ID 集合。
+
+## UP-038
+
+### 同一个加权邻域交并比会在两个 f32 位值之间变化
+
+- [topology.rs:L383-L406](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/topology.rs#L383-L406) 将两组邻居放进 `HashSet`，再按迭代顺序分别累加各边权的最小值与最大值。每次调用重新建立集合。f32 逐步舍入不满足结合律，故即使图和查询都没变，结果也可能不同。
+- [原版观测与固定顺序样本](../../fixtures/golden/phase-4/topology-order.json)中，两组共同邻居为 `[3,4,5]`，第一组权重全为 1，第二组为 `[1, 2⁻²⁴, 2⁻²⁴]`。两个小数若分别加到 1，会两次舍回 1。若先相加再加 1，则多保留一个最低位。分母都是 3。[固定提交实测](../../scripts/fixtures/README.md#phase-4-内存拓扑) 64 个进程各算 256 次，每个进程都得到两种结果。一次合计 `3eaaaaab` 11,010 次、`3eaaaaac` 5,374 次，次数会随随机遍历变化。
+- [ADR 0044](../adr/0044-ordered-topology.md) 固定按无符号节点 ID 的数值升序累加，每一步保持 f32。对照模块只替换第 389 行的集合类型。[topology.rs:L273-L309](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/topology.rs#L273-L309) 中无顺序承诺的源节点也升序输出，原有向边的登记顺序照常保留。

@@ -131,6 +131,7 @@ export { SalienceScorer, type SalienceWeights, type SalienceResult } from "./sal
 export { makeProvenanceRanker } from "./provenance.ts"
 export { findSimilarMemoryPairs } from "./pairs.ts"
 export { nodeIdFor, type NodeId } from "./topology-id.ts"
+export { Topology, type TopologyEdge } from "./topology.ts"
 export { NeighborMassFootprint, neighborMassRoleSimilarity } from "./neighbor-mass.ts"
 export { makeStructuralGraph, type StructuralGraph } from "./structural.ts"
 export type { StructuralRecord } from "./model.ts"
