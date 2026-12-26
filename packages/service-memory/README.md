@@ -835,3 +835,19 @@ const discovery = discoverConcepts({ namespace: "lab", at: 100, records, beliefs
 ```
 
 `discovery.candidates[0]?.unverifiedBeliefIds` 保留两个尚未核实的来源。将任一信念改为 `Refuted`，就只剩一个可用种子，无法组成概念。结果包含供检查的 `rejected` 项，`stable` 只说明抽象分达到阈值。每个语义分区至多保留 80 个种子，`seedsCapped` 表示剔除数。证据不完整、任一记录跨域或不在有效期、两个簇生成相同 ID 时同步抛错。只读计算，不更新记忆或召回。见 [ADR 0037](../../docs/adr/0037-scoped-concept-discovery.md)。
+
+## 检查一条记录关联的概念
+
+沿用上面的 `discovery`，把最新且已获授权的候选交给只读展示函数。
+
+```ts
+import { surfaceConcepts } from "@aura-memory/service-memory"
+
+const related = surfaceConcepts(discovery.candidates, {
+  mode: "inspect",
+  namespace: "lab",
+  recordId: "north",
+})
+```
+
+默认关闭，`inspect` 和 `limited` 在此均只做检查。先匹配域和记录再取最多 3 条，保留 `unverifiedBeliefIds`。省略记录 ID 时单域最多 5 条，显式 `namespace: null` 则从已授权的所有域取最多 10 条，可用 `limit` 缩小上限。来源、词项和标签须用普通连续数组，元素不能是访问器。证据、时点或权限变化后须重新生成候选。详见 [ADR 0038](../../docs/adr/0038-scoped-concept-surface.md)。

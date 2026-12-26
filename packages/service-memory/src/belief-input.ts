@@ -18,6 +18,7 @@ export function captureFields(
   rules?: {
     readonly target?: { readonly namespace: string; readonly beliefId: string }
     readonly optional?: readonly string[]
+    readonly lists?: readonly string[]
   },
 ) {
   if (!value || typeof value !== "object" || Array.isArray(value))
@@ -34,8 +35,9 @@ export function captureFields(
   function read(key: PropertyKey) {
     if (!Object.hasOwn(descriptors, key)) return
     const field: TypedPropertyDescriptor<unknown> | undefined = Reflect.get(descriptors, key)
-    if (field?.enumerable)
-      fields[key] = field.get ? Reflect.apply(field.get, value, []) : field.value
+    if (!field?.enumerable) return
+    const item: unknown = field.get ? Reflect.apply(field.get, value, []) : field.value
+    fields[key] = typeof key === "string" && rules?.lists?.includes(key) ? dataList(item) : item
   }
   if (target) {
     const keys: readonly ("namespace" | "beliefId")[] = ["namespace", "beliefId"]
@@ -44,16 +46,36 @@ export function captureFields(
       if (fields[key] !== target[key]) throw new TypeError("Mismatched belief target")
     }
   }
+  for (const key of rules?.lists ?? []) {
+    if (Object.hasOwn(descriptors, key) && !descriptors[key]?.get) read(key)
+  }
   for (const key of Reflect.ownKeys(descriptors)) if (!Object.hasOwn(fields, key)) read(key)
   return fields
 }
 
-export function captureList(rows: unknown, copy: (item: unknown) => unknown) {
-  if (!Array.isArray(rows)) throw new TypeError("Expected an array")
-  const result: unknown[] = []
+function listLength(rows: readonly unknown[]): number {
   const length = rows.length
   if (!Number.isInteger(length) || length < 0 || length > 0xffff_ffff)
     throw new TypeError("Invalid array length")
+  return length
+}
+
+function dataList(rows: unknown) {
+  if (!Array.isArray(rows)) throw new TypeError("Expected an array")
+  const length = listLength(rows)
+  const result: unknown[] = []
+  for (let i = 0; i < length; i++) {
+    const item = Object.getOwnPropertyDescriptor(rows, i)
+    if (!item || !Object.hasOwn(item, "value")) throw new TypeError("Expected list data")
+    result.push(item.value)
+  }
+  return result
+}
+
+export function captureList<T>(rows: unknown, copy: (item: unknown) => T) {
+  if (!Array.isArray(rows)) throw new TypeError("Expected an array")
+  const length = listLength(rows)
+  const result: T[] = []
   for (let i = 0; i < length; i++) {
     if (!Object.hasOwn(rows, i)) throw new TypeError("Missing array entry")
     result.push(copy(rows[i]))

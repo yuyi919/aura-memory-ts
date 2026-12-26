@@ -217,3 +217,11 @@
 - [concept.rs:L1353-L1370](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L1353-L1370) 只保留达到半数的标签。[concept.rs:L1415-L1450](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L1415-L1450) 从域、这些标签、语义类型、前五个核心词和中心位集合签名生成标识。[concept.rs:L707-L730](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L707-L730) 先累计各簇状态数，再按标识插入映射，同键的后一簇覆盖前一簇。
 - [64 个独立进程](../../scripts/fixtures/README.md#phase-4-概念发现)从 20 条同文不同 ID 的内存记录形成两条互不相连的标签链。每侧五个信念，每个标签最多属于两个信念，未达到三个的门槛。两簇的完整键均为 `lab::fact:every,gates,monday,nine,open:f0888318`。每次都报告 2 个稳定簇，却只返回 1 个候选及其 10 条来源。30 次留下东侧，34 次留下西侧。这是同一键的重复插入。原始记录仍在，未测试常规写入口是否会先消除重复文本。
 - [ADR 0037](../adr/0037-scoped-concept-discovery.md) 检测同批标识重复并拒绝整次预览，保留输入供复核。禁止无声覆盖，也不自动合并来自两个独立簇的证据。
+
+## UP-028
+
+**检查结果遗漏 · 全局榜单截断了单条记录的关联概念**
+
+- [aura.rs:L7635-L7660](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L7635-L7660) 提供按记录查询。[epistemic_runtime.rs:L485-L524](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/epistemic_runtime.rs#L485-L524) 先调用全局展示，再按记录 ID 过滤并取最多 3 条。[concept.rs:L1834-L1841](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L1834-L1841) 与 [concept.rs:L1952-L1997](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L1952-L1997) 已将全局、单域结果限制为 10 和 5，后续无法找回被排除的概念。
+- [5 组公开运行时观察](../../fixtures/golden/phase-4/concept-window.json)中，`lab` 域的 `target` 仅关联 `wanted`。同域有 4 条更高分无关概念或其他域合计 9 条时仍找到它。增加到同域 5 条或其他域合计 10 条时，按记录查询均返回空。后者按域查询仍能找到目标。实验直接注入候选，影响展示完整性，未发生源记录删除。
+- [ADR 0038](../adr/0038-scoped-concept-surface.md) 保留全局与单域配额，按记录检查时先在授权快照中匹配域和记录，再取最多 3 条。
