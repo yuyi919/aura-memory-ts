@@ -1128,3 +1128,11 @@
 - [ngram.rs:L211-L238](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/ngram.rs#L211-L238) 对每个签名枚举所有后继，比较全部位置。合格对复制两端 ID，先在各行收集再合并。[consolidation.rs:L37-L51](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/consolidation.rs#L37-L51) 随后按域过滤、统计 `checked`，再通过删除集合跳过失效对。[maintenance_service.rs:L531-L555](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L531-L555) 将此路径用于维护。并行遍历没有减少配对数量。
 - [固定上游实测](../../scripts/fixtures/maintenance-pairs.rs) 向原版 `NGramIndex` 写入相同正文和不同 ID。256、512、1,024 条记录分别物化 32,640、130,816、523,776 对，分数均为 1。[诊断数据](../../fixtures/golden/phase-4/maintenance-pairs.json) 记录实际返回数量。未测 Rust 峰值内存，未观察到事实误删。旧 TS 在额外的安全检查前也生成了所有对，且每次合并重新扫描全图。
 - [ADR 0081](../adr/0081-bounded-maintenance-pairs.md) 限定在只读维护路径。按签名重数计算完整候选数，稀有位置筛选后精确比较。只在已确认孤立、正文与保护字段一致的组内尝试安全合并。不同签名高度重叠且超预算时整轮失败，不返回部分计数。公开列举和手工图合并仍有各自的成本。
+
+## UP-141
+
+### 信念聚类的分块上限没有限制共享位的累计访问量
+
+- [belief.rs:L52-L67](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L52-L67) 将块和批次设为 4,096 行和 512 行。标准分组在 [belief.rs:L1437-L1477](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1437-L1477) 进入 [belief.rs:L866-L953](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L866-L953) 的连通分量算法。[belief.rs:L954-L1056](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L954-L1056) 给每个共同位上的每对记录累加一次交集。某一位有 d 个成员就产生 `d × (d − 1) / 2` 次累加，分块只改变每次需要驻留的行数。
+- [实验](../../scripts/fixtures/claim-pressure.rs) 在同一标签下先放八条互异正文，再输入编号不同的相同模板。用原版 `SDRInterpreter` 编码并用 `BeliefEngine` 求实际成员。[256、512、1,024 条](../../fixtures/golden/phase-4/claim-pressure.json) 分别对应 10,254,700、41,903,863、168,572,412 次共享位配对。数字按真实位频率推导，未在 Rust 内插桩。旧 TS 预选八个代表，在这个顺序上也逐项触发相同访问量。这里记录资源风险，未发现这些样本误分组。
+- [ADR 0082](../adr/0082-bounded-claim-postings.md) 先利用每个位最近的成员证明部分连通，再对尚未证实连通的分量做完整匹配，保留跨块桥。倒排预算不足即明确失败，不交付片段化的信念。
