@@ -38,7 +38,7 @@ function legacyStrength(row: MemoryDynamicsInput, level: MemoryLevel) {
 
 // @aura-source src/consequence.rs:L22-L25
 // @aura-source src/record.rs:L382-L406
-function routeStateOf(tags: readonly string[]): RouteStateClass {
+export function routeStateOf(tags: readonly string[]): RouteStateClass {
   if (tags.includes("consequence-refute")) return "Refuted"
   if (tags.includes("consequence-support")) return "Confirmed"
   if (tags.includes("consequence-inconclusive")) return "EvidenceDebt"
@@ -53,7 +53,7 @@ const retention = {
   Refuted: 1,
 } satisfies Record<RouteStateClass, number>
 
-function routeStrength(
+export function routeStrength(
   row: Pick<MemoryDynamicsInput, "level" | "pinned" | "strength">,
   state: RouteStateClass,
 ) {
@@ -84,6 +84,8 @@ function eligibility(row: MemoryDynamicsInput): PromotionBlock | null {
 }
 
 // @aura-source src/record.rs:L377-L380
+export const isAlive = (strength: number) => strength >= f32(0.05)
+
 // @aura-source src/record.rs:L490-L503
 // Both decay methods take a copy of the current record. Neither updates promotion inputs.
 export function projectDynamics(input: MemoryDynamicsInput): MemoryDynamics {
@@ -103,7 +105,7 @@ export function projectDynamics(input: MemoryDynamicsInput): MemoryDynamics {
     level,
     routeState,
     importance: importance(row),
-    alive: row.strength >= f32(0.05),
+    alive: isAlive(row.strength),
     canPromote: basic === null,
     epistemicBlock: policy,
     autoPromotionBlock: block,

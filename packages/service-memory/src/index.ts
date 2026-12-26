@@ -24,6 +24,8 @@ export {
   type SynonymPair,
   type SimilarMemoryPair,
   type GraphFrame,
+  type DecayPreview,
+  type DecayRecord,
   type GraphRecord,
   type ProvenanceKind,
   type ProvenanceHit,
@@ -72,4 +74,5 @@ export { findSimilarMemoryPairs } from "./pairs.ts"
 export { makeStructuralGraph, type StructuralGraph } from "./structural.ts"
 export type { StructuralRecord } from "./model.ts"
 
+export { previewMemoryDecay } from "./decay.ts"
 export { makeMaintenanceGraph, type GraphChange, type GraphSnapshot } from "./maintenance-graph.ts"

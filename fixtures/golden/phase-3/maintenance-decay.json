@@ -1,0 +1,1407 @@
+{
+  "cases": [
+    {
+      "expected": [
+        {
+          "archived": 0,
+          "archivedIds": [],
+          "decayed": 0,
+          "records": []
+        },
+        {
+          "archived": 0,
+          "archivedIds": [],
+          "decayed": 0,
+          "records": []
+        }
+      ],
+      "input": {
+        "namespace": "lab",
+        "records": [],
+        "steps": [false, true]
+      },
+      "name": "empty"
+    },
+    {
+      "expected": [
+        {
+          "archived": 0,
+          "archivedIds": [],
+          "decayed": 0,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [
+                  {
+                    "id": "weak",
+                    "kind": "causal"
+                  }
+                ],
+                "connections": [
+                  {
+                    "id": "ghost",
+                    "weight": 0.009999999776482582
+                  },
+                  {
+                    "id": "weak",
+                    "weight": 0.75
+                  }
+                ],
+                "level": 1,
+                "record": {
+                  "content": "source",
+                  "id": "source",
+                  "namespace": "lab"
+                },
+                "sourceType": "recorded",
+                "strength": 1.0
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "weak",
+                  "id": "weak",
+                  "namespace": "lab"
+                },
+                "sourceType": "recorded",
+                "strength": 0.009999999776482582
+              },
+              "pinned": false,
+              "supersededAt": null
+            }
+          ]
+        },
+        {
+          "archived": 1,
+          "archivedIds": ["weak"],
+          "decayed": 2,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "source",
+                  "id": "source",
+                  "namespace": "lab"
+                },
+                "sourceType": "recorded",
+                "strength": 0.800000011920929
+              },
+              "pinned": false,
+              "supersededAt": null
+            }
+          ]
+        },
+        {
+          "archived": 0,
+          "archivedIds": [],
+          "decayed": 0,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "source",
+                  "id": "source",
+                  "namespace": "lab"
+                },
+                "sourceType": "recorded",
+                "strength": 0.800000011920929
+              },
+              "pinned": false,
+              "supersededAt": null
+            }
+          ]
+        }
+      ],
+      "input": {
+        "namespace": "lab",
+        "records": [
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [
+                {
+                  "id": "weak",
+                  "kind": "causal"
+                }
+              ],
+              "connections": [
+                {
+                  "id": "ghost",
+                  "weight": 0.009999999776482582
+                },
+                {
+                  "id": "weak",
+                  "weight": 0.75
+                }
+              ],
+              "level": 1,
+              "record": {
+                "content": "source",
+                "id": "source",
+                "namespace": "lab"
+              },
+              "sourceType": "recorded",
+              "strength": 1.0
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "weak",
+                "id": "weak",
+                "namespace": "lab"
+              },
+              "sourceType": "recorded",
+              "strength": 0.009999999776482582
+            },
+            "pinned": false,
+            "supersededAt": null
+          }
+        ],
+        "steps": [false, true, false]
+      },
+      "name": "toggle"
+    },
+    {
+      "expected": [
+        {
+          "archived": 2,
+          "archivedIds": ["below", "starts-at-floor"],
+          "decayed": 4,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "above",
+                  "id": "above",
+                  "namespace": "lab",
+                  "tags": ["consequence-support"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.05000000447034836
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "equal",
+                  "id": "equal",
+                  "namespace": "lab",
+                  "tags": ["consequence-support"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.05000000074505806
+              },
+              "pinned": false,
+              "supersededAt": null
+            }
+          ]
+        },
+        {
+          "archived": 2,
+          "archivedIds": ["above", "equal"],
+          "decayed": 2,
+          "records": []
+        },
+        {
+          "archived": 0,
+          "archivedIds": [],
+          "decayed": 0,
+          "records": []
+        }
+      ],
+      "input": {
+        "namespace": "lab",
+        "records": [
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "above",
+                "id": "above",
+                "namespace": "lab",
+                "tags": ["consequence-support"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.051020409911870956
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "below",
+                "id": "below",
+                "namespace": "lab",
+                "tags": ["consequence-support"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.05102040246129036
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "equal",
+                "id": "equal",
+                "namespace": "lab",
+                "tags": ["consequence-support"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.05102040618658066
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "starts-at-floor",
+                "id": "starts-at-floor",
+                "namespace": "lab"
+              },
+              "sourceType": "recorded",
+              "strength": 0.05000000074505806
+            },
+            "pinned": false,
+            "supersededAt": null
+          }
+        ],
+        "steps": [true, true, true]
+      },
+      "name": "alive-after-decay"
+    },
+    {
+      "expected": [
+        {
+          "archived": 0,
+          "archivedIds": [],
+          "decayed": 3,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 3,
+                "record": {
+                  "content": "confirmed",
+                  "id": "confirmed",
+                  "namespace": "lab",
+                  "tags": ["consequence-inconclusive", "consequence-support"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.8133999705314636
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 2,
+                "record": {
+                  "content": "debt",
+                  "id": "debt",
+                  "namespace": "lab",
+                  "tags": ["consequence-inconclusive"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.746999979019165
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 4294967295,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "frequent",
+                  "id": "frequent",
+                  "namespace": "lab"
+                },
+                "sourceType": "recorded",
+                "strength": 0.800000011920929
+              },
+              "pinned": false,
+              "supersededAt": null
+            }
+          ]
+        }
+      ],
+      "input": {
+        "namespace": "lab",
+        "records": [
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 3,
+              "record": {
+                "content": "confirmed",
+                "id": "confirmed",
+                "namespace": "lab",
+                "tags": ["consequence-inconclusive", "consequence-support"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.8299999833106995
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 2,
+              "record": {
+                "content": "debt",
+                "id": "debt",
+                "namespace": "lab",
+                "tags": ["consequence-inconclusive"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.8299999833106995
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 4294967295,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "frequent",
+                "id": "frequent",
+                "namespace": "lab"
+              },
+              "sourceType": "recorded",
+              "strength": 1.0
+            },
+            "pinned": false,
+            "supersededAt": null
+          }
+        ],
+        "steps": [true]
+      },
+      "name": "routes-before-promotion"
+    },
+    {
+      "expected": [
+        {
+          "archived": 1,
+          "archivedIds": ["uppercase"],
+          "decayed": 4,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 4,
+                "record": {
+                  "content": "identity",
+                  "id": "identity",
+                  "namespace": "lab"
+                },
+                "sourceType": "recorded",
+                "strength": 0.019999999552965164
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "pinned",
+                  "id": "pinned",
+                  "namespace": "lab",
+                  "tags": ["consequence-support"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.019999999552965164
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "scar",
+                  "id": "scar",
+                  "namespace": "lab",
+                  "tags": ["consequence-inconclusive", "consequence-support", "consequence-refute"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.019999999552965164
+              },
+              "pinned": false,
+              "supersededAt": null
+            }
+          ]
+        }
+      ],
+      "input": {
+        "namespace": "lab",
+        "records": [
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 4,
+              "record": {
+                "content": "identity",
+                "id": "identity",
+                "namespace": "lab"
+              },
+              "sourceType": "recorded",
+              "strength": 0.019999999552965164
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "pinned",
+                "id": "pinned",
+                "namespace": "lab",
+                "tags": ["consequence-support"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.019999999552965164
+            },
+            "pinned": true,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "scar",
+                "id": "scar",
+                "namespace": "lab",
+                "tags": ["consequence-inconclusive", "consequence-support", "consequence-refute"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.019999999552965164
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "uppercase",
+                "id": "uppercase",
+                "namespace": "lab",
+                "tags": ["CONSEQUENCE-REFUTE"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.019999999552965164
+            },
+            "pinned": false,
+            "supersededAt": null
+          }
+        ],
+        "steps": [true]
+      },
+      "name": "anchors"
+    },
+    {
+      "expected": [
+        {
+          "archived": 1,
+          "archivedIds": ["start-only"],
+          "decayed": 4,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "closed",
+                  "id": "closed",
+                  "namespace": "lab",
+                  "validUntil": 0.0
+                },
+                "sourceType": "recorded",
+                "strength": 0.03200000151991844
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "future",
+                  "id": "future",
+                  "namespace": "lab",
+                  "tags": ["consequence-inconclusive"],
+                  "validFrom": 10.0,
+                  "validUntil": 4000000000.0
+                },
+                "sourceType": "recorded",
+                "strength": 0.035999998450279236
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "superseded",
+                  "id": "superseded",
+                  "namespace": "lab",
+                  "tags": ["consequence-support"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.03920000046491623
+              },
+              "pinned": false,
+              "supersededAt": 0.0
+            }
+          ]
+        }
+      ],
+      "input": {
+        "namespace": "lab",
+        "records": [
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "closed",
+                "id": "closed",
+                "namespace": "lab",
+                "validUntil": 0.0
+              },
+              "sourceType": "recorded",
+              "strength": 0.03999999910593033
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "future",
+                "id": "future",
+                "namespace": "lab",
+                "tags": ["consequence-inconclusive"],
+                "validFrom": 10.0,
+                "validUntil": 4000000000.0
+              },
+              "sourceType": "recorded",
+              "strength": 0.03999999910593033
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "start-only",
+                "id": "start-only",
+                "namespace": "lab",
+                "validFrom": 0.0
+              },
+              "sourceType": "recorded",
+              "strength": 0.03999999910593033
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "superseded",
+                "id": "superseded",
+                "namespace": "lab",
+                "tags": ["consequence-support"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.03999999910593033
+            },
+            "pinned": false,
+            "supersededAt": 0.0
+          }
+        ],
+        "steps": [true]
+      },
+      "name": "history"
+    },
+    {
+      "expected": [
+        {
+          "archived": 2,
+          "archivedIds": ["custom", "uppercase"],
+          "decayed": 3,
+          "records": [
+            {
+              "archiveProtected": true,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "default",
+                  "id": "default",
+                  "namespace": "lab",
+                  "tags": ["contact"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.03200000151991844
+              },
+              "pinned": false,
+              "supersededAt": null
+            }
+          ]
+        }
+      ],
+      "input": {
+        "namespace": "lab",
+        "records": [
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "custom",
+                "id": "custom",
+                "namespace": "lab",
+                "tags": ["other", "vault"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.03999999910593033
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": true,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "default",
+                "id": "default",
+                "namespace": "lab",
+                "tags": ["contact"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.03999999910593033
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "uppercase",
+                "id": "uppercase",
+                "namespace": "lab",
+                "tags": ["Contact"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.03999999910593033
+            },
+            "pinned": false,
+            "supersededAt": null
+          }
+        ],
+        "steps": [true]
+      },
+      "name": "default-taxonomy"
+    },
+    {
+      "expected": [
+        {
+          "archived": 2,
+          "archivedIds": ["default", "uppercase"],
+          "decayed": 3,
+          "records": [
+            {
+              "archiveProtected": true,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "custom",
+                  "id": "custom",
+                  "namespace": "lab",
+                  "tags": ["other", "vault"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.03200000151991844
+              },
+              "pinned": false,
+              "supersededAt": null
+            }
+          ]
+        }
+      ],
+      "input": {
+        "namespace": "lab",
+        "records": [
+          {
+            "archiveProtected": true,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "custom",
+                "id": "custom",
+                "namespace": "lab",
+                "tags": ["other", "vault"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.03999999910593033
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "default",
+                "id": "default",
+                "namespace": "lab",
+                "tags": ["contact"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.03999999910593033
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "uppercase",
+                "id": "uppercase",
+                "namespace": "lab",
+                "tags": ["Contact"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.03999999910593033
+            },
+            "pinned": false,
+            "supersededAt": null
+          }
+        ],
+        "steps": [true]
+      },
+      "name": "custom-taxonomy"
+    },
+    {
+      "expected": [
+        {
+          "archived": 3,
+          "archivedIds": ["before", "later", "type-only"],
+          "decayed": 4,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "auraId": "external",
+                "causedById": "later",
+                "connectionTypes": [
+                  {
+                    "id": "type-only",
+                    "kind": "custom"
+                  }
+                ],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "hub",
+                  "id": "hub",
+                  "namespace": "lab"
+                },
+                "sourceType": "inferred",
+                "strength": 0.5680000185966492
+              },
+              "pinned": false,
+              "supersededAt": null
+            }
+          ]
+        }
+      ],
+      "input": {
+        "namespace": "lab",
+        "records": [
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "before",
+                "id": "before",
+                "namespace": "lab"
+              },
+              "sourceType": "recorded",
+              "strength": 0.0
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "auraId": "external",
+              "causedById": "later",
+              "connectionTypes": [
+                {
+                  "id": "before",
+                  "kind": "associative"
+                },
+                {
+                  "id": "later",
+                  "kind": "causal"
+                },
+                {
+                  "id": "type-only",
+                  "kind": "custom"
+                }
+              ],
+              "connections": [
+                {
+                  "id": "before",
+                  "weight": 1.0
+                },
+                {
+                  "id": "later",
+                  "weight": 0.6000000238418579
+                }
+              ],
+              "level": 1,
+              "record": {
+                "content": "hub",
+                "id": "hub",
+                "namespace": "lab"
+              },
+              "sourceType": "inferred",
+              "strength": 0.7099999785423279
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [
+                {
+                  "id": "hub",
+                  "weight": 0.6000000238418579
+                }
+              ],
+              "level": 1,
+              "record": {
+                "content": "later",
+                "id": "later",
+                "namespace": "lab"
+              },
+              "sourceType": "recorded",
+              "strength": 0.05999999865889549
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "type-only",
+                "id": "type-only",
+                "namespace": "lab"
+              },
+              "sourceType": "recorded",
+              "strength": 0.0
+            },
+            "pinned": false,
+            "supersededAt": null
+          }
+        ],
+        "steps": [true]
+      },
+      "name": "incoming-and-orphan-types"
+    },
+    {
+      "expected": [
+        {
+          "archived": 0,
+          "archivedIds": [],
+          "decayed": 1,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [
+                  {
+                    "id": "dangling",
+                    "kind": "custom"
+                  },
+                  {
+                    "id": "equal",
+                    "kind": "floor"
+                  }
+                ],
+                "connections": [
+                  {
+                    "id": "above",
+                    "weight": 0.0495000034570694
+                  },
+                  {
+                    "id": "dangling",
+                    "weight": 0.7226999998092651
+                  },
+                  {
+                    "id": "equal",
+                    "weight": 0.0494999997317791
+                  }
+                ],
+                "level": 1,
+                "record": {
+                  "content": "pinned",
+                  "id": "pinned",
+                  "namespace": "lab"
+                },
+                "sourceType": "recorded",
+                "strength": 0.009999999776482582
+              },
+              "pinned": true,
+              "supersededAt": null
+            }
+          ]
+        },
+        {
+          "archived": 0,
+          "archivedIds": [],
+          "decayed": 1,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [
+                  {
+                    "id": "dangling",
+                    "kind": "custom"
+                  }
+                ],
+                "connections": [
+                  {
+                    "id": "dangling",
+                    "weight": 0.7154729962348938
+                  }
+                ],
+                "level": 1,
+                "record": {
+                  "content": "pinned",
+                  "id": "pinned",
+                  "namespace": "lab"
+                },
+                "sourceType": "recorded",
+                "strength": 0.009999999776482582
+              },
+              "pinned": true,
+              "supersededAt": null
+            }
+          ]
+        }
+      ],
+      "input": {
+        "namespace": "lab",
+        "records": [
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [
+                {
+                  "id": "below",
+                  "kind": "weak"
+                },
+                {
+                  "id": "dangling",
+                  "kind": "custom"
+                },
+                {
+                  "id": "equal",
+                  "kind": "floor"
+                }
+              ],
+              "connections": [
+                {
+                  "id": "above",
+                  "weight": 0.05000000447034836
+                },
+                {
+                  "id": "below",
+                  "weight": 0.04999999701976776
+                },
+                {
+                  "id": "dangling",
+                  "weight": 0.7300000190734863
+                },
+                {
+                  "id": "equal",
+                  "weight": 0.05000000074505806
+                }
+              ],
+              "level": 1,
+              "record": {
+                "content": "pinned",
+                "id": "pinned",
+                "namespace": "lab"
+              },
+              "sourceType": "recorded",
+              "strength": 0.009999999776482582
+            },
+            "pinned": true,
+            "supersededAt": null
+          }
+        ],
+        "steps": [true, true]
+      },
+      "name": "edge-floor-before-scaling"
+    },
+    {
+      "expected": [
+        {
+          "archived": 0,
+          "archivedIds": [],
+          "decayed": 2,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [
+                  {
+                    "id": "right",
+                    "kind": "associative"
+                  }
+                ],
+                "connections": [
+                  {
+                    "id": "right",
+                    "weight": 0.7919999957084656
+                  }
+                ],
+                "level": 1,
+                "record": {
+                  "content": "left",
+                  "id": "left",
+                  "namespace": "lab",
+                  "tags": ["shared"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.05000000074505806
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [
+                  {
+                    "id": "left",
+                    "kind": "associative"
+                  }
+                ],
+                "connections": [
+                  {
+                    "id": "left",
+                    "weight": 0.5940000414848328
+                  }
+                ],
+                "level": 1,
+                "record": {
+                  "content": "right",
+                  "id": "right",
+                  "namespace": "lab",
+                  "tags": ["shared"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.6000000238418579
+              },
+              "pinned": false,
+              "supersededAt": null
+            }
+          ]
+        },
+        {
+          "archived": 1,
+          "archivedIds": ["left"],
+          "decayed": 2,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "right",
+                  "id": "right",
+                  "namespace": "lab",
+                  "tags": ["shared"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.48000001907348633
+              },
+              "pinned": false,
+              "supersededAt": null
+            }
+          ]
+        }
+      ],
+      "input": {
+        "namespace": "lab",
+        "records": [
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [
+                {
+                  "id": "right",
+                  "kind": "associative"
+                }
+              ],
+              "connections": [
+                {
+                  "id": "right",
+                  "weight": 0.800000011920929
+                }
+              ],
+              "level": 1,
+              "record": {
+                "content": "left",
+                "id": "left",
+                "namespace": "lab",
+                "tags": ["shared"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.0625
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [
+                {
+                  "id": "left",
+                  "kind": "associative"
+                }
+              ],
+              "connections": [
+                {
+                  "id": "left",
+                  "weight": 0.6000000238418579
+                }
+              ],
+              "level": 1,
+              "record": {
+                "content": "right",
+                "id": "right",
+                "namespace": "lab",
+                "tags": ["shared"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.75
+            },
+            "pinned": false,
+            "supersededAt": null
+          }
+        ],
+        "steps": [true, true]
+      },
+      "name": "surviving-pair-then-archive"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/maintenance_service.rs:L98-L144",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

@@ -340,6 +340,22 @@ export const GraphRecord = Schema.Struct({
 });
 export type GraphRecord = typeof GraphRecord.Type;
 
+export const DecayRecord = Schema.Struct({
+  graph: GraphRecord,
+  pinned: Schema.Boolean,
+  supersededAt: Schema.Union([Schema.Number.check(Schema.isFinite()), Schema.Null]),
+  archiveProtected: Schema.Boolean,
+});
+export type DecayRecord = typeof DecayRecord.Type;
+
+export const DecayPreview = Schema.Struct({
+  decayed: RelationCount,
+  archived: RelationCount,
+  archivedIds: Schema.Array(Schema.String),
+  records: Schema.Array(DecayRecord),
+});
+export type DecayPreview = typeof DecayPreview.Type;
+
 export const GraphMutationKind = Schema.Literals(["remove", "merge"]);
 export type GraphMutationKind = typeof GraphMutationKind.Type;
 

@@ -8,6 +8,7 @@ import {
   type GraphMutation,
   type StorageError,
 } from "./generated/memory.ts"
+import { graphInput } from "./graph-input.ts"
 import { planMutation } from "./graph-mutation.ts"
 import { decodeGraphMutation, decodeGraphRecords, hasText, InputError } from "./model.ts"
 import { NgramIndex } from "./ngram.ts"
@@ -24,54 +25,13 @@ export type GraphSnapshot = {
   readonly ngram: ReadonlySet<string>
 }
 
-function unit(value: number) {
-  if (value < 0 || value > 1) throw new RangeError("expected a value in [0, 1]")
-  return Math.fround(value)
-}
-
-function checkKeys(entries: readonly { readonly id: string }[]) {
-  const keys = new Set<string>()
-  for (const { id } of entries) {
-    if (!hasText(id) || keys.has(id)) throw new RangeError("invalid or duplicate edge")
-    keys.add(id)
-  }
-}
-
-function validate(row: GraphRecord) {
-  const { auraId, causedById, connections, connectionTypes, sourceType } = row
-  if (
-    (auraId !== undefined && !hasText(auraId)) ||
-    (causedById !== undefined && !hasText(causedById)) ||
-    /[\ud800-\udfff]/u.test(sourceType) ||
-    connectionTypes.some(({ kind }) => /[\ud800-\udfff]/u.test(kind))
-  )
-    throw new RangeError("invalid graph metadata")
-  checkKeys(connections)
-  checkKeys(connectionTypes)
-  return {
-    ...row,
-    strength: unit(row.strength),
-    connections: connections.map(({ id, weight }) => ({ id, weight: unit(weight) })),
-  }
-}
-
 // @aura-source src/aura.rs:L1092-L1111
-function initialize(namespace: string, input: readonly GraphRecord[]) {
-  const rows = new Map<string, GraphRecord>()
+function buildIndexes(input: readonly GraphRecord[], add: (row: GraphRecord) => GraphRecord) {
   const tags = new Map<string, Set<string>>()
-  const aliases = new Map<string, string>()
   const index = new NgramIndex()
   for (const raw of decodeGraphRecords(input)) {
-    const row = validate(raw)
+    const row = add(raw)
     const { id, content } = row.record
-    if (row.record.namespace !== namespace || rows.has(id)) {
-      throw new RangeError("mixed namespace or duplicate record")
-    }
-    rows.set(id, row)
-    if (row.auraId !== undefined) {
-      if (aliases.has(row.auraId)) throw new RangeError("duplicate aura ID")
-      aliases.set(row.auraId, id)
-    }
     for (const tag of row.record.tags ?? []) {
       const postings = tags.get(tag) ?? new Set<string>()
       postings.add(id)
@@ -79,7 +39,7 @@ function initialize(namespace: string, input: readonly GraphRecord[]) {
     }
     index.add(id, content)
   }
-  return { rows, tags, aliases, index }
+  return { tags, index }
 }
 
 // @aura-source src/graph.rs:L228-L241
@@ -93,10 +53,9 @@ export function makeMaintenanceGraph(
   input: readonly GraphRecord[],
   append: typeof AuraGraphWriter.Service.append,
 ) {
-  if (typeof namespace !== "string" || !hasText(namespace))
-    throw new RangeError("invalid namespace")
+  const { rows, aliases, add } = graphInput(namespace)
   if (typeof append !== "function") throw new RangeError("missing graph writer")
-  const { rows, tags, aliases, index } = initialize(namespace, input)
+  const { tags, index } = buildIndexes(input, add)
   const exclusive = Semaphore.makeUnsafe(1)
   const writer = Effect.provideService(AuraGraphWriter, AuraGraphWriter.of({ append }))
 
