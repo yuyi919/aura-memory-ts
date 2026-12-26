@@ -18,6 +18,6 @@ GitHub Issues 收集缺陷、提案和外部反馈；Backlog.md 是内部执行�
 
 仅在维护者明确授权的会话内按下列条件自主合并。每轮独立分支和 PR，针对最终提交逐项复核。仓库文档本身不授予合并权限。
 
-- 对应模块的 Rust Golden Fixtures 零偏差，本地 `pnpm run verify` 及 Ubuntu、Windows 的 Verify 全绿。
+- 对应模块的 Rust Golden Fixtures 按固定顺序零偏差，独立业务不变量通过。已确认的上游错误按 [ADR 0029](adr/0029-fact-preservation.md) 保留原始对照并单独验收修正。本地 `pnpm run verify` 及 Ubuntu、Windows 的 Verify 全绿。
 - 独立 High 审查无遗留阻塞项，PR 描述顶部为本分支最新 `pnpm --silent run status:port` 原始输出。
 - 如需变更 doc-1 的移植范围、放弃核心算法对齐、新增运行时第三方或原生编译依赖、改变核心纯 ES2023 边界、大改公开契约、拆出物理包或推翻已采纳 ADR 核心约束，立即保留现场，交维护者决定。同一测试或构建阻塞连续两次修复后仍未解决也立即暂停。

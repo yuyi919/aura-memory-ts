@@ -320,14 +320,14 @@ console.log(pairs) // [{ left: "draft", right: "final", score: 0.7109375 }]
 
 ## 显式维护单域图
 
-`makeMaintenanceGraph(namespace, records, append)` 接受宿主已授权的**完整单域图**。输入含原记录、级别、强度、激活数、来源类型、出边及关系类型。`auraId` 和 `causedById` 可省略。端点由调用方指定，宿主负责先核实是否可合并或删除。不要自动提交上一节找到的近似对。
+`makeMaintenanceGraph(namespace, records, append)` 接受宿主已授权的**完整单域图**。输入含原记录、级别、强度、激活数、来源类型、出边及关系类型。`auraId` 和 `causedById` 可省略。`MemoryRecord.pinned` 可省略。显式 `false`、`true` 和未知分别保留，未知禁止安全合并。端点由调用方指定，宿主负责先核实是否可合并或删除。不要自动提交上一节找到的近似对。
 
 ```ts
 import { Effect } from "effect"
 import { makeMaintenanceGraph, type GraphFrame } from "@aura-memory/service-memory"
 
 const records = ["draft", "copy"].map((id) => ({
-  record: { namespace: "lab", id, content: "quartz", tags: [id] },
+  record: { namespace: "lab", id, content: "quartz", tags: ["stone"], pinned: false },
   sourceType: "recorded",
   level: 1,
   activationCount: 1,
@@ -343,23 +343,23 @@ const graph = makeMaintenanceGraph("lab", records, (frame) =>
 )
 await Effect.runPromise(graph.apply({ kind: "merge", keepId: "draft", removeId: "copy" }))
 const after = graph.snapshot()
-console.log(after.records[0]?.record.tags, journal[0]?.deletes) // ["draft", "copy"], ["copy"]
+console.log(after.records[0]?.record.tags, journal[0]?.deletes) // ["stone"], ["copy"]
 ```
 
 示例只保存在内存中。实际 `append` 需按 `namespace` 隔离，同一批的 `upserts` 与 `deletes` 原子写入，一并保留宿主持有的其他元数据，写入失败返回 `StorageError`。每个实例串行写入，回调应能结束，不能等待本实例下次变更。中断不会撤回已经提交的操作。调用前后用 `snapshot()` 读取独立副本。`nodes` 仅提供连接、因果父和强度，授信信息仍需宿主单独配置。既有运行时不会自动更新。
 
 单独删除用 `graph.apply({ kind: "remove", removeId: "copy" })`。它只追加删除标记，重放原始帧可能留下入边。合并会一起提交引用清理，但不会补齐幸存者新增标签的在线倒排。需要按当前记录重建的宿主须明确区分这两种状态。详见 [ADR 0023](../../docs/adr/0023-graph-mutations.md)。
 
-## 在批准的维护图上合并近似重复记录
+## 在批准的维护图上合并重复记录
 
-`graph.consolidate()` 会向写入器提交真实的合并和删除。先由宿主选择同一授权域、允许合并且已经备份的记录。正文的词集合相等仍可能出现语义差异。下面仅向内存数组写入，同源同分时保留先输入的记录。
+`graph.consolidate()` 会向写入器提交真实的合并和删除。先由宿主选择同一授权域、允许合并且已经备份的记录。`graph.apply(change)` 和 `graph.consolidate()` 均默认 `"safe"`。双方必须显式未固定、正文和有效期相同、来源已知且相同、级别、显著性和有序标签一致，并且没有后果标签、别名、边、关系类型或因果引用。不满足时批量跳过，指定两个现存端点时返回 `InputError`。下面仅向内存数组写入，同源同分时保留先输入的记录。
 
 ```ts
 import { Effect } from "effect"
 import { makeMaintenanceGraph, type GraphFrame } from "@aura-memory/service-memory"
 
 const records = ["z", "a"].map((id) => ({
-  record: { namespace: "lab", id, content: "North star" },
+  record: { namespace: "lab", id, content: "North star", pinned: false },
   level: 1,
   strength: 0.5,
   activationCount: 0,
@@ -380,7 +380,7 @@ console.log(report.failures.length, journal.length) // 0 1
 
 `checked` 计入阈值以上的全部候选，包含随后被保护或跳过的对。候选按签名输入顺序处理，与只读近似对展示顺序分开。每笔成功后更新图。只有存储错误时，单笔失败会带着 `keepId`、`removeId` 和 `reason` 出现在 `failures`，不阻止其他候选。若同时出现中断或内部错误，整轮停止，中断前已经提交的帧仍然有效。再次执行会按当前图重新计算。
 
-`salience` 缺失按零分处理，有值时参与重要性比较。请保留可信的来源、伤疤标签与冲突边。这里没有自动授权、跨域或按有效期筛选。两两比较适合有限的离线批次。详见 [ADR 0027](../../docs/adr/0027-controlled-consolidation.md)。
+仅对隔离副本使用 `graph.consolidate("compat")` 或 `graph.apply(change, "compat")`。前者按原版词集合规则执行，后者按指定方向直接合并。两者都会写入，有[误删风险](../../docs/references/upstream-issues.md#up-001)。两两比较适合有限的离线批次。详见 [ADR 0029](../../docs/adr/0029-fact-preservation.md)。
 
 ## 预测衰减与检查晋升
 

@@ -1,0 +1,33 @@
+import { globSync, readFileSync } from "node:fs"
+import { resolve } from "node:path"
+import { expect, test } from "vite-plus/test"
+import observations from "../fixtures/golden/phase-3/upstream-issues.json" with { type: "json" }
+
+const root = resolve(import.meta.dirname, "..")
+const read = (path: string) => readFileSync(resolve(root, path), "utf8")
+const ledger = read("docs/references/upstream-issues.md")
+const ids = Array.from(ledger.matchAll(/^## (UP-\d{3})$/gm), (match) => match[1])
+const path = "docs/references/upstream-issues.md#"
+
+test("upstream observations and one-line source references point to unique, stable headings", () => {
+  expect(ids.length).toBeGreaterThanOrEqual(9)
+  expect(new Set(ids).size).toBe(ids.length)
+  for (const { issue } of observations.cases) expect(ids).toContain(issue)
+  const counts = new Map<string, number>()
+  for (const file of globSync("packages/*/src/**/*.{ts,mts}", { cwd: root })) {
+    const lines = read(file).split(/\r?\n/u)
+    for (const line of lines) {
+      if (!line.includes("@aura-issue")) continue
+      const ref = line.trim().match(/^\/\/ @aura-issue (UP-\d{3}) /u)?.[1]
+      if (!ref) throw new Error(file + " invalid issue reference " + line)
+      expect(ids, file).toContain(ref)
+      expect(line.trim(), file).toBe(
+        "// @aura-issue " + ref + " (" + path + ref.toLowerCase() + ")",
+      )
+      counts.set(ref, (counts.get(ref) ?? 0) + 1)
+    }
+  }
+  expect(counts.get("UP-001")).toBeGreaterThanOrEqual(2)
+  for (const id of ["UP-002", "UP-003", "UP-004", "UP-005", "UP-006", "UP-007"])
+    expect(counts.has(id), id).toBe(true)
+})

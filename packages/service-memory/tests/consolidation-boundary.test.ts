@@ -35,7 +35,7 @@ test("pair display order does not decide ties or freeze importance for a batch",
   )
   expect(display.map(({ left, right }) => left + right)).toStrictEqual(["ac", "az", "cz"])
   const graph = makeMaintenanceGraph(ns, input, () => Effect.void)
-  const run = graph.consolidate()
+  const run = graph.consolidate("compat")
   const result = await Effect.runPromise(run)
   expect(result).toStrictEqual({ checked: 3, merged: 2, mergedIds: ["a", "c"], failures: [] })
   expect(graph.snapshot().records.map((r) => r.record.id)).toStrictEqual(["z"])
@@ -55,7 +55,7 @@ test("a transferred conflict blocks the very next pair", async () => {
     connectionTypes: [{ id: "c", kind: "REFuTes" }],
   }
   const graph = makeMaintenanceGraph(ns, [{ ...z, strength: 0.9 }, source, c], () => Effect.void)
-  const result = await Effect.runPromise(graph.consolidate())
+  const result = await Effect.runPromise(graph.consolidate("compat"))
   expect(result.mergedIds).toStrictEqual(["a"])
   expect(graph.snapshot().records[0]?.connectionTypes).toStrictEqual(source.connectionTypes)
 })
@@ -66,7 +66,7 @@ test("a rejected frame cannot count or mark either endpoint removed", async () =
     attempts.push(...frame.deletes)
     return attempts.length === 1 ? closed() : Effect.void
   })
-  const result = await Effect.runPromise(graph.consolidate())
+  const result = await Effect.runPromise(graph.consolidate("compat"))
   expect(attempts).toStrictEqual(["a", "z", "a"])
   expect(result).toStrictEqual({
     checked: 3,
@@ -80,7 +80,7 @@ test("a rejected frame cannot count or mark either endpoint removed", async () =
 test("storage failures keep earlier durable frames and permit a later retry", async () => {
   let calls = 0
   const graph = makeMaintenanceGraph(ns, [z, a, c], () => (++calls === 2 ? closed() : Effect.void))
-  const run = graph.consolidate()
+  const run = graph.consolidate("compat")
   const result = await Effect.runPromise(run)
   expect(result.mergedIds).toStrictEqual(["a"])
   expect(result.failures).toStrictEqual([{ keepId: "z", removeId: "c", reason: "closed" }])
@@ -97,11 +97,13 @@ test("invalid counts, defects and interrupts are not recoverable append failures
     ],
     () => Effect.die("invalid batch reached writer"),
   )
-  expect((await Effect.runPromise(Effect.flip(overflow.consolidate())))._tag).toBe("InputError")
+  expect((await Effect.runPromise(Effect.flip(overflow.consolidate("compat"))))._tag).toBe(
+    "InputError",
+  )
   for (const failure of [Effect.die("defect"), Effect.interrupt]) {
     const graph = makeMaintenanceGraph(ns, [z, a, c], () => failure)
     const before = graph.snapshot()
-    expect(Exit.isFailure(await Effect.runPromiseExit(graph.consolidate()))).toBe(true)
+    expect(Exit.isFailure(await Effect.runPromiseExit(graph.consolidate("compat")))).toBe(true)
     expect(graph.snapshot()).toStrictEqual(before)
   }
 })
@@ -124,7 +126,7 @@ test("salience is rounded as f32 on entry and clamped only for comparison", asyn
     ],
     () => Effect.void,
   )
-  expect((await Effect.runPromise(graph.consolidate())).mergedIds).toStrictEqual(["a"])
+  expect((await Effect.runPromise(graph.consolidate("compat"))).mergedIds).toStrictEqual(["a"])
   expect(graph.snapshot().records[0]?.salience).toBe(Math.fround(1.7))
 })
 
@@ -143,7 +145,7 @@ test("one permit covers the entire pass, including planning after a queued write
           }
         }),
       )
-      const run = graph.consolidate()
+      const run = graph.consolidate("compat")
       const batch = yield* Effect.forkChild(run)
       yield* Deferred.await(started)
       const manual = yield* Effect.forkChild(graph.apply({ kind: "remove", removeId: "z" }))
@@ -172,7 +174,7 @@ test("interruption after starting a frame preserves that frame and stops before 
           committed.push(...deletes)
         }),
       )
-      const operation = graph.consolidate()
+      const operation = graph.consolidate("compat")
       const batch = yield* Effect.forkChild(operation)
       yield* Deferred.await(started)
       batch.interruptUnsafe()
@@ -209,7 +211,7 @@ test("an interrupt or defect during failure cleanup must stop the pass with its 
       return attempts.length === 1 ? problem : Effect.void
     })
     const before = graph.snapshot()
-    const exit = await Effect.runPromiseExit(graph.consolidate())
+    const exit = await Effect.runPromiseExit(graph.consolidate("compat"))
     expect(attempts).toStrictEqual(["a"])
     expect(graph.snapshot()).toStrictEqual(before)
     if (!Exit.isFailure(exit)) throw new Error("cleanup failure was lost")
@@ -228,7 +230,7 @@ test("multiple typed storage failures still describe one rejected frame", async 
       ),
     ),
   )
-  const report = await Effect.runPromise(graph.consolidate())
+  const report = await Effect.runPromise(graph.consolidate("compat"))
   expect(report.failures).toStrictEqual([
     { keepId: "z", removeId: "a", reason: "primary\nsecondary" },
   ])

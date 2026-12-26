@@ -131,12 +131,15 @@ const reserved = new Set([
   "consequence-refute",
   "consequence-inconclusive",
 ])
+export function isConsequenceTag(tag: string) {
+  return reserved.has(tag)
+}
 export function decodeRememberInput(input: unknown) {
   return Effect.flatMap(decodeRecord(input), (record) => {
     const tags = record.tags
     if (!tags) return Effect.succeed(record)
     if (tags.length > 50) return Effect.fail(new InputError({ reason: "Maximum 50 tags allowed" }))
-    const field = tags.find((tag) => reserved.has(tag))
+    const field = tags.find(isConsequenceTag)
     if (field !== undefined) {
       return Effect.fail(
         new InputError({

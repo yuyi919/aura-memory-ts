@@ -1,0 +1,74 @@
+# 上游问题台账
+
+固定 [teolex2020/aura-memory@739081e6](https://github.com/teolex2020/aura-memory/tree/739081e6d9c5ed3b1411f97ac27ea663be36e29f)。编号只增不改。源码保留一行 `// @aura-issue UP-001 (docs/references/upstream-issues.md#up-001)`，与 `@aura-source` 分工。前者解释偏离或风险，后者定位移植依据。
+
+[合并样本](../../fixtures/golden/phase-3/consolidation.json)按原签名顺序验收 `compat`。[重开与维护观察](../../fixtures/golden/phase-3/upstream-issues.json)保留原始失败，不作为产品期望。见[复现步骤](../../scripts/fixtures/README.md#phase-3-上游问题观察)、[核心不变量](../../packages/service-memory/tests/fact-preservation.test.ts)及 [SQLite 重开不变量](../../packages/infra-storage-node/tests/fact-preservation.test.ts)。
+
+## UP-001
+
+**确认误删 · 金额变号和主客体互换**
+
+- [ngram.rs:L57-L83](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/ngram.rs#L57-L83)、[consolidation.rs:L44-L55](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/consolidation.rs#L44-L55)、[consolidation.rs:L92-L128](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/consolidation.rs#L92-L128)、[consolidation.rs:L152-L167](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/consolidation.rs#L152-L167)。MinHash 负责找候选。最终判定又把正文转成小写词集合，符号、顺序和重复次数消失。上游写入时反而要求正文和其他属性相等，见 [aura.rs:L1761-L1786](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L1761-L1786)。
+- 在两个独立批次共 64 个进程中，`The balance is +10 USD` 对 `-10 USD`、Alice 与 Bob 对换 owner/reviewer 都是相似度 1，每次均从两条变一条。`10` 对 `11` 是 0.8046875，均未合并。`sign-*` 与 `roles-*` 固定两种顺序。[background_brain.rs:L88-L96](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L88-L96) 默认启用，[maintenance_service.rs:L532-L550](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L532-L550) 也会触发。只关闭该选项，金额反例重开后保留两条。
+- [ADR 0029](../adr/0029-fact-preservation.md) 要求 `safe` 比较原文，连大小写、空格和标点也不折叠。显式 `compat` 用于隔离副本重放，会实际写入。
+
+## UP-002
+
+**确认误删 · 有效期不同的同文事实**
+
+- [record.rs:L284-L303](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L284-L303) 规定半开区间。[consolidation.rs:L57-L128](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/consolidation.rs#L57-L128) 未比较时间，[graph.rs:L305-L369](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/graph.rs#L305-L369) 沿用幸存者的边界。
+- `time-*` 的同文门牌分别在 [10, 20) 和 [30, 40) 生效。64 次都从两条变一条，时点 15、35 由各命中一次变成其中一次无结果，重开后仍然如此。默认维护重现，关闭合并则保留两条。
+- [ADR 0029](../adr/0029-fact-preservation.md) 要求左右端点分别一致。相邻、交叠或缺失边界不同也不合并。取并集会在历史空档虚构事实。
+
+## UP-003
+
+**确认误删 · 固定的记录消失**
+
+- [record.rs:L40-L45](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L40-L45)、[consolidation.rs:L74-L123](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/consolidation.rs#L74-L123)、[graph.rs:L305-L393](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/graph.rs#L305-L393)。优先级比较未保护固定指令，合并后也没有继承被删行的固定状态。
+- `pin-*` 固定 Working 与未固定 Decisions 同文，正反顺序都删掉前者。64 个进程全部复现。仅把标志复制到幸存者仍会丢失原 ID。
+- [ADR 0029](../adr/0029-fact-preservation.md) 只允许显式未固定的两条记录进入安全合并。缺失也不删。宿主单独授权的 `remove` 仍是显式删除。
+
+## UP-004
+
+**确认重开漂移 · 显式取消固定被覆盖**
+
+- [levels.rs:L42-L50](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/levels.rs#L42-L50) 把 Domain、Identity 映射到 `user_core`。[storage.rs:L525-L534](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/storage.rs#L525-L534)、[storage.rs:L600-L610](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/storage.rs#L600-L610) 据此建立锚点。[aura.rs:L870-L884](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L870-L884) 把锚点或高稳定度当作旧固定指令，[aura.rs:L980-L989](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L980-L989) 把推断持久化，无法区分新记录的显式 `false`。
+- 无需合并。四个级别均写 `false`，重开一次和两次均得到 `false, false, true, true`。
+- [ADR 0029](../adr/0029-fact-preservation.md) 在记忆记录和 SQLite 中保留缺失、假、真，不按级别推断。Identity 的独立归档保护仍然有效。无错误迁移开关。
+
+## UP-005
+
+**确认重开漂移 · 一位浮点误差改变有效期**
+
+- [record.rs:L55-L64](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L55-L64)、[record.rs:L284-L303](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L284-L303)、[cognitive_store.rs:L306-L318](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cognitive_store.rs#L306-L318)、[cognitive_store.rs:L411-L421](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cognitive_store.rs#L411-L421)。固定构建中，`serde_json` 日志读回的 `f64` 与原值相差一个可表示步长。时间比较本身符合半开区间。
+- 以 `Duration::from_millis(ms).as_secs_f64()` 写起点。1118 ms 从 `1.1179999999999999` 变为 `1.118`，在原起点命中 1→0。1128 ms 从 `1.1280000000000001` 变为 `1.128`，在 1.128 命中 0→1。两个值的 JSON 与认知日志对照另见 [ADR 0016](../adr/0016-temporal-recall.md)。
+- [ADR 0029](../adr/0029-fact-preservation.md) 保留二进制双精度与严格比较，SQLite 两条检索路径重开都保持原边界。无容差或模拟漂移。
+
+## UP-006
+
+**不可复现顺序 · 同分时的幸存者**
+
+- [ngram.rs:L211-L236](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/ngram.rs#L211-L236) 遍历签名散列表。[consolidation.rs:L74-L94](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/consolidation.rs#L74-L94) 平票保留左端，后续候选还会读到已更新的重要性。
+- 同一输入跨 64 个进程，第一条与第二条留存数分别为金额 38/26、角色 31/33、时间 41/23。以仓内生成器再跑 64 次得到 36/28、31/33、38/26，三个反例仍全部误合并。该分布只描述观察结果，重新运行无需得到相同比例。
+- [ADR 0027](../adr/0027-controlled-consolidation.md) 与 [ADR 0029](../adr/0029-fact-preservation.md) 按输入顺序确定性执行。用原版实际遍历顺序做逐帧比较，不按展示顺序重排。
+
+## UP-007
+
+**隔离风险 · 其他域影响本域自动关联**
+
+- [aura.rs:L1934-L1974](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L1934-L1974)、[graph.rs:L161-L215](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/graph.rs#L161-L215)。公共标签按全库计算热度，再按命名空间筛选候选。其他域同标签行由 8 增至 9，统计由 10/20 变成 11/20，本域连接由 1 条变 0 条。
+- 这是统计耦合，实验未观察到跨域读取正文或直接连边。[ADR 0021](../adr/0021-associative-tags.md) 保留原始阈值和统计口径，自动关联默认关闭。要求租户独立时分开实例。
+
+## UP-008
+
+**不可复现顺序 · 熵的末位**
+
+- [salience.rs:L214-L244](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/salience.rs#L214-L244) 以随机哈希表顺序累加 `f32`。`a b c d d` 在同一进程的 128 次重算中出现 `0x3f7601bc` 和 `0x3f7601bd`。加法次序改变舍入。
+- [ADR 0029](../adr/0029-fact-preservation.md) 约定固定顺序后严格验算。显著性实现及固定顺序样本由 TASK-4.2 跟进。
+
+## UP-009
+
+**待核实意图 · 显著性与跨记忆共鸣**
+
+- [salience.rs:L148-L164](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/salience.rs#L148-L164) 无上下文入参，总分使用 1。[salience.rs:L247-L268](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/salience.rs#L247-L268) 另有几何平均函数，只乘正数却用全部元素计数。实测 `[0, 0]` 返回 1，`[0, 0.125, -1]` 返回 0.5。空输入回退 1 有注释依据。
+- [ADR 0029](../adr/0029-fact-preservation.md) 要求保留原始观察。TASK-4.2 将对照调用点与注释区分缺省值和已知零相似度，再确定有上下文时的公式。

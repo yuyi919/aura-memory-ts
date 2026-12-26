@@ -578,6 +578,8 @@ cmp "$work/formatted.json" "$fixture"
 
 [生成器](consolidation.rs)使用固定提交的原始 `consolidation::consolidate`、`NGramIndex` 与 `CognitiveStore`。每例至多三条有效签名。先按 `find_similar_pairs(0.0)` 第一行的左端和前 `n−1` 对右端还原真实签名遍历次序。最多新建 256 个实例，命中事先指定的顺序就直接在该实例上执行原始合并，否则报错。没有有效对时无需筛选。正反平票用例给出不同幸存者，不能把候选展示排序作为合并输入。
 
+46 组中后 16 组补充金额、角色、有效期、固定指令、来源、关系和正向对照。按 `compat` 逐帧核验，产品默认另用[事实不变量](../../packages/service-memory/tests/fact-preservation.test.ts)判定。
+
 每次提交核验 CRC、解析删除与更新项，并截取相应长度的真实日志，在临时目录重开。Golden 保留每一帧的更新 ID、删除 ID 与重放记录，以及最终的记录、标签倒排、别名和签名成员。记录、边和集合仅在比较无序输出时排序，保留候选输入、删除序列、提交和标签的原始顺序。另用关闭的存储验证失败路径。
 
 ```bash
@@ -595,6 +597,36 @@ cmp "$work/1.json" "$work/4.json"
 fixture=fixtures/golden/phase-3/consolidation.json
 pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
 cmp "$work/formatted.json" "$fixture"
+```
+
+## Phase 3 上游问题观察
+
+[生成器](upstream-issues.rs)仅用上游公开接口和临时库。9 个确定性观察分别记录四级显式取消固定后两次重开、两个有效期边界、两种其他域标签分布、两种事实在启用或禁用合并时的维护结果。`expected` 是原版的观察值。见[问题台账](../../docs/references/upstream-issues.md)和[产品侧重开测试](../../packages/infra-storage-node/tests/fact-preservation.test.ts)。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+cp scripts/fixtures/upstream-issues.rs "$work/examples/"
+for threads in 1 4; do
+  RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+    --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+    --example upstream-issues > "$work/$threads.json"
+done
+cmp "$work/1.json" "$work/4.json"
+fixture=fixtures/golden/phase-3/upstream-issues.json
+pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+cmp "$work/formatted.json" "$fixture"
+```
+
+若要观察随机次序，在同一 shell 继续运行以下命令。每次执行独立进程并记录实际幸存者和两次时点查询。只比较各次保留的事实，比例不作为验收条件。
+
+```bash
+for i in $(seq 1 64); do
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run -q --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example upstream-issues -- --observe
+done > "$work/observations.jsonl"
 ```
 
 ## Phase 3 稳定性阈值与保留策略

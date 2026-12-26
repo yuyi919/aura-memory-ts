@@ -101,13 +101,14 @@ try {
     const maintenance = makeMaintenanceGraph("lab",scoped.map(({record})=>({
       record,level:1,sourceType:"recorded",strength:0.5,activationCount:1,connections:[],connectionTypes:[],
     })),frame=>Effect.sync(()=>{batches.push(frame)}))
-    await Effect.runPromise(maintenance.apply({kind:"merge",keepId:"p",removeId:"m"}))
+    await Effect.runPromise(maintenance.apply({kind:"merge",keepId:"p",removeId:"m"},"compat"))
     assert.deepEqual(batches[0].deletes,["m"])
     assert.equal(batches[0].upserts[0].activationCount,2)
     assert.deepEqual([...maintenance.snapshot().ngram],["p"])
     import { previewMemoryDecay } from ${memory}
-    const original = maintenance.snapshot().records[0]
-    const duplicate = {...original,salience:1,record:{...original.record,id:"copy"}}
+    const merged = maintenance.snapshot().records[0]
+    const original = {...merged,salience:1,record:{...merged.record,pinned:false}}
+    const duplicate = {...original,strength:1,record:{...original.record,id:"copy"}}
     const journal = []
     const reviewGraph = makeMaintenanceGraph("lab",[original,duplicate],
       frame=>Effect.sync(()=>{journal.push(frame)}))
@@ -122,7 +123,7 @@ try {
     assert.deepEqual(pending.archivedIds,["p"])
     assert.equal(previewMemoryDecay("lab",[{...weak,supersededAt:0}]).archived,0)
     assert.throws(()=>previewMemoryDecay("other",[weak]))
-    assert.deepEqual(maintenance.snapshot().records,[original])
+    assert.deepEqual(maintenance.snapshot().records,[merged])
     assert.equal(batches.length,1)
     await Effect.runPromise(maintenance.apply({kind:"remove",removeId:"p"}))
     assert.deepEqual(batches[1], {namespace:"lab",upserts:[],deletes:["p"]})
@@ -314,6 +315,9 @@ try {
     const maintenance = makeMaintenanceGraph("lab",documents,(frame:GraphFrame)=>Effect.void)
     const deletion: GraphChange = {kind:"remove",removeId:"p"}
     await Effect.runPromise(maintenance.apply(deletion))
+    import type { MergePolicy } from ${memory}
+    const policy: MergePolicy = "safe"
+    await Effect.runPromise(maintenance.apply(deletion,policy))
     const pass: ConsolidationReport = await Effect.runPromise(maintenance.consolidate())
     const removed: readonly string[] = pass.mergedIds
     // @ts-expect-error a caller cannot weaken the hard-merge threshold

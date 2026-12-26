@@ -52,6 +52,10 @@ export type LevelValue = 1 | 2 | 3 | 4
 - 浮点近似比较必须显式声明 `tolerance`。首轮 [Rust 夹具](../scripts/fixtures/README.md)保留原始数值，[纯 TS 回归](../packages/service-memory/tests/golden.test.ts)逐项严格比较得分与顺序。[对照测试](../packages/service-memory/tests/minisearch.test.ts)单独校验 MiniSearch 结果与 [ADR 0007](adr/0007-memory-slice-runtime.md) 已记录的偏差。64 位整数或哈希值用十进制或 `0x` 十六进制字符串表示，避免超过 `2^53 - 1` 后失真。
 - 从 Phase 1 的实跑夹具起，每次实现门禁分别报告契约断言和 Rust 对照结果。[ADR 0005](adr/0005-algorithm-library-adoption-boundaries.md) 允许首个闭环存在经复核的计算差异，另记输入、算法或包版本、配置、原值、实测值、影响和替换条件。保留原始期望。未知偏移、违反不变量或未满足明确的一致性要求时，对应任务保持开放。
 
+### 兼容性与业务正确性分开验收
+
+依 [ADR 0029](adr/0029-fact-preservation.md)，BM25、MinHash、SDR、RRF、底层数值与时间边界继续零偏差，随机遍历对齐固定顺序。业务不变量须独立编写，不能从 Rust 的实际错误倒推期望。已实证的数据破坏或高层公式笔误保留原始输入输出，在[上游问题台账](references/upstream-issues.md)登记精确行号、现象、根因、处置和 ADR。各实现位置只加一行 `// @aura-issue UP-001 (docs/references/upstream-issues.md#up-001)`，不替代 `@aura-source`。除明确授权的合并策略外，不保留复刻缺陷的运行时分支。未知偏差仍阻断验收，诊断观察不计为已对齐。
+
 ## 3. 纯算法包跨运行时红线（`decision-1`）
 
 - 纯算法包严格继承 `tsconfig.base.json`（`lib: ["ES2023"]`、`types: []`），禁止直接或间接依赖 Node 内置模块、`packages/infra-*-node`、Buffer 或 DOM 全局类型。

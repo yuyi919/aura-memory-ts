@@ -113,7 +113,7 @@ test.each(golden.cases)(
     expect(command.kind).toBe(operation)
     const error = await Effect.runPromise(
       graph
-        .apply(command)
+        .apply(command, "compat")
         .pipe(Effect.match({ onSuccess: () => null, onFailure: (e) => e.reason })),
     )
     const after = graph.snapshot()

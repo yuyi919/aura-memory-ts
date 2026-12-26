@@ -29,6 +29,7 @@ export class TagPostings {
   }
 
   // @aura-source src/graph.rs:L178-L197
+  // @aura-issue UP-007 (docs/references/upstream-issues.md#up-007)
   candidates(
     { namespace, id, tags = [] }: Pick<MemoryRecord, "namespace" | "id" | "tags">,
     total: number,

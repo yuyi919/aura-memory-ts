@@ -1,0 +1,92 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "before": [
+          [1, false],
+          [2, false],
+          [3, false],
+          [4, false]
+        ],
+        "case": "explicit-pin-false",
+        "reopened": [
+          [1, false],
+          [2, false],
+          [3, true],
+          [4, true]
+        ],
+        "secondOpen": [
+          [1, false],
+          [2, false],
+          [3, true],
+          [4, true]
+        ]
+      },
+      "input": { "levels": [1, 2, 3, 4], "pinned": false },
+      "issue": "UP-004"
+    },
+    {
+      "expected": {
+        "after": { "hits": 0, "validFrom": "1.118", "visible": false },
+        "at": "1.1179999999999999",
+        "before": { "hits": 1, "validFrom": "1.1179999999999999", "visible": true }
+      },
+      "input": { "ms": 1118 },
+      "issue": "UP-005"
+    },
+    {
+      "expected": {
+        "after": { "hits": 1, "validFrom": "1.128", "visible": true },
+        "at": "1.128",
+        "before": { "hits": 0, "validFrom": "1.1280000000000001", "visible": false }
+      },
+      "input": { "ms": 1128 },
+      "issue": "UP-005"
+    },
+    {
+      "expected": {
+        "case": "tag-heat",
+        "connectedWithinLab": true,
+        "localWeight": 0.3500000238418579,
+        "otherTagged": 8,
+        "totalEdges": 1
+      },
+      "input": { "otherTagged": 8 },
+      "issue": "UP-007"
+    },
+    {
+      "expected": {
+        "case": "tag-heat",
+        "connectedWithinLab": false,
+        "localWeight": null,
+        "otherTagged": 9,
+        "totalEdges": 0
+      },
+      "input": { "otherTagged": 9 },
+      "issue": "UP-007"
+    },
+    {
+      "expected": { "after": 1, "before": 2, "merged": 1, "reopened": 1 },
+      "input": { "consolidationEnabled": true, "temporal": false },
+      "issue": "UP-001"
+    },
+    {
+      "expected": { "after": 2, "before": 2, "merged": 0, "reopened": 2 },
+      "input": { "consolidationEnabled": false, "temporal": false },
+      "issue": "UP-001"
+    },
+    {
+      "expected": { "after": 1, "before": 2, "merged": 1, "reopened": 1 },
+      "input": { "consolidationEnabled": true, "temporal": true },
+      "issue": "UP-002"
+    },
+    {
+      "expected": { "after": 2, "before": 2, "merged": 0, "reopened": 2 },
+      "input": { "consolidationEnabled": false, "temporal": true },
+      "issue": "UP-002"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/aura.rs:L870-L884",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

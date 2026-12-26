@@ -3578,6 +3578,1768 @@
         ]
       },
       "name": "lowercase-after-tokenization"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "The balance is +10 USD",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab",
+                  "pinned": false
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The balance is +10 USD",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The balance is +10 USD",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The balance is +10 USD",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The balance is -10 USD",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "sign-z-a"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["zzzzzzzzzzzz"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "The balance is -10 USD",
+                  "id": "aaaaaaaaaaaa",
+                  "namespace": "lab",
+                  "pinned": false
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["zzzzzzzzzzzz"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The balance is -10 USD",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The balance is -10 USD",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The balance is -10 USD",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The balance is +10 USD",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "sign-a-z"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "The owner is Alice and the reviewer is Bob and both agreed.",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab",
+                  "pinned": false
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The owner is Alice and the reviewer is Bob and both agreed.",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The owner is Alice and the reviewer is Bob and both agreed.",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The owner is Alice and the reviewer is Bob and both agreed.",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The owner is Bob and the reviewer is Alice and both agreed.",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "roles-z-a"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["zzzzzzzzzzzz"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "The owner is Bob and the reviewer is Alice and both agreed.",
+                  "id": "aaaaaaaaaaaa",
+                  "namespace": "lab",
+                  "pinned": false
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["zzzzzzzzzzzz"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The owner is Bob and the reviewer is Alice and both agreed.",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The owner is Bob and the reviewer is Alice and both agreed.",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The owner is Bob and the reviewer is Alice and both agreed.",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The owner is Alice and the reviewer is Bob and both agreed.",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "roles-a-z"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "The orchard has a green gate",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab",
+                  "pinned": false,
+                  "validFrom": 10.0,
+                  "validUntil": 20.0
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 10.0,
+              "validUntil": 20.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 10.0,
+              "validUntil": 20.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 10.0,
+              "validUntil": 20.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 30.0,
+              "validUntil": 40.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "time-z-a"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["zzzzzzzzzzzz"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "The orchard has a green gate",
+                  "id": "aaaaaaaaaaaa",
+                  "namespace": "lab",
+                  "pinned": false,
+                  "validFrom": 30.0,
+                  "validUntil": 40.0
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["zzzzzzzzzzzz"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 30.0,
+              "validUntil": 40.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 30.0,
+              "validUntil": 40.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 30.0,
+              "validUntil": 40.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 10.0,
+              "validUntil": 20.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "time-a-z"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["zzzzzzzzzzzz"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 2,
+                "record": {
+                  "content": "The pin is on the bulletin board",
+                  "id": "aaaaaaaaaaaa",
+                  "namespace": "lab",
+                  "pinned": false
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["zzzzzzzzzzzz"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 2,
+            "record": {
+              "content": "The pin is on the bulletin board",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 2,
+            "record": {
+              "content": "The pin is on the bulletin board",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The pin is on the bulletin board",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": true
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 2,
+            "record": {
+              "content": "The pin is on the bulletin board",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "pin-z-a"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["zzzzzzzzzzzz"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 2,
+                "record": {
+                  "content": "The pin is on the bulletin board",
+                  "id": "aaaaaaaaaaaa",
+                  "namespace": "lab",
+                  "pinned": false
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["zzzzzzzzzzzz"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 2,
+            "record": {
+              "content": "The pin is on the bulletin board",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 2,
+            "record": {
+              "content": "The pin is on the bulletin board",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 2,
+            "record": {
+              "content": "The pin is on the bulletin board",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The pin is on the bulletin board",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": true
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "pin-a-z"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "The orchard has a green gate",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab",
+                  "pinned": false
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "explicit-unpinned"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "The orchard has a green gate",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab",
+                  "pinned": false,
+                  "validFrom": 10.0,
+                  "validUntil": 20.0
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 10.0,
+              "validUntil": 20.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 10.0,
+              "validUntil": 20.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 10.0,
+              "validUntil": 20.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 10.0,
+              "validUntil": 20.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "same-window"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "The orchard has a green gate",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab",
+                  "pinned": false,
+                  "validFrom": 10.0,
+                  "validUntil": 20.0
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 10.0,
+              "validUntil": 20.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 10.0,
+              "validUntil": 20.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 10.0,
+              "validUntil": 20.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false,
+              "validUntil": 20.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "missing-start"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "The orchard has a green gate",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab",
+                  "pinned": false,
+                  "validFrom": 10.0,
+                  "validUntil": 20.0
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 10.0,
+              "validUntil": 20.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 10.0,
+              "validUntil": 20.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 10.0,
+              "validUntil": 20.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false,
+              "validFrom": 10.0
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "missing-end"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "The orchard has a green gate",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab",
+                  "pinned": false
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "retrieved",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "different-source"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["zzzzzzzzzzzz"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "The orchard has a green gate",
+                  "id": "aaaaaaaaaaaa",
+                  "namespace": "lab",
+                  "pinned": false
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["zzzzzzzzzzzz"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [
+              {
+                "id": "zzzzzzzzzzzz",
+                "kind": "related"
+              }
+            ],
+            "connections": [
+              {
+                "id": "zzzzzzzzzzzz",
+                "weight": 0.4000000059604645
+              }
+            ],
+            "level": 1,
+            "record": {
+              "content": "The orchard has a green gate",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "different-links"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "The pin is on the bulletin board",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab",
+                  "pinned": true
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The pin is on the bulletin board",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": true
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The pin is on the bulletin board",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": true
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The pin is on the bulletin board",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": true
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The pin is on the bulletin board",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": true
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "both-pinned"
+    },
+    {
+      "expected": {
+        "checked": 0,
+        "frames": [],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa", "zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 0,
+        "mergedIds": [],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The balance is 11 USD",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The balance is 10 USD",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The balance is 11 USD",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The balance is 10 USD",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The balance is 10 USD",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "The balance is 11 USD",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "pinned": false
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "balance-control"
     }
   ],
   "schemaVersion": 1,
