@@ -34,6 +34,11 @@ function labels(override: readonly string[] | undefined, fallback: ReadonlySet<s
   return new Set(override)
 }
 
+// @aura-source src/trust.rs:L18-L41
+export function identityLabels(override: readonly string[] | undefined) {
+  return labels(override, defaults.identityTags)
+}
+
 // @aura-source src/maintenance_service.rs:L78-L95
 // @aura-source src/trust.rs:L18-L66
 function prepare(input: LifecycleWindow) {
@@ -45,7 +50,7 @@ function prepare(input: LifecycleWindow) {
   const interval = cycleValue(ownField(config, "levelFixInterval") ?? "10")
   // @aura-issue UP-090 (docs/references/upstream-issues.md#up-090)
   if (interval === 0n) throw new RangeError("Level fix interval must be positive")
-  const identity = labels(ownField(config, "identityTags"), defaults.identityTags)
+  const identity = identityLabels(ownField(config, "identityTags"))
   const excluded = labels(ownField(config, "nonIdentityTags"), defaults.nonIdentityTags)
   const evidence = readEpistemicRows({ namespace: config.namespace, records: config.records })
   const permanent = new Set<string>(),
@@ -156,12 +161,11 @@ function reflectRows(window: Window, updated: readonly EpistemicRecord[], remove
 // @aura-source src/maintenance_service.rs:L120-L139
 // @aura-source src/background_brain.rs:L1015-L1026
 // @aura-issue UP-091 (docs/references/upstream-issues.md#up-091)
-function prune(item: EpistemicRecord, removed: ReadonlySet<string>) {
-  const { row } = item
+export function pruneRemovedEdges(row: DecayRecord, removed: ReadonlySet<string>) {
   const { graph } = row
   const connections = graph.connections.filter((edge) => !removed.has(edge.id))
   const connectionTypes = graph.connectionTypes.filter((edge) => !removed.has(edge.id))
-  return { ...item, row: { ...row, graph: { ...graph, connections, connectionTypes } } }
+  return { ...row, graph: { ...graph, connections, connectionTypes } }
 }
 
 // @aura-source src/maintenance_service.rs:L78-L202
@@ -183,6 +187,8 @@ export function previewMaintenanceLifecycle(input: LifecycleWindow): LifecyclePr
     epistemic,
     reflect,
     removedIds: [...removed].sort(compareUtf8),
-    records: removed.size ? kept.map((item) => prune(item, removed)) : kept,
+    records: removed.size
+      ? kept.map((item) => ({ ...item, row: pruneRemovedEdges(item.row, removed) }))
+      : kept,
   }
 }

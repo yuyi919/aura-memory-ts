@@ -1303,6 +1303,47 @@ export const LifecyclePreview = Schema.Struct({
 });
 export type LifecyclePreview = typeof LifecyclePreview.Type;
 
+export const ArchivalRule = Schema.Struct({
+  tag: Schema.String,
+  maxAgeDays: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(4294967295)),
+  keepRecent: RelationCount,
+});
+export type ArchivalRule = typeof ArchivalRule.Type;
+
+export const CompletedArchivalRule = Schema.Struct({
+  tag: Schema.String,
+  maxAgeDays: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(4294967295)),
+});
+export type CompletedArchivalRule = typeof CompletedArchivalRule.Type;
+
+export const ArchivalRecord = Schema.Struct({
+  row: DecayRecord,
+  createdAt: Schema.Number.check(Schema.isFinite()),
+  status: Schema.Union([Schema.String, Schema.Null]),
+  timestamp: Schema.Union([Schema.String, Schema.Null]),
+  createdAtMetadata: Schema.Union([Schema.String, Schema.Null]),
+  completedAt: Schema.Union([Schema.String, Schema.Null]),
+});
+export type ArchivalRecord = typeof ArchivalRecord.Type;
+
+export const ArchivalWindow = Schema.Struct({
+  namespace: Schema.String,
+  at: Schema.String,
+  records: Schema.Array(ArchivalRecord),
+  rules: Schema.optionalKey(Schema.Array(ArchivalRule)),
+  completedRules: Schema.optionalKey(Schema.Array(CompletedArchivalRule)),
+  identityTags: Schema.optionalKey(Schema.Array(Schema.String)),
+});
+export type ArchivalWindow = typeof ArchivalWindow.Type;
+
+export const ArchivalPreview = Schema.Struct({
+  archived: RelationCount,
+  removedIds: Schema.Array(Schema.String),
+  missingCompletionIds: Schema.Array(Schema.String),
+  records: Schema.Array(ArchivalRecord),
+});
+export type ArchivalPreview = typeof ArchivalPreview.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

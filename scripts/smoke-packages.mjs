@@ -78,6 +78,11 @@ try {
     const preview=memoryPackage.previewMaintenanceLifecycle({namespace:"ops",cycle:"1",records,decayEnabled:false})
     assert.deepEqual(preview.removedIds,[])
     assert.equal(preview.reflect.blockedNonIdentity,1)
+    const profile=row("p","user-profile",2,1).row
+    const archive=memoryPackage.previewMaintenanceArchival({namespace:"ops",at:"2026-01-01T00:00:00Z",
+      records:[{row:{...profile,graph:{...profile.graph,salience:0}},createdAt:0,createdAtMetadata:null,status:null,timestamp:null,completedAt:null}],
+      rules:[{tag:"user-profile",maxAgeDays:0,keepRecent:0}]})
+    assert.deepEqual(archive.removedIds,[])
     assert.equal(reads,0)
   `,
   )
@@ -166,6 +171,16 @@ try {
     assert.equal(cyclePreview.levelFix.totalIdentity,0)
     assert.equal(cyclePreview.records[0].volatility,Math.fround(0.3))
     assert.equal(Object.hasOwn(cyclePreview.records[0],"previousConfidence"),false)
+    import {previewMaintenanceArchival} from ${memory}
+    const archivalRow={...atRisk,graph:{...atRisk.graph,record:{...atRisk.graph.record,tags:["todo-item"]},salience:0}}
+    const closed={row:archivalRow,status:"done",createdAt:0,createdAtMetadata:null,timestamp:null,completedAt:null}
+    const archival={namespace:"lab",at:"2026-03-11T00:00:00Z",records:[closed]}
+    assert.deepEqual(previewMaintenanceArchival(archival).missingCompletionIds,["p"])
+    assert.deepEqual(previewMaintenanceArchival({...archival,records:[{...closed,completedAt:"2025-01-01T00:00:00Z"}]}).removedIds,["p"])
+    assert.throws(()=>previewMaintenanceArchival({...archival,at:""}))
+    const {salience: ignoredSalience,...missingSalience}=archivalRow.graph
+    assert.throws(()=>previewMaintenanceArchival({...archival,records:[{...closed,row:{...archivalRow,graph:missingSalience}}]}),/explicit archival salience/)
+    for (const key of ["identityLabels","pruneRemovedEdges","timestampParts"])assert.equal(key in (await import(${memory})),false)
     assert.throws(()=>previewMaintenanceLifecycle({namespace:"lab",cycle:"1",levelFixInterval:"0",records:[]}))
     for(const k of ["decayRows","epistemicBlock","readEpistemicRows","reviewEpistemicRows","ownField"])assert.equal(k in (await import(${memory})),false)
     let priorReads=0
@@ -597,6 +612,16 @@ try {
     const decayStats:DecayReport=lifecycleResult.decay
     const reflectStats:ReflectReport=lifecycleResult.reflect
     const levelStats:LevelFixReport|null=lifecycleResult.levelFix
+    import {previewMaintenanceArchival,type ArchivalWindow,type ArchivalRecord,type ArchivalPreview,type ArchivalRule,type CompletedArchivalRule} from ${memory}
+    const archivalRows:readonly ArchivalRecord[]=decayInput.map(row=>({row:{...row,graph:{...row.graph,salience:0}},status:null,createdAt:0,createdAtMetadata:null,completedAt:null,timestamp:null}))
+    const ageRule:ArchivalRule={tag:"memo",maxAgeDays:32,keepRecent:1}
+    const completionRule:CompletedArchivalRule={tag:"task",maxAgeDays:3}
+    const archivalInput:ArchivalWindow={namespace:"lab",at:"2026-02-28T00:00:00Z",records:archivalRows,rules:[ageRule],completedRules:[completionRule]}
+    const plan:ArchivalPreview=previewMaintenanceArchival(archivalInput)
+    // @ts-expect-error age rules require a retention quota
+    previewMaintenanceArchival({...archivalInput,rules:[completionRule]})
+    // @ts-expect-error raw decay rows lack lifecycle timestamps
+    previewMaintenanceArchival({...archivalInput,records:decayInput})
     // @ts-expect-error the full u64 cycle is serialized as decimal text
     previewMaintenanceLifecycle({...lifecycleInput,cycle:1})
     // @ts-expect-error evidence is required even when automatic promotion is disabled
@@ -1097,6 +1122,8 @@ try {
       if(reviewEpistemicSignals({namespace:"lab",records:[]}).report.updatedRecords!==0)throw new Error("unexpected epistemic update")
       import {previewMaintenanceLifecycle} from ${memory}
       if(previewMaintenanceLifecycle({namespace:"lab",records:[],cycle:"10"}).levelFix?.kept!==0)throw new Error("bad lifecycle cycle")
+      import {previewMaintenanceArchival} from ${memory}
+      if(previewMaintenanceArchival({namespace:"lab",at:"2026-01-01T00:00:00Z",records:[]}).archived!==0)throw new Error("bad archival window")
 
 
 

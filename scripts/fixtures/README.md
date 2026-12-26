@@ -1799,3 +1799,41 @@ for name in maintenance-lifecycle; do
 done
 pnpm exec vp test run maintenance-lifecycle
 ```
+
+## Phase 4 归档
+
+在工作区根目录执行。固定 [Rust 上游](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1164-L1260) 的归档函数和回退时钟，原样保留判断与排序。日期溢出场景捕获 6 次 panic，标准错误输出中的 `overflowed` 属于诊断证据。[真实更新实验](archival-transition.rs) 使用未替换时钟的完整存储 API，在 2020 年 1 月后至少 30 天运行，比较遗漏、无效和当前完成时刻。仅使用临时合成数据。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+mkdir -p "$work/examples/archival"
+sed -n '1164,1260p' "$work/src/background_brain.rs" | sed 's/chrono::Utc::now/fixture_now/g' > "$work/examples/archival/methods.rs"
+for name in maintenance-archival; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+cp scripts/fixtures/{archival-transition,archival-scan}.rs "$work/examples/"
+for name in archival-transition archival-scan; do
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.txt"
+  done
+  cmp "$work/$name-1.txt" "$work/$name-4.txt"
+done
+cat "$work/archival-transition-1.txt"
+node scripts/fixtures/archival-scan.mjs < "$work/archival-scan-1.txt"
+```
+
+[固定样本](../../fixtures/golden/phase-4/maintenance-archival.json) 常规 50 组与原始诊断 15 组分开比较。真实更新实验依次得到 `completed=1 retained=false`、`completed=1 retained=false`、`completed=0 retained=true`。混合复测使用固定种子 1337，512 批 24,576 条，归档 6,886 条，逐条比较幸存内容。运行 `pnpm exec vp test run maintenance-archival` 验证 TS 的常规结果和[保护不变量](../../packages/service-memory/tests/maintenance-archival-safety.test.ts)。

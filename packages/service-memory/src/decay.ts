@@ -64,13 +64,18 @@ function captureDecayRow(value: unknown) {
 }
 
 // @aura-source src/maintenance_service.rs:L97-L118
-export function readDecayRows(namespace: string, input: unknown) {
+export function readDecayRows(
+  namespace: string,
+  input: unknown,
+  check?: (row: DecayRecord) => void,
+) {
   const { add } = graphInput(namespace)
   return decodeDecayRecords(dataList(input).map(captureDecayRow)).map((row) => {
     // @aura-issue UP-004 (docs/references/upstream-issues.md#up-004)
     const pinned = ownField(row.graph.record, "pinned")
     if (pinned !== undefined && row.pinned !== pinned)
       throw new RangeError("Inconsistent pin in maintenance input")
+    check?.(row)
     return { ...row, graph: add(row.graph) }
   })
 }

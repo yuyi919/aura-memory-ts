@@ -152,6 +152,14 @@ export type {
   DecayReport,
   ReflectReport,
 } from "./generated/memory.ts"
+export { previewMaintenanceArchival } from "./maintenance-archival.ts"
+export type {
+  ArchivalRule,
+  CompletedArchivalRule,
+  ArchivalRecord,
+  ArchivalWindow,
+  ArchivalPreview,
+} from "./generated/memory.ts"
 export { previewMemoryDecay } from "./decay.ts"
 export { detectHealthInsights } from "./insights.ts"
 export { detectRelationshipInsights } from "./insight-relationships.ts"
