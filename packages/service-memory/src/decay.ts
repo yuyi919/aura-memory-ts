@@ -6,7 +6,7 @@ import { decodeDecayRecords } from "./model.ts"
 
 const f32 = Math.fround
 
-// @aura-source src/record.rs:L41-L64
+// @aura-source src/record.rs:L41-L65
 // @aura-source src/record.rs:L408-L431
 // @aura-source src/maintenance_service.rs:L102-L118
 // archiveProtected is the host's tag-policy decision. It cannot override any
