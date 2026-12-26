@@ -33,6 +33,7 @@ import volatilityIssues from "../fixtures/golden/phase-4/discovery-volatility.js
 import beliefVersion from "../fixtures/golden/phase-4/belief-version.json" with { type: "json" }
 import feedbackOrder from "../fixtures/golden/phase-4/feedback-order.json" with { type: "json" }
 import feedback from "../fixtures/golden/phase-4/layer-feedback.json" with { type: "json" }
+import archivalPressure from "../fixtures/golden/phase-4/archival-pressure.json" with { type: "json" }
 import claimPressure from "../fixtures/golden/phase-4/claim-pressure.json" with { type: "json" }
 import pairOverhead from "../fixtures/golden/phase-4/maintenance-pairs.json" with { type: "json" }
 import claimGroups from "../fixtures/golden/phase-4/claim-groups.json" with { type: "json" }
@@ -62,7 +63,7 @@ const ids = Array.from(ledger.matchAll(/^## (UP-\d{3})$/gm), (match) => match[1]
 const path = "docs/references/upstream-issues.md#"
 
 test("upstream observations and one-line source references point to unique, stable headings", () => {
-  expect(ids.length).toBeGreaterThanOrEqual(141)
+  expect(ids.length).toBeGreaterThanOrEqual(142)
   expect(new Set(ids).size).toBe(ids.length)
   for (const { issue } of [
     ...observations.cases,
@@ -89,6 +90,7 @@ test("upstream observations and one-line source references point to unique, stab
     ...claimGroups.observations,
     ...pairOverhead.observations,
     ...claimPressure.observations,
+    ...archivalPressure.observations,
     ...feedback.observations,
     ...feedbackOrder.observations,
     ...beliefVersion.observations,
@@ -280,6 +282,7 @@ test("upstream observations and one-line source references point to unique, stab
     "UP-139",
     "UP-140",
     "UP-141",
+    "UP-142",
   ])
     expect(counts.has(id), id).toBe(true)
 })

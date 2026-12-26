@@ -1120,7 +1120,7 @@ const history = summarizeMaintenanceHistory({
 
 `previewMaintenanceArchival({ namespace, at, records })` 返回已授权单域的 `removedIds`、`archived`、筛选和清边后的 `records`，以及缺少有效完成时间的 `missingCompletionIds`。`at` 是显式 RFC3339 时钟。每条 `ArchivalRecord` 提供 `row`、以 Unix 秒表示的 `createdAt`，以及可为空的 `status`、`timestamp`、`createdAtMetadata`、`completedAt`。`row.graph.salience` 必填，`row.archiveProtected` 由宿主传入。标记任务完成时应提供本次实际完成时刻。
 
-`rules` 和 `completedRules` 分别控制按年龄与按完成时间归档。省略采用默认值，传 `[]` 单独关闭。按年龄归档先执行，混有缓存标签的任务可能因此到期。仅按完成时间归档时，缺失或无效的完成时间不会导致误删。预演不写数据，调用方应先核实缺失时间和混用标签。详见 [ADR 0063](../../docs/adr/0063-maintenance-archival.md)。
+`rules` 和 `completedRules` 分别控制按年龄与按完成时间归档。省略采用默认值，传 `[]` 单独关闭。按年龄归档先执行，混有缓存标签的任务可能因此到期。仅按完成时间归档时，缺失或无效的完成时间不会导致误删。预演不写数据，调用方应先核实缺失时间和混用标签。重复年龄规则保持传入顺序，跨标签删除会改变后续名额。完成规则按标签取最晚截止时刻，任一无效期限仍会拒绝整批。详见 [ADR 0063](../../docs/adr/0063-maintenance-archival.md) 和 [ADR 0083](../../docs/adr/0083-ordered-archival-quotas.md)。
 
 ### 间接连接
 
