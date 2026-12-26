@@ -808,7 +808,7 @@ const reopened = previewRefutationClear(observed.next, {
 
 ## 从有效信念发现概念
 
-`discoverConcepts` 接收同一授权域、同一业务时点的记录与信念投影。`recordIds` 使用信念关联的原型记录 ID。信念 `tags` 对应标准键中的主标签，不得为空或包含冒号、逗号。记录自身的 `tags` 用于比较主题。`semanticType` 可带 `#数字` 子簇后缀。由调用方提供真实的共识指标和外部判定。
+`discoverConcepts` 接收同一授权域、同一业务时点的记录与信念投影。`recordIds` 和 `supportMass` 只取当前胜出假设的 `prototypeRecordIds` 和 `supportMass`。请勿传入合计所有假设的 `BeliefResolution.supportMass`。信念 `tags` 对应标准键中的主标签，不得为空或包含冒号、逗号。记录自身的 `tags` 用于比较主题。`semanticType` 可带 `#数字` 子簇后缀。由调用方提供真实的共识指标和外部判定。
 
 ```ts
 import { discoverConcepts, type ConceptBelief } from "@aura-memory/service-memory"
@@ -1141,3 +1141,7 @@ const history = summarizeMaintenanceHistory({
 `new BeliefRound(input, previous?)` 接收完整的授权域快照。`input` 包含 `namespace`、非负 Unix 秒 `at`、`records` 与 `contradictions`。每行 `{ record, createdAt }` 对应一条 `EpistemicRecord` 和它的创建时点。即使没有冲突也要显式传空数组。冲突必须是已核实的 `{ left, right }` 记录 ID 对。关系文字不自动转成端点。
 
 `claims` 与 `beliefs` 按相同顺序列出候选组及共识。`report` 给出创建、移除、修订和当前状态计数。前轮使用同一域紧邻的真实实例，缺失时从空历史开始。实例在内存中保留当前各组的版本比对材料，使用完毕及时释放。更改成员、正文、来源类型、创建时点或有效区间会换身份。当前分数与稳定次数不能证明外部确认，证伪历史仍由宿主保留。详见 [ADR 0067](../../docs/adr/0067-belief-round.md)。
+
+### 当前赢家的概念
+
+调用 `round.discoverConcepts(verdicts)`。每个已产生赢家的信念都要给一项 `{ namespace, beliefId, winnerId, worldVerdict }`，未决组无需提供。请核实当前赢家的判定，有待核实就传 `EvidenceDebt`。`discovery` 只使用胜出成员和这些成员的支持量，`excluded` 说明信念证伪、记录证伪或标签歧义。低层 `discoverConcepts` 需要调用方提供一致的赢家投影。两处都排除带有证伪标记的来源。保留原始裁决与历史纠错。详见 [ADR 0068](../../docs/adr/0068-winner-concepts.md)。

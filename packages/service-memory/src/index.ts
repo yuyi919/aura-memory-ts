@@ -157,6 +157,9 @@ export { BeliefRound } from "./belief-round.ts"
 export type {
   BeliefEvidenceRecord,
   BeliefRoundReport,
+  ConceptSeedExclusion,
+  WinnerVerdict,
+  WinnerConceptReport,
   BeliefRoundInput,
 } from "./generated/memory.ts"
 export type {

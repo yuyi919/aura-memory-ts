@@ -7,9 +7,12 @@ import type {
   BeliefRoundReport,
   ClaimGroup,
   HypothesisEvidence,
+  WinnerConceptReport,
+  WinnerVerdict,
 } from "./generated/memory.ts"
 import { ownField } from "./list-input.ts"
 import { tieKey } from "./tie-key.ts"
+import { discoverWinners, winningSeed, type WinnerSeed } from "./winner-concepts.ts"
 
 type Active = { readonly witness: string; readonly resolution: BeliefResolution }
 
@@ -73,6 +76,7 @@ function freezeResolution(item: BeliefResolution) {
 // @aura-source src/maintenance_service.rs:L351-L364
 // @aura-source src/belief.rs:L1528-L1640
 export class BeliefRound {
+  readonly #seeds: WinnerSeed[] = []
   readonly #active = new Map<string, Active>()
   readonly at: number
   readonly namespace: string
@@ -113,7 +117,10 @@ export class BeliefRound {
         }),
       )
       if (winnerId && resolution.winnerId !== winnerId) revisions++
-      if (resolution.winnerId !== null) resolved++
+      if (resolution.winnerId !== null) {
+        resolved++
+        this.#seeds.push(winningSeed(claim, resolution, sources))
+      }
       totalHypotheses += resolution.hypotheses.length
       this.#active.set(beliefId, { witness, resolution })
       return resolution
@@ -132,5 +139,9 @@ export class BeliefRound {
       churnRate: Math.fround(Math.fround(revisions) / Math.fround(Math.max(totalBeliefs, 1))),
     })
     Object.freeze(this)
+  }
+
+  discoverConcepts(verdicts: readonly WinnerVerdict[]): WinnerConceptReport {
+    return discoverWinners(this.namespace, this.at, this.#seeds, verdicts)
   }
 }

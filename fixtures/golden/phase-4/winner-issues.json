@@ -1,0 +1,332 @@
+{
+  "cases": [
+    {
+      "expected": { "candidates": [], "winners": [["a"], ["c"]] },
+      "input": {
+        "contradictions": [
+          { "left": "a", "right": "b" },
+          { "left": "c", "right": "d" }
+        ],
+        "records": [
+          {
+            "confidence": "3f7d70a4",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "a",
+            "supportMass": 4,
+            "tags": ["common", "stars"]
+          },
+          {
+            "confidence": "3c23d70a",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "b",
+            "supportMass": 0,
+            "tags": ["common", "stars"]
+          },
+          {
+            "confidence": "3f7d70a4",
+            "content": "Accountants submitted quarterly invoices for regional employee benefits.",
+            "id": "c",
+            "supportMass": 4,
+            "tags": ["common", "taxes"]
+          },
+          {
+            "confidence": "3c23d70a",
+            "content": "Accountants submitted quarterly invoices for regional employee benefits.",
+            "id": "d",
+            "supportMass": 0,
+            "tags": ["common", "taxes"]
+          }
+        ]
+      },
+      "issue": "UP-106",
+      "name": "control"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "recordIds": ["a", "b", "c", "d"],
+            "score": "3f41002d",
+            "shellTerms": [
+              "accountants",
+              "approved",
+              "astronomers",
+              "banking",
+              "benefits",
+              "bright",
+              "comet",
+              "electricity",
+              "employee",
+              "inspections",
+              "invoices",
+              "mobility",
+              "moving",
+              "northern",
+              "observed",
+              "provider",
+              "quarterly",
+              "regional",
+              "renewable",
+              "skies",
+              "submitted",
+              "tariffs",
+              "through"
+            ],
+            "state": "stable",
+            "supportMass": "41000000"
+          }
+        ],
+        "winners": [["a"], ["c"]]
+      },
+      "input": {
+        "contradictions": [
+          { "left": "a", "right": "b" },
+          { "left": "c", "right": "d" }
+        ],
+        "records": [
+          {
+            "confidence": "3f7d70a4",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "a",
+            "supportMass": 4,
+            "tags": ["common", "stars"]
+          },
+          {
+            "confidence": "3c23d70a",
+            "content": "Astronomers observed a bright comet moving through northern skies. renewable banking tariffs mobility electricity provider inspections approved",
+            "id": "b",
+            "supportMass": 0,
+            "tags": ["common", "stars"]
+          },
+          {
+            "confidence": "3f7d70a4",
+            "content": "Accountants submitted quarterly invoices for regional employee benefits.",
+            "id": "c",
+            "supportMass": 4,
+            "tags": ["common", "taxes"]
+          },
+          {
+            "confidence": "3c23d70a",
+            "content": "Accountants submitted quarterly invoices for regional employee benefits. renewable banking tariffs mobility electricity provider inspections approved",
+            "id": "d",
+            "supportMass": 0,
+            "tags": ["common", "taxes"]
+          }
+        ]
+      },
+      "issue": "UP-106",
+      "name": "modified"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "recordIds": ["a", "b", "c", "d"],
+            "score": "3f070a3e",
+            "shellTerms": [],
+            "state": "candidate",
+            "supportMass": "00000000"
+          }
+        ],
+        "winners": [["a"], ["c"]]
+      },
+      "input": {
+        "contradictions": [
+          { "left": "a", "right": "b" },
+          { "left": "c", "right": "d" }
+        ],
+        "records": [
+          {
+            "confidence": "3f7d70a4",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "a",
+            "supportMass": 0,
+            "tags": ["common", "stars"]
+          },
+          {
+            "confidence": "3c23d70a",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "b",
+            "supportMass": 0,
+            "tags": ["common", "stars"]
+          },
+          {
+            "confidence": "3f7d70a4",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "c",
+            "supportMass": 0,
+            "tags": ["common", "taxes"]
+          },
+          {
+            "confidence": "3c23d70a",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "d",
+            "supportMass": 0,
+            "tags": ["common", "taxes"]
+          }
+        ]
+      },
+      "issue": "UP-107",
+      "name": "control"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "recordIds": ["a", "b", "c", "d"],
+            "score": "3f60a3d6",
+            "shellTerms": [],
+            "state": "stable",
+            "supportMass": "40000000"
+          }
+        ],
+        "winners": [["a"], ["c"]]
+      },
+      "input": {
+        "contradictions": [
+          { "left": "a", "right": "b" },
+          { "left": "c", "right": "d" }
+        ],
+        "records": [
+          {
+            "confidence": "3f7d70a4",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "a",
+            "supportMass": 0,
+            "tags": ["common", "stars"]
+          },
+          {
+            "confidence": "3c23d70a",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "b",
+            "supportMass": 1,
+            "tags": ["common", "stars"]
+          },
+          {
+            "confidence": "3f7d70a4",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "c",
+            "supportMass": 0,
+            "tags": ["common", "taxes"]
+          },
+          {
+            "confidence": "3c23d70a",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "d",
+            "supportMass": 1,
+            "tags": ["common", "taxes"]
+          }
+        ]
+      },
+      "issue": "UP-107",
+      "name": "modified"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "recordIds": ["a", "b", "c", "d"],
+            "score": "3f5ae147",
+            "shellTerms": [],
+            "state": "stable",
+            "supportMass": "41000000"
+          }
+        ],
+        "winners": [
+          ["a", "b"],
+          ["c", "d"]
+        ]
+      },
+      "input": {
+        "contradictions": [],
+        "records": [
+          {
+            "confidence": "3f666666",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "a",
+            "supportMass": 4,
+            "tags": ["common", "stars"]
+          },
+          {
+            "confidence": "3f666666",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "b",
+            "supportMass": 0,
+            "tags": ["common", "stars"]
+          },
+          {
+            "confidence": "3f666666",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "c",
+            "supportMass": 4,
+            "tags": ["common", "taxes"]
+          },
+          {
+            "confidence": "3f666666",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "d",
+            "supportMass": 0,
+            "tags": ["common", "taxes"]
+          }
+        ]
+      },
+      "issue": "UP-108",
+      "name": "control"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "recordIds": ["a", "b", "c", "d"],
+            "score": "3f5ae147",
+            "shellTerms": [],
+            "state": "stable",
+            "supportMass": "41000000"
+          }
+        ],
+        "winners": [
+          ["a", "b"],
+          ["c", "d"]
+        ]
+      },
+      "input": {
+        "contradictions": [],
+        "records": [
+          {
+            "confidence": "3f666666",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "a",
+            "supportMass": 4,
+            "tags": ["common", "stars", "consequence-refute"]
+          },
+          {
+            "confidence": "3f666666",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "b",
+            "supportMass": 0,
+            "tags": ["common", "stars", "consequence-refute"]
+          },
+          {
+            "confidence": "3f666666",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "c",
+            "supportMass": 4,
+            "tags": ["common", "taxes"]
+          },
+          {
+            "confidence": "3f666666",
+            "content": "Astronomers observed a bright comet moving through northern skies.",
+            "id": "d",
+            "supportMass": 0,
+            "tags": ["common", "taxes"]
+          }
+        ]
+      },
+      "issue": "UP-108",
+      "name": "modified"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/concept.rs:L573-L672",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
