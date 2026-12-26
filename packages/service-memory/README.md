@@ -977,3 +977,9 @@ const removed = topology.weakenEdge(right, shared, 0.5, 0.1) // 2 条有向边
 `scoreCausalPattern(input, mode)` 需要同域内完整可见的 `records` 和已归入同一个模式的 `edges`。每条边给出 `causeId`、`effectId`、`explicit`。`competingSupport` 和 `competingOutcomes` 分别是同一原因指向其他结果的显式边数与结果种类数。来源和分组由调用方核实。时间为 Unix 秒，效果记录可带 `metadataOutcome`。
 
 结果包含 `temporalConsistency`、`outcomeStability`、`evidence` 和 `assessment`。只给支持边的端点记录会改变域内基准率。评分按真实边计时、按唯一效果 ID 计票，不写入数据。边界与复现见 [ADR 0047](../../docs/adr/0047-causal-score.md)。
+
+## 同域因果边
+
+`extractCausalEdges({ namespace, records, links }, topology?)` 在一次已授权快照中抽边。`links` 的每行包括 `namespace`、`recordId`、可选 `causedById`、`connections` 和 `connectionTypes`，没有关系可传空列表。学习权重需显式传 `{ namespace, graph }`，其中 `graph` 为同域 `Topology`。
+
+直接父记录优先。每个原因最多检查最近 16 个后继，两类边合计不超过 5,000。`omittedTemporalEdges` 记录因总额舍弃的时间边，`ambiguousPairs` 记录无法定向的同刻类型关系。显式边单独超额会拒绝整批。`edges` 中的 `support` 可供同一模式的评分使用，不能把不同模式的边一起计分。见 [ADR 0048](../../docs/adr/0048-causal-window.md)。

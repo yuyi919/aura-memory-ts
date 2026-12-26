@@ -1,0 +1,1195 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "edges": [],
+        "explicitCount": 0,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 0,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 0
+      },
+      "input": {
+        "links": [],
+        "records": [],
+        "topology": []
+      },
+      "name": "empty"
+    },
+    {
+      "expected": {
+        "edges": [],
+        "explicitCount": 0,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 0,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 0
+      },
+      "input": {
+        "links": [],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          }
+        ],
+        "topology": []
+      },
+      "name": "single"
+    },
+    {
+      "expected": {
+        "edges": [],
+        "explicitCount": 0,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 0
+      },
+      "input": {
+        "links": [],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 1.0,
+            "id": "b"
+          }
+        ],
+        "topology": []
+      },
+      "name": "same-time"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "b",
+            "effectId": "a",
+            "eventTime": 2.25,
+            "explicit": false,
+            "timeGap": 0.5,
+            "weightHex": "00000000"
+          }
+        ],
+        "explicitCount": 0,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 1
+      },
+      "input": {
+        "links": [],
+        "records": [
+          {
+            "createdAt": 2.25,
+            "id": "a"
+          },
+          {
+            "createdAt": 1.75,
+            "id": "b"
+          }
+        ],
+        "topology": []
+      },
+      "name": "fractional-reversed-input"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "a",
+            "effectId": "b",
+            "eventTime": 604800.0,
+            "explicit": false,
+            "timeGap": 604799.0,
+            "weightHex": "00000000"
+          }
+        ],
+        "explicitCount": 0,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 1
+      },
+      "input": {
+        "links": [],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 604800.0,
+            "id": "b"
+          }
+        ],
+        "topology": []
+      },
+      "name": "window-before"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "a",
+            "effectId": "b",
+            "eventTime": 604801.0,
+            "explicit": false,
+            "timeGap": 604800.0,
+            "weightHex": "00000000"
+          }
+        ],
+        "explicitCount": 0,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 1
+      },
+      "input": {
+        "links": [],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 604801.0,
+            "id": "b"
+          }
+        ],
+        "topology": []
+      },
+      "name": "window-at"
+    },
+    {
+      "expected": {
+        "edges": [],
+        "explicitCount": 0,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 0
+      },
+      "input": {
+        "links": [],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 604802.0,
+            "id": "b"
+          }
+        ],
+        "topology": []
+      },
+      "name": "window-after"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "a",
+            "effectId": "b",
+            "eventTime": 604802.0,
+            "explicit": true,
+            "timeGap": 604801.0,
+            "weightHex": "3f000000"
+          }
+        ],
+        "explicitCount": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 0
+      },
+      "input": {
+        "links": [
+          {
+            "causedById": "a",
+            "connectionTypes": [],
+            "connections": [],
+            "recordId": "b"
+          }
+        ],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 604802.0,
+            "id": "b"
+          }
+        ],
+        "topology": []
+      },
+      "name": "parent-default-outside-window"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "a",
+            "effectId": "b",
+            "eventTime": 2.0,
+            "explicit": true,
+            "timeGap": 1.0,
+            "weightHex": "3e99999a"
+          }
+        ],
+        "explicitCount": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 0
+      },
+      "input": {
+        "links": [
+          {
+            "causedById": "a",
+            "connectionTypes": [],
+            "connections": [
+              {
+                "id": "a",
+                "weightHex": "3e99999a"
+              }
+            ],
+            "recordId": "b"
+          }
+        ],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "b"
+          }
+        ],
+        "topology": []
+      },
+      "name": "parent-static"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "a",
+            "effectId": "b",
+            "eventTime": 2.0,
+            "explicit": true,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          }
+        ],
+        "explicitCount": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 0
+      },
+      "input": {
+        "links": [
+          {
+            "causedById": "a",
+            "connectionTypes": [],
+            "connections": [
+              {
+                "id": "a",
+                "weightHex": "00000000"
+              }
+            ],
+            "recordId": "b"
+          }
+        ],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "b"
+          }
+        ],
+        "topology": []
+      },
+      "name": "parent-static-zero"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "a",
+            "effectId": "b",
+            "eventTime": 2.0,
+            "explicit": true,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          }
+        ],
+        "explicitCount": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 0
+      },
+      "input": {
+        "links": [
+          {
+            "causedById": "a",
+            "connectionTypes": [],
+            "connections": [
+              {
+                "id": "a",
+                "weightHex": "3f666666"
+              }
+            ],
+            "recordId": "b"
+          }
+        ],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "b"
+          }
+        ],
+        "topology": [
+          {
+            "a": "b",
+            "b": "a",
+            "weightHex": "00000000"
+          }
+        ]
+      },
+      "name": "parent-topology-zero"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "a",
+            "effectId": "b",
+            "eventTime": 2.0,
+            "explicit": true,
+            "timeGap": 1.0,
+            "weightHex": "3dcccccd"
+          }
+        ],
+        "explicitCount": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 0
+      },
+      "input": {
+        "links": [
+          {
+            "connectionTypes": [
+              {
+                "id": "b",
+                "kind": "causal"
+              }
+            ],
+            "connections": [
+              {
+                "id": "b",
+                "weightHex": "3dcccccd"
+              }
+            ],
+            "recordId": "a"
+          }
+        ],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "b"
+          }
+        ],
+        "topology": []
+      },
+      "name": "typed-earlier-holder"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "a",
+            "effectId": "b",
+            "eventTime": 2.0,
+            "explicit": true,
+            "timeGap": 1.0,
+            "weightHex": "3dcccccd"
+          }
+        ],
+        "explicitCount": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 0
+      },
+      "input": {
+        "links": [
+          {
+            "connectionTypes": [
+              {
+                "id": "a",
+                "kind": "causal"
+              }
+            ],
+            "connections": [
+              {
+                "id": "a",
+                "weightHex": "3dcccccd"
+              }
+            ],
+            "recordId": "b"
+          }
+        ],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "b"
+          }
+        ],
+        "topology": []
+      },
+      "name": "typed-later-holder"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "a",
+            "effectId": "b",
+            "eventTime": 604802.0,
+            "explicit": true,
+            "timeGap": 604801.0,
+            "weightHex": "3f000000"
+          }
+        ],
+        "explicitCount": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 0
+      },
+      "input": {
+        "links": [
+          {
+            "connectionTypes": [
+              {
+                "id": "b",
+                "kind": "causal"
+              }
+            ],
+            "connections": [],
+            "recordId": "a"
+          }
+        ],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 604802.0,
+            "id": "b"
+          }
+        ],
+        "topology": []
+      },
+      "name": "typed-default-outside-window"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "a",
+            "effectId": "b",
+            "eventTime": 2.0,
+            "explicit": true,
+            "timeGap": 1.0,
+            "weightHex": "3dcccccd"
+          }
+        ],
+        "explicitCount": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 0
+      },
+      "input": {
+        "links": [
+          {
+            "connectionTypes": [
+              {
+                "id": "b",
+                "kind": "causal"
+              }
+            ],
+            "connections": [
+              {
+                "id": "b",
+                "weightHex": "3dcccccd"
+              }
+            ],
+            "recordId": "a"
+          },
+          {
+            "connectionTypes": [
+              {
+                "id": "a",
+                "kind": "causal"
+              }
+            ],
+            "connections": [
+              {
+                "id": "a",
+                "weightHex": "3dcccccd"
+              }
+            ],
+            "recordId": "b"
+          }
+        ],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "b"
+          }
+        ],
+        "topology": []
+      },
+      "name": "typed-reciprocal"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "a",
+            "effectId": "b",
+            "eventTime": 2.0,
+            "explicit": true,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          }
+        ],
+        "explicitCount": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 0
+      },
+      "input": {
+        "links": [
+          {
+            "connectionTypes": [
+              {
+                "id": "b",
+                "kind": "causal"
+              }
+            ],
+            "connections": [
+              {
+                "id": "b",
+                "weightHex": "3dcccccd"
+              }
+            ],
+            "recordId": "a"
+          }
+        ],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "b"
+          }
+        ],
+        "topology": [
+          {
+            "a": "a",
+            "b": "b",
+            "weightHex": "00000000"
+          }
+        ]
+      },
+      "name": "typed-topology-zero"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "a",
+            "effectId": "b",
+            "eventTime": 2.0,
+            "explicit": true,
+            "timeGap": 1.0,
+            "weightHex": "3dcccccd"
+          }
+        ],
+        "explicitCount": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 0
+      },
+      "input": {
+        "links": [
+          {
+            "causedById": "a",
+            "connectionTypes": [
+              {
+                "id": "a",
+                "kind": "causal"
+              }
+            ],
+            "connections": [
+              {
+                "id": "a",
+                "weightHex": "3dcccccd"
+              }
+            ],
+            "recordId": "b"
+          }
+        ],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "b"
+          }
+        ],
+        "topology": []
+      },
+      "name": "typed-and-parent"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "a",
+            "effectId": "b",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          }
+        ],
+        "explicitCount": 0,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 1,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 1
+      },
+      "input": {
+        "links": [
+          {
+            "connectionTypes": [
+              {
+                "id": "b",
+                "kind": "related"
+              }
+            ],
+            "connections": [
+              {
+                "id": "b",
+                "weightHex": "3dcccccd"
+              }
+            ],
+            "recordId": "a"
+          }
+        ],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "b"
+          }
+        ],
+        "topology": []
+      },
+      "name": "noncausal-type"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "",
+            "effectId": "果",
+            "eventTime": 3.0,
+            "explicit": false,
+            "timeGap": 2.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "",
+            "effectId": "😀",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "😀",
+            "effectId": "果",
+            "eventTime": 3.0,
+            "explicit": true,
+            "timeGap": 1.0,
+            "weightHex": "3f333333"
+          }
+        ],
+        "explicitCount": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 3,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 2
+      },
+      "input": {
+        "links": [
+          {
+            "connectionTypes": [
+              {
+                "id": "果",
+                "kind": "causal"
+              }
+            ],
+            "connections": [
+              {
+                "id": "果",
+                "weightHex": "3e4ccccd"
+              }
+            ],
+            "recordId": "😀"
+          }
+        ],
+        "records": [
+          {
+            "createdAt": 3.0,
+            "id": "果"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "😀"
+          },
+          {
+            "createdAt": 1.0,
+            "id": ""
+          }
+        ],
+        "topology": [
+          {
+            "a": "果",
+            "b": "😀",
+            "weightHex": "3f333333"
+          },
+          {
+            "a": "果",
+            "b": "",
+            "weightHex": "3f666666"
+          }
+        ]
+      },
+      "name": "unicode-topology"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "a",
+            "effectId": "b",
+            "eventTime": 2.0,
+            "explicit": true,
+            "timeGap": 1.0,
+            "weightHex": "3e99999a"
+          },
+          {
+            "causeId": "a",
+            "effectId": "c",
+            "eventTime": 3.0,
+            "explicit": false,
+            "timeGap": 2.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "b",
+            "effectId": "c",
+            "eventTime": 3.0,
+            "explicit": true,
+            "timeGap": 1.0,
+            "weightHex": "3f19999a"
+          }
+        ],
+        "explicitCount": 2,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 3,
+        "pairsSkippedByBudget": 0,
+        "temporalCount": 1
+      },
+      "input": {
+        "links": [
+          {
+            "causedById": "a",
+            "connectionTypes": [],
+            "connections": [
+              {
+                "id": "a",
+                "weightHex": "3e99999a"
+              }
+            ],
+            "recordId": "b"
+          },
+          {
+            "connectionTypes": [
+              {
+                "id": "b",
+                "kind": "causal"
+              }
+            ],
+            "connections": [
+              {
+                "id": "b",
+                "weightHex": "3f19999a"
+              }
+            ],
+            "recordId": "c"
+          }
+        ],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "b"
+          },
+          {
+            "createdAt": 3.0,
+            "id": "c"
+          }
+        ],
+        "topology": [
+          {
+            "a": "a",
+            "b": "c",
+            "weightHex": "3f800000"
+          }
+        ]
+      },
+      "name": "topology-miss"
+    },
+    {
+      "expected": {
+        "edges": [
+          {
+            "causeId": "a",
+            "effectId": "b",
+            "eventTime": 2.0,
+            "explicit": true,
+            "timeGap": 1.0,
+            "weightHex": "3f000000"
+          },
+          {
+            "causeId": "a",
+            "effectId": "c",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "a",
+            "effectId": "d",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "a",
+            "effectId": "e",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "a",
+            "effectId": "f",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "a",
+            "effectId": "g",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "a",
+            "effectId": "h",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "a",
+            "effectId": "i",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "a",
+            "effectId": "j",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "a",
+            "effectId": "k",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "a",
+            "effectId": "l",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "a",
+            "effectId": "m",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "a",
+            "effectId": "n",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "a",
+            "effectId": "o",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "a",
+            "effectId": "p",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          },
+          {
+            "causeId": "a",
+            "effectId": "q",
+            "eventTime": 2.0,
+            "explicit": false,
+            "timeGap": 1.0,
+            "weightHex": "00000000"
+          }
+        ],
+        "explicitCount": 1,
+        "omittedTemporalEdges": 0,
+        "pairsConsidered": 152,
+        "pairsSkippedByBudget": 1,
+        "temporalCount": 15
+      },
+      "input": {
+        "links": [
+          {
+            "causedById": "a",
+            "connectionTypes": [],
+            "connections": [],
+            "recordId": "b"
+          }
+        ],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "b"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "c"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "d"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "e"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "f"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "g"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "h"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "i"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "j"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "k"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "l"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "m"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "n"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "o"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "p"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "q"
+          },
+          {
+            "createdAt": 604803.0,
+            "id": "r"
+          }
+        ],
+        "topology": []
+      },
+      "name": "parent-uses-successor-budget"
+    }
+  ],
+  "observations": [
+    {
+      "expected": {
+        "weightsHex": ["3e800000", "3f400000"]
+      },
+      "input": {
+        "links": [
+          {
+            "connectionTypes": [
+              {
+                "id": "b",
+                "kind": "causal"
+              }
+            ],
+            "connections": [
+              {
+                "id": "b",
+                "weightHex": "3e800000"
+              }
+            ],
+            "recordId": "a"
+          },
+          {
+            "connectionTypes": [
+              {
+                "id": "a",
+                "kind": "causal"
+              }
+            ],
+            "connections": [
+              {
+                "id": "a",
+                "weightHex": "3f400000"
+              }
+            ],
+            "recordId": "b"
+          }
+        ],
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "b"
+          }
+        ],
+        "topology": []
+      },
+      "issue": "UP-048",
+      "name": "reciprocal-static-weights-by-iteration-order"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/causal.rs:L794-L962",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

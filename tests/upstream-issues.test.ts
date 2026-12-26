@@ -5,6 +5,8 @@ import salience from "../fixtures/golden/phase-3/salience.json" with { type: "js
 import conceptIssues from "../fixtures/golden/phase-4/concept-issues.json" with { type: "json" }
 import conceptWindow from "../fixtures/golden/phase-4/concept-window.json" with { type: "json" }
 import causalOrder from "../fixtures/golden/phase-4/causal-order.json" with { type: "json" }
+import causalWindow from "../fixtures/golden/phase-4/causal-window.json" with { type: "json" }
+import causalEdges from "../fixtures/golden/phase-4/causal-edges.json" with { type: "json" }
 import causalScore from "../fixtures/golden/phase-4/causal-score.json" with { type: "json" }
 import causalEvidence from "../fixtures/golden/phase-4/causal-evidence.json" with { type: "json" }
 import overlap from "../fixtures/golden/phase-4/topology-order.json" with { type: "json" }
@@ -21,7 +23,7 @@ const ids = Array.from(ledger.matchAll(/^## (UP-\d{3})$/gm), (match) => match[1]
 const path = "docs/references/upstream-issues.md#"
 
 test("upstream observations and one-line source references point to unique, stable headings", () => {
-  expect(ids.length).toBeGreaterThanOrEqual(44)
+  expect(ids.length).toBeGreaterThanOrEqual(48)
   expect(new Set(ids).size).toBe(ids.length)
   for (const { issue } of [
     ...observations.cases,
@@ -35,6 +37,8 @@ test("upstream observations and one-line source references point to unique, stab
     ...overlap.observations,
     ...causalEvidence.observations,
     ...causalScore.observations,
+    ...causalEdges.observations,
+    ...causalWindow.cases,
     ...causalOrder.cases,
   ])
     expect(ids).toContain(issue)
@@ -97,6 +101,10 @@ test("upstream observations and one-line source references point to unique, stab
     "UP-042",
     "UP-043",
     "UP-044",
+    "UP-045",
+    "UP-046",
+    "UP-047",
+    "UP-048",
   ])
     expect(counts.has(id), id).toBe(true)
 })

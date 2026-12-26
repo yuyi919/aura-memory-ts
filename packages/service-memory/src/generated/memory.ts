@@ -790,6 +790,42 @@ export const CausalScore = Schema.Struct({
 });
 export type CausalScore = typeof CausalScore.Type;
 
+export const CausalLinks = Schema.Struct({
+  namespace: Schema.String,
+  recordId: Schema.String,
+  causedById: Schema.optionalKey(Schema.String),
+  connections: Schema.Array(GraphConnection),
+  connectionTypes: Schema.Array(GraphConnectionType),
+});
+export type CausalLinks = typeof CausalLinks.Type;
+
+export const CausalWindow = Schema.Struct({
+  namespace: Schema.String,
+  records: Schema.Array(CausalRecord),
+  links: Schema.Array(CausalLinks),
+});
+export type CausalWindow = typeof CausalWindow.Type;
+
+export const CausalEdge = Schema.Struct({
+  support: CausalSupport,
+  weight: Schema.Number,
+  timeGap: Schema.Number,
+  eventTime: Schema.Number,
+});
+export type CausalEdge = typeof CausalEdge.Type;
+
+export const CausalExtraction = Schema.Struct({
+  namespace: Schema.String,
+  edges: Schema.Array(CausalEdge),
+  explicitCount: RelationCount,
+  temporalCount: RelationCount,
+  pairsConsidered: RelationCount,
+  pairsSkippedByBudget: RelationCount,
+  omittedTemporalEdges: RelationCount,
+  ambiguousPairs: RelationCount,
+});
+export type CausalExtraction = typeof CausalExtraction.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

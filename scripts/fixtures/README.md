@@ -1325,3 +1325,36 @@ for n in 2..=3 {
     println!("{:08x}", score.to_bits());
 }
 ```
+
+## Phase 4 因果边
+
+[原始抽边](causal-edges.rs)在示例中使用固定提交的私有方法、常量和数据结构，传入 `NearbySuccessors`。边列表只按两端 ID 排序，权重、时间和计数均来自原版。另用 256 个重建的记录表观察非对称静态权重。[问题观测](causal-window.rs)直接调用原版 `discover`。大输入按记录数量和显式边数量重建，记录 `ri` 时间为 `i`，按原因下标、效果下标递增依次加入显式连接。两组全扫描只作诊断。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+src="$work/src/causal.rs"
+{
+  echo 'use aura::{Record, topology, causal::TemporalEdgeBudgetMode};'
+  echo 'use std::collections::HashMap;'
+  sed -n '28p;54,57p;387,412p' "$src"
+  echo 'struct Extractor { learned_topology: Option<topology::Topology>, temporal_budget_mode: TemporalEdgeBudgetMode }'
+  echo 'impl Extractor {'
+  sed -n '522,531p;794,962p' "$src"
+  echo '}'
+} > "$work/examples/causal-extractor.rs"
+for name in causal-edges causal-window; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```
