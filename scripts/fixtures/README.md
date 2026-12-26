@@ -601,7 +601,7 @@ cmp "$work/formatted.json" "$fixture"
 
 ## Phase 3 上游问题观察
 
-[生成器](upstream-issues.rs)仅用上游公开接口和临时库。14 个确定性观察分别记录四级显式取消固定后两次重开、两个有效期边界、两种其他域标签分布、两种事实在启用或禁用合并时的维护结果，以及 5 次显式规则与身份块观察。`expected` 是原版的观察值。见[问题台账](../../docs/references/upstream-issues.md)和[产品侧重开测试](../../packages/infra-storage-node/tests/fact-preservation.test.ts)。
+[生成器](upstream-issues.rs)仅用上游公开接口和临时库。25 个确定性观察分别记录四级显式取消固定后两次重开、两个有效期边界、两种其他域标签分布、两种事实在启用或禁用合并时的维护结果，5 次显式规则与身份块观察，以及 [11 次经验观察](#phase-3-经验置信度与重合度)。`expected` 是原版的观察值。见[问题台账](../../docs/references/upstream-issues.md)和[产品侧重开测试](../../packages/infra-storage-node/tests/fact-preservation.test.ts)。
 
 ```bash
 set -euo pipefail
@@ -744,4 +744,36 @@ fixture=fixtures/golden/phase-3/certainty.json
 pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
 cmp "$work/formatted.json" "$fixture"
 pnpm exec vp test run certainty
+```
+
+## Phase 3 经验置信度与重合度
+
+[数值样本](experience.rs)直接调用 Rust 的来源、置信、等级、矛盾和 SDR 函数，比较 19 组输出及 10 个常量。8 条区间标签按 `aura.rs:L12447`、`L12464` 和 `L12929` 比较派生，只检查阈值边界。原始 `f32` 转 `f64` 再写 JSON。
+
+[诊断](upstream-issues.rs)与上述输出独立。先在 `lab` 写入同一果园的两条说明，禁用合并，完成一次维护。`Limited` 模式调用 `capture_experience_in_namespace` 七次，比较原始事件及其是否命中原信念，未入队。`cachedPair` 和 `normalizedPair` 是按同一对文本分别复算的数值，不是捕获器内部跟踪日志。另用四个新库对 `default` 和 `lab` 分别设置冻结对照，无会话地入队、维护、关闭并重开。见 [UP-012 至 UP-015](../../docs/references/upstream-issues.md#up-012)。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in experience upstream-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-3/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+for i in $(seq 1 64); do
+  RAYON_NUM_THREADS=$((1+i%4)) CARGO_PROFILE_DEV_DEBUG=0 cargo run -q \
+    --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+    --example upstream-issues > "$work/repeat.json"
+  cmp "$work/repeat.json" "$work/upstream-issues-1.json"
+done
+pnpm exec vp test run experience
 ```

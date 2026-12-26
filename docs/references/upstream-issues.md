@@ -89,3 +89,35 @@
 - [certainty.rs:L178-L218](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/certainty.rs#L178-L218) 在规范化时丢失双引号。[certainty.rs:L239-L257](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/certainty.rs#L239-L257) 未识别其他信号时返回 `asserted`，按子短语识别个人信息。[aura.rs:L1828-L1836](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L1828-L1836) 在未指定级别时据此升为 `Identity`，[recall.rs:L1159-L1205](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L1159-L1205) 可将这条记录纳入身份块。
 - [五组写入观察](../../fixtures/golden/phase-3/upstream-issues.json)在各自的临时库用 `recorded` 写入，直接对已保存的记录调用 `identity_block`。`Translate "My name is Iris" into French.` 在默认关闭规则时留在 `Working`，开启规则且未指定级别时与真实自述一样进入身份块。指定 `Working` 或改成 `I heard my name is Iris.` 均未进入。没有证据表明关闭规则的默认写入也会触发。
 - [ADR 0031](../adr/0031-explicit-claim-classification.md) 保留词表、分类和系数。`identityPhrase` 仅表示短语出现，调用分类不产生写入或身份晋升。[业务反例](../../packages/service-memory/tests/certainty-layer.test.ts)与上游观察分开验收。
+
+## UP-012
+
+**误确认 · 变更时间和否定句被当作支持证据**
+
+- [aura.rs:L12438-L12473](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L12438-L12473) 选最近记录，查到关联信念且 Tanimoto 达 `0.65_f32` 就返回 `Confirmation`。[aura.rs:L12474-L12510](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L12474-L12510) 的矛盾检查此时已没有机会运行。
+- [临时库观察](../../fixtures/golden/phase-3/upstream-issues.json)写入周一九点开门和一条相关说明，关闭合并后维护。原句、改为八点、加入 `never`、加上 `It is incorrect that`，四次预览均确认原信念。按同一缓存路径另算与原句的相似度，后三者约为 0.770、0.726、0.659。这四次未入队，不据此声称信念已被持久化修改。
+- [ADR 0032](../adr/0032-experience-confidence-and-overlap.md) 保留精确阈值。`high` 只描述重合度，比较函数不生成确认事件；矛盾判断必须单独提供。见[独立反例](../../packages/service-memory/tests/experience-safety.test.ts)。
+
+## UP-013
+
+**隔离缺失 · 其他命名空间的经验预览命中原信念**
+
+- [aura.rs:L12337-L12386](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L12337-L12386) 在冻结策略前调用无命名空间参数的增强逻辑，[aura.rs:L12417-L12472](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L12417-L12472) 从全库选择最近记录，没有按域筛选。
+- [原始事件](../../fixtures/golden/phase-3/upstream-issues.json)的两条种子记录都在 `lab`。用 `other` 预览同一句，返回 `Confirmation`，其中的信念 ID 与 `lab` 原记录所属信念相同。该实验未观察到正文跨域返回。
+- [ADR 0032](../adr/0032-experience-confidence-and-overlap.md) 只接收调用方已经授权的单条参照，在读取其正文前检查自有命名空间字段完全相等。不搜索全库。
+
+## UP-014
+
+**预处理不一致 · 大小写改变确认事件**
+
+- [sdr.rs:L247-L258](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/sdr.rs#L247-L258) 的 `text_to_sdr_lowered` 要求调用方已完成小写化。[aura.rs:L1975-L1978](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L1975-L1978) 缓存的是标准编码，[aura.rs:L12424-L12446](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L12424-L12446) 在原始陈述及缓存未命中路径直接使用快捷接口。[experience.rs:L534-L592](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/experience.rs#L534-L592) 只把临时小写文本用于部分匹配，事件仍携带原句。
+- [同句大小写对照](../../fixtures/golden/phase-3/upstream-issues.json)中，全小写为 `Confirmation`，全大写为 `Claim`。参考缓存路径另算与原句的相似度分别为 1、约 0.0197。双方改用 Rust 标准编码时均为 1。
+- [ADR 0032](../adr/0032-experience-confidence-and-overlap.md) 对两侧统一调用已对齐的 SDR 通用区编码，不改变底层位选择或 Tanimoto 计算。
+
+## UP-015
+
+**写入越界 · 冻结策略和目标域在队列中丢失**
+
+- [aura.rs:L12366-L12396](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L12366-L12396) 只在预览时应用冻结策略。[experience.rs:L325-L338](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/experience.rs#L325-L338) 的 `ExperienceCapture` 没有目标域。[aura.rs:L6402-L6427](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L6402-L6427) 出队后重新计算全局策略，[aura.rs:L12710-L12737](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L12710-L12737) 写入时传 `None` 作为命名空间。
+- [四个临时库](../../scripts/fixtures/README.md#phase-3-经验置信度与重合度)分别测试 `default` 和 `lab`，各有冻结与未冻结对照。`Limited` 模式，无会话。冻结的两次预览返回 `policy:no_new_records` 和 0，入队并维护后却各新增一条。四次记录都在 `default`，关闭重开仍能读到，生成置信度均为 `0.4_f32`。与 UP-013 的只读预览分开验证。
+- [ADR 0032](../adr/0032-experience-confidence-and-overlap.md) 提供纯计算，`passesContradictionGuard` 不授予写权限。未来如接入队列，必须携带目标域并在提交时重新验证冻结与授权，缺失时拒绝写入。

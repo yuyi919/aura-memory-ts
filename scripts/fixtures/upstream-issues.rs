@@ -311,6 +311,145 @@ fn identity(text: &str, rules: bool, level: Option<Level>) -> Value {
     json!({"certainty":row.metadata.get("claim_certainty"),"level":format!("{:?}", row.level),"inIdentityBlock":block.contains(text)})
 }
 
+fn experience_signals() -> Vec<Value> {
+    use aura::{
+        experience::{ExperienceEvent, ExperienceSource, PlasticityMode},
+        sdr::SDRInterpreter,
+    };
+    let root = tempfile::tempdir().unwrap();
+    let db = Aura::open(root.path().to_str().unwrap()).unwrap();
+    let mut cfg = db.get_maintenance_config();
+    cfg.consolidation_enabled = false;
+    db.configure_maintenance(cfg);
+    let original = "The north gate of the orchard opens to visitors every Monday at 9 AM";
+    let related = "The north gate of the orchard opens to visitors every Monday morning";
+    let store = |text: &str| {
+        db.store(
+            text,
+            Some(Level::Working),
+            Some(vec!["orchard".into(), "gate".into(), "hours".into()]),
+            None,
+            None,
+            Some("recorded"),
+            None,
+            Some(false),
+            None,
+            Some("lab"),
+            Some("fact"),
+        )
+        .unwrap()
+    };
+    let record = store(original);
+    let _related = store(related);
+    let _ = db.run_maintenance();
+    let belief = db
+        .get_belief_for_record(&record.id)
+        .expect("missing belief after maintenance");
+    db.set_plasticity_mode(PlasticityMode::Limited);
+    let s = SDRInterpreter::default();
+    let bits = s.text_to_sdr(original, false);
+    let mut rows = Vec::new();
+    let changed_hour = "The north gate of the orchard opens to visitors every Monday at 8 AM";
+    let never = "The north gate of the orchard never opens to visitors every Monday at 9 AM";
+    let incorrect =
+        "It is incorrect that the north gate of the orchard opens to visitors every Monday at 9 AM";
+    let lower = original.to_lowercase();
+    let upper = original.to_uppercase();
+    let examples = [
+        ("UP-012", "lab", original),
+        ("UP-012", "lab", changed_hour),
+        ("UP-012", "lab", never),
+        ("UP-012", "lab", incorrect),
+        ("UP-013", "other", original),
+        ("UP-014", "lab", &lower),
+        ("UP-014", "lab", &upper),
+    ];
+    for (issue, namespace, text) in examples {
+        let c = db
+            .capture_experience_in_namespace(
+                "test",
+                &[],
+                text,
+                None,
+                ExperienceSource::ModelInference,
+                namespace,
+            )
+            .unwrap();
+        let (event, target) = match c.raw_events.as_slice() {
+            [ExperienceEvent::Confirmation { belief_id, .. }] => {
+                ("Confirmation", Some(*belief_id == belief.id))
+            }
+            [ExperienceEvent::Contradiction { belief_id, .. }] => {
+                ("Contradiction", Some(*belief_id == belief.id))
+            }
+            [ExperienceEvent::Claim { .. }] => ("Claim", None),
+            _ => panic!("unrecognized event"),
+        };
+        // Recompute this specific pair in both encodings. Only the event comes from capture.
+        let cached_pair = s.tanimoto_sparse(&bits, &s.text_to_sdr_lowered(text, false));
+        let normalized = s.tanimoto_sparse(&bits, &s.text_to_sdr(text, false));
+        let input = json!({
+            "original": original, "related": related, "sourceNamespace": "lab",
+            "namespace": namespace, "text": text
+        });
+        let expected = json!({
+            "event": event, "targetsOriginalBelief": target,
+            "cachedPair": f64::from(cached_pair), "normalizedPair": f64::from(normalized)
+        });
+        rows.push(json!({"issue": issue, "input": input, "expected": expected}));
+    }
+    db.close().unwrap();
+    rows
+}
+
+fn frozen_capture(namespace: &str, freeze: bool) -> Value {
+    use aura::experience::{ExperienceSource, PlasticityMode};
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().to_str().unwrap();
+    let db = Aura::open(path).unwrap();
+    db.set_plasticity_mode(PlasticityMode::Limited);
+    if freeze {
+        db.freeze_namespace_plasticity(namespace).unwrap();
+    }
+    let text = "The birch orchard probably has seven gates";
+    let capture = db
+        .capture_experience_in_namespace(
+            "test",
+            &[],
+            text,
+            None,
+            ExperienceSource::ModelInference,
+            namespace,
+        )
+        .unwrap();
+    let preview = capture.plasticity_report.clone();
+    let queued = db.ingest_experience_batch(vec![capture]).unwrap();
+    let maintenance = db.run_maintenance();
+    let state = |handle: &Aura| {
+        let (stored, count) = handle.list_memories(0, 10, None);
+        assert_eq!(stored.len(), count);
+        let mut rows = Vec::new();
+        for entry in stored {
+            let r = handle.get(&entry.id).unwrap();
+            assert_eq!(r.content, text);
+            rows.push(json!([r.namespace, r.source_type, f64::from(r.confidence)]));
+        }
+        rows
+    };
+    let rows = state(&db);
+    db.close().unwrap();
+    drop(db);
+    let db = Aura::open(path).unwrap();
+    let reopened = state(&db);
+    db.close().unwrap();
+    let expected = json!({
+        "previewCount":preview.new_records_stored,"skipped":preview.skipped_reasons,
+        "queued":queued,"inserted":maintenance.experience_injected,
+        "rows":rows,"reopened":reopened
+    });
+    json!({"issue":"UP-015","input":{"namespace":namespace,"freeze":freeze,"text":text},"expected":expected})
+}
+
 fn main() {
     if std::env::args().nth(1).as_deref() == Some("--observe") {
         observe();
@@ -343,6 +482,12 @@ fn main() {
     ] {
         let given = level.map(|l| format!("{l:?}"));
         cases.push(json!({"issue":"UP-011","input":{"text":text,"rules":rules,"level":given},"expected":identity(text, rules, level)}));
+    }
+    cases.extend(experience_signals());
+    for namespace in ["default", "lab"] {
+        for freeze in [false, true] {
+            cases.push(frozen_capture(namespace, freeze));
+        }
     }
     println!(
         "{}",

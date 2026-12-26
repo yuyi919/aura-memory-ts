@@ -121,6 +121,182 @@
       "expected": { "certainty": "asserted", "inIdentityBlock": true, "level": "Identity" },
       "input": { "level": null, "rules": true, "text": "My name is Iris." },
       "issue": "UP-011"
+    },
+    {
+      "expected": {
+        "cachedPair": 0.8205128312110901,
+        "event": "Confirmation",
+        "normalizedPair": 1.0,
+        "targetsOriginalBelief": true
+      },
+      "input": {
+        "namespace": "lab",
+        "original": "The north gate of the orchard opens to visitors every Monday at 9 AM",
+        "related": "The north gate of the orchard opens to visitors every Monday morning",
+        "sourceNamespace": "lab",
+        "text": "The north gate of the orchard opens to visitors every Monday at 9 AM"
+      },
+      "issue": "UP-012"
+    },
+    {
+      "expected": {
+        "cachedPair": 0.7696048617362976,
+        "event": "Confirmation",
+        "normalizedPair": 0.8851174712181091,
+        "targetsOriginalBelief": true
+      },
+      "input": {
+        "namespace": "lab",
+        "original": "The north gate of the orchard opens to visitors every Monday at 9 AM",
+        "related": "The north gate of the orchard opens to visitors every Monday morning",
+        "sourceNamespace": "lab",
+        "text": "The north gate of the orchard opens to visitors every Monday at 8 AM"
+      },
+      "issue": "UP-012"
+    },
+    {
+      "expected": {
+        "cachedPair": 0.7257142663002014,
+        "event": "Confirmation",
+        "normalizedPair": 0.8789968490600586,
+        "targetsOriginalBelief": true
+      },
+      "input": {
+        "namespace": "lab",
+        "original": "The north gate of the orchard opens to visitors every Monday at 9 AM",
+        "related": "The north gate of the orchard opens to visitors every Monday morning",
+        "sourceNamespace": "lab",
+        "text": "The north gate of the orchard never opens to visitors every Monday at 9 AM"
+      },
+      "issue": "UP-012"
+    },
+    {
+      "expected": {
+        "cachedPair": 0.659296452999115,
+        "event": "Confirmation",
+        "normalizedPair": 0.774678111076355,
+        "targetsOriginalBelief": true
+      },
+      "input": {
+        "namespace": "lab",
+        "original": "The north gate of the orchard opens to visitors every Monday at 9 AM",
+        "related": "The north gate of the orchard opens to visitors every Monday morning",
+        "sourceNamespace": "lab",
+        "text": "It is incorrect that the north gate of the orchard opens to visitors every Monday at 9 AM"
+      },
+      "issue": "UP-012"
+    },
+    {
+      "expected": {
+        "cachedPair": 0.8205128312110901,
+        "event": "Confirmation",
+        "normalizedPair": 1.0,
+        "targetsOriginalBelief": true
+      },
+      "input": {
+        "namespace": "other",
+        "original": "The north gate of the orchard opens to visitors every Monday at 9 AM",
+        "related": "The north gate of the orchard opens to visitors every Monday morning",
+        "sourceNamespace": "lab",
+        "text": "The north gate of the orchard opens to visitors every Monday at 9 AM"
+      },
+      "issue": "UP-013"
+    },
+    {
+      "expected": {
+        "cachedPair": 1.0,
+        "event": "Confirmation",
+        "normalizedPair": 1.0,
+        "targetsOriginalBelief": true
+      },
+      "input": {
+        "namespace": "lab",
+        "original": "The north gate of the orchard opens to visitors every Monday at 9 AM",
+        "related": "The north gate of the orchard opens to visitors every Monday morning",
+        "sourceNamespace": "lab",
+        "text": "the north gate of the orchard opens to visitors every monday at 9 am"
+      },
+      "issue": "UP-014"
+    },
+    {
+      "expected": {
+        "cachedPair": 0.01969750225543976,
+        "event": "Claim",
+        "normalizedPair": 1.0,
+        "targetsOriginalBelief": null
+      },
+      "input": {
+        "namespace": "lab",
+        "original": "The north gate of the orchard opens to visitors every Monday at 9 AM",
+        "related": "The north gate of the orchard opens to visitors every Monday morning",
+        "sourceNamespace": "lab",
+        "text": "THE NORTH GATE OF THE ORCHARD OPENS TO VISITORS EVERY MONDAY AT 9 AM"
+      },
+      "issue": "UP-014"
+    },
+    {
+      "expected": {
+        "inserted": 1,
+        "previewCount": 1,
+        "queued": 1,
+        "reopened": [["default", "generated", 0.4000000059604645]],
+        "rows": [["default", "generated", 0.4000000059604645]],
+        "skipped": []
+      },
+      "input": {
+        "freeze": false,
+        "namespace": "default",
+        "text": "The birch orchard probably has seven gates"
+      },
+      "issue": "UP-015"
+    },
+    {
+      "expected": {
+        "inserted": 1,
+        "previewCount": 0,
+        "queued": 1,
+        "reopened": [["default", "generated", 0.4000000059604645]],
+        "rows": [["default", "generated", 0.4000000059604645]],
+        "skipped": ["policy:no_new_records"]
+      },
+      "input": {
+        "freeze": true,
+        "namespace": "default",
+        "text": "The birch orchard probably has seven gates"
+      },
+      "issue": "UP-015"
+    },
+    {
+      "expected": {
+        "inserted": 1,
+        "previewCount": 1,
+        "queued": 1,
+        "reopened": [["default", "generated", 0.4000000059604645]],
+        "rows": [["default", "generated", 0.4000000059604645]],
+        "skipped": []
+      },
+      "input": {
+        "freeze": false,
+        "namespace": "lab",
+        "text": "The birch orchard probably has seven gates"
+      },
+      "issue": "UP-015"
+    },
+    {
+      "expected": {
+        "inserted": 1,
+        "previewCount": 0,
+        "queued": 1,
+        "reopened": [["default", "generated", 0.4000000059604645]],
+        "rows": [["default", "generated", 0.4000000059604645]],
+        "skipped": ["policy:no_new_records"]
+      },
+      "input": {
+        "freeze": true,
+        "namespace": "lab",
+        "text": "The birch orchard probably has seven gates"
+      },
+      "issue": "UP-015"
     }
   ],
   "schemaVersion": 1,

@@ -411,6 +411,26 @@ export const ClaimAssessment = Schema.Struct({
 });
 export type ClaimAssessment = typeof ClaimAssessment.Type;
 
+export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
+export type ExperienceSource = typeof ExperienceSource.Type;
+
+export const GeneratedClaimInput = Schema.Struct({
+  certainty: ClaimCertainty,
+  level: Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)).check(Schema.isLessThanOrEqualTo(4)),
+  confidence: Schema.optionalKey(Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1))),
+  contradictsRecordedBelief: Schema.Boolean,
+});
+export type GeneratedClaimInput = typeof GeneratedClaimInput.Type;
+
+export const GeneratedClaimAssessment = Schema.Struct({
+  baseConfidence: Schema.Number,
+  confidence: Schema.Number,
+  level: Schema.Int,
+  passesContradictionGuard: Schema.Boolean,
+  volatilityDelta: Schema.Number,
+});
+export type GeneratedClaimAssessment = typeof GeneratedClaimAssessment.Type;
+
 export class ClassificationError extends Schema.TaggedError<ClassificationError>()("ClassificationError", {
   reason: Schema.String,
 }) {}

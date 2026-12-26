@@ -678,3 +678,26 @@ const result = await Effect.runPromise(classifyClaim("据说今天有雨").pipe(
 ```
 
 `Some` 必须是 `asserted`、`hedged`、`speculative` 或 `hearsay`。可用 `parseClaimCertainty` 解析名称，未知名称返回 `undefined`。`None` 表示交给离线规则，调用失败返回 `ClassificationError`。工厂第二个参数可传已有 `{ embed }`，保留向量钩子。`confidenceFactor` 是单精度系数，`identityPhrase` 仅表示命中了短语。翻译请求也可能命中，不能据此修改身份或信任，见 [ADR 0031](../../docs/adr/0031-explicit-claim-classification.md)。
+
+## 只读核对生成陈述
+
+```ts
+import { compareExperienceClaim, inspectGeneratedClaim } from "@aura-memory/service-memory"
+
+const reference = { namespace: "lab", content: "The scheduled train leaves the station at 09:30" }
+const overlap = compareExperienceClaim(
+  "lab",
+  "The scheduled train leaves the station at 09:45",
+  reference,
+)
+const checks = inspectGeneratedClaim({
+  certainty: "asserted",
+  level: 4,
+  confidence: 0.9,
+  contradictsRecordedBelief: true,
+})
+```
+
+此处 `overlap.band` 为 `high`。发车时间变了，调用方单独提供矛盾判断，`checks.passesContradictionGuard` 为假。数值预览将层级限制到 3，置信度限制到 `Math.fround(0.7)`。未传置信度时，使用对应陈述的基准。`describeExperienceSource` 返回来源基准和标签，`ExperienceThresholds` 给出原始常量。
+
+只传已授权、当下可见的参照。域不一致会在读取参照正文前拒绝。两项计算都不写入记忆，也不批准自动确认。见 [ADR 0032](../../docs/adr/0032-experience-confidence-and-overlap.md)。

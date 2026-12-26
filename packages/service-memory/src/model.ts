@@ -191,3 +191,17 @@ export const decodeBudget = decoder(
   Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 32_768 })),
   "Token budget must be an integer from 1 to 32768",
 )
+
+// @aura-source src/experience.rs:L596-L629
+const parseGeneratedClaim = Schema.decodeUnknownSync(Spec.GeneratedClaimInput, {
+  onExcessProperty: "error",
+})
+
+export function decodeGeneratedClaim(input: Spec.GeneratedClaimInput) {
+  const snapshot = { ...input }
+  Object.setPrototypeOf(snapshot, null)
+  if ("confidence" in input && !Object.hasOwn(snapshot, "confidence")) {
+    throw new TypeError("Expected own confidence")
+  }
+  return parseGeneratedClaim(snapshot)
+}
