@@ -1,0 +1,937 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "polarity": "supports"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "support",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "open-support"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "refutes"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "refute",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "open-refute"
+    },
+    {
+      "expected": {
+        "changed": false,
+        "needsVerification": true,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "polarity": "inconclusive"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "unknown",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "open-unknown"
+    },
+    {
+      "expected": {
+        "changed": false,
+        "needsVerification": true,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        }
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "reason": "The earlier test used a faulty sensor."
+        }
+      },
+      "name": "open-clear"
+    },
+    {
+      "expected": {
+        "changed": false,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "polarity": "supports"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "support",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "confirmed-support"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "refutes"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "refute",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "confirmed-refute"
+    },
+    {
+      "expected": {
+        "changed": false,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "polarity": "inconclusive"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "unknown",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "confirmed-unknown"
+    },
+    {
+      "expected": {
+        "changed": false,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        }
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "reason": "The earlier test used a faulty sensor."
+        }
+      },
+      "name": "confirmed-clear"
+    },
+    {
+      "expected": {
+        "changed": false,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "supports"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "support",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "refuted-support"
+    },
+    {
+      "expected": {
+        "changed": false,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "refutes"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "refute",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "refuted-refute"
+    },
+    {
+      "expected": {
+        "changed": false,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "inconclusive"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "unknown",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "refuted-unknown"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": true,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        }
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "reason": "The earlier test used a faulty sensor."
+        }
+      },
+      "name": "refuted-clear"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "polarity": "supports"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "supports",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "keyword-supports"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "polarity": "supports"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "supported",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "keyword-supported"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "polarity": "supports"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "success",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "keyword-success"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "polarity": "supports"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "pass",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "keyword-pass"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "polarity": "supports"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "passed",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "keyword-passed"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "polarity": "supports"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "ok",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "keyword-ok"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "refutes"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "refutes",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "keyword-refutes"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "refutes"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "refuted",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "keyword-refuted"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "refutes"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "failure",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "keyword-failure"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "refutes"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "fail",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "keyword-fail"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "refutes"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "failed",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "keyword-failed"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "refutes"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "panic",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "keyword-panic"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "polarity": "supports"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "unknown",
+          "namespace": "lab",
+          "trust": 1
+        }
+      },
+      "name": "positive-trust"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "refutes"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "unknown",
+          "namespace": "lab",
+          "trust": -1
+        }
+      },
+      "name": "negative-trust"
+    },
+    {
+      "expected": {
+        "changed": false,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "supports"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "unknown",
+          "namespace": "lab",
+          "trust": 2147483647
+        }
+      },
+      "name": "maximum-trust-after-refutation"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "refutes"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "unknown",
+          "namespace": "lab",
+          "trust": -2147483648
+        }
+      },
+      "name": "minimum-trust-after-confirmation"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "polarity": "supports"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "ok",
+          "namespace": "lab",
+          "trust": 1
+        }
+      },
+      "name": "support-with-positive-trust"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "refutes"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "failed",
+          "namespace": "lab",
+          "trust": -1
+        }
+      },
+      "name": "refute-with-negative-trust"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "polarity": "supports"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": " \tSuCcEsS\r\n",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "ascii-case-and-space"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Refuted"
+        },
+        "polarity": "refutes"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "PaNiC",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "unicode-next-line"
+    },
+    {
+      "expected": {
+        "changed": true,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "polarity": "supports"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": " PASSED　",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "unicode-space"
+    },
+    {
+      "expected": {
+        "changed": false,
+        "needsVerification": true,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "polarity": "inconclusive"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "﻿ok",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "bom-is-not-space"
+    },
+    {
+      "expected": {
+        "changed": false,
+        "needsVerification": true,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "polarity": "inconclusive"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "EvidenceDebt"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "OK",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "kelvin-sign-is-not-k"
+    },
+    {
+      "expected": {
+        "changed": false,
+        "needsVerification": false,
+        "next": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "polarity": "inconclusive"
+      },
+      "input": {
+        "current": {
+          "beliefId": "orchard",
+          "namespace": "lab",
+          "worldVerdict": "Confirmed"
+        },
+        "event": {
+          "beliefId": "orchard",
+          "consequence": "failure!",
+          "namespace": "lab",
+          "trust": 0
+        }
+      },
+      "name": "whole-word-only"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/belief.rs:L394-L451",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

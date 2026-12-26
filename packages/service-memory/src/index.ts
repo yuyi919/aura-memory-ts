@@ -28,6 +28,13 @@ export {
   type BeliefInstabilitySummary,
   type ContradictionCluster,
   type BeliefInspection,
+  type WorldVerdict,
+  type ScopedVerdict,
+  type ConsequencePolarity,
+  type LinkedConsequence,
+  type RefutationCorrection,
+  type VerdictPreview,
+  type ConsequencePreview,
   type EmbedKind,
   StorageError,
   type MemoryDynamicsInput,
@@ -84,6 +91,7 @@ export {
 } from "./layers.ts"
 export { createMemory } from "./client.ts"
 export { classifyClaim, makeClaimClassifierLayer } from "./claim-layer.ts"
+export { previewConsequence, previewRefutationClear } from "./verdict.ts"
 export { inspectBeliefs } from "./belief-inspection.ts"
 export { resolveBelief } from "./belief-resolution.ts"
 export { scoreHypothesis } from "./hypothesis.ts"

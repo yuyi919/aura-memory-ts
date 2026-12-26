@@ -212,6 +212,12 @@ try {
     assert.equal(inspectBeliefs(emptyView).summary.totalBeliefs,0)
     assert.throws(()=>inspectBeliefs({...emptyView,limit:undefined}))
     assert.throws(()=>inspectBeliefs({...emptyView,records:[{namespace:"foreign",id:"a",tags:[]}]}))
+    import { previewConsequence, previewRefutationClear } from ${memory}
+    const targetVerdict={namespace:"lab",beliefId:"b"}
+    const decisionState=previewConsequence({...targetVerdict,worldVerdict:"EvidenceDebt"},{...targetVerdict,consequence:"failure",trust:-1})
+    assert.equal(decisionState.next.worldVerdict,"Refuted")
+    assert.throws(()=>previewConsequence(decisionState.next,{...targetVerdict,namespace:"foreign",consequence:"pass",trust:1}))
+    assert.equal(previewRefutationClear(decisionState.next,{...targetVerdict,reason:"retracted"}).needsVerification,true)
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -475,6 +481,18 @@ try {
     inspectBeliefs({records:[annotated],beliefs:[viewRow]})
     // @ts-expect-error undefined cannot be supplied as an explicit cap
     inspectBeliefs({...inspection,limit:undefined})
+    import { previewConsequence, previewRefutationClear, type WorldVerdict, type ScopedVerdict, type ConsequencePolarity, type LinkedConsequence, type RefutationCorrection, type VerdictPreview, type ConsequencePreview } from ${memory}
+    const initialWorld: WorldVerdict = "EvidenceDebt"
+    const currentVerdict: ScopedVerdict = {namespace:"lab",beliefId:"b",worldVerdict:initialWorld}
+    const externalEvent: LinkedConsequence = {namespace:"lab",beliefId:"b",consequence:"fail",trust:0}
+    const previewed: ConsequencePreview = previewConsequence(currentVerdict,externalEvent)
+    const sense: ConsequencePolarity = previewed.polarity
+    const correction: RefutationCorrection = {namespace:"lab",beliefId:"b",reason:"retracted"}
+    const corrected: VerdictPreview = previewRefutationClear(previewed.next,correction)
+    // @ts-expect-error require scoped evidence
+    previewConsequence(currentVerdict,{beliefId:"b",consequence:"ok",trust:1})
+    // @ts-expect-error clearing a refutation requires a reason
+    previewRefutationClear(currentVerdict,{namespace:"lab",beliefId:"b"})
     // @ts-expect-error contradiction edges must be supplied explicitly
     resolveBelief({group:proofInput,previous:null,opposingIds:[]})
     // @ts-expect-error no inherited winner across domains
@@ -583,6 +601,10 @@ try {
       const groupReport=inspectBeliefs({namespace:"lab",records:[{namespace:"lab",id:"epoch",tags:["fruit"]}],
         beliefs:[{namespace:"lab",beliefId:"age",key:"lab:fruit:fact",state:"singleton",recordIds:["epoch"],volatility:0.2,stability:2,conflictMass:0}]})
       if(groupReport.summary.volatilityBands.high!==1||groupReport.clusters.length!==1) throw new Error("volatility band")
+      import { previewConsequence, previewRefutationClear } from ${memory}
+      const subject={namespace:"lab",beliefId:"b"}
+      const denied=previewConsequence({...subject,worldVerdict:"Refuted"},{...subject,consequence:"pass",trust:1})
+      if(denied.changed||!previewRefutationClear(denied.next,{...subject,reason:"error"}).needsVerification) throw new Error("world verdict")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")

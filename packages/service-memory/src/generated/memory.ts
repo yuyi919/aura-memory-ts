@@ -556,6 +556,49 @@ export const BeliefInspection = Schema.Struct({
 });
 export type BeliefInspection = typeof BeliefInspection.Type;
 
+export const WorldVerdict = Schema.Literals(["EvidenceDebt", "Confirmed", "Refuted"]);
+export type WorldVerdict = typeof WorldVerdict.Type;
+
+export const ScopedVerdict = Schema.Struct({
+  namespace: Schema.String,
+  beliefId: Schema.String,
+  worldVerdict: WorldVerdict,
+});
+export type ScopedVerdict = typeof ScopedVerdict.Type;
+
+export const ConsequencePolarity = Schema.Literals(["supports", "refutes", "inconclusive"]);
+export type ConsequencePolarity = typeof ConsequencePolarity.Type;
+
+export const LinkedConsequence = Schema.Struct({
+  namespace: Schema.String,
+  beliefId: Schema.String,
+  consequence: Schema.String,
+  trust: Schema.Int.check(Schema.isGreaterThanOrEqualTo(-2147483648)).check(Schema.isLessThanOrEqualTo(2147483647)),
+});
+export type LinkedConsequence = typeof LinkedConsequence.Type;
+
+export const RefutationCorrection = Schema.Struct({
+  namespace: Schema.String,
+  beliefId: Schema.String,
+  reason: Schema.String,
+});
+export type RefutationCorrection = typeof RefutationCorrection.Type;
+
+export const VerdictPreview = Schema.Struct({
+  next: ScopedVerdict,
+  changed: Schema.Boolean,
+  needsVerification: Schema.Boolean,
+});
+export type VerdictPreview = typeof VerdictPreview.Type;
+
+export const ConsequencePreview = Schema.Struct({
+  next: ScopedVerdict,
+  changed: Schema.Boolean,
+  needsVerification: Schema.Boolean,
+  polarity: ConsequencePolarity,
+});
+export type ConsequencePreview = typeof ConsequencePreview.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

@@ -13,17 +13,30 @@ function validId(id: string) {
 }
 
 // Capture data fields before evaluating any getter on the same object.
-function captureFields(value: unknown) {
+export function captureFields(
+  value: unknown,
+  target?: { readonly namespace: string; readonly beliefId: string },
+) {
   if (!value || typeof value !== "object" || Array.isArray(value))
     throw new TypeError("Expected a record")
 
   const descriptors = Object.getOwnPropertyDescriptors(value)
   const fields: Record<PropertyKey, unknown> = {}
   Object.setPrototypeOf(fields, null)
-  for (const key of Reflect.ownKeys(descriptors)) {
-    const field: PropertyDescriptor | undefined = Reflect.get(descriptors, key)
-    if (field?.enumerable) fields[key] = field.get ? field.get.call(value) : field.value
+  function read(key: PropertyKey) {
+    if (!Object.hasOwn(descriptors, key)) return
+    const field: TypedPropertyDescriptor<unknown> | undefined = Reflect.get(descriptors, key)
+    if (field?.enumerable)
+      fields[key] = field.get ? Reflect.apply(field.get, value, []) : field.value
   }
+  if (target) {
+    const keys: readonly ("namespace" | "beliefId")[] = ["namespace", "beliefId"]
+    for (const key of keys) {
+      read(key)
+      if (fields[key] !== target[key]) throw new TypeError("Mismatched belief target")
+    }
+  }
+  for (const key of Reflect.ownKeys(descriptors)) if (!Object.hasOwn(fields, key)) read(key)
   return fields
 }
 

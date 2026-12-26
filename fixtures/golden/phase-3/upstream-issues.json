@@ -433,6 +433,168 @@
         "query": "org"
       },
       "issue": "UP-022"
+    },
+    {
+      "expected": {
+        "after": "Refuted",
+        "before": "EvidenceDebt",
+        "edge": true,
+        "polarity": "refutes",
+        "reopened": "Refuted",
+        "storedIn": "lab"
+      },
+      "input": {
+        "namespace": "lab",
+        "outcome": "REFUTES",
+        "target": "record",
+        "targetNamespace": "lab",
+        "trust": -1
+      },
+      "issue": "UP-024"
+    },
+    {
+      "expected": {
+        "after": "Refuted",
+        "before": "EvidenceDebt",
+        "edge": false,
+        "polarity": "refutes",
+        "reopened": "Refuted",
+        "storedIn": "lab"
+      },
+      "input": {
+        "namespace": "lab",
+        "outcome": "REFUTES",
+        "target": "belief",
+        "targetNamespace": "lab",
+        "trust": -1
+      },
+      "issue": "UP-024"
+    },
+    {
+      "expected": {
+        "after": "Refuted",
+        "before": "EvidenceDebt",
+        "edge": false,
+        "polarity": "refutes",
+        "reopened": "Refuted",
+        "storedIn": "lab"
+      },
+      "input": {
+        "namespace": "lab",
+        "outcome": "REFUTES",
+        "target": "prefixed",
+        "targetNamespace": "lab",
+        "trust": -1
+      },
+      "issue": "UP-024"
+    },
+    {
+      "expected": {
+        "after": "Refuted",
+        "before": "EvidenceDebt",
+        "edge": false,
+        "polarity": "refutes",
+        "reopened": "Refuted",
+        "storedIn": "other"
+      },
+      "input": {
+        "namespace": "other",
+        "outcome": "REFUTES",
+        "target": "record",
+        "targetNamespace": "lab",
+        "trust": -1
+      },
+      "issue": "UP-024"
+    },
+    {
+      "expected": {
+        "after": "Refuted",
+        "before": "EvidenceDebt",
+        "edge": false,
+        "polarity": "refutes",
+        "reopened": "Refuted",
+        "storedIn": "other"
+      },
+      "input": {
+        "namespace": "other",
+        "outcome": "REFUTES",
+        "target": "belief",
+        "targetNamespace": "lab",
+        "trust": -1
+      },
+      "issue": "UP-024"
+    },
+    {
+      "expected": {
+        "after": "Refuted",
+        "before": "EvidenceDebt",
+        "edge": false,
+        "polarity": "refutes",
+        "reopened": "Refuted",
+        "storedIn": "other"
+      },
+      "input": {
+        "namespace": "other",
+        "outcome": "REFUTES",
+        "target": "prefixed",
+        "targetNamespace": "lab",
+        "trust": -1
+      },
+      "issue": "UP-024"
+    },
+    {
+      "expected": {
+        "after": "Confirmed",
+        "before": "EvidenceDebt",
+        "edge": false,
+        "polarity": "supports",
+        "reopened": "Confirmed",
+        "storedIn": "other"
+      },
+      "input": {
+        "namespace": "other",
+        "outcome": "SUPPORTS",
+        "target": "record",
+        "targetNamespace": "lab",
+        "trust": 1
+      },
+      "issue": "UP-024"
+    },
+    {
+      "expected": {
+        "after": "Confirmed",
+        "before": "EvidenceDebt",
+        "edge": true,
+        "polarity": "supports",
+        "reopened": "Confirmed",
+        "storedIn": "lab"
+      },
+      "input": {
+        "namespace": "lab",
+        "outcome": "REFUTES",
+        "target": "record",
+        "targetNamespace": "lab",
+        "trust": 1
+      },
+      "issue": "UP-025"
+    },
+    {
+      "expected": {
+        "after": "Confirmed",
+        "before": "EvidenceDebt",
+        "edge": true,
+        "polarity": "supports",
+        "reopened": "Confirmed",
+        "storedIn": "lab"
+      },
+      "input": {
+        "namespace": "lab",
+        "outcome": "SUPPORTS",
+        "target": "record",
+        "targetNamespace": "lab",
+        "trust": -1
+      },
+      "issue": "UP-025"
     }
   ],
   "schemaVersion": 1,
