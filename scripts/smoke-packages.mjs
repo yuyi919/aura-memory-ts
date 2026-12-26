@@ -276,6 +276,11 @@ try {
     const evidenceRow={tags:["consequence-support"],semanticType:"contradiction"}
     assert.deepEqual(recordOutcomeSignals(evidenceRow),{positive:1,negative:2})
     assert.deepEqual(countOutcomeSignals([evidenceRow,evidenceRow]),{positive:2,negative:4})
+    import { assessCausalEvidence } from ${memory}
+    const edgeEvidence={explicitSupport:2,temporalSupport:0,temporalWindows:0,competingSupport:0,competingOutcomes:0,effectSignatures:1,signals:{positive:1,negative:0},normalizedLift:0.6,strength:0.75}
+    assert.equal(assessCausalEvidence(edgeEvidence).kind,"causes")
+    assert.equal(assessCausalEvidence({...edgeEvidence,explicitSupport:1},"ExplicitTrusted").kind,null)
+    assert.equal("classifyCausalSignals" in (await import(${memory})),false)
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -617,6 +622,13 @@ try {
     countOutcomeSignals([{...outcomeRow,metadataOutcome:undefined}])
     // @ts-expect-error polarity must be a supported literal
     const unknownOutcome:OutcomeClassifier=()=>"failure"
+    import { assessCausalEvidence, type CausalEvidence, type CausalAssessment } from ${memory}
+    const edgeEvidence:CausalEvidence={explicitSupport:2,temporalSupport:0,temporalWindows:0,competingSupport:0,competingOutcomes:0,effectSignatures:1,signals:{positive:1,negative:0},normalizedLift:0.6,strength:0.75}
+    const assessment:CausalAssessment=assessCausalEvidence(edgeEvidence)
+    // @ts-expect-error output may have no safe label
+    const certainLabel:string=assessment.kind
+    // @ts-expect-error modes must be explicit and known
+    assessCausalEvidence(edgeEvidence,"trust")
     // @ts-expect-error edge snapshots are read-only
     if(links[0]) links[0].weight=1
     // @ts-expect-error require an explicit world verdict even when consensus is strong
@@ -767,6 +779,9 @@ try {
       import { countOutcomeSignals } from ${memory}
       if(countOutcomeSignals([{tags:["consequence-refute"],semanticType:"contradiction"}]).negative!==3)
         throw new Error("outcome signals")
+      import { assessCausalEvidence } from ${memory}
+      const edgeEvidence={explicitSupport:2,temporalSupport:0,temporalWindows:0,competingSupport:0,competingOutcomes:0,effectSignatures:1,signals:{positive:1,negative:0},normalizedLift:0.6,strength:0.75}
+      if(assessCausalEvidence(edgeEvidence).state!=="Stable")throw new Error("causal evidence")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")

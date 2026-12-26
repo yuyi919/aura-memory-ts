@@ -1,0 +1,1633 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "enables",
+        "repeated": true,
+        "state": "Candidate",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3e4ccccc",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f000000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "lift-below"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "enables",
+        "repeated": true,
+        "state": "Candidate",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3e4ccccd",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f000000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "lift-equal"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Candidate",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3e4cccce",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f000000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "lift-above"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3effffff",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "candidate-below"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Candidate",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f000000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "candidate-equal"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Candidate",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f000001",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "candidate-above"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Candidate",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f3fffff",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "stable-below"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "stable-equal"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400001",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "stable-above"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": false,
+        "state": "Rejected",
+        "support": 1,
+        "supportMet": false
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3e19999a",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "single-explicit"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": false,
+        "state": "Rejected",
+        "support": 1,
+        "supportMet": false
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 1 },
+        "strengthHex": "3e19999a",
+        "temporalSupport": 1,
+        "temporalWindows": 1
+      },
+      "mode": "TemporalClusterRecovery",
+      "name": "single-temporal"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 5000,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 5000,
+        "normalizedLiftHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "full-support"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "enables",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 5000,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "00000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "00000000",
+        "temporalSupport": 5000,
+        "temporalWindows": 5000
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "zero-scores"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": false,
+        "state": "Rejected",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 1 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "cluster-StrictRepeatedWindows"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "refutes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 1, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 2
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "two-windows-StrictRepeatedWindows"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 1 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "TemporalClusterRecovery",
+      "name": "cluster-TemporalClusterRecovery"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "refutes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 1, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 2
+      },
+      "mode": "TemporalClusterRecovery",
+      "name": "two-windows-TemporalClusterRecovery"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": false,
+        "state": "Rejected",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 1 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "ExplicitTrusted",
+      "name": "cluster-ExplicitTrusted"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "refutes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 1, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 2
+      },
+      "mode": "ExplicitTrusted",
+      "name": "two-windows-ExplicitTrusted"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": false,
+        "state": "Rejected",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "TemporalClusterRecovery",
+      "name": "cluster-neutral"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": false,
+        "state": "Rejected",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 1, "positive": 1 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "TemporalClusterRecovery",
+      "name": "cluster-mixed"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": false,
+        "state": "Rejected",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 2,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 1 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "TemporalClusterRecovery",
+      "name": "cluster-signatures"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "3eaaaaab",
+        "explicitDominanceHex": "00000000",
+        "kind": "causes",
+        "repeated": false,
+        "state": "Rejected",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 1,
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 1 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "TemporalClusterRecovery",
+      "name": "cluster-competition"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": false,
+        "state": "Rejected",
+        "support": 3,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 1 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "mixed-sources-StrictRepeatedWindows"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": false,
+        "state": "Rejected",
+        "support": 3,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 1 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "TemporalClusterRecovery",
+      "name": "mixed-sources-TemporalClusterRecovery"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 3,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 1 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "ExplicitTrusted",
+      "name": "mixed-sources-ExplicitTrusted"
+    },
+    {
+      "expected": {
+        "competitionMet": false,
+        "competitionRatioHex": "3e99b3d0",
+        "explicitDominanceHex": "3f332618",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 3499,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 1501,
+        "effectSignatures": 1,
+        "explicitSupport": 3499,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "dominance-3499"
+    },
+    {
+      "expected": {
+        "competitionMet": false,
+        "competitionRatioHex": "3e99999a",
+        "explicitDominanceHex": "3f333333",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 3500,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 1500,
+        "effectSignatures": 1,
+        "explicitSupport": 3500,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "dominance-3500"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "3e997f63",
+        "explicitDominanceHex": "3f33404f",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 3501,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 1499,
+        "effectSignatures": 1,
+        "explicitSupport": 3501,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "dominance-3501"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "3eaaaaab",
+        "explicitDominanceHex": "00000000",
+        "kind": "refutes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 1,
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 1, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 2
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "temporal-competitors-1"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "3f000000",
+        "explicitDominanceHex": "00000000",
+        "kind": "refutes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 2,
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 1, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 2
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "temporal-competitors-2"
+    },
+    {
+      "expected": {
+        "competitionMet": false,
+        "competitionRatioHex": "3f19999a",
+        "explicitDominanceHex": "00000000",
+        "kind": "precedes",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 3,
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 1, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 2
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "temporal-competitors-3"
+    },
+    {
+      "expected": {
+        "competitionMet": false,
+        "competitionRatioHex": "3f000000",
+        "explicitDominanceHex": "00000000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 2,
+        "competingSupport": 2,
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 2
+      },
+      "mode": "ExplicitTrusted",
+      "name": "two-other-outcomes"
+    },
+    {
+      "expected": {
+        "competitionMet": false,
+        "competitionRatioHex": "3e4ccccd",
+        "explicitDominanceHex": "3f2aaaab",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 4,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 1,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "mixed-competitors-1-StrictRepeatedWindows"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "3e4ccccd",
+        "explicitDominanceHex": "3f2aaaab",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 4,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 1,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "ExplicitTrusted",
+      "name": "mixed-competitors-1-ExplicitTrusted"
+    },
+    {
+      "expected": {
+        "competitionMet": false,
+        "competitionRatioHex": "3f000000",
+        "explicitDominanceHex": "3eaaaaab",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 4,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 4,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "mixed-competitors-4-StrictRepeatedWindows"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "3f000000",
+        "explicitDominanceHex": "3eaaaaab",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 4,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 4,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "ExplicitTrusted",
+      "name": "mixed-competitors-4-ExplicitTrusted"
+    },
+    {
+      "expected": {
+        "competitionMet": false,
+        "competitionRatioHex": "3f0e38e4",
+        "explicitDominanceHex": "3e924925",
+        "kind": "precedes",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 4,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 5,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "mixed-competitors-5-StrictRepeatedWindows"
+    },
+    {
+      "expected": {
+        "competitionMet": false,
+        "competitionRatioHex": "3f0e38e4",
+        "explicitDominanceHex": "3e924925",
+        "kind": "precedes",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 4,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 5,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "mode": "ExplicitTrusted",
+      "name": "mixed-competitors-5-ExplicitTrusted"
+    },
+    {
+      "expected": {
+        "competitionMet": false,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 2,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "two-signatures-neutral-StrictRepeatedWindows"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 2,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "ExplicitTrusted",
+      "name": "two-signatures-neutral-ExplicitTrusted"
+    },
+    {
+      "expected": {
+        "competitionMet": false,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 2,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 1 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "two-signatures-positive-StrictRepeatedWindows"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 2,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 1 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "ExplicitTrusted",
+      "name": "two-signatures-positive-ExplicitTrusted"
+    },
+    {
+      "expected": {
+        "competitionMet": false,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "refutes",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 2,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 1, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "two-signatures-negative-StrictRepeatedWindows"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "refutes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 2,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 1, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "ExplicitTrusted",
+      "name": "two-signatures-negative-ExplicitTrusted"
+    },
+    {
+      "expected": {
+        "competitionMet": false,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 2,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 1, "positive": 1 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "two-signatures-mixed-StrictRepeatedWindows"
+    },
+    {
+      "expected": {
+        "competitionMet": false,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 2,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 1, "positive": 1 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "ExplicitTrusted",
+      "name": "two-signatures-mixed-ExplicitTrusted"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "3e4ccccd",
+        "explicitDominanceHex": "3f4ccccd",
+        "kind": "enables",
+        "repeated": true,
+        "state": "Stable",
+        "support": 4,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 1,
+        "effectSignatures": 2,
+        "explicitSupport": 4,
+        "normalizedLiftHex": "3e4ccccd",
+        "signals": { "negative": 1, "positive": 2 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "conflict-2-1"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "3e4ccccd",
+        "explicitDominanceHex": "3f4ccccd",
+        "kind": "refutes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 4,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 1,
+        "effectSignatures": 2,
+        "explicitSupport": 4,
+        "normalizedLiftHex": "3e4ccccd",
+        "signals": { "negative": 2, "positive": 1 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "conflict-1-2"
+    },
+    {
+      "expected": {
+        "competitionMet": false,
+        "competitionRatioHex": "3e4ccccd",
+        "explicitDominanceHex": "3f4ccccd",
+        "kind": "enables",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 4,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 1,
+        "effectSignatures": 2,
+        "explicitSupport": 4,
+        "normalizedLiftHex": "3e4ccccd",
+        "signals": { "negative": 2, "positive": 2 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "conflict-2-2"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "3e4ccccd",
+        "explicitDominanceHex": "3f4ccccd",
+        "kind": "enables",
+        "repeated": true,
+        "state": "Stable",
+        "support": 4,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 1,
+        "effectSignatures": 1,
+        "explicitSupport": 4,
+        "normalizedLiftHex": "3e4ccccd",
+        "signals": { "negative": 2, "positive": 2 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "same-signature-tie"
+    },
+    {
+      "expected": {
+        "competitionMet": false,
+        "competitionRatioHex": "3e4ccccd",
+        "explicitDominanceHex": "3f4ccccd",
+        "kind": "enables",
+        "repeated": true,
+        "state": "Rejected",
+        "support": 4,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 1,
+        "competingSupport": 1,
+        "effectSignatures": 1,
+        "explicitSupport": 4,
+        "normalizedLiftHex": "3e4ccccd",
+        "signals": { "negative": 2, "positive": 2 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "mode": "ExplicitTrusted",
+      "name": "trusted-mixed-tie"
+    }
+  ],
+  "observations": [
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "scaledSignals": "causes",
+        "state": "Stable",
+        "support": 2,
+        "supportMet": true,
+        "unscaledSignals": "enables"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "issue": "UP-039",
+      "mode": "StrictRepeatedWindows",
+      "name": "lift-units"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": false,
+        "state": "Rejected",
+        "support": 1,
+        "supportMet": false
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "normalizedLiftHex": "3ecccccd",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3df5c290",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "issue": "UP-040",
+      "mode": "StrictRepeatedWindows",
+      "name": "single-2-StrictRepeatedWindows-neutral",
+      "recordCount": 2
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "refutes",
+        "repeated": false,
+        "state": "Rejected",
+        "support": 1,
+        "supportMet": false
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "normalizedLiftHex": "3ecccccd",
+        "signals": { "negative": 1, "positive": 0 },
+        "strengthHex": "3df5c290",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "issue": "UP-040",
+      "mode": "StrictRepeatedWindows",
+      "name": "single-2-StrictRepeatedWindows-negative",
+      "recordCount": 2
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Candidate",
+        "support": 1,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "normalizedLiftHex": "3ecccccd",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f12fb88",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "issue": "UP-040",
+      "mode": "ExplicitTrusted",
+      "name": "single-2-ExplicitTrusted-neutral",
+      "recordCount": 2
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "refutes",
+        "repeated": true,
+        "state": "Candidate",
+        "support": 1,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "normalizedLiftHex": "3ecccccd",
+        "signals": { "negative": 1, "positive": 0 },
+        "strengthHex": "3f12fb88",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "issue": "UP-040",
+      "mode": "ExplicitTrusted",
+      "name": "single-2-ExplicitTrusted-negative",
+      "recordCount": 2
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": false,
+        "state": "Rejected",
+        "support": 1,
+        "supportMet": false
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "normalizedLiftHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3e99999a",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "issue": "UP-040",
+      "mode": "StrictRepeatedWindows",
+      "name": "single-5-StrictRepeatedWindows-neutral",
+      "recordCount": 5
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "refutes",
+        "repeated": false,
+        "state": "Rejected",
+        "support": 1,
+        "supportMet": false
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "normalizedLiftHex": "3f800000",
+        "signals": { "negative": 1, "positive": 0 },
+        "strengthHex": "3e99999a",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "issue": "UP-040",
+      "mode": "StrictRepeatedWindows",
+      "name": "single-5-StrictRepeatedWindows-negative",
+      "recordCount": 5
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 1,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "normalizedLiftHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f48be17",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "issue": "UP-040",
+      "mode": "ExplicitTrusted",
+      "name": "single-5-ExplicitTrusted-neutral",
+      "recordCount": 5
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "refutes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 1,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "normalizedLiftHex": "3f800000",
+        "signals": { "negative": 1, "positive": 0 },
+        "strengthHex": "3f48be17",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "issue": "UP-040",
+      "mode": "ExplicitTrusted",
+      "name": "single-5-ExplicitTrusted-negative",
+      "recordCount": 5
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": false,
+        "state": "Rejected",
+        "support": 0,
+        "supportMet": false
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 0,
+        "explicitSupport": 0,
+        "normalizedLiftHex": "3f000000",
+        "signals": { "negative": 0, "positive": 1 },
+        "strengthHex": "00000000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "issue": "UP-040",
+      "mode": "StrictRepeatedWindows",
+      "name": "zero-support"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f19999a",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f439dd9",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "issue": "UP-041",
+      "mixed": false,
+      "mode": "StrictRepeatedWindows",
+      "name": "paired-neutral"
+    },
+    {
+      "expected": {
+        "competitionMet": true,
+        "competitionRatioHex": "00000000",
+        "explicitDominanceHex": "3f800000",
+        "kind": "causes",
+        "repeated": true,
+        "state": "Stable",
+        "support": 2,
+        "supportMet": true
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "normalizedLiftHex": "3f19999a",
+        "signals": { "negative": 1, "positive": 1 },
+        "strengthHex": "3f439dd9",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "issue": "UP-041",
+      "mixed": true,
+      "mode": "StrictRepeatedWindows",
+      "name": "paired-mixed"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/causal.rs:L1284-L1403",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

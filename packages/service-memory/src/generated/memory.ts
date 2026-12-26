@@ -723,6 +723,37 @@ export const OutcomeSignals = Schema.Struct({
 });
 export type OutcomeSignals = typeof OutcomeSignals.Type;
 
+export const CausalEvidenceMode = Schema.Literals(["StrictRepeatedWindows", "TemporalClusterRecovery", "ExplicitTrusted"]);
+export type CausalEvidenceMode = typeof CausalEvidenceMode.Type;
+
+export const CausalEdgeKind = Schema.Literals(["precedes", "causes", "enables", "refutes"]);
+export type CausalEdgeKind = typeof CausalEdgeKind.Type;
+
+export const CausalEvidence = Schema.Struct({
+  explicitSupport: RelationCount,
+  temporalSupport: RelationCount,
+  temporalWindows: RelationCount,
+  competingSupport: RelationCount,
+  competingOutcomes: RelationCount,
+  effectSignatures: RelationCount,
+  signals: OutcomeSignals,
+  normalizedLift: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+  strength: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+});
+export type CausalEvidence = typeof CausalEvidence.Type;
+
+export const CausalAssessment = Schema.Struct({
+  support: RelationCount,
+  competitionRatio: Schema.Number,
+  explicitDominance: Schema.Number,
+  supportMet: Schema.Boolean,
+  repeated: Schema.Boolean,
+  competitionMet: Schema.Boolean,
+  state: Schema.Literals(["Rejected", "Candidate", "Stable"]),
+  kind: Schema.Union([CausalEdgeKind, Schema.Null]),
+});
+export type CausalAssessment = typeof CausalAssessment.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 
