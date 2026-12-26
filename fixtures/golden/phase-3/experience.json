@@ -1,0 +1,273 @@
+{
+  "bands": [
+    {
+      "expected": "low",
+      "input": 0.0,
+      "name": "zero"
+    },
+    {
+      "expected": "low",
+      "input": 0.4999999701976776,
+      "name": "below-lower"
+    },
+    {
+      "expected": "moderate",
+      "input": 0.5,
+      "name": "at-lower"
+    },
+    {
+      "expected": "moderate",
+      "input": 0.5000000596046448,
+      "name": "above-lower"
+    },
+    {
+      "expected": "moderate",
+      "input": 0.6499999165534973,
+      "name": "below-upper"
+    },
+    {
+      "expected": "high",
+      "input": 0.6499999761581421,
+      "name": "at-upper"
+    },
+    {
+      "expected": "high",
+      "input": 0.6500000357627869,
+      "name": "above-upper"
+    },
+    {
+      "expected": "high",
+      "input": 1.0,
+      "name": "one"
+    }
+  ],
+  "cases": [
+    {
+      "expected": {
+        "allowStore": true,
+        "baseConfidence": 0.5,
+        "confidence": 0.6999999284744263,
+        "level": 3,
+        "volatilityDelta": 0.0
+      },
+      "input": {
+        "certainty": "asserted",
+        "confidence": 0.6999999284744263,
+        "contradictsRecordedBelief": false,
+        "level": 4
+      },
+      "name": "below-ceiling"
+    },
+    {
+      "expected": {
+        "allowStore": true,
+        "baseConfidence": 0.4000000059604645,
+        "confidence": 0.699999988079071,
+        "level": 3,
+        "volatilityDelta": 0.0
+      },
+      "input": {
+        "certainty": "hedged",
+        "confidence": 0.699999988079071,
+        "contradictsRecordedBelief": false,
+        "level": 3
+      },
+      "name": "at-ceiling"
+    },
+    {
+      "expected": {
+        "allowStore": false,
+        "baseConfidence": 0.30000001192092896,
+        "confidence": 0.699999988079071,
+        "level": 2,
+        "volatilityDelta": 0.15000000596046448
+      },
+      "input": {
+        "certainty": "speculative",
+        "confidence": 0.7000000476837158,
+        "contradictsRecordedBelief": true,
+        "level": 2
+      },
+      "name": "above-ceiling"
+    },
+    {
+      "expected": {
+        "allowStore": false,
+        "baseConfidence": 0.30000001192092896,
+        "confidence": 0.699999988079071,
+        "level": 1,
+        "volatilityDelta": 0.15000000596046448
+      },
+      "input": {
+        "certainty": "hearsay",
+        "confidence": 1.0,
+        "contradictsRecordedBelief": true,
+        "level": 1
+      },
+      "name": "maximum"
+    },
+    {
+      "expected": {
+        "allowStore": true,
+        "baseConfidence": 0.30000001192092896,
+        "confidence": 0.0,
+        "level": 1,
+        "volatilityDelta": 0.0
+      },
+      "input": {
+        "certainty": "speculative",
+        "confidence": 0.0,
+        "contradictsRecordedBelief": false,
+        "level": 1
+      },
+      "name": "zero"
+    },
+    {
+      "expected": {
+        "allowStore": true,
+        "baseConfidence": 0.30000001192092896,
+        "confidence": -0.0,
+        "level": 2,
+        "volatilityDelta": 0.0
+      },
+      "input": {
+        "certainty": "hearsay",
+        "confidence": -0.0,
+        "contradictsRecordedBelief": false,
+        "level": 2
+      },
+      "name": "negative-zero"
+    },
+    {
+      "expected": {
+        "allowStore": false,
+        "baseConfidence": 0.5,
+        "confidence": 1.401298464324817e-45,
+        "level": 3,
+        "volatilityDelta": 0.15000000596046448
+      },
+      "input": {
+        "certainty": "asserted",
+        "confidence": 1.401298464324817e-45,
+        "contradictsRecordedBelief": true,
+        "level": 3
+      },
+      "name": "smallest-positive"
+    },
+    {
+      "expected": {
+        "allowStore": false,
+        "baseConfidence": 0.4000000059604645,
+        "confidence": 0.5,
+        "level": 3,
+        "volatilityDelta": 0.15000000596046448
+      },
+      "input": {
+        "certainty": "hedged",
+        "confidence": 0.5,
+        "contradictsRecordedBelief": true,
+        "level": 4
+      },
+      "name": "midpoint"
+    }
+  ],
+  "pairs": [
+    {
+      "expected": 1.0,
+      "input": ["THE LAB OPENS AT NOON", "the lab opens at noon"],
+      "name": "ascii-case"
+    },
+    {
+      "expected": 1.0,
+      "input": ["ОФІС ПРАЦЮЄ СЬОГОДНІ", "офіс працює сьогодні"],
+      "name": "unicode-case"
+    },
+    {
+      "expected": 0.8574918508529663,
+      "input": [
+        "The agreed monthly rent for the studio is 1200 dollars",
+        "The agreed monthly rent for the studio is 1800 dollars"
+      ],
+      "name": "changed-amount"
+    },
+    {
+      "expected": 0.9083665609359741,
+      "input": [
+        "The scheduled train leaves the station at 09:30",
+        "The scheduled train leaves the station at 09:45"
+      ],
+      "name": "changed-time"
+    },
+    {
+      "expected": 0.8480531573295593,
+      "input": [
+        "The laboratory is open to visitors on Friday",
+        "The laboratory is not open to visitors on Friday"
+      ],
+      "name": "negation"
+    },
+    {
+      "expected": 0.54514479637146,
+      "input": ["The lab opens on Monday", "The lab opens on Friday"],
+      "name": "changed-day"
+    },
+    {
+      "expected": 0.03492063656449318,
+      "input": ["A yellow bicycle", "Snow falls tonight"],
+      "name": "unrelated"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/experience.rs:L596-L629",
+  "sources": [
+    {
+      "expected": {
+        "baseConfidence": 0.8999999761581421,
+        "metadataValue": "world_fact",
+        "sourceType": "recorded"
+      },
+      "input": "world_fact",
+      "name": "world_fact"
+    },
+    {
+      "expected": {
+        "baseConfidence": 0.8999999761581421,
+        "metadataValue": "human",
+        "sourceType": "recorded"
+      },
+      "input": "human_statement",
+      "name": "human_statement"
+    },
+    {
+      "expected": {
+        "baseConfidence": 0.5,
+        "metadataValue": "model_inference",
+        "sourceType": "generated"
+      },
+      "input": "model_inference",
+      "name": "model_inference"
+    },
+    {
+      "expected": {
+        "baseConfidence": 0.6000000238418579,
+        "metadataValue": "internal",
+        "sourceType": "inferred"
+      },
+      "input": "internal_hypothesis",
+      "name": "internal_hypothesis"
+    }
+  ],
+  "thresholds": {
+    "ASSERTED_BASE_CONFIDENCE": 0.5,
+    "CONFIRMATION_STRENGTH_DELTA": 0.019999999552965164,
+    "CONFIRMATION_TANIMOTO_THRESHOLD": 0.6499999761581421,
+    "CONTRADICTION_TANIMOTO_THRESHOLD": 0.5,
+    "CONTRADICTION_VOLATILITY_DELTA": 0.15000000596046448,
+    "DEFAULT_MAX_NEW_RECORDS": 3,
+    "GENERATED_CONFIDENCE_CEILING": 0.699999988079071,
+    "HALLUCINATION_ALERT_THRESHOLD": 3,
+    "HEDGED_BASE_CONFIDENCE": 0.4000000059604645,
+    "SPECULATIVE_BASE_CONFIDENCE": 0.30000001192092896
+  },
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

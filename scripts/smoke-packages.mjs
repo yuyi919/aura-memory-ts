@@ -201,6 +201,24 @@ try {
     const brokenHook = makeClaimClassifierLayer(text => Option.some(text))
     const hidden = await Effect.runPromise(classifyClaim("synthetic").pipe(Effect.provide(brokenHook), Effect.flip))
     assert.deepEqual([hidden._tag,hidden.reason],["ClassificationError","Claim classifier failed"])
+    import { describeExperienceSource, inspectGeneratedClaim, compareExperienceClaim, ExperienceThresholds } from ${memory}
+    assert.equal(describeExperienceSource("human_statement").metadataValue, "human")
+    assert.throws(() => describeExperienceSource("constructor"))
+    const bare = Object.assign(Object.create(null),{certainty:"asserted",level:4,contradictsRecordedBelief:true})
+    assert.equal(Object.hasOwn(Object.prototype,"confidence"),false)
+    try {
+      Object.defineProperty(Object.prototype,"confidence",{value:1,configurable:true,writable:true})
+      assert.equal(inspectGeneratedClaim(bare).confidence,0.5)
+    } finally {
+      Reflect.deleteProperty(Object.prototype,"confidence")
+    }
+    const guard = { certainty:"asserted",level:4,confidence:1,contradictsRecordedBelief:true }
+    assert.equal(inspectGeneratedClaim(guard).confidence,ExperienceThresholds.GENERATED_CONFIDENCE_CEILING)
+    assert.throws(() => inspectGeneratedClaim({...guard,contradictsRecordedBelief:"false"}))
+    assert.throws(() => inspectGeneratedClaim({...guard,confidence:undefined}))
+    assert.throws(() => inspectGeneratedClaim({...guard,certainty:"toString"}))
+    assert.deepEqual(compareExperienceClaim("lab","BLUE",{namespace:"lab",content:"blue"}),{similarity:1,band:"high"})
+    assert.throws(() => compareExperienceClaim("lab","blue",{namespace:"other",content:"blue"}))
     const model = Layer.succeed(LLM, { embed: () => Effect.succeed(Option.some([1, 0])) })
     const live = withEmbeddings("family").pipe(Layer.provide(Layer.merge(InMemoryStorage, model)))
     const enhanced = createMemory(live)
@@ -417,6 +435,16 @@ try {
     makeClaimClassifierLayer(() => Effect.succeed(Option.some("undecided")))
     // @ts-expect-error a caller must choose an LLM layer
     Effect.runPromise(classifyClaim("x"))
+    import { describeExperienceSource, inspectGeneratedClaim, compareExperienceClaim, type GeneratedClaimAssessment, type GeneratedClaimInput } from ${memory}
+    const generatedInput: GeneratedClaimInput = { certainty: "hedged", level:3, contradictsRecordedBelief:true }
+    const generatedAssessment: GeneratedClaimAssessment = inspectGeneratedClaim(generatedInput)
+    const signal: "low"|"moderate"|"high" = compareExperienceClaim("lab","abc",{namespace:"lab",content:"xyz"}).band
+    // @ts-expect-error an independent contradiction decision is mandatory
+    inspectGeneratedClaim({certainty:"asserted",level:1})
+    // @ts-expect-error a metadata label is distinct from a source enum
+    describeExperienceSource("human")
+    // @ts-expect-error records must carry their own namespace
+    compareExperienceClaim("lab","text",{content:"text"})
     const provider = Layer.succeed(LLM, { embed: (_text, kind) =>
       Effect.succeed(kind === "document" ? Option.some([1]) : Option.none()) })
     await createMemory(withEmbeddings(mode,graph).pipe(Layer.provide(Layer.merge(InMemoryStorage, provider)))).close()
@@ -496,6 +524,9 @@ try {
       import { previewMemoryDecay } from ${memory}
       import { classifyClaim, RuleClaimClassifierLayer } from ${memory}
       if ((await Effect.runPromise(classifyClaim("maybe\u0558").pipe(Effect.provide(RuleClaimClassifierLayer)))).certainty!=="asserted") throw new Error("Unicode boundary")
+      import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
+      if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
+      if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")
       import { SalienceScorer } from ${memory}
       if (new SalienceScorer().computeSalience("hello",[0.0957,1]).resonance!==0.30935418605804443) throw new Error("invalid resonance")
       if(previewMemoryDecay("lab",[]).archived!==0) throw new Error("unexpected archive")

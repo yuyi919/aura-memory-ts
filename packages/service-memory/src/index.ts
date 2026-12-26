@@ -93,3 +93,14 @@ export type { StructuralRecord } from "./model.ts"
 export { previewMemoryDecay } from "./decay.ts"
 export type { MergePolicy } from "./consolidation.ts"
 export { makeMaintenanceGraph, type GraphChange, type GraphSnapshot } from "./maintenance-graph.ts"
+export {
+  ExperienceThresholds,
+  describeExperienceSource,
+  inspectGeneratedClaim,
+  compareExperienceClaim,
+} from "./experience.ts"
+export type {
+  ExperienceSource,
+  GeneratedClaimInput,
+  GeneratedClaimAssessment,
+} from "./generated/memory.ts"
