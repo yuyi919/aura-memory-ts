@@ -1,11 +1,11 @@
 ---
 id: TASK-4.3
 title: 3.3 实现信念假设打分与 BFS 二分图矛盾消解
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:56Z'
-updated_date: '2026-12-26T10:22:00Z'
+updated_date: '2026-12-26T10:35:45Z'
 labels:
   - phase-3
   - belief
@@ -23,6 +23,7 @@ documentation:
   - >-
     backlog/docs/plans/doc-1 -
     Aura-Memory-Pure-TS-Rewrite-Roadmap-and-Source-Position-Manifest.md
+  - docs/adr/0035-belief-inspection.md
 parent_task_id: TASK-4
 priority: high
 ordinal: 20000
@@ -38,7 +39,7 @@ ordinal: 20000
 <!-- AC:BEGIN -->
 - [x] #1 信念时效衰减严格锚定 valid_from ?? created_at，复现防陈旧规则自增强机制
 - [x] #2 BFS 二染色正确识别奇环与多连通分量并置为 BeliefState.Unresolved
-- [ ] #3 epistemic_runtime 波动率分带与矛盾簇汇总与原结构一致
+- [x] #3 epistemic_runtime 波动率分带与矛盾簇汇总与原结构一致
 <!-- AC:END -->
 
 ## Definition of Done
@@ -58,4 +59,12 @@ ordinal: 20000
 TASK-4.16 已交付评分与时钟防护，见 ADR 0033。26 组 Rust 假设和 8 个独立业务用例双端通过。剩余 BFS 裁决和 epistemic_runtime 摘要。
 
 TASK-4.17 与 ADR 0034 覆盖显式边、链、奇环、孤点、多分量和接近平局，32 组 Rust 严格一致，独立小图检查通过。余下波动率分带和矛盾簇汇总。
+
+TASK-4.18 完成分带、矛盾簇与摘要。TASK-4.16 至 4.18 共 26+32+31=89 组 Rust 样本，另有 8+8+9=25 项独立不变量，均在 Node 与 Chromium 重放。verify 13/13，最终本地 1550 项。按 ADR 0033–0035 保持只读授权投影，自动选组、反馈和其它运行时查询仍为部分实现。阶段放行由 TASK-4.4 复核。
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+完成证据生效时间假设打分、显式矛盾 BFS 二染色与单精度判定、波动率分带和矛盾簇汇总。奇环、多分量或孤点强制未决，不将胜出等同于事实确认。
+<!-- SECTION:FINAL_SUMMARY:END -->
