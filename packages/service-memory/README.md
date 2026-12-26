@@ -1220,3 +1220,9 @@ function inspect(window: PostDiscoveryWindow) {
 使用 `previewLearningCycle(window, previous, review)`。初始 `previous` 可由 `new LearnedCanonicalMap({ namespace }).snapshot(namespace)` 建立。`review` 传同域、同一 Unix 秒 `at`、`previousCycles: previous.totalCycles` 和经授权者逐条审查的完整 `approved` 候选数组。候选来自 `previewLearningCandidates(window)`。不要自动批准整批。即使审批列表为空，提交此周期仍会让已有非种子项衰减。只想查看时直接调用候选预览。
 
 函数按同一窗口重算证据，截断、歧义审批、重复审批或计数过期都会拒绝。`conflicts` 列出与已有映射目标不同的建议，`protectedSeeds` 列出获准但未改写的手动种子。`next` 是新的冻结快照，含低于启用门槛的已批准项。`totalActive` 只计达到门槛者。确认业务条件后，宿主自行以相同配置恢复下一状态。授权、记录版本、事件去重、并发提交和撤销由宿主负责。不会自动改写关联记录或切换检索。见 [ADR 0077](../../docs/adr/0077-approved-learning-cycle.md)。
+
+### 在固定时点预览有界重排
+
+`previewCognitiveRerank(evidence, hits, topK)` 接受同域、同一时点的授权证据和已有候选页。`evidence` 提供 `namespace`、Unix 秒 `at`、涵盖候选和所有参与记录的 `records`。可选 `beliefs` 使用该时点 `resolveBelief` 或 `BeliefRound` 的输出。省略则关闭，传入空数组则按门槛返回跳过原因。不能仅提供赢家而丢弃对立假设。宿主保证授权、来源和版本绑定，输入只能使用普通数据。
+
+`hits` 是有序记录与分数，支持 1 至 100 的 `topK`，预览保留整页。信念层在至少四条、`topK` 不超过 20 且有覆盖时启用，按赢家、失利、单项和未决使用不同系数。返回冻结的 `hits` 和 `reports`。因为每条记录最多移动两位，结果可能不按分数单调排列。调用方应保留返回次序。此预览不会写入、激活或修改默认召回。见 [ADR 0078](../../docs/adr/0078-bounded-belief-rerank.md)。

@@ -2288,3 +2288,30 @@ done
 ```
 
 [常规组](../../fixtures/golden/phase-4/learning-cycle.json) 的 `cases` 为 34 组、124 轮。`diagnostics` 单列一个零容量仍留两条种子的三轮实验（UP-125）。[问题组](../../fixtures/golden/phase-4/learning-cycle-issues.json) 的 4 条分别展示相反目标、种子和阈值行为。UP-134 每次额外执行 64 遍同分限容实验，只把观测次数写入 stderr，绝不固定这项频数。见 [ADR 0077](../../docs/adr/0077-approved-learning-cycle.md)。
+
+## Phase 4 信念重排与位移保护
+
+[信念生成器](belief-rerank.rs) 使用固定 `739081e6`，用 `Hypothesis::from_records` 和 `Belief::resolve` 检查归属，再调用 `apply_belief_rerank`。输出报告去掉墙钟耗时，保留每项 f32 位型和 ID 次序。43 组普通结果与 6 组 UP-135 越界诊断分开。后者也逐条检查调整后的分数。
+
+[短页生成器](bounded-order.rs) 引用前一脚本，在同一原版入口枚举 4 至 8 项的全部目标排列。原位置 ID 是从 0 起的数字，全部是单项信念，每条记录分值为页长减去目标下标，因此得到任意指定的排序。每种长度的目标按字典序排列。每行存放 12 个实际输出，空格分隔，每个数字表示该位置上记录的原下标。保留越界原始结果。下列命令需已有同级检出与 Cargo 缓存。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in belief-rerank bounded-order; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```
+
+`pnpm exec vp test run belief-rerank bounded-order` 同时检查当前普通语义、原始失败诊断、形状完整性与大页位移。见 [ADR 0078](../../docs/adr/0078-bounded-belief-rerank.md)。

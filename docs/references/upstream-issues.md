@@ -1078,3 +1078,11 @@
 - [learner.rs:L854-L868](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L854-L868) 只按置信度排序，未给来源为非种子的并列键指定次序，裁剪沿用无序表迭代先后。
 - [重放脚本](../../scripts/fixtures/learning-cycle-issues.rs) 同时产生 `bravo → alpha` 和 `delta → charlie`，置信度均为 f32 的 0.1，容量为 1。1 和 4 线程的两批 64 次重放分别有 33、27 次留下 `bravo`，其余留下 `delta`。频数只输出到标准错误。
 - [ADR 0077](../adr/0077-approved-learning-cycle.md) 并列时先保留旧项，再优先保留 UTF-8 字节序较小的键。种子从不参与淘汰。
+
+## UP-135
+
+### 相邻交换可能原地反复，未守住每层最多两位的上限
+
+- [recall.rs:L1954-L1957](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L1954-L1957) 明确要求最多两位。[recall.rs:L2027-L2055](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L2027-L2055) 找到第一个越界项后，只向原位置交换一步并重新扫描，最多 n 次。若交换到首位的下一条也来自远处，下一步会立刻换回。相同结构见 [recall.rs:L2477-L2502](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L2477-L2502)、[recall.rs:L2730-L2755](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L2730-L2755)、[recall.rs:L2974-L2999](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L2974-L2999)。
+- [真实信念重排](../../fixtures/golden/phase-4/belief-rerank.json) 从 1 开始每次减 0.001，前半页为失利假设，后半页为赢家。六条时新次序以原位置 3、4、5 开始，位置 3 与 4 在前两位反复交换，最后各有三条上移或下移三位。6、7、8、10、20、40 条的最大位移分别为 3、4、4、5、10、20。另用[所有短页排列](../../fixtures/golden/phase-4/bounded-order.json) 核验，46,224 种目标中 32,764 种越界。这里的输入是刻意构造的排列，不能推断线上发生率。
+- [ADR 0078](../adr/0078-bounded-belief-rerank.md) 保留原版 f32 分数和所有合规次序。仅在原有轮数仍不足时，按最迟落位位置和分数优先级完成有界排列，基于结果重算实际位移和重叠率。

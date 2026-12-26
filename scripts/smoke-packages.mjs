@@ -517,6 +517,16 @@ try {
     for(const internal of ["buildPolicyHints","readPolicyInput","readCausalSnapshot","readCandidate","matchesConcept"]) assert.equal(internal in (await import(${memory})),false)
 
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
+    import { previewCognitiveRerank } from ${memory}
+    const rerankRecords=["epoch","row1","row2","row3"].map(id=>({id,namespace:"lab",content:"row "+id}))
+    const rerankPage=rerankRecords.map((record,i)=>({record,score:1-i/8}))
+    const rankEvidence={namespace:"lab",at:atMidpoint.at,records:rerankRecords,beliefs:[resolveBelief(ruling)]}
+    const rankedPage=previewCognitiveRerank(rankEvidence,rerankPage,3)
+    assert.equal(rankedPage.hits[0].score,Math.fround(1.02))
+    assert.equal(rankedPage.reports[0].coverage,0.25)
+    assert.equal(rankedPage.hits.length,4)
+    assert.throws(()=>previewCognitiveRerank({...rankEvidence,namespace:"else"},rerankPage,2))
+    for(const name of ["applyRerank","beliefSignal","boundedOrder"])assert.equal(name in (await import(${memory})),false)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
     assert.throws(()=>resolveBelief({...ruling,opposingIds:undefined}))
@@ -954,6 +964,14 @@ try {
     const lastWinner: PreviousWinner = {namespace:"lab",beliefId:"b",winnerId:hypothesis.id,stability:1}
     const round: BeliefInput = { group:proofInput, previous:lastWinner, contradictions:opposition, opposingIds:[] }
     const decision: BeliefResolution = resolveBelief(round)
+    import {previewCognitiveRerank,type RerankEvidence,type RerankPreview,type RerankReport} from ${memory}
+    const rankData:RerankEvidence={namespace:"lab",at:0,records:[],beliefs:[decision]}
+    const rankResult:RerankPreview=previewCognitiveRerank(rankData,[],5)
+    const rankReport:RerankReport|undefined=rankResult.reports[0]
+    // @ts-expect-error explicitly select the evaluation time
+    previewCognitiveRerank({namespace:"lab",records:[]},[],5)
+    // @ts-expect-error immutable reports
+    rankResult.reports.pop()
     const consensus: BeliefState = decision.state
     import { inspectBeliefs, type BeliefInspectionInput, type BeliefInspection, type BeliefRecordTags, type BeliefObservation, type ContradictionCluster, type BeliefInstabilitySummary, type BeliefVolatilityBands } from ${memory}
     const annotated: BeliefRecordTags = {namespace:"lab",id:"a",tags:["fruit"]}
@@ -1242,6 +1260,10 @@ try {
       const beliefGroup={namespace:"lab",beliefId:"age",at:0,evidence:[epoch,{...epoch,id:"later",confidence:0.99}]}
       const ruling=resolveBelief({group:beliefGroup,previous:null,opposingIds:[],contradictions:[{left:"epoch",right:"later"}]})
       if(ruling.state!=="unresolved"||ruling.winnerId!==null) throw new Error("belief tie")
+      import {previewCognitiveRerank} from ${memory}
+      const rerankRecords=["epoch","later","third","fourth"].map(id=>({id,namespace:"lab",content:id}))
+      const rerankPage=previewCognitiveRerank({namespace:"lab",at:0,records:rerankRecords,beliefs:[ruling]},rerankRecords.map((record,i)=>({record,score:1-i/10})),4)
+      if(rerankPage.reports[0]?.coverage!==0.5||rerankPage.hits[0]?.score!==Math.fround(0.97))throw new Error("rerank role")
       import { inspectBeliefs } from ${memory}
       const groupReport=inspectBeliefs({namespace:"lab",records:[{namespace:"lab",id:"epoch",tags:["fruit"]}],
         beliefs:[{namespace:"lab",beliefId:"age",key:"lab:fruit:fact",state:"singleton",recordIds:["epoch"],volatility:0.2,stability:2,conflictMass:0}]})
