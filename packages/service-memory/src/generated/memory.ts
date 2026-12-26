@@ -908,6 +908,56 @@ export const PolicyAssessment = Schema.Struct({
 });
 export type PolicyAssessment = typeof PolicyAssessment.Type;
 
+export const PolicyOrigin = Schema.Struct({
+  namespace: Schema.String,
+  id: Schema.String,
+  sourceType: Schema.String,
+  confidence: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+  claimCertainty: Schema.optionalKey(Schema.String),
+  relayedByModel: Schema.optionalKey(Schema.Boolean),
+});
+export type PolicyOrigin = typeof PolicyOrigin.Type;
+
+export const PolicyInput = Schema.Struct({
+  window: CausalWindow,
+  at: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  origins: Schema.Array(PolicyOrigin),
+  beliefs: Schema.Array(BeliefResolution),
+  concepts: Schema.Array(ConceptCandidate),
+});
+export type PolicyInput = typeof PolicyInput.Type;
+
+export const PolicyHint = Schema.Struct({
+  id: Schema.String,
+  key: Schema.String,
+  namespace: Schema.String,
+  domain: Schema.String,
+  actionKind: PolicyActionKind,
+  recommendation: Schema.String,
+  triggerCausalIds: Schema.Array(Schema.String),
+  triggerConceptIds: Schema.Array(Schema.String),
+  triggerBeliefIds: Schema.Array(Schema.String),
+  supportingRecordIds: Schema.Array(Schema.String),
+  causeRecordIds: Schema.Array(Schema.String),
+  evidenceSourceFloor: Schema.String,
+  confidence: Schema.Number,
+  utilityScore: Schema.Number,
+  riskScore: Schema.Number,
+  policyStrength: Schema.Number,
+  state: Schema.Literals(["Candidate", "Stable", "Rejected", "Suppressed"]),
+  lastUpdated: Schema.Number,
+});
+export type PolicyHint = typeof PolicyHint.Type;
+
+export const PolicyDiscovery = Schema.Struct({
+  hints: Schema.Array(PolicyHint),
+  stable: Schema.Int,
+  suppressed: Schema.Int,
+  rejected: Schema.Int,
+  averageStrength: Schema.Number,
+});
+export type PolicyDiscovery = typeof PolicyDiscovery.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

@@ -163,6 +163,10 @@ export type {
   PolicyPolarity,
   PolicyActionKind,
   PolicyAssessment,
+  PolicyInput,
+  PolicyOrigin,
+  PolicyDiscovery,
+  PolicyHint,
 } from "./generated/memory.ts"
 export type {
   CausalReference,

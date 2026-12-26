@@ -65,8 +65,7 @@ function endpoints(
   const groups = new Set<string>()
   const members = new Set<string>()
   const owners = new Map<string, Endpoint>()
-  for (const raw of dataList(beliefs)) {
-    const belief = readResolution(raw)
+  for (const belief of beliefs) {
     const { beliefId, at } = belief
     if (belief.namespace !== namespace || groups.has(beliefId))
       throw new TypeError("Mismatched or repeated causal belief")
@@ -213,6 +212,19 @@ export function summarizeCausalPatterns(patterns: readonly CausalPattern[]) {
   }
 }
 
+export function readCausalSnapshot(
+  window: unknown,
+  input: unknown,
+  mode: CausalEvidenceMode,
+  topology?: CausalTopology,
+) {
+  const rule = decodeMode(mode)
+  const { records, extraction } = readCausalWindow(window, topology)
+  const beliefs = dataList(input).map(readResolution)
+  const patterns = resolvePatterns(records, extraction, beliefs, rule)
+  return { records, beliefs, mode: rule, extraction, patterns }
+}
+
 // @aura-source src/causal.rs:L554-L681
 // @aura-issue UP-051 (docs/references/upstream-issues.md#up-051)
 export function discoverCausalPatterns(
@@ -221,8 +233,6 @@ export function discoverCausalPatterns(
   mode: CausalEvidenceMode = "StrictRepeatedWindows",
   topology?: CausalTopology,
 ): CausalDiscovery {
-  const rule = decodeMode(mode)
-  const { records, extraction } = readCausalWindow(window, topology)
-  const patterns = resolvePatterns(records, extraction, beliefs, rule)
+  const { mode: rule, extraction, patterns } = readCausalSnapshot(window, beliefs, mode, topology)
   return { mode: rule, extraction, patterns, ...summarizeCausalPatterns(patterns) }
 }

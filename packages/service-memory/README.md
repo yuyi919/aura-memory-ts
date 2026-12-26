@@ -1001,3 +1001,18 @@ const removed = topology.weakenEdge(right, shared, 0.5, 0.1) // 2 条有向边
 `assessPolicyEvidence(input, mode = "StrictRepeatedWindows")` 只接受已核实的模式统计。需提供 `causal`、`temporalConsistency`、`outcomeStability`、`causeConfidence`、`effectConfidence`、`recordConfidence` 与 `evidenceSourceFloor`。两侧信念置信度用 `null` 表示缺失，0 是实际值。`recordConfidence` 是来源记录去重后的均值，`evidenceSourceFloor` 是其中最低的有效来源等级。
 
 没有生成资格时返回 `null`。有评分的结果仍可能是 `Rejected`，或因来源受限而只能 `VerifyFirst`。本函数不核实授权、记录是否存在或失效标记，不会直接发出建议。见 [ADR 0051](../../docs/adr/0051-policy-evidence.md)。
+
+## 从当前发现生成只读策略提示
+
+使用同一个 `CausalHistory` 和同一授权快照。每条记录的 `PolicyOrigin` 必须有 `namespace`、`id`、`sourceType` 和 `confidence`，还可提供 `claimCertainty` 与 `relayedByModel`。`input.beliefs` 由同一 `at` 的 `resolveBelief` 得到。没有相关概念时传 `concepts: []`。
+
+```ts
+import { CausalHistory, type PolicyInput } from "@aura-memory/service-memory"
+
+function inspectHints(history: CausalHistory, input: PolicyInput) {
+  history.discover(input.window, input.beliefs)
+  return history.policyHints(input)
+}
+```
+
+使用历史实例上的人工撤销记录。内容、标签或连边有任何变化都先重新发现。仅凭相同记录 ID 无法识别这些变化。概念来自同次可信 `discoverConcepts`，调用方须保证世界判定、内聚度和簇签名真实。授权、数据完整性、时间和可见性由宿主负责。提示含原文、实际原因、参与打分的支持来源、最低信任度及关联的因果、信念、稳定概念 ID。`Suppressed` 与 `Rejected` 也出现在审计结果中。请勿把整个列表直接交给用户或模型。见 [ADR 0052](../../docs/adr/0052-policy-hints.md)。
