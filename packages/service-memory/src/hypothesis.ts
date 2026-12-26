@@ -19,15 +19,20 @@ function consistencyOf(rows: readonly HypothesisEvidence[], mean: number) {
   return f32(1 / f32(1 + variance))
 }
 
+// @aura-source src/belief.rs:L238-L249
+export function hypothesisId(beliefId: string, sortedRecordIds: readonly string[]) {
+  return tieKey([beliefId, ...sortedRecordIds].join("\0"))
+    .toString(16)
+    .padStart(12, "0")
+}
+
 // @aura-source src/belief.rs:L40-L44
 // @aura-source src/belief.rs:L238-L329
 // @aura-issue UP-017 (docs/references/upstream-issues.md#up-017)
 export function scoreGroup({ at, beliefId, evidence }: HypothesisInput): BeliefHypothesis {
   const rows = evidence.toSorted((a, b) => compareUtf8(a.id, b.id))
   const prototypeRecordIds = rows.map((row) => row.id)
-  const id = tieKey([beliefId, ...prototypeRecordIds].join("\0"))
-    .toString(16)
-    .padStart(12, "0")
+  const id = hypothesisId(beliefId, prototypeRecordIds)
   let confidenceSum = 0
   let supportMass = 0
   let conflictMass = 0

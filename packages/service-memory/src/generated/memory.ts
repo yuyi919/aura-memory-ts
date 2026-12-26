@@ -826,6 +826,33 @@ export const CausalExtraction = Schema.Struct({
 });
 export type CausalExtraction = typeof CausalExtraction.Type;
 
+export const CausalPattern = Schema.Struct({
+  id: Schema.String,
+  key: Schema.String,
+  namespace: Schema.String,
+  causeBeliefId: Schema.Union([Schema.String, Schema.Null]),
+  effectBeliefId: Schema.Union([Schema.String, Schema.Null]),
+  causeRecordIds: Schema.Array(Schema.String),
+  effectRecordIds: Schema.Array(Schema.String),
+  score: CausalScore,
+});
+export type CausalPattern = typeof CausalPattern.Type;
+
+export const CausalDiscovery = Schema.Struct({
+  mode: CausalEvidenceMode,
+  extraction: CausalExtraction,
+  patterns: Schema.Array(CausalPattern),
+  supportMet: RelationCount,
+  repeated: RelationCount,
+  competitionMet: RelationCount,
+  blockedEvidence: RelationCount,
+  blockedCompetition: RelationCount,
+  stable: RelationCount,
+  rejected: RelationCount,
+  averageStrength: Schema.Number,
+});
+export type CausalDiscovery = typeof CausalDiscovery.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

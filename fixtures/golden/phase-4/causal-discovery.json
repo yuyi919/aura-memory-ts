@@ -1,0 +1,2195 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "averageHex": "00000000",
+        "blockedCompetition": 0,
+        "blockedEvidence": 0,
+        "candidates": 0,
+        "competitionMet": 0,
+        "edges": 0,
+        "explicit": 0,
+        "patterns": [],
+        "rejected": 0,
+        "repeated": 0,
+        "stable": 0,
+        "supportMet": 0,
+        "temporal": 0
+      },
+      "input": {
+        "beliefs": [],
+        "mode": "StrictRepeatedWindows",
+        "records": []
+      },
+      "name": "empty"
+    },
+    {
+      "expected": {
+        "averageHex": "00000000",
+        "blockedCompetition": 0,
+        "blockedEvidence": 0,
+        "candidates": 0,
+        "competitionMet": 0,
+        "edges": 0,
+        "explicit": 0,
+        "patterns": [],
+        "rejected": 0,
+        "repeated": 0,
+        "stable": 0,
+        "supportMet": 0,
+        "temporal": 0
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "empty",
+            "hypotheses": [],
+            "state": "empty",
+            "winnerId": null
+          }
+        ],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          }
+        ]
+      },
+      "name": "one-record-empty-belief"
+    },
+    {
+      "expected": {
+        "averageHex": "3df5c290",
+        "blockedCompetition": 0,
+        "blockedEvidence": 1,
+        "candidates": 1,
+        "competitionMet": 1,
+        "edges": 1,
+        "explicit": 1,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 0,
+            "effectBeliefIds": [],
+            "effectRecordIds": ["e"],
+            "explicit": 1,
+            "explicitTotal": 1,
+            "explicitVariants": 1,
+            "id": "ca-f6aa023a3352e0da",
+            "key": "one:orphan:c→orphan:e",
+            "liftHex": "3ecccccd",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f000000",
+            "state": "Rejected",
+            "strengthHex": "3df5c290",
+            "support": 1,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          }
+        ],
+        "rejected": 1,
+        "repeated": 0,
+        "stable": 0,
+        "supportMet": 0,
+        "temporal": 0
+      },
+      "input": {
+        "beliefs": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "e"
+          },
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          }
+        ]
+      },
+      "name": "explicit-orphans"
+    },
+    {
+      "expected": {
+        "averageHex": "3df5c290",
+        "blockedCompetition": 0,
+        "blockedEvidence": 1,
+        "candidates": 1,
+        "competitionMet": 1,
+        "edges": 1,
+        "explicit": 0,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 0,
+            "effectBeliefIds": [],
+            "effectRecordIds": ["e"],
+            "explicit": 0,
+            "explicitTotal": 0,
+            "explicitVariants": 0,
+            "id": "ca-f6aa023a3352e0da",
+            "key": "one:orphan:c→orphan:e",
+            "liftHex": "3ecccccd",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f000000",
+            "state": "Rejected",
+            "strengthHex": "3df5c290",
+            "support": 1,
+            "temporal": 1,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 1
+          }
+        ],
+        "rejected": 1,
+        "repeated": 0,
+        "stable": 0,
+        "supportMet": 0,
+        "temporal": 1
+      },
+      "input": {
+        "beliefs": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 0.5,
+            "id": "c"
+          },
+          {
+            "createdAt": 604800.5,
+            "id": "e"
+          }
+        ]
+      },
+      "name": "temporal-orphans-seven-days"
+    },
+    {
+      "expected": {
+        "averageHex": "00000000",
+        "blockedCompetition": 0,
+        "blockedEvidence": 0,
+        "candidates": 0,
+        "competitionMet": 0,
+        "edges": 3,
+        "explicit": 1,
+        "patterns": [],
+        "rejected": 0,
+        "repeated": 0,
+        "stable": 0,
+        "supportMet": 0,
+        "temporal": 2
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "one-group",
+            "hypotheses": [
+              {
+                "id": "94b9543fe25c41e6",
+                "recordIds": ["a", "b", "c"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "94b9543fe25c41e6"
+          }
+        ],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "causedById": "a",
+            "createdAt": 2.0,
+            "id": "b"
+          },
+          {
+            "createdAt": 3.0,
+            "id": "c"
+          }
+        ]
+      },
+      "name": "internal-links-only"
+    },
+    {
+      "expected": {
+        "averageHex": "3f3befc6",
+        "blockedCompetition": 0,
+        "blockedEvidence": 0,
+        "candidates": 1,
+        "competitionMet": 1,
+        "edges": 2,
+        "explicit": 0,
+        "patterns": [
+          {
+            "causeBeliefIds": ["cause"],
+            "causeRecordIds": ["a", "b"],
+            "counterevidence": 0,
+            "effectBeliefIds": ["result"],
+            "effectRecordIds": ["e"],
+            "explicit": 0,
+            "explicitTotal": 0,
+            "explicitVariants": 0,
+            "id": "ca-cb8594522c4df79d",
+            "key": "one:cause→result",
+            "liftHex": "3f4ccccd",
+            "negative": 0,
+            "positive": 1,
+            "stabilityHex": "3f000000",
+            "state": "Candidate",
+            "strengthHex": "3f3befc6",
+            "support": 2,
+            "temporal": 2,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 1
+          }
+        ],
+        "rejected": 0,
+        "repeated": 1,
+        "stable": 0,
+        "supportMet": 1,
+        "temporal": 2
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "cause",
+            "hypotheses": [
+              {
+                "id": "5920cbbee5b963ac",
+                "recordIds": ["isolated"]
+              },
+              {
+                "id": "f4da3c265517ce82",
+                "recordIds": ["a", "b"]
+              }
+            ],
+            "state": "resolved",
+            "winnerId": "f4da3c265517ce82"
+          },
+          {
+            "beliefId": "result",
+            "hypotheses": [
+              {
+                "id": "ff7e2eb9065e7818",
+                "recordIds": ["e"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "ff7e2eb9065e7818"
+          }
+        ],
+        "mode": "TemporalClusterRecovery",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 1.0,
+            "id": "b"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "e",
+            "outcome": "positive"
+          },
+          {
+            "createdAt": 800000.0,
+            "id": "isolated"
+          }
+        ]
+      },
+      "name": "resolved-second-wins"
+    },
+    {
+      "expected": {
+        "averageHex": "3e3851ec",
+        "blockedCompetition": 0,
+        "blockedEvidence": 2,
+        "candidates": 2,
+        "competitionMet": 0,
+        "edges": 2,
+        "explicit": 2,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 1,
+            "effectBeliefIds": [],
+            "effectRecordIds": ["x"],
+            "explicit": 1,
+            "explicitTotal": 2,
+            "explicitVariants": 2,
+            "id": "ca-11ae56c3f0acaf5e",
+            "key": "one:orphan:c→orphan:x",
+            "liftHex": "3f19999a",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f000000",
+            "state": "Rejected",
+            "strengthHex": "3e3851ec",
+            "support": 1,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          },
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 1,
+            "effectBeliefIds": [],
+            "effectRecordIds": ["y"],
+            "explicit": 1,
+            "explicitTotal": 2,
+            "explicitVariants": 2,
+            "id": "ca-ffa68d88696e0509",
+            "key": "one:orphan:c→orphan:y",
+            "liftHex": "3f19999a",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f000000",
+            "state": "Rejected",
+            "strengthHex": "3e3851ec",
+            "support": 1,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          }
+        ],
+        "rejected": 2,
+        "repeated": 0,
+        "stable": 0,
+        "supportMet": 0,
+        "temporal": 0
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "undecided",
+            "hypotheses": [
+              {
+                "id": "7c6a9614b542bcf4",
+                "recordIds": ["x"]
+              },
+              {
+                "id": "a02ac29cdf3f75b4",
+                "recordIds": ["y"]
+              }
+            ],
+            "state": "unresolved",
+            "winnerId": null
+          }
+        ],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "x"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "y"
+          }
+        ]
+      },
+      "name": "unresolved-effects-stay-separate"
+    },
+    {
+      "expected": {
+        "averageHex": "3f24e588",
+        "blockedCompetition": 0,
+        "blockedEvidence": 0,
+        "candidates": 1,
+        "competitionMet": 1,
+        "edges": 2,
+        "explicit": 2,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 0,
+            "effectBeliefIds": ["effects"],
+            "effectRecordIds": ["x", "y"],
+            "explicit": 2,
+            "explicitTotal": 2,
+            "explicitVariants": 1,
+            "id": "ca-f6271fd85bd5eeca",
+            "key": "one:orphan:c→effects",
+            "liftHex": "3f19999a",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Candidate",
+            "strengthHex": "3f24e588",
+            "support": 2,
+            "temporal": 0,
+            "temporalHex": "3f19999a",
+            "variants": 1,
+            "windows": 0
+          }
+        ],
+        "rejected": 0,
+        "repeated": 1,
+        "stable": 0,
+        "supportMet": 1,
+        "temporal": 0
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "effects",
+            "hypotheses": [
+              {
+                "id": "7f5f3b787b6564f7",
+                "recordIds": ["x", "y"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "7f5f3b787b6564f7"
+          }
+        ],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 1.0,
+            "id": "x"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 1.0,
+            "id": "y"
+          }
+        ]
+      },
+      "name": "same-instant-explicit-floor"
+    },
+    {
+      "expected": {
+        "averageHex": "3f439dd9",
+        "blockedCompetition": 0,
+        "blockedEvidence": 0,
+        "candidates": 1,
+        "competitionMet": 1,
+        "edges": 2,
+        "explicit": 2,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 0,
+            "effectBeliefIds": ["effects"],
+            "effectRecordIds": ["x", "y"],
+            "explicit": 2,
+            "explicitTotal": 2,
+            "explicitVariants": 1,
+            "id": "ca-f6271fd85bd5eeca",
+            "key": "one:orphan:c→effects",
+            "liftHex": "3f19999a",
+            "negative": 2,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Stable",
+            "strengthHex": "3f439dd9",
+            "support": 2,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          }
+        ],
+        "rejected": 0,
+        "repeated": 1,
+        "stable": 1,
+        "supportMet": 1,
+        "temporal": 0
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "effects",
+            "hypotheses": [
+              {
+                "id": "7f5f3b787b6564f7",
+                "recordIds": ["x", "y"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "7f5f3b787b6564f7"
+          }
+        ],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 700000.0,
+            "id": "x",
+            "outcome": "negative"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 700000.0,
+            "id": "y",
+            "outcome": "negative"
+          }
+        ]
+      },
+      "name": "explicit-outside-window"
+    },
+    {
+      "expected": {
+        "averageHex": "3f439dd9",
+        "blockedCompetition": 0,
+        "blockedEvidence": 0,
+        "candidates": 1,
+        "competitionMet": 1,
+        "edges": 3,
+        "explicit": 0,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 0,
+            "effectBeliefIds": ["effects"],
+            "effectRecordIds": ["x", "y"],
+            "explicit": 0,
+            "explicitTotal": 0,
+            "explicitVariants": 0,
+            "id": "ca-f6271fd85bd5eeca",
+            "key": "one:orphan:c→effects",
+            "liftHex": "3f19999a",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Stable",
+            "strengthHex": "3f439dd9",
+            "support": 2,
+            "temporal": 2,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 2
+          }
+        ],
+        "rejected": 0,
+        "repeated": 1,
+        "stable": 1,
+        "supportMet": 1,
+        "temporal": 3
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "effects",
+            "hypotheses": [
+              {
+                "id": "7f5f3b787b6564f7",
+                "recordIds": ["x", "y"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "7f5f3b787b6564f7"
+          }
+        ],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          },
+          {
+            "createdAt": 86399.75,
+            "id": "x"
+          },
+          {
+            "createdAt": 86400.0,
+            "id": "y"
+          }
+        ]
+      },
+      "name": "two-temporal-buckets"
+    },
+    {
+      "expected": {
+        "averageHex": "3f439dd9",
+        "blockedCompetition": 0,
+        "blockedEvidence": 1,
+        "candidates": 1,
+        "competitionMet": 1,
+        "edges": 2,
+        "explicit": 0,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 0,
+            "effectBeliefIds": ["effects"],
+            "effectRecordIds": ["x", "y"],
+            "explicit": 0,
+            "explicitTotal": 0,
+            "explicitVariants": 0,
+            "id": "ca-f6271fd85bd5eeca",
+            "key": "one:orphan:c→effects",
+            "liftHex": "3f19999a",
+            "negative": 0,
+            "positive": 1,
+            "stabilityHex": "3f800000",
+            "state": "Rejected",
+            "strengthHex": "3f439dd9",
+            "support": 2,
+            "temporal": 2,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 1
+          }
+        ],
+        "rejected": 1,
+        "repeated": 0,
+        "stable": 0,
+        "supportMet": 1,
+        "temporal": 2
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "effects",
+            "hypotheses": [
+              {
+                "id": "7f5f3b787b6564f7",
+                "recordIds": ["x", "y"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "7f5f3b787b6564f7"
+          }
+        ],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "x",
+            "outcome": "positive"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "y"
+          }
+        ]
+      },
+      "name": "one-bucket-strict"
+    },
+    {
+      "expected": {
+        "averageHex": "3f439dd9",
+        "blockedCompetition": 0,
+        "blockedEvidence": 0,
+        "candidates": 1,
+        "competitionMet": 1,
+        "edges": 2,
+        "explicit": 0,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 0,
+            "effectBeliefIds": ["effects"],
+            "effectRecordIds": ["x", "y"],
+            "explicit": 0,
+            "explicitTotal": 0,
+            "explicitVariants": 0,
+            "id": "ca-f6271fd85bd5eeca",
+            "key": "one:orphan:c→effects",
+            "liftHex": "3f19999a",
+            "negative": 0,
+            "positive": 1,
+            "stabilityHex": "3f800000",
+            "state": "Stable",
+            "strengthHex": "3f439dd9",
+            "support": 2,
+            "temporal": 2,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 1
+          }
+        ],
+        "rejected": 0,
+        "repeated": 1,
+        "stable": 1,
+        "supportMet": 1,
+        "temporal": 2
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "effects",
+            "hypotheses": [
+              {
+                "id": "7f5f3b787b6564f7",
+                "recordIds": ["x", "y"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "7f5f3b787b6564f7"
+          }
+        ],
+        "mode": "TemporalClusterRecovery",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "x",
+            "outcome": "positive"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "y"
+          }
+        ]
+      },
+      "name": "one-bucket-recovery"
+    },
+    {
+      "expected": {
+        "averageHex": "3f439dd9",
+        "blockedCompetition": 0,
+        "blockedEvidence": 1,
+        "candidates": 1,
+        "competitionMet": 1,
+        "edges": 2,
+        "explicit": 0,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 0,
+            "effectBeliefIds": ["effects"],
+            "effectRecordIds": ["x", "y"],
+            "explicit": 0,
+            "explicitTotal": 0,
+            "explicitVariants": 0,
+            "id": "ca-f6271fd85bd5eeca",
+            "key": "one:orphan:c→effects",
+            "liftHex": "3f19999a",
+            "negative": 1,
+            "positive": 1,
+            "stabilityHex": "3f800000",
+            "state": "Rejected",
+            "strengthHex": "3f439dd9",
+            "support": 2,
+            "temporal": 2,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 1
+          }
+        ],
+        "rejected": 1,
+        "repeated": 0,
+        "stable": 0,
+        "supportMet": 1,
+        "temporal": 2
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "effects",
+            "hypotheses": [
+              {
+                "id": "7f5f3b787b6564f7",
+                "recordIds": ["x", "y"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "7f5f3b787b6564f7"
+          }
+        ],
+        "mode": "TemporalClusterRecovery",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "x",
+            "outcome": "positive"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "y",
+            "outcome": "negative"
+          }
+        ]
+      },
+      "name": "negative-blocks-recovery"
+    },
+    {
+      "expected": {
+        "averageHex": "3f439dd9",
+        "blockedCompetition": 0,
+        "blockedEvidence": 1,
+        "candidates": 1,
+        "competitionMet": 1,
+        "edges": 2,
+        "explicit": 1,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 0,
+            "effectBeliefIds": ["effects"],
+            "effectRecordIds": ["x", "y"],
+            "explicit": 1,
+            "explicitTotal": 1,
+            "explicitVariants": 1,
+            "id": "ca-f6271fd85bd5eeca",
+            "key": "one:orphan:c→effects",
+            "liftHex": "3f19999a",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Rejected",
+            "strengthHex": "3f439dd9",
+            "support": 2,
+            "temporal": 1,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 1
+          }
+        ],
+        "rejected": 1,
+        "repeated": 0,
+        "stable": 0,
+        "supportMet": 1,
+        "temporal": 1
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "effects",
+            "hypotheses": [
+              {
+                "id": "7f5f3b787b6564f7",
+                "recordIds": ["x", "y"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "7f5f3b787b6564f7"
+          }
+        ],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "x"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "y"
+          }
+        ]
+      },
+      "name": "mixed-strict"
+    },
+    {
+      "expected": {
+        "averageHex": "3f439dd9",
+        "blockedCompetition": 0,
+        "blockedEvidence": 0,
+        "candidates": 1,
+        "competitionMet": 1,
+        "edges": 2,
+        "explicit": 1,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 0,
+            "effectBeliefIds": ["effects"],
+            "effectRecordIds": ["x", "y"],
+            "explicit": 1,
+            "explicitTotal": 1,
+            "explicitVariants": 1,
+            "id": "ca-f6271fd85bd5eeca",
+            "key": "one:orphan:c→effects",
+            "liftHex": "3f19999a",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Stable",
+            "strengthHex": "3f439dd9",
+            "support": 2,
+            "temporal": 1,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 1
+          }
+        ],
+        "rejected": 0,
+        "repeated": 1,
+        "stable": 1,
+        "supportMet": 1,
+        "temporal": 1
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "effects",
+            "hypotheses": [
+              {
+                "id": "7f5f3b787b6564f7",
+                "recordIds": ["x", "y"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "7f5f3b787b6564f7"
+          }
+        ],
+        "mode": "ExplicitTrusted",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "x"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "y"
+          }
+        ]
+      },
+      "name": "mixed-trusted"
+    },
+    {
+      "expected": {
+        "averageHex": "3f439dd9",
+        "blockedCompetition": 1,
+        "blockedEvidence": 0,
+        "candidates": 1,
+        "competitionMet": 0,
+        "edges": 2,
+        "explicit": 2,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 0,
+            "effectBeliefIds": ["effects"],
+            "effectRecordIds": ["x", "y"],
+            "explicit": 2,
+            "explicitTotal": 2,
+            "explicitVariants": 1,
+            "id": "ca-f6271fd85bd5eeca",
+            "key": "one:orphan:c→effects",
+            "liftHex": "3f19999a",
+            "negative": 1,
+            "positive": 1,
+            "stabilityHex": "3f800000",
+            "state": "Rejected",
+            "strengthHex": "3f439dd9",
+            "support": 2,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          }
+        ],
+        "rejected": 1,
+        "repeated": 1,
+        "stable": 0,
+        "supportMet": 1,
+        "temporal": 0
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "effects",
+            "hypotheses": [
+              {
+                "id": "7f5f3b787b6564f7",
+                "recordIds": ["x", "y"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "7f5f3b787b6564f7"
+          }
+        ],
+        "mode": "ExplicitTrusted",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "x",
+            "outcome": "positive"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "y",
+            "outcome": "negative"
+          }
+        ]
+      },
+      "name": "mixed-polarity-trusted"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6774e3",
+        "blockedCompetition": 2,
+        "blockedEvidence": 0,
+        "candidates": 2,
+        "competitionMet": 0,
+        "edges": 4,
+        "explicit": 4,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 2,
+            "effectBeliefIds": ["left"],
+            "effectRecordIds": ["a", "b"],
+            "explicit": 2,
+            "explicitTotal": 4,
+            "explicitVariants": 2,
+            "id": "ca-5359efa4a7b19dd1",
+            "key": "one:orphan:c→left",
+            "liftHex": "3f800000",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Rejected",
+            "strengthHex": "3f6774e3",
+            "support": 2,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          },
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 2,
+            "effectBeliefIds": ["right"],
+            "effectRecordIds": ["x", "y"],
+            "explicit": 2,
+            "explicitTotal": 4,
+            "explicitVariants": 2,
+            "id": "ca-4be7cfb46bf16ff2",
+            "key": "one:orphan:c→right",
+            "liftHex": "3f800000",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Rejected",
+            "strengthHex": "3f6774e3",
+            "support": 2,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          }
+        ],
+        "rejected": 2,
+        "repeated": 2,
+        "stable": 0,
+        "supportMet": 2,
+        "temporal": 0
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "hypotheses": [
+              {
+                "id": "32cbed47797769d5",
+                "recordIds": ["a", "b"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "32cbed47797769d5"
+          },
+          {
+            "beliefId": "right",
+            "hypotheses": [
+              {
+                "id": "4f17b4e4edbc3cba",
+                "recordIds": ["x", "y"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "4f17b4e4edbc3cba"
+          }
+        ],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "a"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "b"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "x"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "y"
+          }
+        ]
+      },
+      "name": "equal-competition-strict"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6774e3",
+        "blockedCompetition": 0,
+        "blockedEvidence": 0,
+        "candidates": 2,
+        "competitionMet": 2,
+        "edges": 4,
+        "explicit": 4,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 2,
+            "effectBeliefIds": ["left"],
+            "effectRecordIds": ["a", "b"],
+            "explicit": 2,
+            "explicitTotal": 4,
+            "explicitVariants": 2,
+            "id": "ca-5359efa4a7b19dd1",
+            "key": "one:orphan:c→left",
+            "liftHex": "3f800000",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Stable",
+            "strengthHex": "3f6774e3",
+            "support": 2,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          },
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 2,
+            "effectBeliefIds": ["right"],
+            "effectRecordIds": ["x", "y"],
+            "explicit": 2,
+            "explicitTotal": 4,
+            "explicitVariants": 2,
+            "id": "ca-4be7cfb46bf16ff2",
+            "key": "one:orphan:c→right",
+            "liftHex": "3f800000",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Stable",
+            "strengthHex": "3f6774e3",
+            "support": 2,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          }
+        ],
+        "rejected": 0,
+        "repeated": 2,
+        "stable": 2,
+        "supportMet": 2,
+        "temporal": 0
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "hypotheses": [
+              {
+                "id": "32cbed47797769d5",
+                "recordIds": ["a", "b"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "32cbed47797769d5"
+          },
+          {
+            "beliefId": "right",
+            "hypotheses": [
+              {
+                "id": "4f17b4e4edbc3cba",
+                "recordIds": ["x", "y"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "4f17b4e4edbc3cba"
+          }
+        ],
+        "mode": "ExplicitTrusted",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "a"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "b"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "x"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "y"
+          }
+        ]
+      },
+      "name": "equal-competition-trusted"
+    },
+    {
+      "expected": {
+        "averageHex": "3f694555",
+        "blockedCompetition": 1,
+        "blockedEvidence": 0,
+        "candidates": 2,
+        "competitionMet": 1,
+        "edges": 5,
+        "explicit": 5,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 2,
+            "effectBeliefIds": ["left"],
+            "effectRecordIds": ["a", "b", "d"],
+            "explicit": 3,
+            "explicitTotal": 5,
+            "explicitVariants": 2,
+            "id": "ca-5359efa4a7b19dd1",
+            "key": "one:orphan:c→left",
+            "liftHex": "3f800000",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Stable",
+            "strengthHex": "3f6b15c7",
+            "support": 3,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          },
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 3,
+            "effectBeliefIds": ["right"],
+            "effectRecordIds": ["x", "y"],
+            "explicit": 2,
+            "explicitTotal": 5,
+            "explicitVariants": 2,
+            "id": "ca-4be7cfb46bf16ff2",
+            "key": "one:orphan:c→right",
+            "liftHex": "3f800000",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Rejected",
+            "strengthHex": "3f6774e3",
+            "support": 2,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          }
+        ],
+        "rejected": 1,
+        "repeated": 2,
+        "stable": 1,
+        "supportMet": 2,
+        "temporal": 0
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "hypotheses": [
+              {
+                "id": "b1896fcea31f5e11",
+                "recordIds": ["a", "b", "d"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "b1896fcea31f5e11"
+          },
+          {
+            "beliefId": "right",
+            "hypotheses": [
+              {
+                "id": "4f17b4e4edbc3cba",
+                "recordIds": ["x", "y"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "4f17b4e4edbc3cba"
+          }
+        ],
+        "mode": "ExplicitTrusted",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "a"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "b"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "d"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "x"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "y"
+          }
+        ]
+      },
+      "name": "majority-trusted"
+    },
+    {
+      "expected": {
+        "averageHex": "3f1bf14a",
+        "blockedCompetition": 0,
+        "blockedEvidence": 1,
+        "candidates": 2,
+        "competitionMet": 1,
+        "edges": 4,
+        "explicit": 4,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 1,
+            "effectBeliefIds": ["left"],
+            "effectRecordIds": ["a", "b", "d"],
+            "explicit": 3,
+            "explicitTotal": 4,
+            "explicitVariants": 2,
+            "id": "ca-5359efa4a7b19dd1",
+            "key": "one:orphan:c→left",
+            "liftHex": "3f800000",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Stable",
+            "strengthHex": "3f6b15c7",
+            "support": 3,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          },
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 3,
+            "effectBeliefIds": ["right"],
+            "effectRecordIds": ["x"],
+            "explicit": 1,
+            "explicitTotal": 4,
+            "explicitVariants": 2,
+            "id": "ca-4be7cfb46bf16ff2",
+            "key": "one:orphan:c→right",
+            "liftHex": "3f800000",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f000000",
+            "state": "Rejected",
+            "strengthHex": "3e99999a",
+            "support": 1,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          }
+        ],
+        "rejected": 1,
+        "repeated": 1,
+        "stable": 1,
+        "supportMet": 1,
+        "temporal": 0
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "hypotheses": [
+              {
+                "id": "b1896fcea31f5e11",
+                "recordIds": ["a", "b", "d"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "b1896fcea31f5e11"
+          },
+          {
+            "beliefId": "right",
+            "hypotheses": [
+              {
+                "id": "9e3d7b1a13bd654b",
+                "recordIds": ["x"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "9e3d7b1a13bd654b"
+          }
+        ],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "a"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "b"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "d"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "x"
+          }
+        ]
+      },
+      "name": "dominant-strict"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6774e3",
+        "blockedCompetition": 0,
+        "blockedEvidence": 0,
+        "candidates": 2,
+        "competitionMet": 2,
+        "edges": 5,
+        "explicit": 5,
+        "patterns": [
+          {
+            "causeBeliefIds": ["cause"],
+            "causeRecordIds": ["a"],
+            "counterevidence": 0,
+            "effectBeliefIds": ["left"],
+            "effectRecordIds": ["x1", "x2"],
+            "explicit": 2,
+            "explicitTotal": 2,
+            "explicitVariants": 1,
+            "id": "ca-fd38a0a204dc1e69",
+            "key": "one:cause→left",
+            "liftHex": "3f800000",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Stable",
+            "strengthHex": "3f6774e3",
+            "support": 2,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          },
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["b"],
+            "counterevidence": 0,
+            "effectBeliefIds": ["right"],
+            "effectRecordIds": ["y1", "y2"],
+            "explicit": 2,
+            "explicitTotal": 2,
+            "explicitVariants": 1,
+            "id": "ca-82eb4dea8f585c86",
+            "key": "one:orphan:b→right",
+            "liftHex": "3f800000",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Stable",
+            "strengthHex": "3f6774e3",
+            "support": 2,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          }
+        ],
+        "rejected": 0,
+        "repeated": 2,
+        "stable": 2,
+        "supportMet": 2,
+        "temporal": 0
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "cause",
+            "hypotheses": [
+              {
+                "id": "353a2bd00afa156b",
+                "recordIds": ["a", "a0"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "353a2bd00afa156b"
+          },
+          {
+            "beliefId": "left",
+            "hypotheses": [
+              {
+                "id": "bd3922d187bb05de",
+                "recordIds": ["x1", "x2"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "bd3922d187bb05de"
+          },
+          {
+            "beliefId": "right",
+            "hypotheses": [
+              {
+                "id": "27e8cfcb1c2f9cc4",
+                "recordIds": ["y1", "y2"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "27e8cfcb1c2f9cc4"
+          }
+        ],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a0"
+          },
+          {
+            "causedById": "a0",
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 1.0,
+            "id": "b"
+          },
+          {
+            "causedById": "a",
+            "createdAt": 700000.0,
+            "id": "x1"
+          },
+          {
+            "causedById": "a",
+            "createdAt": 700000.0,
+            "id": "x2"
+          },
+          {
+            "causedById": "b",
+            "createdAt": 700000.0,
+            "id": "y1"
+          },
+          {
+            "causedById": "b",
+            "createdAt": 700000.0,
+            "id": "y2"
+          }
+        ]
+      },
+      "name": "distinct-causes-do-not-compete"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6774e3",
+        "blockedCompetition": 2,
+        "blockedEvidence": 0,
+        "candidates": 2,
+        "competitionMet": 0,
+        "edges": 5,
+        "explicit": 5,
+        "patterns": [
+          {
+            "causeBeliefIds": ["cause"],
+            "causeRecordIds": ["a"],
+            "counterevidence": 2,
+            "effectBeliefIds": ["left"],
+            "effectRecordIds": ["x1", "x2"],
+            "explicit": 2,
+            "explicitTotal": 4,
+            "explicitVariants": 2,
+            "id": "ca-fd38a0a204dc1e69",
+            "key": "one:cause→left",
+            "liftHex": "3f800000",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Rejected",
+            "strengthHex": "3f6774e3",
+            "support": 2,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          },
+          {
+            "causeBeliefIds": ["cause"],
+            "causeRecordIds": ["b"],
+            "counterevidence": 2,
+            "effectBeliefIds": ["right"],
+            "effectRecordIds": ["y1", "y2"],
+            "explicit": 2,
+            "explicitTotal": 4,
+            "explicitVariants": 2,
+            "id": "ca-bbd7d4de6ad7bd60",
+            "key": "one:cause→right",
+            "liftHex": "3f800000",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Rejected",
+            "strengthHex": "3f6774e3",
+            "support": 2,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          }
+        ],
+        "rejected": 2,
+        "repeated": 2,
+        "stable": 0,
+        "supportMet": 2,
+        "temporal": 0
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "cause",
+            "hypotheses": [
+              {
+                "id": "3b67b5d400f08d54",
+                "recordIds": ["a", "a0", "b"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "3b67b5d400f08d54"
+          },
+          {
+            "beliefId": "left",
+            "hypotheses": [
+              {
+                "id": "bd3922d187bb05de",
+                "recordIds": ["x1", "x2"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "bd3922d187bb05de"
+          },
+          {
+            "beliefId": "right",
+            "hypotheses": [
+              {
+                "id": "27e8cfcb1c2f9cc4",
+                "recordIds": ["y1", "y2"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "27e8cfcb1c2f9cc4"
+          }
+        ],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "a0"
+          },
+          {
+            "causedById": "a0",
+            "createdAt": 1.0,
+            "id": "a"
+          },
+          {
+            "createdAt": 1.0,
+            "id": "b"
+          },
+          {
+            "causedById": "a",
+            "createdAt": 700000.0,
+            "id": "x1"
+          },
+          {
+            "causedById": "a",
+            "createdAt": 700000.0,
+            "id": "x2"
+          },
+          {
+            "causedById": "b",
+            "createdAt": 700000.0,
+            "id": "y1"
+          },
+          {
+            "causedById": "b",
+            "createdAt": 700000.0,
+            "id": "y2"
+          }
+        ]
+      },
+      "name": "grouped-causes-compete"
+    },
+    {
+      "expected": {
+        "averageHex": "3f097d02",
+        "blockedCompetition": 0,
+        "blockedEvidence": 1,
+        "candidates": 2,
+        "competitionMet": 1,
+        "edges": 3,
+        "explicit": 2,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 0,
+            "effectBeliefIds": ["effects"],
+            "effectRecordIds": ["x", "y"],
+            "explicit": 2,
+            "explicitTotal": 2,
+            "explicitVariants": 1,
+            "id": "ca-f6271fd85bd5eeca",
+            "key": "one:orphan:c→effects",
+            "liftHex": "3f4ccccd",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Stable",
+            "strengthHex": "3f55895f",
+            "support": 2,
+            "temporal": 0,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 0
+          },
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 2,
+            "effectBeliefIds": [],
+            "effectRecordIds": ["other"],
+            "explicit": 0,
+            "explicitTotal": 2,
+            "explicitVariants": 1,
+            "id": "ca-1da0666baf0ee4f2",
+            "key": "one:orphan:c→orphan:other",
+            "liftHex": "3f4ccccd",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f000000",
+            "state": "Rejected",
+            "strengthHex": "3e75c290",
+            "support": 1,
+            "temporal": 1,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 1
+          }
+        ],
+        "rejected": 1,
+        "repeated": 1,
+        "stable": 1,
+        "supportMet": 1,
+        "temporal": 1
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "effects",
+            "hypotheses": [
+              {
+                "id": "7f5f3b787b6564f7",
+                "recordIds": ["x", "y"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "7f5f3b787b6564f7"
+          }
+        ],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "c"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "x"
+          },
+          {
+            "causedById": "c",
+            "createdAt": 2.0,
+            "id": "y"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "other"
+          }
+        ]
+      },
+      "name": "temporal-alternative"
+    },
+    {
+      "expected": {
+        "averageHex": "3f5bfac4",
+        "blockedCompetition": 0,
+        "blockedEvidence": 1,
+        "candidates": 1,
+        "competitionMet": 1,
+        "edges": 4,
+        "explicit": 1,
+        "patterns": [
+          {
+            "causeBeliefIds": [
+              "测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀"
+            ],
+            "causeRecordIds": ["", "😀"],
+            "counterevidence": 0,
+            "effectBeliefIds": ["结果"],
+            "effectRecordIds": ["果", "🍎"],
+            "explicit": 1,
+            "explicitTotal": 1,
+            "explicitVariants": 1,
+            "id": "ca-6b045ab9b4b57a71",
+            "key": "one:测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀→结果",
+            "liftHex": "3f4ccccd",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Rejected",
+            "strengthHex": "3f5bfac4",
+            "support": 4,
+            "temporal": 3,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 1
+          }
+        ],
+        "rejected": 1,
+        "repeated": 0,
+        "stable": 0,
+        "supportMet": 1,
+        "temporal": 3
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀测试😀",
+            "hypotheses": [
+              {
+                "id": "4341e9711e721608",
+                "recordIds": ["", "😀"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "4341e9711e721608"
+          },
+          {
+            "beliefId": "结果",
+            "hypotheses": [
+              {
+                "id": "a221ef19d3fcb84e",
+                "recordIds": ["果", "🍎"]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "a221ef19d3fcb84e"
+          }
+        ],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 1.0,
+            "id": "😀"
+          },
+          {
+            "createdAt": 1.0,
+            "id": ""
+          },
+          {
+            "causedById": "😀",
+            "createdAt": 2.0,
+            "id": "果"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "🍎"
+          }
+        ]
+      },
+      "name": "unicode-long-key"
+    },
+    {
+      "expected": {
+        "averageHex": "3f7d55b5",
+        "blockedCompetition": 0,
+        "blockedEvidence": 1,
+        "candidates": 1,
+        "competitionMet": 1,
+        "edges": 152,
+        "explicit": 0,
+        "patterns": [
+          {
+            "causeBeliefIds": [],
+            "causeRecordIds": ["c"],
+            "counterevidence": 0,
+            "effectBeliefIds": ["effects"],
+            "effectRecordIds": [
+              "e01",
+              "e02",
+              "e03",
+              "e04",
+              "e05",
+              "e06",
+              "e07",
+              "e08",
+              "e09",
+              "e10",
+              "e11",
+              "e12",
+              "e13",
+              "e14",
+              "e15",
+              "e16"
+            ],
+            "explicit": 0,
+            "explicitTotal": 0,
+            "explicitVariants": 0,
+            "id": "ca-f6271fd85bd5eeca",
+            "key": "one:orphan:c→effects",
+            "liftHex": "3f800000",
+            "negative": 0,
+            "positive": 0,
+            "stabilityHex": "3f800000",
+            "state": "Rejected",
+            "strengthHex": "3f7d55b5",
+            "support": 16,
+            "temporal": 16,
+            "temporalHex": "3f800000",
+            "variants": 1,
+            "windows": 1
+          }
+        ],
+        "rejected": 1,
+        "repeated": 0,
+        "stable": 0,
+        "supportMet": 1,
+        "temporal": 152
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "effects",
+            "hypotheses": [
+              {
+                "id": "1ebf73da8cd6a262",
+                "recordIds": [
+                  "e01",
+                  "e02",
+                  "e03",
+                  "e04",
+                  "e05",
+                  "e06",
+                  "e07",
+                  "e08",
+                  "e09",
+                  "e10",
+                  "e11",
+                  "e12",
+                  "e13",
+                  "e14",
+                  "e15",
+                  "e16",
+                  "e17"
+                ]
+              }
+            ],
+            "state": "singleton",
+            "winnerId": "1ebf73da8cd6a262"
+          }
+        ],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "createdAt": 0.0,
+            "id": "c"
+          },
+          {
+            "createdAt": 1.0,
+            "id": "e01"
+          },
+          {
+            "createdAt": 2.0,
+            "id": "e02"
+          },
+          {
+            "createdAt": 3.0,
+            "id": "e03"
+          },
+          {
+            "createdAt": 4.0,
+            "id": "e04"
+          },
+          {
+            "createdAt": 5.0,
+            "id": "e05"
+          },
+          {
+            "createdAt": 6.0,
+            "id": "e06"
+          },
+          {
+            "createdAt": 7.0,
+            "id": "e07"
+          },
+          {
+            "createdAt": 8.0,
+            "id": "e08"
+          },
+          {
+            "createdAt": 9.0,
+            "id": "e09"
+          },
+          {
+            "createdAt": 10.0,
+            "id": "e10"
+          },
+          {
+            "createdAt": 11.0,
+            "id": "e11"
+          },
+          {
+            "createdAt": 12.0,
+            "id": "e12"
+          },
+          {
+            "createdAt": 13.0,
+            "id": "e13"
+          },
+          {
+            "createdAt": 14.0,
+            "id": "e14"
+          },
+          {
+            "createdAt": 15.0,
+            "id": "e15"
+          },
+          {
+            "createdAt": 16.0,
+            "id": "e16"
+          },
+          {
+            "createdAt": 17.0,
+            "id": "e17"
+          }
+        ]
+      },
+      "name": "budget-before-grouping"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/causal.rs:L607-L787",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

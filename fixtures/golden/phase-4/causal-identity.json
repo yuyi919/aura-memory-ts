@@ -1,0 +1,238 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "candidates": 1,
+        "edges": 2,
+        "kept": 1,
+        "keys": ["one:C→E"],
+        "negative": 0,
+        "positive": 2,
+        "skipped": false,
+        "stable": 1,
+        "winningRecords": ["c0"]
+      },
+      "input": { "pairs": 2, "split": "C" },
+      "issue": "UP-049",
+      "name": "opposed-C"
+    },
+    {
+      "expected": {
+        "candidates": 1,
+        "edges": 2,
+        "kept": 1,
+        "keys": ["one:C→E"],
+        "negative": 0,
+        "positive": 2,
+        "skipped": false,
+        "stable": 1,
+        "winningRecords": ["e0"]
+      },
+      "input": { "pairs": 2, "split": "E" },
+      "issue": "UP-049",
+      "name": "opposed-E"
+    },
+    {
+      "expected": {
+        "candidates": 2,
+        "edges": 2,
+        "kept": 1,
+        "keys": ["one:A→B→C"],
+        "negative": 0,
+        "positive": 1,
+        "skipped": false,
+        "stable": 0
+      },
+      "input": {
+        "bindings": [
+          ["A", "c0"],
+          ["A→B", "c1"],
+          ["B→C", "e0"],
+          ["C", "e1"]
+        ],
+        "pairs": 2
+      },
+      "issue": "UP-050",
+      "name": "arrow"
+    },
+    {
+      "expected": {
+        "candidates": 1,
+        "edges": 2,
+        "kept": 1,
+        "keys": ["one:orphan:c1→orphan:e1"],
+        "negative": 0,
+        "positive": 1,
+        "skipped": false,
+        "stable": 0
+      },
+      "input": { "bindings": [["orphan:c0", "e0"]], "pairs": 2 },
+      "issue": "UP-050",
+      "name": "reserved"
+    },
+    {
+      "expected": {
+        "candidates": 1,
+        "edges": 1,
+        "kept": 1,
+        "keys": ["one:A:B→C"],
+        "negative": 0,
+        "positive": 1,
+        "skipped": false,
+        "stable": 0
+      },
+      "input": {
+        "bindings": [
+          ["B", "c0"],
+          ["C", "e0"]
+        ],
+        "namespace": "one:A",
+        "pairs": 1
+      },
+      "issue": "UP-050",
+      "name": "namespace-one:A"
+    },
+    {
+      "expected": {
+        "candidates": 1,
+        "edges": 1,
+        "kept": 1,
+        "keys": ["one:A:B→C"],
+        "negative": 0,
+        "positive": 1,
+        "skipped": false,
+        "stable": 0
+      },
+      "input": {
+        "bindings": [
+          ["A:B", "c0"],
+          ["C", "e0"]
+        ],
+        "namespace": "one",
+        "pairs": 1
+      },
+      "issue": "UP-050",
+      "name": "namespace-one"
+    },
+    {
+      "expected": {
+        "before": {
+          "candidates": 1,
+          "edges": 2,
+          "kept": 1,
+          "keys": ["one:C→E"],
+          "negative": 0,
+          "positive": 2,
+          "skipped": false,
+          "stable": 1
+        },
+        "cached": {
+          "candidates": 1,
+          "edges": 2,
+          "kept": 1,
+          "keys": ["one:C→E"],
+          "negative": 0,
+          "positive": 2,
+          "skipped": true,
+          "stable": 1
+        },
+        "fresh": {
+          "candidates": 1,
+          "edges": 2,
+          "kept": 1,
+          "keys": ["one:C→E"],
+          "negative": 2,
+          "positive": 0,
+          "skipped": false,
+          "stable": 1
+        }
+      },
+      "input": { "change": "outcome", "pairs": 2 },
+      "issue": "UP-051",
+      "name": "outcome"
+    },
+    {
+      "expected": {
+        "before": {
+          "candidates": 1,
+          "edges": 2,
+          "kept": 1,
+          "keys": ["one:C→E"],
+          "negative": 0,
+          "positive": 2,
+          "skipped": false,
+          "stable": 1
+        },
+        "cached": {
+          "candidates": 1,
+          "edges": 2,
+          "kept": 1,
+          "keys": ["one:C→E"],
+          "negative": 0,
+          "positive": 2,
+          "skipped": true,
+          "stable": 1
+        },
+        "fresh": {
+          "candidates": 2,
+          "edges": 2,
+          "kept": 2,
+          "keys": ["one:orphan:c0→orphan:e0", "one:orphan:c1→orphan:e1"],
+          "negative": 0,
+          "positive": 2,
+          "skipped": false,
+          "stable": 0
+        }
+      },
+      "input": { "change": "groups", "pairs": 2 },
+      "issue": "UP-051",
+      "name": "groups"
+    },
+    {
+      "expected": {
+        "before": {
+          "candidates": 1,
+          "edges": 2,
+          "kept": 1,
+          "keys": ["one:C→E"],
+          "negative": 0,
+          "positive": 2,
+          "skipped": false,
+          "stable": 1
+        },
+        "cached": {
+          "candidates": 1,
+          "edges": 2,
+          "kept": 1,
+          "keys": ["one:C→E"],
+          "negative": 0,
+          "positive": 2,
+          "skipped": true,
+          "stable": 1
+        },
+        "fresh": {
+          "candidates": 1,
+          "edges": 2,
+          "kept": 1,
+          "keys": ["one:C→E"],
+          "negative": 0,
+          "positive": 2,
+          "skipped": false,
+          "stable": 0
+        }
+      },
+      "input": { "change": "strength", "pairs": 2 },
+      "issue": "UP-051",
+      "name": "strength"
+    },
+    {
+      "expected": { "averages": ["3ee6eda4", "3ee6eda5"] },
+      "input": { "pairs": 5, "trials": 256 },
+      "issue": "UP-052",
+      "name": "unordered-mean"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/causal.rs:L607-L787",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

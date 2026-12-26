@@ -115,6 +115,16 @@ function stateFor(
   return ratio < f32(1.15) && difference < f32(0.1) ? "unresolved" : "resolved"
 }
 
+// @aura-source src/belief.rs:L1578-L1583
+// @aura-source src/belief.rs:L1641-L1817
+// @aura-issue UP-020 (docs/references/upstream-issues.md#up-020)
+export function rankHypotheses(hypotheses: readonly BeliefHypothesis[], forceUnresolved: boolean) {
+  const [first, second] = hypotheses.toSorted((a, b) => b.score - a.score)
+  const state = stateFor(first, second, forceUnresolved || hypotheses.length > 2)
+  const winnerId = (state === "singleton" || state === "resolved") && first ? first.id : null
+  return { first, state, winnerId }
+}
+
 // @aura-source src/belief.rs:L1545-L1583
 // @aura-issue UP-020 (docs/references/upstream-issues.md#up-020)
 export function resolveBelief(input: BeliefInput): BeliefResolution {
@@ -123,9 +133,7 @@ export function resolveBelief(input: BeliefInput): BeliefResolution {
   const { namespace, beliefId, at } = group
   const { groups, forceUnresolved } = partition(belief)
   const hypotheses = groups.map((evidence) => scoreGroup({ ...group, evidence }))
-  const [first, second] = hypotheses.toSorted((a, b) => b.score - a.score)
-  const state = stateFor(first, second, forceUnresolved)
-  const winnerId = (state === "singleton" || state === "resolved") && first ? first.id : null
+  const { first, state, winnerId } = rankHypotheses(hypotheses, forceUnresolved)
   const stability =
     winnerId === null ? 0 : previous?.winnerId === winnerId ? f32(previous.stability + 1) : 1
   return {

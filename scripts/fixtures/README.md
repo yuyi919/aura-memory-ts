@@ -1358,3 +1358,28 @@ for name in causal-edges causal-window; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 4 因果发现
+
+[端到端发现](causal-discovery.rs)使用公开 `CausalEngine::discover` 和 `NearbySuccessors`，每组使用新引擎。为消除墙钟对分组的影响，先指定假设得分，再调用 `Belief::resolve`。只对模式和成员列表排序，报告、ID、计数和原始 f32 位值均出自 Rust。TS 接收同一分组，先核验假设 ID、状态与胜者，再比较 25 份报告及其中 30 个模式。
+
+[身份与状态观测](causal-identity.rs)保留十个反例。每组十条记录，前若干对分别位于第 0 秒和第 800,000 秒，剩余记录全部放在第 1,600,000 秒。每对都有直接声明，不生成额外时间边。以 1 和 0.1 固定相反假设的分数，身份碰撞使用合成 ID。缓存反例比较同引擎第二次发现与新引擎。平均强度重复 256 次只保留观测到的位值集合。详见 [UP-049 至 UP-052](../../docs/references/upstream-issues.md#up-049)。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in causal-discovery causal-identity; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```
