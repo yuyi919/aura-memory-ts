@@ -2063,3 +2063,35 @@ done
 ```
 
 `pnpm exec vp test run policy-verdict` 重放 41 组正常样本和 8 组原版对照。反馈逐项核对请求值、实际分摊、前后值及原因，业务验收见 [ADR 0069](../../docs/adr/0069-policy-verdicts.md)。
+
+## Phase 4 维护发现轮次
+
+在临时归档中注入与信念轮次相同的时钟，固定为 Unix 秒 1,000,000。按原行提取维护服务的报告、方法和必要声明，末尾只闭合 `impl`。运行真实四层引擎、四个临时存储和上游稳定性函数。使用通用 SDR、相邻后继时间边与严格重复窗口，未注入拓扑。新建引擎逐组运行 4 次，逐步回读存储文件，审计键与反馈后数值。原版随机 ID 不作相等断言，核对报告计数、当前身份增减和 f32 位型。单独的 `discovery-volatility` 用真实信念、因果和策略引擎各重放 16 次。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+cp scripts/fixtures/clocks/mod.rs "$work/src/clocks.rs"
+printf '\npub mod clocks;\n' >> "$work/src/lib.rs"
+path="$work/src/belief.rs"
+sed 's/^use std::time::{SystemTime, UNIX_EPOCH};$/use crate::clocks::SystemTime; use std::time::UNIX_EPOCH;/' "$path" > "$path.new"
+grep -q '^use crate::clocks::SystemTime;' "$path.new"
+mv "$path.new" "$path"
+export CARGO_TARGET_DIR="$work/target"
+mkdir -p "$work/examples/discovery"
+{ sed -n '30p;34p;45,51p;69,71p;244,516p' "$work/src/maintenance_service.rs"; echo '}'; } > "$work/examples/discovery/methods.rs"
+for name in discovery-round discovery-volatility; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```

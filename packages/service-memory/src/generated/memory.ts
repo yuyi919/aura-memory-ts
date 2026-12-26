@@ -1469,6 +1469,53 @@ export const WinnerConceptReport = Schema.Struct({
 });
 export type WinnerConceptReport = typeof WinnerConceptReport.Type;
 
+export const DiscoveryRecord = Schema.Struct({
+  record: EpistemicRecord,
+  createdAt: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  metadataOutcome: Schema.optionalKey(Schema.String),
+  claimCertainty: Schema.optionalKey(Schema.String),
+  relayedByModel: Schema.optionalKey(Schema.Boolean),
+});
+export type DiscoveryRecord = typeof DiscoveryRecord.Type;
+
+export const DiscoveryInvalidation = Schema.Struct({
+  target: CausalReference,
+  reason: Schema.String,
+});
+export type DiscoveryInvalidation = typeof DiscoveryInvalidation.Type;
+
+export const DiscoveryRetraction = Schema.Struct({
+  target: PolicyReference,
+  reason: Schema.String,
+});
+export type DiscoveryRetraction = typeof DiscoveryRetraction.Type;
+
+export const DiscoveryInput = Schema.Struct({
+  namespace: Schema.String,
+  at: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  records: Schema.Array(DiscoveryRecord),
+  contradictions: Schema.Array(ContradictionEdge),
+  invalidations: Schema.optionalKey(Schema.Array(DiscoveryInvalidation)),
+  retractions: Schema.optionalKey(Schema.Array(DiscoveryRetraction)),
+});
+export type DiscoveryInput = typeof DiscoveryInput.Type;
+
+export const LayerDelta = Schema.Struct({
+  retained: RelationCount,
+  added: RelationCount,
+  dropped: RelationCount,
+  churn: Schema.Number,
+});
+export type LayerDelta = typeof LayerDelta.Type;
+
+export const LayerStability = Schema.Struct({
+  belief: LayerDelta,
+  concept: LayerDelta,
+  causal: LayerDelta,
+  policy: LayerDelta,
+});
+export type LayerStability = typeof LayerStability.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

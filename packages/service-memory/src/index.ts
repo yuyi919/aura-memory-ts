@@ -154,6 +154,15 @@ export type {
 } from "./generated/memory.ts"
 export { groupMaintenanceClaims } from "./claim-groups.ts"
 export { BeliefRound } from "./belief-round.ts"
+export { DiscoveryRound } from "./discovery-round.ts"
+export type {
+  DiscoveryInput,
+  DiscoveryRecord,
+  DiscoveryInvalidation,
+  DiscoveryRetraction,
+  LayerDelta,
+  LayerStability,
+} from "./generated/memory.ts"
 export type {
   BeliefEvidenceRecord,
   BeliefRoundReport,

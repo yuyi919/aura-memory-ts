@@ -886,3 +886,11 @@
 - [record.rs:L382-L406](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L382-L406) 规定反驳标记优先。[outcome.rs:L50-L74](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/outcome.rs#L50-L74) 将该标记记一张反对票。[policy.rs:L442-L485](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L442-L485) 仅统计结果记录的票数，原因端的证伪完全不参与，结果端则可能被其他票数超过。
 - [两个正向反例](../../fixtures/golden/phase-4/policy-verdict-issues.json) 中，`cause-scar` 给原因记录加证伪标记，仍是 2 票支持、0 票反对。`effect-conflicting-scar` 的结果同时带支持、反驳和正向元数据，共 4 票支持、2 票反对。两者都推荐并增强了两个目标。另存原生负向对照 `effect-scar-risk`。
 - [ADR 0069](../adr/0069-policy-verdicts.md) 检查完整胜出成员和直接因果端点。保留真实计票与警告，禁止用证伪来源生成正向提示或增强。当受限的强推荐与另一风险提示冲突时，前者也不能压制后者。
+
+## UP-111
+
+### 旧证据的反馈波动可跨事实或赢家延续
+
+- [belief.rs:L363-L388](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L363-L388) 把波动初值设为零。[belief.rs:L1534-L1545](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1534-L1545) 复用组键对应的信念，[belief.rs:L456-L524](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L456-L524) 重算赢家、稳定性和分数却保留原波动。[belief.rs:L1978-L1996](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1978-L1996) 在原波动上累积新的反馈。
+- [四组各跑 16 次](../../fixtures/golden/phase-4/discovery-volatility.json)。首轮单条被拒的显式边使两端波动升至约 0.03（`3cf5c28f`）。第二轮移除该边，反馈数为零。维持原证据、把正 300 改成负 300、把来源从 `recorded` 改成 `inferred`、交换两条竞争证据的置信度使赢家从 a 变成 b，四种情形均沿用同一信念 ID 和原波动。
+- [ADR 0070](../adr/0070-discovery-round.md) 在版本或赢家变化时从零开始。同一证据和赢家保留原值，未改变的结果端不受影响。上游也可能期望记录整组的争议历史。TS 优先隔离新事实，保留原始实验供复查。
