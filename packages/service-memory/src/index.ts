@@ -152,6 +152,8 @@ export type {
   DecayReport,
   ReflectReport,
 } from "./generated/memory.ts"
+export { groupMaintenanceClaims } from "./claim-groups.ts"
+export type { ClaimGroup, ClaimWindow } from "./generated/memory.ts"
 export { discoverCrossConnections } from "./maintenance-connections.ts"
 export type { ConnectionWindow, IndirectConnection } from "./generated/memory.ts"
 export { previewMaintenanceArchival } from "./maintenance-archival.ts"

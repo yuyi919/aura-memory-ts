@@ -1870,3 +1870,38 @@ node scripts/fixtures/connections-scan.mjs < "$work/scan-1.txt"
 ```
 
 运行 `pnpm exec vp test run maintenance-connections` 检查[固定对照](../../fixtures/golden/phase-4/maintenance-connections.json)与独立业务用例。[额外扫描](connections-scan.mjs) 以 16 位掩码覆盖含自环的全部四节点有向图。先按实际边校验 TS 文案，再用三端 ID 和原版模板重建同一投影，比较 196,608 条路径的顺序和完整性。没有反向边的 98,304 条路径单独计数。
+
+## Phase 4 信念分组
+
+[常规输入](claim-groups.rs) 在业务时点过滤记录，用实际通用区编码和 `BeliefEngine::update_with_sdr`，按原始信念 ID 收集成员后丢弃随机 ID。`cluster-key-order` 用同一引擎连续运行 128 轮，未采集到两种键或多个 ID 时拒绝生成。[数值与热更新](claim-diagnostics.rs) 用位集合检查 f32 门槛，并在临时 `CognitiveStore` 中实跑正文更新前、更新后和关闭重开后的维护。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in claim-groups claim-diagnostics; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+cp scripts/fixtures/claim-scan.rs "$work/examples/"
+for threads in 1 4; do
+  RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+    --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+    --example claim-scan > "$work/scan-$threads.txt"
+done
+cmp "$work/scan-1.txt" "$work/scan-4.txt"
+node scripts/fixtures/claim-scan.mjs < "$work/scan-1.txt"
+pnpm run build:packages
+node scripts/fixtures/claim-load.mjs
+```
+
+`pnpm exec vp test run claim-groups` 核对 50 组文本、10 组数值和 10 组诊断。扩展扫描用种子 427 重放 128 个小批次与 1 个跨块批次，14,718 条向量共发现 106 组。打包产物脚本覆盖完全重复、近似文本和两种话题混合三类输入。只断言成员和分组，耗时仅供比较。

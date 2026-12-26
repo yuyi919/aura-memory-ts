@@ -540,6 +540,7 @@
 - [原始对照](../../fixtures/golden/phase-4/insight-relationship-issues.json) 中 `one-member` 返回三次 `a`。`duplicate-conflict` 产生额外的簇和重复的冲突票，`blank-domain` 将三个空白标签当成主题。
 - [ADR 0056](../adr/0056-relationship-insights.md) 只用非空白标签，每条记录对每个原样标签只计一次。保持大小写和非空标签原有空格。
 - [insights.rs:L722-L754](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L722-L754) 用集合算分后又沿首条记录的原始标签生成说明。[决策反例](../../fixtures/golden/phase-4/insight-cross-issues.json) `duplicate-decision-tags` 对同一对记录写出 `x, x` 或 `x`。[ADR 0057](../adr/0057-cross-domain-insights.md) 的说明和分数共用去重标签。
+- [belief.rs:L630-L647](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L630-L647) 的 Standard 分组先排序再取前三，未去重或排除空白。[三组引擎实测](../../fixtures/golden/phase-4/claim-groups.json) 中，`duplicate-join` 把 `[a,b,b,c]` 和 `[a,b,b,d]` 错归一组。`duplicate-drop` 拆开 `[a,a,c,x]` 和 `[x,a,c]`。`blank-only` 也形成一组。[ADR 0065](../adr/0065-maintenance-claim-groups.md) 先按原样去重并排除空白，再排序取前三。
 
 ## UP-068
 
@@ -765,3 +766,35 @@
 - [record.rs:L505-L517](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L505-L517) 的两种连接方法只写当前对象。[background_brain.rs:L1062-L1087](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1062-L1087) 沿 `A → B → C` 读取，却固定打印 `A ← B → C`。仅有 `A → B` 时，文案断言的 `B → A` 没有证据。
 - [原始诊断](../../fixtures/golden/phase-4/maintenance-connections.json) 的 `typed-one-way` 和 `untyped-one-way` 分别用带类型与普通出边构造三点链。两种输入都缺少反向边，原版均输出 `A ← B → C (indirect connection)`。四节点全枚举还发现 98,304 条同类路径。
 - [ADR 0064](../adr/0064-maintenance-connections.md) 在存在反向边时保留原模板。其余路径按实际方向展示为 `A → B → C`。同时返回三个明确 ID，展示文本不用于恢复边、去重或断言因果关系。
+
+## UP-096
+
+### 更新正文后，维护仍用旧 SDR 判定是否属于同一主张
+
+- [aura.rs:L4944-L4951](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L4944-L4951) 更新正文时重建 n-gram 和词法索引。[aura.rs:L5034-L5039](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L5034-L5039) 清空的两个召回缓存见 [aura_state.rs:L147-L150](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura_state.rs#L147-L150)，不含维护用的 SDR。[maintenance_service.rs:L215-L232](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L215-L232) 只检查 ID 还在不在，命中后直接复用。
+- [真实存储实验](../../scripts/fixtures/claim-diagnostics.rs) 以两条同标签记录运行维护，仅更新第二条内容，再运行维护，关闭、重开并再次运行。不同文本改成相同文本时，信念数依次为 0、0、1。反向修改时依次为 1、1、0。[两条对照](../../fixtures/golden/phase-4/claim-diagnostics.json) 的中间步骤均复用 2 条旧向量，重启后重算 2 条。关闭合并并核实编辑后的正文已保存。
+- [ADR 0065](../adr/0065-maintenance-claim-groups.md) 依据本次快照的实际文本计算通用区 SDR。仅在本次分组内复用相同正文的结果。编辑后的首轮就要与上游冷启动结果一致。
+
+## UP-097
+
+### 标点能合并不同标签，也能让有效标签被当作空标签
+
+- [belief.rs:L635-L647](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L635-L647) 直接以逗号拼接前三个标签，以冒号拼接域、标签和语义类型。[belief.rs:L1380-L1406](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1380-L1406) 又通过键是否含 `::` 判断标签缺失。
+- [原样本](../../fixtures/golden/phase-4/claim-groups.json) 的 `comma-collision` 用 `["a","b"]` 与 `["a,b"]` 得到同一个 `ops:a,b:fact`。`semantic-boundary-collision` 用 `a:b` 和 `a` 分别搭配 `fact` 和 `b:fact`，得到同一个 `ops:a:b:fact`。`double-colon-skip` 的两条 `a::b` 记录反而无法成组。
+- [ADR 0065](../adr/0065-maintenance-claim-groups.md) 分字段保存域、语义类型和标签。标签是否缺失由过滤后的数组决定，标点不再改变分组。
+
+## UP-098
+
+### 同一批记录反复维护时，信念身份在两个话题之间交换
+
+- [belief.rs:L942-L951](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L942-L951) 从哈希表依次取出分量，[belief.rs:L1516-L1525](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1516-L1525) 把遍历序号当作子键后缀。[belief.rs:L1535-L1544](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1535-L1544) 据此决定复用哪一个信念 ID。
+- [`cluster-key-order`](../../fixtures/golden/phase-4/claim-groups.json) 在同一引擎重复执行 128 轮。成员始终为 `[a,b]` 和 `[c,d]`，记录 `a` 实际归到过 `ops:topic:fact#0` 和 `ops:topic:fact#1`。生成器同时断言该记录经历了多个信念 ID，排除仅有打印顺序变化。
+- [ADR 0065](../adr/0065-maintenance-claim-groups.md) 用结构化分组字段及排序后的完整成员 ID 列表标识这一组。独立话题的加入或退出不改写现有分组。成员变化时生成新键，旧反馈不能直接移交给新组。
+
+## UP-099
+
+### 信念分组入口注释写的相似度门槛高于实际默认值
+
+- [belief.rs:L1354-L1360](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1354-L1360) 写的是 0.60。实际默认模式为 [belief.rs:L147-L151](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L147-L151) 的 Standard，[belief.rs:L1437-L1454](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1437-L1454) 调用 [belief.rs:L620-L623](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L620-L623)，读取 [belief.rs:L52-L63](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L52-L63) 的 0.15。
+- [原始阈值对照](../../fixtures/golden/phase-4/claim-diagnostics.json) 在并集 10,000 位时，共享 1,499 位不成组，共享 1,500 位成组。`threshold-comment` 的实际文本仅为 `3e92e88a`（约 0.287），也成组。[真实文字边界](../../fixtures/golden/phase-4/claim-groups.json) 进一步覆盖 0.15 两侧与等值。
+- [ADR 0065](../adr/0065-maintenance-claim-groups.md) 保留运行时默认值和 f32 的大于等于比较。标签相同且相似度越过门槛只意味着可能相关，不能证明是同一事实。

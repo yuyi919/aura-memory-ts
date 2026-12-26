@@ -1359,6 +1359,22 @@ export const IndirectConnection = Schema.Struct({
 });
 export type IndirectConnection = typeof IndirectConnection.Type;
 
+export const ClaimWindow = Schema.Struct({
+  namespace: Schema.String,
+  at: Schema.Number.check(Schema.isFinite()),
+  records: Schema.Array(EpistemicRecord),
+});
+export type ClaimWindow = typeof ClaimWindow.Type;
+
+export const ClaimGroup = Schema.Struct({
+  key: Schema.String,
+  namespace: Schema.String,
+  tags: Schema.Array(Schema.String),
+  semanticType: Schema.String,
+  recordIds: Schema.Array(Schema.String),
+});
+export type ClaimGroup = typeof ClaimGroup.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 
