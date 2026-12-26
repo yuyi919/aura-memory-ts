@@ -977,6 +977,25 @@ export const SurfacedPolicyHint = Schema.Struct({
 });
 export type SurfacedPolicyHint = typeof SurfacedPolicyHint.Type;
 
+export const PolicyReference = Schema.Struct({
+  namespace: Schema.String,
+  id: Schema.String,
+  key: Schema.String,
+  lastUpdated: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+});
+export type PolicyReference = typeof PolicyReference.Type;
+
+export const PolicyRetraction = Schema.Struct({
+  namespace: Schema.String,
+  id: Schema.String,
+  key: Schema.String,
+  causalId: Schema.String,
+  actionKind: PolicyActionKind,
+  retractedAt: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  reason: Schema.String,
+});
+export type PolicyRetraction = typeof PolicyRetraction.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

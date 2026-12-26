@@ -318,6 +318,9 @@ try {
     assert.throws(()=>ledger.policyHints({...policySnapshot,origins:[]}))
     assert.deepEqual(ledger.surfacePolicyHints(policySnapshot,3),[])
     assert.throws(()=>ledger.surfacePolicyHints(policySnapshot,-1))
+    assert.equal(ledger.retractPolicyHint(policySnapshot,{namespace:"work",id:"absent",key:"absent",lastUpdated:2}),false)
+    assert.deepEqual(ledger.policyRetractions(),[])
+
     assert.equal("selectPolicyHints" in (await import(${memory})),false)
 
     for(const internal of ["buildPolicyHints","readPolicyInput","readCausalSnapshot","readCandidate","matchesConcept"]) assert.equal(internal in (await import(${memory})),false)
@@ -721,6 +724,15 @@ try {
     ledger.surfacePolicyHints(policyReport)
     // @ts-expect-error display cannot expose the internal key
     if(surfacedPolicies[0]) surfacedPolicies[0].key
+    import { type PolicyReference,type PolicyRetraction } from ${memory}
+    const pending:PolicyReference|undefined=firstHint
+    if(pending) ledger.retractPolicyHint(policySnapshot,pending,undefined,scopedTopology)
+    const withdrawals:readonly PolicyRetraction[]=ledger.policyRetractions()
+    // @ts-expect-error immutable policy correction
+    if(withdrawals[0]) withdrawals[0].reason="changed"
+    // @ts-expect-error need the audit key and timestamp
+    if(surfacedPolicies[0]) ledger.retractPolicyHint(policySnapshot,surfacedPolicies[0])
+
 
 
     // @ts-expect-error edge snapshots are read-only
@@ -893,6 +905,8 @@ try {
       const policySnapshot={at:1,window:{namespace:"work",records:edgeRows,links:[]},origins:edgeRows.map(({id,namespace})=>({id,namespace,confidence:1,sourceType:"recorded"})),beliefs:[],concepts:[]}
       if(ledger.policyHints(policySnapshot).hints.length) throw new Error("revoked policy evidence")
       if(ledger.surfacePolicyHints(policySnapshot).length) throw new Error("revoked policy surfaced")
+      if(ledger.policyRetractions().length || ledger.retractPolicyHint(policySnapshot,{namespace:"work",id:"absent",key:"absent",lastUpdated:1})) throw new Error("missing policy retraction")
+
 
 
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}

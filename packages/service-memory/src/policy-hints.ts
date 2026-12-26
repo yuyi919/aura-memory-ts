@@ -230,6 +230,7 @@ export function buildPolicyHints(
   snapshot: PolicySnapshot,
   patterns: readonly CausalPattern[],
   view: "audit" | "surface",
+  include: (hint: PolicyHint) => boolean,
 ): PolicyDiscovery {
   const raw: PolicyHint[] = []
   const seen = new Set<string>()
@@ -240,7 +241,8 @@ export function buildPolicyHints(
     seen.add(hint.id)
     raw.push(hint)
   }
-  const hints = suppress(raw.sort((a, b) => compareUtf8(a.key, b.key)))
+  // @aura-issue UP-065 (docs/references/upstream-issues.md#up-065)
+  const hints = suppress(raw.sort((a, b) => compareUtf8(a.key, b.key))).filter(include)
   let stable = 0,
     suppressed = 0,
     rejected = 0,

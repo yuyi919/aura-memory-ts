@@ -1022,3 +1022,16 @@ function inspectHints(history: CausalHistory, input: PolicyInput) {
 在同一授权窗口发现后调用 `history.surfacePolicyHints(input, limit, topology)`。`input` 与上节相同。可省略 `limit` 和 `topology`。默认最多 10 条，每个主题域最多 3 条，`limit` 只能是非负安全整数。默认排序先看策略分、置信度与风险分，再看状态和完整键。
 
 返回值仅含稳定或达到双阈值的候选提示。展示使用 `prefer`、`recommend`、`verify`、`avoid` 和 `warn` 五种短名。低可信证据带 `untrustedEvidence` 标记。请直接读取 `domain` 和 `actionKind`，长域名在 `recommendation` 中可能省略中段。所有字段都应作为数据处理，不自动执行建议。人工撤销后重新获取列表，先前返回的结果不会自行更新。见 [ADR 0053](../../docs/adr/0053-policy-surface.md)。
+
+### 撤回单条建议
+
+展示行缺少完整键和时间。确认用户看到的是当前授权快照后，在同一个 `CausalHistory` 实例中用审计报告定位目标。如果发现时传入了 `topology`，请同时将它作为 `policyHints` 的第二个参数和 `retractPolicyHint` 的第四个参数。
+
+```ts
+const target = history.policyHints(input).hints.find((hint) => hint.id === selectedId)
+const removed = target ? history.retractPolicyHint(input, target, "outdated") : false
+```
+
+重复或时间不符的引用返回 `false`，跨域或证据不完整会抛错。撤回后重新获取报告与展示列表。
+
+`history.policyRetractions()` 返回人工纠正。同一因果模式的新行动可以出现。原行动在重新发现后继续隐藏，仍保留对冲突提示的抑制。需要撤销因果证据时另用 `history.invalidate`。请按 [ADR 0054](../../docs/adr/0054-policy-retraction.md) 维护已删除的记录和信念。丢弃历史实例会丢失撤回，理由中请勿包含敏感内容。
