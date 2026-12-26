@@ -60,7 +60,24 @@ fn project(r: &Record) -> Value {
     graph
 }
 
-fn snapshot(records: &Records) -> Vec<Value> {
+// Keep legacy cases sparse. For the new cases carry the actual metadata
+// from each input, decoded journal entry and reopened record.
+type Projection = fn(&Record) -> Value;
+
+fn project_fact(r: &Record) -> Value {
+    let mut row = project(r);
+    let record = &mut row["record"];
+    record["pinned"] = json!(r.pinned);
+    if let Some(from) = r.valid_from {
+        record["validFrom"] = json!(from);
+    }
+    if let Some(until) = r.valid_until {
+        record["validUntil"] = json!(until);
+    }
+    row
+}
+
+fn snapshot(records: &Records, project: Projection) -> Vec<Value> {
     let mut rows: Vec<_> = records.values().collect();
     rows.sort_by_key(|r| &r.id);
     rows.into_iter().map(project).collect()
@@ -119,7 +136,13 @@ fn reopen(dir: &Path) -> Records {
 
 // src/cognitive_store.rs:L254-L370,L423-L445,L468-L487. Check every prefix
 // against a fresh upstream reader. A survivor can be updated more than once.
-fn frames(journal: &[u8], prefix: &[u8], mut replay: Records, reopened: &Records) -> Vec<Value> {
+fn frames(
+    journal: &[u8],
+    prefix: &[u8],
+    mut replay: Records,
+    reopened: &Records,
+    project: Projection,
+) -> Vec<Value> {
     #[derive(serde::Deserialize)]
     struct Batch {
         u: Vec<Record>,
@@ -153,13 +176,19 @@ fn frames(journal: &[u8], prefix: &[u8], mut replay: Records, reopened: &Records
         )
         .unwrap();
         assert_eq!(replay, reopen(dir.path()));
-        frames.push(json!({"upserts": upserts, "deletes": batch.d, "records": snapshot(&replay)}));
+        frames.push(
+            json!({"upserts": upserts, "deletes": batch.d, "records": snapshot(&replay, project)}),
+        );
     }
     assert_eq!(&replay, reopened);
     frames
 }
 
 fn capture(name: &str, rows: &[Record], closed: bool) -> Value {
+    capture_with(name, rows, closed, project)
+}
+
+fn capture_with(name: &str, rows: &[Record], closed: bool, project: Projection) -> Value {
     let dir = tempfile::tempdir().unwrap();
     let store = CognitiveStore::new(dir.path()).unwrap();
     let log = dir.path().join("brain.cog");
@@ -196,7 +225,7 @@ fn capture(name: &str, rows: &[Record], closed: bool) -> Value {
         assert_eq!(initial, after);
         assert_eq!(prefix, journal);
     }
-    let frames = frames(&journal, &prefix, before, &reopened);
+    let frames = frames(&journal, &prefix, before, &reopened, project);
     assert_eq!(result.merged, frames.len());
     assert_eq!(result.merged_ids.len(), frames.len());
     for (frame, id) in frames.iter().zip(&result.merged_ids) {
@@ -207,7 +236,7 @@ fn capture(name: &str, rows: &[Record], closed: bool) -> Value {
         "input": {"namespace": NS, "closed": closed, "records": rows.iter().map(project).collect::<Vec<_>>()},
         "expected": {
             "checked": result.checked, "merged": result.merged, "mergedIds": result.merged_ids,
-            "records": snapshot(&records), "indexes": after, "frames": frames, "reopened": snapshot(&reopened)
+            "records": snapshot(&records, project), "indexes": after, "frames": frames, "reopened": snapshot(&reopened, project)
         }
     })
 }
@@ -222,6 +251,98 @@ fn text(name: &str, left: &str, right: &str) -> Value {
     z.content = left.into();
     a.content = right.into();
     pair(name, z, a)
+}
+
+fn fact(id: &str, content: &str) -> Record {
+    Record {
+        content: content.into(),
+        pinned: false,
+        ..node(id, 0.5)
+    }
+}
+
+fn fact_cases(cases: &mut Vec<Value>) {
+    let orchard = "The orchard has a green gate";
+    let pin = "The pin is on the bulletin board";
+    let mut early = fact(Z, orchard);
+    let mut late = fact(A, orchard);
+    early.set_validity(Some(10.0), Some(20.0)).unwrap();
+    late.set_validity(Some(30.0), Some(40.0)).unwrap();
+    for (row, visible) in [(&early, [true, false]), (&late, [false, true])] {
+        assert_eq!([15.0, 35.0].map(|at| row.is_valid_at(at)), visible);
+    }
+    let mut pinned = fact(Z, pin);
+    pinned.pinned = true;
+    let mut decisions = fact(A, pin);
+    decisions.level = Level::Decisions;
+
+    // Reverse the actual signature order, keeping the IDs and facts bound.
+    for (name, left, right) in [
+        (
+            "sign",
+            fact(Z, "The balance is +10 USD"),
+            fact(A, "The balance is -10 USD"),
+        ),
+        (
+            "roles",
+            fact(
+                Z,
+                "The owner is Alice and the reviewer is Bob and both agreed.",
+            ),
+            fact(
+                A,
+                "The owner is Bob and the reviewer is Alice and both agreed.",
+            ),
+        ),
+        ("time", early.clone(), late),
+        ("pin", pinned.clone(), decisions),
+    ] {
+        let mut rows = [left, right];
+        cases.push(capture_with(
+            &format!("{name}-z-a"),
+            &rows,
+            false,
+            project_fact,
+        ));
+        rows.reverse();
+        cases.push(capture_with(
+            &format!("{name}-a-z"),
+            &rows,
+            false,
+            project_fact,
+        ));
+    }
+
+    let pair = |name: &str, left, right| capture_with(name, &[left, right], false, project_fact);
+    cases.push(pair(
+        "explicit-unpinned",
+        fact(Z, orchard),
+        fact(A, orchard),
+    ));
+    for (name, from, until) in [
+        ("same-window", Some(10.0), Some(20.0)),
+        ("missing-start", None, Some(20.0)),
+        ("missing-end", Some(10.0), None),
+    ] {
+        let mut right = fact(A, orchard);
+        right.set_validity(from, until).unwrap();
+        cases.push(pair(name, early.clone(), right));
+    }
+
+    let mut retrieved = fact(A, orchard);
+    retrieved.source_type = "retrieved".into();
+    cases.push(pair("different-source", fact(Z, orchard), retrieved));
+    let mut linked = fact(A, orchard);
+    linked.add_typed_connection(Z, 0.4, "related");
+    cases.push(pair("different-links", fact(Z, orchard), linked));
+    let mut also_pinned = fact(A, pin);
+    also_pinned.pinned = true;
+    cases.push(pair("both-pinned", pinned, also_pinned));
+    cases.push(pair(
+        "balance-control",
+        fact(Z, "The balance is 10 USD"),
+        fact(A, "The balance is 11 USD"),
+    ));
 }
 
 fn main() {
@@ -357,6 +478,8 @@ fn main() {
         // Splitting the original text before lowercasing retains that dot.
         text("lowercase-after-tokenization", "İ", "i"),
     ]);
+
+    fact_cases(&mut cases);
 
     let fixture = json!({
         "schemaVersion": 1, "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f",

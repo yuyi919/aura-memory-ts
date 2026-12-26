@@ -22,6 +22,7 @@ try {
 
 - 使用 `MemoryLive`、`Bm25Memory`、`MiniSearchMemory` 或 `MultiSignalMemory` 时，`InMemoryStorage` 为每个客户端分配独立的 Map。每个实例可重复查询。相同命名空间下重复 ID 会收到 `StorageError`，原记录保留。数据只在当前实例中可用，没有持久化。`namespace` 按字符串精确匹配，调用方负责鉴权。
 - `id`、`namespace`、`content` 和 `query` 要求有非空白文本。拒绝未配对代理码元和额外字段。`validFrom`、`validUntil` 可省略，显式 `null` 或 `undefined` 会失败。时间均为有限 Unix 秒，`at` 由调用方指定，有效区间左闭右开。
+- `pinned` 接受显式布尔值，未提供时保留未知状态，不从级别推断。旧记录在确认固定指令前不会进入默认合并。
 - `tags` 是可选的只读字符串数组。外部写入按原数组计数，最多 50 项。保留顺序、重复、大小写和空字符串。拒绝 `consequence-unit`、`consequence-support`、`consequence-refute`、`consequence-inconclusive`。错误信息中的 `capture_consequence()` 是 Rust 的内部采集入口。
 - `recall` 只搜索同域有效记录。默认仅查正文。`limit` 为 1 到 100 的整数。默认 BM25 仅匹配完整词，`ERR_AUTH_431` 保持为一个词。连续汉字不自动分词。BM25 在每个算法实例内维护最近一次可见集合的倒排索引，复用未变正文的词频。每次请求仍需扫描读到的记录。MiniSearch 按请求重建。见 [ADR 0011](../../docs/adr/0011-scoped-lexical-index.md)。
 - `contextCapsule` 重新召回，再按得分顺序装入条目。预算为 1 到 32768 的整数，实际估算不会超预算。剩余 24 或更少时停止。`omittedCount` 仅包含本次限量召回中未装入的记录。截断的条目标记 `truncated`，不会改写原文。这是上游标量估算，模型实际消耗可能不同。
@@ -319,14 +320,14 @@ console.log(pairs) // [{ left: "draft", right: "final", score: 0.7109375 }]
 
 ## 显式维护单域图
 
-`makeMaintenanceGraph(namespace, records, append)` 接受宿主已授权的**完整单域图**。输入含原记录、级别、强度、激活数、来源类型、出边及关系类型。`auraId` 和 `causedById` 可省略。端点由调用方指定，宿主负责先核实是否可合并或删除。不要自动提交上一节找到的近似对。
+`makeMaintenanceGraph(namespace, records, append)` 接受宿主已授权的**完整单域图**。输入含原记录、级别、强度、激活数、来源类型、出边及关系类型。`auraId` 和 `causedById` 可省略。`MemoryRecord.pinned` 可省略。显式 `false`、`true` 和未知分别保留，未知禁止安全合并。端点由调用方指定，宿主负责先核实是否可合并或删除。不要自动提交上一节找到的近似对。
 
 ```ts
 import { Effect } from "effect"
 import { makeMaintenanceGraph, type GraphFrame } from "@aura-memory/service-memory"
 
 const records = ["draft", "copy"].map((id) => ({
-  record: { namespace: "lab", id, content: "quartz", tags: [id] },
+  record: { namespace: "lab", id, content: "quartz", tags: ["stone"], pinned: false },
   sourceType: "recorded",
   level: 1,
   activationCount: 1,
@@ -342,23 +343,23 @@ const graph = makeMaintenanceGraph("lab", records, (frame) =>
 )
 await Effect.runPromise(graph.apply({ kind: "merge", keepId: "draft", removeId: "copy" }))
 const after = graph.snapshot()
-console.log(after.records[0]?.record.tags, journal[0]?.deletes) // ["draft", "copy"], ["copy"]
+console.log(after.records[0]?.record.tags, journal[0]?.deletes) // ["stone"], ["copy"]
 ```
 
 示例只保存在内存中。实际 `append` 需按 `namespace` 隔离，同一批的 `upserts` 与 `deletes` 原子写入，一并保留宿主持有的其他元数据，写入失败返回 `StorageError`。每个实例串行写入，回调应能结束，不能等待本实例下次变更。中断不会撤回已经提交的操作。调用前后用 `snapshot()` 读取独立副本。`nodes` 仅提供连接、因果父和强度，授信信息仍需宿主单独配置。既有运行时不会自动更新。
 
 单独删除用 `graph.apply({ kind: "remove", removeId: "copy" })`。它只追加删除标记，重放原始帧可能留下入边。合并会一起提交引用清理，但不会补齐幸存者新增标签的在线倒排。需要按当前记录重建的宿主须明确区分这两种状态。详见 [ADR 0023](../../docs/adr/0023-graph-mutations.md)。
 
-## 在批准的维护图上合并近似重复记录
+## 在批准的维护图上合并重复记录
 
-`graph.consolidate()` 会向写入器提交真实的合并和删除。先由宿主选择同一授权域、允许合并且已经备份的记录。正文的词集合相等仍可能出现语义差异。下面仅向内存数组写入，同源同分时保留先输入的记录。
+`graph.consolidate()` 会向写入器提交真实的合并和删除。先由宿主选择同一授权域、允许合并且已经备份的记录。`graph.apply(change)` 和 `graph.consolidate()` 均默认 `"safe"`。双方必须显式未固定、正文和有效期相同、来源已知且相同、级别、显著性和有序标签一致，并且没有后果标签、别名、边、关系类型或因果引用。不满足时批量跳过，指定两个现存端点时返回 `InputError`。下面仅向内存数组写入，同源同分时保留先输入的记录。
 
 ```ts
 import { Effect } from "effect"
 import { makeMaintenanceGraph, type GraphFrame } from "@aura-memory/service-memory"
 
 const records = ["z", "a"].map((id) => ({
-  record: { namespace: "lab", id, content: "North star" },
+  record: { namespace: "lab", id, content: "North star", pinned: false },
   level: 1,
   strength: 0.5,
   activationCount: 0,
@@ -379,7 +380,7 @@ console.log(report.failures.length, journal.length) // 0 1
 
 `checked` 计入阈值以上的全部候选，包含随后被保护或跳过的对。候选按签名输入顺序处理，与只读近似对展示顺序分开。每笔成功后更新图。只有存储错误时，单笔失败会带着 `keepId`、`removeId` 和 `reason` 出现在 `failures`，不阻止其他候选。若同时出现中断或内部错误，整轮停止，中断前已经提交的帧仍然有效。再次执行会按当前图重新计算。
 
-`salience` 缺失按零分处理，有值时参与重要性比较。请保留可信的来源、伤疤标签与冲突边。这里没有自动授权、跨域或按有效期筛选。两两比较适合有限的离线批次。详见 [ADR 0027](../../docs/adr/0027-controlled-consolidation.md)。
+仅对隔离副本使用 `graph.consolidate("compat")` 或 `graph.apply(change, "compat")`。前者按原版词集合规则执行，后者按指定方向直接合并。两者都会写入，有[误删风险](../../docs/references/upstream-issues.md#up-001)。两两比较适合有限的离线批次。详见 [ADR 0029](../../docs/adr/0029-fact-preservation.md)。
 
 ## 预测衰减与检查晋升
 
@@ -416,7 +417,7 @@ import { previewMemoryDecay, type GraphRecord } from "@aura-memory/service-memor
 function preview(graphs: readonly GraphRecord[]) {
   const rows = graphs.map((graph) => ({
     graph,
-    pinned: false,
+    pinned: graph.record.pinned ?? true,
     supersededAt: null,
     archiveProtected: graph.record.tags?.includes("vault") ?? false,
   }))
@@ -544,7 +545,7 @@ console.log(
 
 ## 替换存储
 
-`createMemory(Layer.merge(storage, Bm25Algorithm))` 可接收自定义 `Storage` Layer。`save` 必填，须原样保存可选标签。不支持的适配器应在含标签记录写入前返回 `StorageError`。`read` 与 `save` 返回的记录由适配器保证有效，来自外部的数据应先用 `decodeRecord` 校验，校验失败映射为 `StorageError`。另提供以下至少一个方法。所有方法都必须返回 Effect。适配器负责用 `Effect.try` 或 `Effect.tryPromise` 把驱动异常映射为 `StorageError`。
+`createMemory(Layer.merge(storage, Bm25Algorithm))` 可接收自定义 `Storage` Layer。`save` 必填，须原样保存可选标签以及 `pinned` 的缺失、显式假和真。写入与返回应使用同一次解码的快照。不支持这些字段的适配器应在写入含相应字段的记录前返回 `StorageError`。`read` 与 `save` 返回的记录由适配器保证有效，来自外部的数据应先用 `decodeRecord` 校验，校验失败映射为 `StorageError`。另提供以下至少一个方法。所有方法都必须返回 Effect。适配器负责用 `Effect.try` 或 `Effect.tryPromise` 把驱动异常映射为 `StorageError`。
 
 | 能力              | 约定                                                                                                                                                                                                                     |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

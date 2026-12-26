@@ -3,6 +3,9 @@ import { importance, routeStateOf } from "./dynamics.ts"
 import type { GraphRecord } from "./generated/memory.ts"
 import { sourceTypeRank } from "./guard.ts"
 import { tokenize } from "./lexical.ts"
+import { isConsequenceTag } from "./model.ts"
+
+export type MergePolicy = "safe" | "compat"
 
 export const consolidationThreshold = Math.fround(0.85)
 export const consolidationSoftThreshold = Math.fround(0.5)
@@ -30,8 +33,7 @@ function conflicts(row: GraphRecord, id: string) {
 }
 
 // @aura-source src/consolidation.rs:L152-L167
-// Split the original text before lowercasing. MinHash treats '_' as a
-// separator, but content equality must preserve it within an identifier.
+// @aura-issue UP-001 (docs/references/upstream-issues.md#up-001)
 function equivalent(left: string, right: string) {
   const a = new Set(tokenize(left))
   const b = new Set(tokenize(right))
@@ -40,7 +42,52 @@ function equivalent(left: string, right: string) {
   return true
 }
 
+// @aura-source src/graph.rs:L305-L393
+function linkedIds(rows: Iterable<GraphRecord>) {
+  const protectedIds = new Set<string>()
+  for (const { record, connections, connectionTypes, causedById, auraId } of rows) {
+    if (
+      connections.length ||
+      connectionTypes.length ||
+      causedById !== undefined ||
+      auraId !== undefined
+    )
+      protectedIds.add(record.id)
+    if (causedById !== undefined) protectedIds.add(causedById)
+    for (const edge of connections) protectedIds.add(edge.id)
+    for (const edge of connectionTypes) protectedIds.add(edge.id)
+  }
+  return protectedIds
+}
+
+const sources = new Set(["recorded", "retrieved", "inferred", "generated"])
+
+// @aura-issue UP-001 (docs/references/upstream-issues.md#up-001)
+export function safeMergeGuard(rows: Iterable<GraphRecord>) {
+  const linked = linkedIds(rows)
+  return (left: GraphRecord, right: GraphRecord) => {
+    const a = left.record
+    const b = right.record
+    // @aura-issue UP-003 (docs/references/upstream-issues.md#up-003)
+    if (a.pinned !== false || b.pinned !== false) return false
+    // @aura-issue UP-002 (docs/references/upstream-issues.md#up-002)
+    if (a.validFrom !== b.validFrom || a.validUntil !== b.validUntil) return false
+    return (
+      a.content === b.content &&
+      !linked.has(a.id) &&
+      !linked.has(b.id) &&
+      left.level === right.level &&
+      left.salience === right.salience &&
+      left.sourceType === right.sourceType &&
+      sources.has(left.sourceType) &&
+      a.tags?.length === b.tags?.length &&
+      (a.tags ?? []).every((tag, i) => tag === b.tags?.[i] && !isConsequenceTag(tag))
+    )
+  }
+}
+
 // @aura-source src/consolidation.rs:L57-L124
+// @aura-issue UP-006 (docs/references/upstream-issues.md#up-006)
 export function selectMerge(left: GraphRecord, right: GraphRecord) {
   const a = left.record
   const b = right.record
@@ -49,7 +96,6 @@ export function selectMerge(left: GraphRecord, right: GraphRecord) {
   const rightScar = routeStateOf(b.tags ?? []) === "Refuted"
   if (leftScar && rightScar) return undefined
 
-  // Upstream checks token-set equality in both directions. This is symmetric.
   if (!equivalent(a.content, b.content)) return undefined
   const leftRank = sourceTypeRank(left.sourceType)
   const rightRank = sourceTypeRank(right.sourceType)

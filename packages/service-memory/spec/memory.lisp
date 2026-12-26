@@ -1,4 +1,5 @@
 (type MemoryRecord {:id String :namespace String :content String :tags (Optional (List String))
+                    :pinned (Optional Bool)
                     :validFrom (Optional (Float :finite true)) :validUntil (Optional (Float :finite true))})
 (type RecallQuery {:namespace String :query String :at (Float :finite true) :limit (Int :min 1 :max 100)})
 (type StructuredQuery {:namespace String :query String :limit (Int :min 1 :max 100)})

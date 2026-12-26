@@ -27,14 +27,17 @@ const applicationId = 0x41555241 // AURA
 
 const termsTable = `CREATE VIRTUAL TABLE terms USING ${fts}`
 const tagColumn = "tags_json TEXT"
-function recordsTable(version: 1 | 2) {
+const pinColumn = "pinned INTEGER CHECK (pinned IN (0, 1))"
+function recordsTable(version: 1 | 2 | 3) {
+  const tags = version >= 2 ? ` ${tagColumn},` : ""
+  const pinned = version === 3 ? ` ${pinColumn},` : ""
   return `CREATE TABLE records (
     rowid_key INTEGER PRIMARY KEY,
     namespace TEXT NOT NULL,
     id TEXT NOT NULL,
     content TEXT NOT NULL,
     validFrom REAL,
-    validUntil REAL,${version === 2 ? " " + tagColumn + "," : ""}
+    validUntil REAL,${tags}${pinned}
     UNIQUE(namespace, id)
   ) STRICT`
 }
@@ -65,7 +68,7 @@ function schemaVersion(db: DatabaseSync, initialize = false) {
   const records = tables.get("records")?.sql
   if (
     owner !== applicationId ||
-    (version !== 1 && version !== 2) ||
+    (version !== 1 && version !== 2 && version !== 3) ||
     typeof records !== "string" ||
     records.replace(/[ \n\r\t]+/g, " ") !== recordsTable(version).replace(/[ \n\r\t]+/g, " ") ||
     tables.get("terms")?.sql !== termsTable
@@ -101,19 +104,31 @@ function words(text: string) {
 
 // @aura-source src/record.rs:L214-L252
 // @aura-source src/lexical.rs:L31-L75
+// @aura-issue UP-004 (docs/references/upstream-issues.md#up-004)
 function insert(db: DatabaseSync, record: MemoryRecord) {
   return transaction(db, () => {
-    const { namespace, id, content, validFrom, validUntil } = record
+    const { namespace, id, content, validFrom, validUntil, pinned } = record
     const version = schemaVersion(db)
     const tags = record.tags === undefined ? undefined : Object.freeze([...record.tags])
-    if (version === 1 && tags !== undefined) {
+    if (version === 1 && (tags !== undefined || pinned !== undefined)) {
       db.exec(`ALTER TABLE records ADD COLUMN ${tagColumn}; PRAGMA user_version = 2`)
     }
+    if (version < 3 && pinned !== undefined) {
+      db.exec(`ALTER TABLE records ADD COLUMN ${pinColumn}; PRAGMA user_version = 3`)
+    }
+    const columns = [fields]
     const values = [namespace, id, content, validFrom ?? null, validUntil ?? null]
-    if (tags !== undefined) values.push(JSON.stringify(tags))
+    if (tags !== undefined) {
+      columns.push("tags_json")
+      values.push(JSON.stringify(tags))
+    }
+    if (pinned !== undefined) {
+      columns.push("pinned")
+      values.push(Number(pinned))
+    }
     const row = db
       .prepare(`
-      INSERT INTO records (${fields}${tags === undefined ? "" : ", tags_json"})
+      INSERT INTO records (${columns.join(", ")})
       VALUES (${values.map(() => "?").join(", ")}) ON CONFLICT(namespace, id) DO NOTHING
     `)
       .run(...values)
@@ -133,7 +148,10 @@ const fields = "namespace, id, content, validFrom, validUntil"
 // Read the bytes so malformed UTF-8 is rejected instead of replaced by U+FFFD.
 const utf8 = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })
 function selectFields(db: DatabaseSync) {
-  return `${fields}, ${schemaVersion(db) === 2 ? "CAST(tags_json AS BLOB)" : "NULL"} AS tags_json`
+  const version = schemaVersion(db)
+  const tags = version >= 2 ? "CAST(tags_json AS BLOB)" : "NULL"
+  const pinned = version === 3 ? "pinned" : "NULL"
+  return `${fields}, ${tags} AS tags_json, ${pinned} AS pinned`
 }
 const visible = `namespace = :namespace AND (validFrom IS NULL OR validFrom <= :at)
                  AND (validUntil IS NULL OR :at < validUntil)`
@@ -176,7 +194,11 @@ function search(db: DatabaseSync, { namespace, query, at, limit }: RecallQuery) 
 }
 
 type Row = Record<string, SQLOutputValue>
-function decode({ namespace, id, content, validFrom, validUntil, tags_json: bytes }: Row) {
+// @aura-issue UP-005 (docs/references/upstream-issues.md#up-005)
+function decode({ namespace, id, content, validFrom, validUntil, tags_json: bytes, pinned }: Row) {
+  if (pinned !== null && pinned !== 0 && pinned !== 1) {
+    return Effect.fail(new StorageError({ reason: "invalid stored pin" }))
+  }
   return attempt("invalid stored tags", () => {
     if (bytes === null) return {}
     if (!ArrayBuffer.isView(bytes)) throw new Error("Expected tag bytes")
@@ -190,6 +212,7 @@ function decode({ namespace, id, content, validFrom, validUntil, tags_json: byte
         content,
         ...(validFrom === null ? {} : { validFrom }),
         ...(validUntil === null ? {} : { validUntil }),
+        ...(pinned === null ? {} : { pinned: pinned === 1 }),
         ...tags,
       }),
     ),
@@ -230,7 +253,11 @@ export function sqliteStorage(
       function use<A>(reason: string, run: (db: DatabaseSync) => A) {
         return Effect.flatMap(Effect.fromResult(connection), (db) => attempt(reason, () => run(db)))
       }
-      const save = (record: MemoryRecord) => use("sqlite save failed", (db) => insert(db, record))
+      const save = (record: MemoryRecord) =>
+        decodeRecord(record).pipe(
+          Effect.mapError(() => new StorageError({ reason: "invalid memory record" })),
+          Effect.flatMap((snapshot) => use("sqlite save failed", (db) => insert(db, snapshot))),
+        )
       const read = (namespace: string) =>
         use("sqlite read failed", (db) =>
           transaction(db, () =>

@@ -88,7 +88,7 @@ test("a malformed operation, self merge or counter overflow cannot reach the wri
     expect((await Effect.runPromise(Effect.flip(e)))._tag).toBe("InputError")
   }
   await reject(graph.apply({ ...merge, removeId: "a" }))
-  await reject(graph.apply(merge))
+  await reject(graph.apply(merge, "compat"))
   await reject(graph.apply({ ...merge, keepId: "" }))
   await reject(graph.apply({ ...remove, removeId: "\ud800" }))
   // @ts-expect-error A merge always has a survivor
@@ -115,7 +115,7 @@ test("a detached graph shares no live rows with inputs, snapshots or the host wr
   record.content = "other"
   const initial = graph.snapshot()
   for (const row of initial.records) Reflect.set(row.record, "id", "changed")
-  await Effect.runPromise(graph.apply(merge))
+  await Effect.runPromise(graph.apply(merge, "compat"))
   expect(frames).toHaveLength(1)
   expect(graph.snapshot().records[0]?.record).toStrictEqual({ ...keep.record, tags: ["a", "b"] })
   expect(graph.snapshot().tags.get("b")).toEqual(new Set())
@@ -127,7 +127,7 @@ test("failed frames leave all indexes intact and the same command can be retried
     closed ? Effect.fail(new StorageError({ reason: "closed" })) : Effect.void,
   )
   const before = graph.snapshot()
-  const op = graph.apply(merge)
+  const op = graph.apply(merge, "compat")
   expect((await Effect.runPromise(Effect.flip(op)))._tag).toBe("StorageError")
   expect(graph.snapshot()).toStrictEqual(before)
   closed = false
@@ -149,9 +149,9 @@ test("pending writers serialize, readers see the previous graph, interruption ca
           yield* Deferred.await(resume)
         }),
       )
-      const first = yield* Effect.forkChild(graph.apply(merge))
+      const first = yield* Effect.forkChild(graph.apply(merge, "compat"))
       yield* Deferred.await(started)
-      const later = yield* Effect.forkChild(graph.apply({ ...merge, removeId: "c" }))
+      const later = yield* Effect.forkChild(graph.apply({ ...merge, removeId: "c" }, "compat"))
       yield* Effect.yieldNow
       first.interruptUnsafe()
       expect(ids(graph.snapshot())).toEqual(["a", "b", "c"])
@@ -193,7 +193,7 @@ test("a committed snapshot supports graph recall without promoting the removed s
     }
   }
   expect(await hits(graph.snapshot())).toEqual(["a"])
-  await Effect.runPromise(graph.apply(merge))
+  await Effect.runPromise(graph.apply(merge, "compat"))
   const after = graph.snapshot()
   expect(after.records[0]?.sourceType).toBe("recorded")
   expect(after.tags.get("b")?.size).toBe(0)
@@ -219,7 +219,7 @@ test("a tombstone cannot free a slot early and a type-only key is retained on tr
       connectionTypes: [{ id: "c", kind: "host" }],
     }
     const graph = makeMaintenanceGraph(namespace, [row, incoming], () => Effect.void)
-    await Effect.runPromise(graph.apply(merge))
+    await Effect.runPromise(graph.apply(merge, "compat"))
     const result = graph.snapshot().records[0]
     expect(result?.connections.length).toBe(full ? 49 : 50)
     expect(result?.connections.some((edge) => edge.id === "c")).toBe(!full)

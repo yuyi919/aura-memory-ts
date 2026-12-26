@@ -1,6 +1,7 @@
 import { Clock, Effect, Layer } from "effect"
 import { unixSeconds } from "./time.ts"
 import { Storage } from "./storage.ts"
+import { decodeRecord } from "./model.ts"
 import { pack } from "./algorithm.ts"
 import { createBm25Ranker } from "./bm25.ts"
 import { rankMiniSearch } from "./minisearch.ts"
@@ -17,11 +18,12 @@ import {
 
 // @aura-source src/record.rs:L214-L252
 export function snapshotRecord(record: MemoryRecord): MemoryRecord {
-  const { id, namespace, content, validFrom, validUntil, tags } = record
+  const { id, namespace, content, validFrom, validUntil, tags, pinned } = record
   return Object.freeze({
     id,
     namespace,
     content,
+    ...(pinned === undefined ? {} : { pinned }),
     ...(validFrom === undefined ? {} : { validFrom }),
     ...(validUntil === undefined ? {} : { validUntil }),
     ...(tags === undefined ? {} : { tags: Object.freeze([...tags]) }),
@@ -33,16 +35,18 @@ export const InMemoryStorage = Layer.sync(Storage, () => {
   const namespaces = new Map<string, Map<string, MemoryRecord>>()
   return Storage.of({
     save: (record) =>
-      Effect.suspend(() => {
-        // A host may pass getters. Check and store the exact same immutable identity.
-        const snapshot = snapshotRecord(record)
-        const { namespace, id } = snapshot
-        const rows = namespaces.get(namespace) ?? new Map<string, MemoryRecord>()
-        if (rows.has(id)) return Effect.fail(new StorageError({ reason: "duplicate id" }))
-        rows.set(id, snapshot)
-        namespaces.set(namespace, rows)
-        return Effect.succeed(snapshot)
-      }),
+      decodeRecord(record).pipe(
+        Effect.mapError(() => new StorageError({ reason: "invalid memory record" })),
+        Effect.flatMap((decoded) => {
+          const snapshot = snapshotRecord(decoded)
+          const { namespace, id } = snapshot
+          const rows = namespaces.get(namespace) ?? new Map<string, MemoryRecord>()
+          if (rows.has(id)) return Effect.fail(new StorageError({ reason: "duplicate id" }))
+          rows.set(id, snapshot)
+          namespaces.set(namespace, rows)
+          return Effect.succeed(snapshot)
+        }),
+      ),
     read: (namespace) => Effect.sync(() => Array.from(namespaces.get(namespace)?.values() ?? [])),
   })
 })

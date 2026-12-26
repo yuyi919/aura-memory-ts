@@ -53,7 +53,13 @@ export function previewMemoryDecay(
 ): DecayPreview {
   if (typeof enabled !== "boolean") throw new RangeError("invalid decay setting")
   const { add } = graphInput(namespace)
-  const rows = decodeDecayRecords(input).map((row) => ({ ...row, graph: add(row.graph) }))
+  const rows = decodeDecayRecords(input).map((row) => {
+    // @aura-issue UP-004 (docs/references/upstream-issues.md#up-004)
+    const { pinned } = row.graph.record
+    if (pinned !== undefined && row.pinned !== pinned)
+      throw new RangeError("Inconsistent pin in maintenance input")
+    return { ...row, graph: add(row.graph) }
+  })
   if (!enabled) return { decayed: 0, archived: 0, archivedIds: [], records: rows }
 
   const archived = new Set<string>()

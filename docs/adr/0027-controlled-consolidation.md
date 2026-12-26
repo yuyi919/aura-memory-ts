@@ -4,6 +4,8 @@
 
 ## 背景与约束
 
+后续 [ADR 0029](0029-fact-preservation.md) 将合并默认改为 `safe`。本记录的原版合并语义由显式 `compat` 保留。
+
 TASK-4.8 接通[近似对](0022-minhash-pair-inspection.md)、[重要性](0024-record-dynamics.md)和[原子图帧](0023-graph-mutations.md)。上游 [consolidate](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/consolidation.rs#L12-L190) 会删除记录。高相似度仍可能掩盖标识符、数字或否定词的差异。先处理的候选也可能改变下一对的强度、级别或冲突边。
 
 ## 候选与取舍

@@ -5,6 +5,7 @@ export const MemoryRecord = Schema.Struct({
   namespace: Schema.String,
   content: Schema.String,
   tags: Schema.optionalKey(Schema.Array(Schema.String)),
+  pinned: Schema.optionalKey(Schema.Boolean),
   validFrom: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
   validUntil: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
 });

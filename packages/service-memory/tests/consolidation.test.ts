@@ -39,7 +39,7 @@ for (const { name, input, expected } of golden.cases) {
             journal.push(frame)
           }),
     )
-    const { failures, ...report } = await Effect.runPromise(graph.consolidate())
+    const { failures, ...report } = await Effect.runPromise(graph.consolidate("compat"))
     if (closed) {
       const [z, b, a] = records
       expect(failures).toStrictEqual([

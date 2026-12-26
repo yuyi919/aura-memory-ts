@@ -1,6 +1,11 @@
 // @aura-source src/graph.rs:L228-L405
 import { Cause, Effect, Semaphore } from "effect"
-import { consolidationThreshold, selectMerge } from "./consolidation.ts"
+import {
+  consolidationThreshold,
+  safeMergeGuard,
+  selectMerge,
+  type MergePolicy,
+} from "./consolidation.ts"
 import type { RecallNode } from "./expansion.ts"
 import {
   appendGraphFrame,
@@ -80,7 +85,12 @@ export function makeMaintenanceGraph(
     }
   }
 
-  function apply(change: GraphChange): Effect.Effect<void, InputError | StorageError> {
+  function apply(
+    change: GraphChange,
+    policy: MergePolicy = "safe",
+  ): Effect.Effect<void, InputError | StorageError> {
+    if (policy !== "safe" && policy !== "compat")
+      return Effect.fail(new InputError({ reason: "Invalid merge policy" }))
     // Capture the requested IDs before an async permit wait. Plan against
     // the latest rows only after the preceding write has finished.
     let request: GraphMutation
@@ -92,7 +102,15 @@ export function makeMaintenanceGraph(
     if (!hasText(request.removeId) || (request.keepId !== undefined && !hasText(request.keepId))) {
       return Effect.fail(new InputError({ reason: "Invalid graph identifier" }))
     }
-    return commitFrame(request).pipe(exclusive.withPermits(1))
+    return Effect.suspend(() => {
+      if (policy === "safe" && request.kind === "merge" && request.keepId !== undefined) {
+        const keep = rows.get(request.keepId)
+        const removed = rows.get(request.removeId)
+        if (keep && removed && !safeMergeGuard(rows.values())(keep, removed))
+          return Effect.fail(new InputError({ reason: "Unsafe graph merge" }))
+      }
+      return commitFrame(request)
+    }).pipe(exclusive.withPermits(1))
   }
 
   // Both entry points hold the same permit. A pass must not acquire it again.
@@ -124,17 +142,22 @@ export function makeMaintenanceGraph(
 
   // @aura-source src/consolidation.rs:L16-L151
   /** Run one hard-merge pass in the supplied signature order. Writes one frame per merge. */
-  function consolidate(): Effect.Effect<ConsolidationReport, InputError | StorageError> {
+  function consolidate(
+    policy: MergePolicy = "safe",
+  ): Effect.Effect<ConsolidationReport, InputError | StorageError> {
+    if (policy !== "safe" && policy !== "compat")
+      return Effect.fail(new InputError({ reason: "Invalid merge policy" }))
     return Effect.gen(function* () {
       // Capture pairs once, after preceding writes. This graph is scoped to one namespace.
       const pairs = index.pairsInIndexOrder(consolidationThreshold)
+      const allowed = policy === "safe" ? safeMergeGuard(rows.values()) : undefined
       const mergedIds: string[] = []
       const failures: ConsolidationFailure[] = []
       for (const { left, right } of pairs) {
         // A prior merge can change level, importance, or conflicting edges.
         const a = rows.get(left)
         const b = rows.get(right)
-        if (!a || !b) continue
+        if (!a || !b || (allowed && !allowed(a, b))) continue
         const selection = selectMerge(a, b)
         if (!selection) continue
         yield* commitFrame({ kind: "merge", ...selection }).pipe(

@@ -4,6 +4,8 @@
 
 ## 背景与约束
 
+后续 [ADR 0029](0029-fact-preservation.md) 将合并默认改为 `safe`。本记录的原版合并语义由显式 `compat` 保留。
+
 [会话](0020-recall-sessions.md)和[标签](0021-associative-tags.md)可以产生双向或单向边。TASK-3.21 需要验证删除和合并后的记录、派生索引、入边和因果父，以及存储失败的影响。[上游图操作](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/graph.rs#L228-L405)在写锁内调用日志。doc-1 要保留图算法，舍弃 `cognitive_store.rs` 的磁盘格式和锁实现。现有 `Storage` 没有跨记录原子写入或删除能力。
 
 ## 候选与取舍
