@@ -159,6 +159,11 @@ try {
     const dayWindow={namespace:"lab",at:"2026-02-28T10:00:00Z",taskTag:"t",tasks:[{id:"a",namespace:"lab",content:"todo",tags:["t"],status:"active",completed:null,description:null,dueDate:"2026-02-28T22:00:00Z",salience:1,strength:1}]}
     assert.deepEqual(reviewScheduledTasks(dayWindow),{reminders:["Due today: todo"],blockers:[],overdueCount:0})
     assert.throws(()=>reviewScheduledTasks({...dayWindow,namespace:"other"}))
+    import { buildMaintenanceReflection } from ${memory}
+    const metric={timestamp:dayWindow.at,dominantPhase:"policy",totalRecords:1,recordsArchived:0,insightsFound:0,volatileRecords:0,beliefChurn:0.25,stableCauses:0,rejectedCauses:0,stableHints:0,suppressedHints:0,rejectedHints:0,feedbackBeliefsTouched:0,feedbackNetConfidenceDelta:0,feedbackNetVolatilityDelta:0,cumulativeCorrections:0,cycleTimeMs:2.5}
+    const {summary}=buildMaintenanceReflection({schedule:dayWindow,clusters:[],metrics:[metric]})
+    assert.equal(summary.findings[0].namespace,"lab")
+    assert.equal(summarizeMaintenanceHistory({namespaces:["lab"],cycles:[{metrics:metric,reflection:summary}]}).digest.totalFindings,1)
     for(const k of ["indexLiveNodes","serendipity","knowledgeGaps","decisionConflicts","healthRows","relationshipInsights","truncateScalars"]) assert.equal(k in (await import(${memory})),false)
 
     assert.equal("readInsightWindow" in (await import(${memory})),false)
@@ -561,6 +566,13 @@ try {
     const scheduled:readonly ScheduledTask[]=[]
     const schedule:ScheduleWindow={namespace:"lab",at:"2026-02-28T10:00:00Z",taskTag:"t",tasks:scheduled}
     const taskReview:ScheduledTaskReview=reviewScheduledTasks(schedule)
+    import {buildMaintenanceReflection,type MaintenanceMetrics,type ReflectionInput,type ReflectionReview} from ${memory}
+    const metrics:readonly MaintenanceMetrics[]=[]
+    const reflectInput:ReflectionInput={schedule,metrics,clusters:[]}
+    const reflectResult:ReflectionReview=buildMaintenanceReflection(reflectInput)
+    const reflectedSummary:ReflectionSummary=reflectResult.summary
+    // @ts-expect-error a summary cannot be reused as raw metrics
+    buildMaintenanceReflection({...reflectInput,metrics:[reflectedSummary]})
     // @ts-expect-error the reference clock is explicit
     reviewScheduledTasks({namespace:"lab",taskTag:"t",tasks:scheduled})
     // @ts-expect-error a finding alone cannot be interpreted as a task
@@ -1011,6 +1023,8 @@ try {
       import {reviewScheduledTasks} from ${memory}
       const scheduled=reviewScheduledTasks({namespace:"lab",at:"2026-02-28T12:00:00Z",taskTag:"t",tasks:[]})
       if(scheduled.reminders.length||scheduled.overdueCount)throw new Error("unexpected scheduled task")
+      import {buildMaintenanceReflection} from ${memory}
+      if(typeof buildMaintenanceReflection!=="function")throw new Error("missing reflection function")
 
 
 

@@ -165,15 +165,19 @@ function buildClusters({ namespace, beliefs, recordTags }: ReturnType<typeof dec
 }
 
 // @aura-source src/epistemic_runtime.rs:L456-L469
+export function compareClusters(a: ContradictionCluster, b: ContradictionCluster) {
+  return (
+    f32(b.avgVolatility) - f32(a.avgVolatility) ||
+    f32(b.totalConflictMass) - f32(a.totalConflictMass) ||
+    b.beliefIds.length - a.beliefIds.length
+  )
+}
+
+// @aura-source src/epistemic_runtime.rs:L456-L469
 export function inspectBeliefs(input: BeliefInspectionInput): BeliefInspection {
   const snapshot = decodeInspection(input)
   const clusters = buildClusters(snapshot)
   const summary = summarize(snapshot.beliefs, clusters.length)
-  clusters.sort(
-    (a, b) =>
-      b.avgVolatility - a.avgVolatility ||
-      b.totalConflictMass - a.totalConflictMass ||
-      b.beliefIds.length - a.beliefIds.length,
-  )
+  clusters.sort(compareClusters)
   return { summary, clusters: clusters.slice(0, snapshot.limit) }
 }

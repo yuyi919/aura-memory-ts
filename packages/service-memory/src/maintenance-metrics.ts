@@ -1,3 +1,4 @@
+import { validId } from "./belief-input.ts"
 import type {
   MaintenanceMetrics,
   MaintenanceTrendSnapshot,
@@ -23,7 +24,9 @@ function fraction(n: number, d: number) {
 
 // @aura-source src/aura.rs:L6561-L6584
 // @aura-source src/maintenance_service.rs:L685-L729
-export function trendSnapshot(m: MaintenanceMetrics, previous?: number): MaintenanceTrendSnapshot {
+function trendSnapshot(m: MaintenanceMetrics, previous?: number): MaintenanceTrendSnapshot {
+  if (!validId(m.timestamp) || !validId(m.dominantPhase))
+    throw new TypeError("Invalid maintenance timestamp or phase")
   const causalTotal = m.stableCauses + m.rejectedCauses
   const policyTotal = m.stableHints + m.suppressedHints + m.rejectedHints
   return {
@@ -43,6 +46,14 @@ export function trendSnapshot(m: MaintenanceMetrics, previous?: number): Mainten
     cumulativeCorrections: count(m.cumulativeCorrections),
     cycleTimeMs: m.cycleTimeMs,
   }
+}
+
+// @aura-source src/maintenance_service.rs:L72-L72
+// @aura-source src/maintenance_service.rs:L731-L740
+export function appendTrend(history: MaintenanceTrendSnapshot[], metrics: MaintenanceMetrics) {
+  const snapshot = trendSnapshot(metrics, history.at(-1)?.cumulativeCorrections)
+  history.push(snapshot)
+  if (history.length > 32) history.shift()
 }
 
 // @aura-source src/maintenance_service.rs:L742-L772

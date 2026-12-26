@@ -148,6 +148,8 @@ export type {
 } from "./generated/memory.ts"
 export type { Insight, InsightPhase, InsightSeverity, InsightEvidence } from "./generated/memory.ts"
 export type { MergePolicy } from "./consolidation.ts"
+export { buildMaintenanceReflection } from "./maintenance-reflection.ts"
+export type { ReflectionInput, ReflectionReview } from "./generated/memory.ts"
 export { reviewScheduledTasks } from "./maintenance-schedule.ts"
 export type { ScheduledTask, ScheduleWindow, ScheduledTaskReview } from "./generated/memory.ts"
 export { summarizeMaintenanceHistory } from "./maintenance-history.ts"

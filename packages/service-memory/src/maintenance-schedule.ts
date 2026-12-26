@@ -52,14 +52,17 @@ function active(t: ScheduledTask) {
 }
 
 // @aura-source src/record.rs:L35-L114
-function readSchedule(input: ScheduleWindow) {
+export function captureSchedule(input: unknown) {
   const fields = dataFields(input)
   fields.tasks = dataList(fields.tasks).map((value) => {
     const row = dataFields(value)
     row.tags = dataList(row.tags)
     return row
   })
-  const { namespace, at, taskTag, tasks } = decode(fields)
+  return fields
+}
+
+function readSchedule({ namespace, at, taskTag, tasks }: ScheduleWindow) {
   const instant = parseTimestamp(textOf(at))
   if (!validId(namespace) || !validId(taskTag) || instant === undefined)
     throw new TypeError("Invalid scheduled task window")
@@ -103,6 +106,10 @@ type Reminder = { id: string; tomorrow: boolean; priority: number; message: stri
 // @aura-source src/maintenance_service.rs:L788-L839
 // @aura-source src/aura.rs:L9268-L9281
 export function reviewScheduledTasks(input: ScheduleWindow): ScheduledTaskReview {
+  return reviewDecodedSchedule(decode(captureSchedule(input)))
+}
+
+export function reviewDecodedSchedule(input: ScheduleWindow): ScheduledTaskReview {
   const { tasks, taskTag, today } = readSchedule(input)
   const queue: Reminder[] = [],
     blockers: ReflectionFinding[] = []

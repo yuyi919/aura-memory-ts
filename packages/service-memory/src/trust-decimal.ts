@@ -44,11 +44,13 @@ export function parseTrustScore(input: string | undefined): number {
 }
 
 // @aura-source src/trust.rs:L261-L265
-// The caller validates a finite unit weight. Multiplying its f32 by 100
-// is exact in f64. Rust rounds half cents to even and preserves -0.
+// @aura-source src/maintenance_service.rs:L848-L861
+// For finite nonnegative f32, multiplication by 100 is exact in f64.
+// Rust rounds half cents to even and preserves -0.
 export function formatTrustScore(score: number): string {
   const value = Math.fround(score)
   if (Object.is(value, -0)) return "-0.00"
+  if (value >= 2 ** 23) return BigInt(value).toString() + ".00"
   const scaled = value * 100
   const cents = scaled % 2 === 0.5 ? Math.floor(scaled) : Math.round(scaled)
   return (cents / 100).toFixed(2)
