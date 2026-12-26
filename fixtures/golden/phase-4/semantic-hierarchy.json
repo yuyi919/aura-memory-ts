@@ -1,0 +1,483 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "ancestors": [],
+        "children": ["dog", "cat", "human"],
+        "descendants": [],
+        "downward": "DOG mammal",
+        "empty": false,
+        "parents": ["animal"],
+        "related": false,
+        "size": 120,
+        "upward": "DOG mammal"
+      },
+      "input": {
+        "chains": [],
+        "defaults": true,
+        "depth": 0,
+        "other": "animal",
+        "pairs": [],
+        "text": "\tDOG   mammal\n",
+        "word": "Mammal"
+      },
+      "name": "zero-depth"
+    },
+    {
+      "expected": {
+        "ancestors": ["machine", "object"],
+        "children": ["automobile", "motorcycle", "bicycle", "aircraft", "watercraft", "train"],
+        "descendants": ["automobile", "motorcycle", "bicycle", "aircraft", "watercraft", "train"],
+        "downward": "Vehicle automobile motorcycle bicycle aircraft watercraft train vehicle, car",
+        "empty": false,
+        "parents": ["machine", "object"],
+        "related": true,
+        "size": 120,
+        "upward": "Vehicle machine object vehicle, car automobile"
+      },
+      "input": {
+        "chains": [],
+        "defaults": true,
+        "depth": 1,
+        "other": "Object",
+        "pairs": [],
+        "text": "Vehicle vehicle, car",
+        "word": "VEHICLE"
+      },
+      "name": "direct-neighbor-order"
+    },
+    {
+      "expected": {
+        "ancestors": ["living_thing", "entity"],
+        "children": ["mammal", "bird", "fish"],
+        "descendants": ["mammal", "dog", "cat", "human", "bird", "fish"],
+        "downward": "Animal mammal dog cat human bird fish dog CAT dog",
+        "empty": false,
+        "parents": ["living_thing"],
+        "related": true,
+        "size": 120,
+        "upward": "Animal living_thing entity dog mammal animal CAT mammal animal dog mammal animal"
+      },
+      "input": {
+        "chains": [],
+        "defaults": true,
+        "depth": 2,
+        "other": "ENTITY",
+        "pairs": [],
+        "text": "Animal dog CAT dog",
+        "word": "Animal"
+      },
+      "name": "depth-first-branches"
+    },
+    {
+      "expected": {
+        "ancestors": ["human", "mammal", "animal", "living_thing"],
+        "children": [],
+        "descendants": [],
+        "downward": "Person LIVING_THING animal mammal dog cat human person bird fish plant tree flower",
+        "empty": false,
+        "parents": ["human"],
+        "related": false,
+        "size": 120,
+        "upward": "Person human mammal animal living_thing LIVING_THING entity"
+      },
+      "input": {
+        "chains": [],
+        "defaults": true,
+        "depth": 4,
+        "other": "entity",
+        "pairs": [],
+        "text": "Person LIVING_THING",
+        "word": "person"
+      },
+      "name": "one-hop-short"
+    },
+    {
+      "expected": {
+        "ancestors": ["human", "mammal", "animal", "living_thing", "entity"],
+        "children": [],
+        "descendants": [],
+        "downward": "Person ENTITY living_thing animal mammal dog cat human person bird fish plant tree flower",
+        "empty": false,
+        "parents": ["human"],
+        "related": true,
+        "size": 120,
+        "upward": "Person human mammal animal living_thing entity ENTITY"
+      },
+      "input": {
+        "chains": [],
+        "defaults": true,
+        "depth": 5,
+        "other": "entity",
+        "pairs": [],
+        "text": "Person ENTITY",
+        "word": "person"
+      },
+      "name": "exact-depth"
+    },
+    {
+      "expected": {
+        "ancestors": ["mammal", "animal"],
+        "children": ["beagle", "husky"],
+        "descendants": ["beagle", "husky"],
+        "downward": "DOG beagle husky Beagle",
+        "empty": false,
+        "parents": ["mammal"],
+        "related": true,
+        "size": 122,
+        "upward": "DOG mammal animal Beagle dog mammal"
+      },
+      "input": {
+        "chains": [["Beagle", "Dog", "MAMMAL"]],
+        "defaults": true,
+        "depth": 2,
+        "other": "animal",
+        "pairs": [["Husky", "DOG"]],
+        "text": "DOG Beagle",
+        "word": "dog"
+      },
+      "name": "extend-defaults"
+    },
+    {
+      "expected": {
+        "ancestors": [],
+        "children": [],
+        "descendants": [],
+        "downward": "Dog Animal",
+        "empty": true,
+        "parents": [],
+        "related": true,
+        "size": 0,
+        "upward": "Dog Animal"
+      },
+      "input": {
+        "chains": [],
+        "defaults": false,
+        "depth": 0,
+        "other": "DOG",
+        "pairs": [],
+        "text": " Dog  Animal ",
+        "word": "Dog"
+      },
+      "name": "empty-identity"
+    },
+    {
+      "expected": {
+        "ancestors": [],
+        "children": [],
+        "descendants": [],
+        "downward": "",
+        "empty": true,
+        "parents": [],
+        "related": false,
+        "size": 0,
+        "upward": ""
+      },
+      "input": {
+        "chains": [[], ["Solo"]],
+        "defaults": false,
+        "depth": 3,
+        "other": "other",
+        "pairs": [],
+        "text": " \t\n　",
+        "word": "Solo"
+      },
+      "name": "short-chains"
+    },
+    {
+      "expected": {
+        "ancestors": ["right", "x", "left", "y", "center"],
+        "children": ["z", "a"],
+        "descendants": ["z", "a"],
+        "downward": "MID z a Z",
+        "empty": false,
+        "parents": ["right", "left", "center"],
+        "related": true,
+        "size": 8,
+        "upward": "MID right x left y center Z mid right x left y center"
+      },
+      "input": {
+        "chains": [
+          ["Z", "Mid", "Right", "X"],
+          ["A", "mid", "Left", "Y"]
+        ],
+        "defaults": false,
+        "depth": 3,
+        "other": "y",
+        "pairs": [
+          ["MID", "RIGHT"],
+          ["z", "MID"],
+          ["Mid", "Center"]
+        ],
+        "text": "MID Z",
+        "word": "MID"
+      },
+      "name": "multiple-parents-and-repeated-edges"
+    },
+    {
+      "expected": {
+        "ancestors": ["green", "blue"],
+        "children": ["blue"],
+        "descendants": ["blue", "green"],
+        "downward": "Red blue green blue green red",
+        "empty": false,
+        "parents": ["green"],
+        "related": true,
+        "size": 3,
+        "upward": "Red green blue blue red green"
+      },
+      "input": {
+        "chains": [["red", "green", "blue"]],
+        "defaults": false,
+        "depth": 8,
+        "other": "blue",
+        "pairs": [["Blue", "Red"]],
+        "text": "Red blue",
+        "word": "RED"
+      },
+      "name": "cycle"
+    },
+    {
+      "expected": {
+        "ancestors": [],
+        "children": ["alias"],
+        "descendants": [],
+        "downward": "Alias",
+        "empty": false,
+        "parents": ["alias"],
+        "related": true,
+        "size": 1,
+        "upward": "Alias"
+      },
+      "input": {
+        "chains": [],
+        "defaults": false,
+        "depth": 2,
+        "other": "alias",
+        "pairs": [["Alias", "ALIAS"]],
+        "text": "Alias",
+        "word": "ALIAS"
+      },
+      "name": "self-loop"
+    },
+    {
+      "expected": {
+        "ancestors": ["ος", "咖啡"],
+        "children": ["café"],
+        "descendants": ["café"],
+        "downward": "Café İ café i̇ café ΟΣ i̇ café οσ 咖啡 ος i̇ café ﻿Café",
+        "empty": false,
+        "parents": ["ος"],
+        "related": true,
+        "size": 4,
+        "upward": "Café i̇ ος 咖啡 İ ος 咖啡 i̇ ος 咖啡 ΟΣ 咖啡 οσ 咖啡 ﻿Café"
+      },
+      "input": {
+        "chains": [["CAFÉ", "İ", "ΟΣ", "咖啡"]],
+        "defaults": false,
+        "depth": 3,
+        "other": "ος",
+        "pairs": [],
+        "text": "Café İ i̇ ΟΣ　οσ 咖啡 ﻿Café\r\n",
+        "word": "i̇"
+      },
+      "name": "unicode-case-and-whitespace"
+    },
+    {
+      "expected": {
+        "ancestors": [],
+        "children": ["constructor"],
+        "descendants": ["constructor", "__proto__"],
+        "downward": "__proto__ Constructor __proto__ Two Words",
+        "empty": false,
+        "parents": [],
+        "related": false,
+        "size": 3,
+        "upward": "__proto__ constructor two words Constructor two words Two Words"
+      },
+      "input": {
+        "chains": [["__proto__", "constructor", "Two Words"]],
+        "defaults": false,
+        "depth": 2,
+        "other": "__proto__",
+        "pairs": [],
+        "text": "__proto__ Constructor Two Words",
+        "word": "Two Words"
+      },
+      "name": "literal-keys"
+    }
+  ],
+  "entries": [
+    {
+      "children": ["physical_activity", "consuming", "mental_activity", "resting", "working"],
+      "parents": [],
+      "word": "action"
+    },
+    { "children": [], "parents": ["time_of_day"], "word": "afternoon" },
+    { "children": ["airplane", "helicopter"], "parents": ["vehicle"], "word": "aircraft" },
+    { "children": [], "parents": ["aircraft"], "word": "airplane" },
+    { "children": [], "parents": ["negative_emotion"], "word": "anger" },
+    { "children": ["mammal", "bird", "fish"], "parents": ["living_thing"], "word": "animal" },
+    { "children": [], "parents": ["building"], "word": "apartment" },
+    { "children": [], "parents": ["fruit"], "word": "apple" },
+    { "children": [], "parents": ["software"], "word": "application" },
+    { "children": ["car", "truck"], "parents": ["vehicle"], "word": "automobile" },
+    { "children": ["bread"], "parents": ["food"], "word": "baked_good" },
+    { "children": [], "parents": ["fruit"], "word": "banana" },
+    { "children": ["drink"], "parents": ["consumable"], "word": "beverage" },
+    { "children": [], "parents": ["vehicle"], "word": "bicycle" },
+    { "children": [], "parents": ["animal"], "word": "bird" },
+    { "children": [], "parents": ["watercraft"], "word": "boat" },
+    { "children": [], "parents": ["baked_good"], "word": "bread" },
+    {
+      "children": ["house", "apartment", "office", "store", "restaurant", "hospital", "school"],
+      "parents": ["structure"],
+      "word": "building"
+    },
+    { "children": [], "parents": ["automobile"], "word": "car" },
+    { "children": [], "parents": ["vegetable"], "word": "carrot" },
+    { "children": [], "parents": ["mammal"], "word": "cat" },
+    { "children": [], "parents": ["drink"], "word": "coffee" },
+    { "children": ["laptop", "desktop"], "parents": ["device"], "word": "computer" },
+    { "children": ["food", "beverage"], "parents": [], "word": "consumable" },
+    { "children": ["eating", "drinking"], "parents": ["action"], "word": "consuming" },
+    { "children": ["writing"], "parents": ["mental_activity"], "word": "creating" },
+    { "children": [], "parents": ["software"], "word": "database" },
+    { "children": ["weekday", "weekend"], "parents": ["time_unit"], "word": "day" },
+    { "children": [], "parents": ["computer"], "word": "desktop" },
+    {
+      "children": ["computer", "phone", "tablet", "peripheral", "display"],
+      "parents": ["technology", "object"],
+      "word": "device"
+    },
+    { "children": ["monitor"], "parents": ["device"], "word": "display" },
+    { "children": [], "parents": ["mammal"], "word": "dog" },
+    { "children": ["water", "coffee", "tea"], "parents": ["beverage"], "word": "drink" },
+    { "children": [], "parents": ["consuming"], "word": "drinking" },
+    { "children": [], "parents": ["consuming"], "word": "eating" },
+    {
+      "children": ["positive_emotion", "negative_emotion"],
+      "parents": ["mental_state"],
+      "word": "emotion"
+    },
+    { "children": ["living_thing"], "parents": [], "word": "entity" },
+    { "children": [], "parents": ["time_of_day"], "word": "evening" },
+    { "children": [], "parents": ["negative_emotion"], "word": "fear" },
+    { "children": [], "parents": ["animal"], "word": "fish" },
+    { "children": [], "parents": ["plant"], "word": "flower" },
+    {
+      "children": ["fruit", "vegetable", "baked_good", "pizza"],
+      "parents": ["consumable"],
+      "word": "food"
+    },
+    { "children": [], "parents": ["weekday"], "word": "friday" },
+    { "children": ["apple", "banana", "orange"], "parents": ["food"], "word": "fruit" },
+    { "children": ["joy"], "parents": ["positive_emotion"], "word": "happiness" },
+    { "children": [], "parents": ["aircraft"], "word": "helicopter" },
+    { "children": [], "parents": ["building"], "word": "hospital" },
+    { "children": [], "parents": ["building"], "word": "house" },
+    { "children": ["person"], "parents": ["mammal"], "word": "human" },
+    { "children": [], "parents": ["month"], "word": "january" },
+    { "children": [], "parents": ["happiness"], "word": "joy" },
+    { "children": [], "parents": ["peripheral"], "word": "keyboard" },
+    { "children": [], "parents": ["computer"], "word": "laptop" },
+    { "children": ["reading"], "parents": ["mental_activity"], "word": "learning" },
+    { "children": ["animal", "plant"], "parents": ["entity"], "word": "living_thing" },
+    { "children": [], "parents": ["positive_emotion"], "word": "love" },
+    { "children": ["vehicle"], "parents": ["object"], "word": "machine" },
+    { "children": ["dog", "cat", "human"], "parents": ["animal"], "word": "mammal" },
+    {
+      "children": ["learning", "creating", "thinking"],
+      "parents": ["action"],
+      "word": "mental_activity"
+    },
+    { "children": ["emotion"], "parents": [], "word": "mental_state" },
+    { "children": [], "parents": ["weekday"], "word": "monday" },
+    { "children": [], "parents": ["display"], "word": "monitor" },
+    { "children": ["january"], "parents": ["time_unit"], "word": "month" },
+    { "children": [], "parents": ["time_of_day"], "word": "morning" },
+    { "children": [], "parents": ["vehicle"], "word": "motorcycle" },
+    { "children": [], "parents": ["peripheral"], "word": "mouse" },
+    {
+      "children": ["running", "walking", "swimming"],
+      "parents": ["physical_activity"],
+      "word": "moving"
+    },
+    {
+      "children": ["sadness", "anger", "fear"],
+      "parents": ["emotion"],
+      "word": "negative_emotion"
+    },
+    { "children": [], "parents": ["time_of_day"], "word": "night" },
+    { "children": ["machine", "vehicle", "technology", "device"], "parents": [], "word": "object" },
+    { "children": [], "parents": ["building"], "word": "office" },
+    { "children": [], "parents": ["fruit"], "word": "orange" },
+    { "children": ["keyboard", "mouse", "printer"], "parents": ["device"], "word": "peripheral" },
+    { "children": [], "parents": ["human"], "word": "person" },
+    { "children": ["smartphone"], "parents": ["device"], "word": "phone" },
+    { "children": ["moving"], "parents": ["action"], "word": "physical_activity" },
+    { "children": [], "parents": ["food"], "word": "pizza" },
+    { "children": ["structure"], "parents": [], "word": "place" },
+    { "children": ["tree", "flower"], "parents": ["living_thing"], "word": "plant" },
+    { "children": ["happiness", "love"], "parents": ["emotion"], "word": "positive_emotion" },
+    { "children": [], "parents": ["vegetable"], "word": "potato" },
+    { "children": [], "parents": ["peripheral"], "word": "printer" },
+    { "children": ["software"], "parents": ["technology"], "word": "program" },
+    { "children": [], "parents": ["learning"], "word": "reading" },
+    { "children": [], "parents": ["building"], "word": "restaurant" },
+    { "children": ["sleeping"], "parents": ["action"], "word": "resting" },
+    { "children": [], "parents": ["moving"], "word": "running" },
+    { "children": [], "parents": ["negative_emotion"], "word": "sadness" },
+    { "children": [], "parents": ["weekend"], "word": "saturday" },
+    { "children": ["university"], "parents": ["building"], "word": "school" },
+    { "children": [], "parents": ["watercraft"], "word": "ship" },
+    { "children": [], "parents": ["resting"], "word": "sleeping" },
+    { "children": [], "parents": ["phone"], "word": "smartphone" },
+    {
+      "children": ["application", "database"],
+      "parents": ["program", "technology"],
+      "word": "software"
+    },
+    { "children": [], "parents": ["building"], "word": "store" },
+    { "children": ["building"], "parents": ["place"], "word": "structure" },
+    { "children": [], "parents": ["weekend"], "word": "sunday" },
+    { "children": [], "parents": ["moving"], "word": "swimming" },
+    { "children": [], "parents": ["device"], "word": "tablet" },
+    { "children": [], "parents": ["drink"], "word": "tea" },
+    { "children": ["device", "program", "software"], "parents": ["object"], "word": "technology" },
+    { "children": [], "parents": ["mental_activity"], "word": "thinking" },
+    { "children": [], "parents": ["weekday"], "word": "thursday" },
+    {
+      "children": ["morning", "afternoon", "evening", "night"],
+      "parents": ["time_unit"],
+      "word": "time_of_day"
+    },
+    { "children": ["day", "month", "time_of_day"], "parents": [], "word": "time_unit" },
+    { "children": [], "parents": ["vehicle"], "word": "train" },
+    { "children": [], "parents": ["plant"], "word": "tree" },
+    { "children": [], "parents": ["automobile"], "word": "truck" },
+    { "children": [], "parents": ["weekday"], "word": "tuesday" },
+    { "children": [], "parents": ["school"], "word": "university" },
+    { "children": ["carrot", "potato"], "parents": ["food"], "word": "vegetable" },
+    {
+      "children": ["automobile", "motorcycle", "bicycle", "aircraft", "watercraft", "train"],
+      "parents": ["machine", "object"],
+      "word": "vehicle"
+    },
+    { "children": [], "parents": ["moving"], "word": "walking" },
+    { "children": [], "parents": ["drink"], "word": "water" },
+    { "children": ["boat", "ship"], "parents": ["vehicle"], "word": "watercraft" },
+    { "children": [], "parents": ["weekday"], "word": "wednesday" },
+    {
+      "children": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+      "parents": ["day"],
+      "word": "weekday"
+    },
+    { "children": ["saturday", "sunday"], "parents": ["day"], "word": "weekend" },
+    { "children": [], "parents": ["action"], "word": "working" },
+    { "children": [], "parents": ["creating"], "word": "writing" }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/semantic/concepts.rs:L24-L327",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

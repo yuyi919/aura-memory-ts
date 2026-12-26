@@ -241,6 +241,12 @@ try {
     assert.equal(vocabulary.expandText("Car",4),"Car auto automobile vehicle coach")
     assert.equal(new SemanticSynonyms([]).isEmpty(),true)
     assert.throws(()=>vocabulary.expandText("car",-1))
+    import { ConceptHierarchy } from ${memory}
+    const taxonomy=new ConceptHierarchy()
+    assert.equal(taxonomy.size,120)
+    assert.equal(taxonomy.isA("Car","object",3),true)
+    assert.equal(taxonomy.getDescendants("object",3).includes("car"),true)
+    assert.throws(()=>taxonomy.getAncestors("car",-1))
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -540,6 +546,14 @@ try {
     vocabulary.expandText("map")
     // @ts-expect-error lists are read-only snapshots
     aliases.push("other")
+    import { ConceptHierarchy } from ${memory}
+    const taxonomy=new ConceptHierarchy([["dog","pet"]])
+    const parents:readonly string[]=taxonomy.getParents("dog")
+    const relation:boolean=taxonomy.isA("dog","pet",1)
+    // @ts-expect-error depth is explicit
+    taxonomy.getDescendants("pet")
+    // @ts-expect-error parents are a read-only snapshot
+    parents.push("canine")
     // @ts-expect-error require an explicit world verdict even when consensus is strong
     discoverConcepts({...conceptInput,beliefs:[{...seedInput,worldVerdict:undefined}]})
     // @ts-expect-error a single view requires an explicit time
@@ -671,6 +685,9 @@ try {
       if(calendar.resolved !== "snow " + calendar.today || temporalRecencyWeight("2024-01-01","2024-01-08",7)!==0.5) throw new Error("semantic calendar")
       import { SemanticSynonyms } from ${memory}
       if(new SemanticSynonyms().expandText("Car",2)!=="Car auto automobile")throw new Error("semantic synonyms")
+      import { ConceptHierarchy } from ${memory}
+      const taxonomy=new ConceptHierarchy()
+      if(!taxonomy.getDescendants("object",3).includes("car")||taxonomy.getAncestors("device",2).length!==2)throw new Error("semantic hierarchy")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")

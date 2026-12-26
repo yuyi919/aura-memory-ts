@@ -1,0 +1,30 @@
+// @aura-source src/semantic/synonym.rs:L156-L213
+// @aura-source src/semantic/concepts.rs:L139-L152
+// @aura-source src/semantic/concepts.rs:L263-L303
+import { lowercase } from "./lexical.ts"
+
+export function textOf(value: unknown) {
+  if (typeof value !== "string" || /[\ud800-\udfff]/u.test(value))
+    throw new TypeError("Expected Unicode text")
+  return value
+}
+
+export function member(value: unknown) {
+  const word = textOf(value)
+  if (!/\P{White_Space}/u.test(word)) throw new TypeError("Expected a nonblank semantic label")
+  return lowercase(word)
+}
+
+export function expandWords(text: string, expand?: (key: string) => Iterable<string>) {
+  const words = textOf(text).match(/\P{White_Space}+/gu) ?? []
+  if (!expand) return words.join(" ")
+  const out: string[] = []
+  for (const word of words) {
+    out.push(word)
+    for (const peer of expand(lowercase(word))) out.push(peer)
+  }
+  const result = out.join(" ")
+  let end = result.length
+  while (end && /\p{White_Space}/u.test(result.charAt(end - 1))) end--
+  return result.slice(0, end)
+}

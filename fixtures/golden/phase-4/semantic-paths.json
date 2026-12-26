@@ -1,0 +1,182 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "related": true,
+        "result": ["b", "d", "c", "d"]
+      },
+      "input": {
+        "defaults": false,
+        "depth": 2,
+        "down": false,
+        "edges": [
+          ["a", "b"],
+          ["a", "c"],
+          ["b", "d"],
+          ["c", "d"]
+        ],
+        "root": "a",
+        "target": "d"
+      },
+      "issue": "UP-034",
+      "name": "shared-parent"
+    },
+    {
+      "expected": {
+        "related": true,
+        "result": ["b", "d", "c", "d"]
+      },
+      "input": {
+        "defaults": false,
+        "depth": 2,
+        "down": true,
+        "edges": [
+          ["a", "b"],
+          ["a", "c"],
+          ["b", "d"],
+          ["c", "d"]
+        ],
+        "root": "a",
+        "target": "d"
+      },
+      "issue": "UP-034",
+      "name": "shared-child"
+    },
+    {
+      "expected": {
+        "related": true,
+        "result": ["technology", "object", "object"]
+      },
+      "input": {
+        "defaults": true,
+        "depth": 2,
+        "down": false,
+        "edges": [],
+        "root": "device",
+        "target": "object"
+      },
+      "issue": "UP-034",
+      "name": "default-device"
+    },
+    {
+      "expected": {
+        "related": false,
+        "result": [
+          "machine",
+          "vehicle",
+          "vehicle",
+          "automobile",
+          "motorcycle",
+          "bicycle",
+          "aircraft",
+          "watercraft",
+          "train",
+          "technology",
+          "device",
+          "program",
+          "software",
+          "device",
+          "computer",
+          "phone",
+          "tablet",
+          "peripheral",
+          "display"
+        ]
+      },
+      "input": {
+        "defaults": true,
+        "depth": 2,
+        "down": true,
+        "edges": [],
+        "root": "object",
+        "target": "car"
+      },
+      "issue": "UP-034",
+      "name": "default-object"
+    },
+    {
+      "expected": {
+        "related": false,
+        "result": ["x", "b", "c"]
+      },
+      "input": {
+        "defaults": false,
+        "depth": 3,
+        "down": false,
+        "edges": [
+          ["a", "x"],
+          ["x", "b"],
+          ["b", "c"],
+          ["c", "d"],
+          ["a", "b"]
+        ],
+        "root": "a",
+        "target": "d"
+      },
+      "issue": "UP-035",
+      "name": "shortcut-up"
+    },
+    {
+      "expected": {
+        "related": true,
+        "result": ["x", "b", "c"]
+      },
+      "input": {
+        "defaults": false,
+        "depth": 3,
+        "down": true,
+        "edges": [
+          ["a", "x"],
+          ["x", "b"],
+          ["b", "c"],
+          ["c", "d"],
+          ["a", "b"]
+        ],
+        "root": "a",
+        "target": "d"
+      },
+      "issue": "UP-035",
+      "name": "shortcut-down"
+    },
+    {
+      "expected": {
+        "related": true,
+        "result": [
+          "machine",
+          "vehicle",
+          "automobile",
+          "motorcycle",
+          "bicycle",
+          "aircraft",
+          "watercraft",
+          "train",
+          "technology",
+          "device",
+          "computer",
+          "phone",
+          "tablet",
+          "peripheral",
+          "display",
+          "program",
+          "software",
+          "software",
+          "application",
+          "database"
+        ]
+      },
+      "input": {
+        "defaults": true,
+        "depth": 3,
+        "down": true,
+        "edges": [],
+        "root": "object",
+        "target": "car"
+      },
+      "issue": "UP-035",
+      "name": "default-missing"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/semantic/concepts.rs:L189-L261",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

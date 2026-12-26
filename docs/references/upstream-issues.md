@@ -265,3 +265,19 @@
 - [semantic/synonym.rs:L156-L180](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/synonym.rs#L156-L180) 在小写归一前按原拼写排除自身，并直接向向量追加，双向添加也未排重。[semantic/synonym.rs:L196-L213](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/synonym.rs#L196-L213) 对向量前几项直接截断。
 - [6 组原版样本](../../fixtures/golden/phase-4/semantic-duplicates.json)中，默认词表追加 `car / AUTO` 和 `car / coach`，限四个邻居时输出 `Car auto automobile vehicle auto`，没有 `coach`。登记 `Dog / dog / hound`，上限一时得到 `DOG dog`。重复成员、重叠分组、同名词对和反向重复添加同样占用名额。问题由这些新增映射触发，固定默认词表本身未检出重复邻居。
 - [ADR 0040](../adr/0040-semantic-synonyms.md) 先归一并去重，再按首次登记顺序取直接邻居。原查询自身的重复词保留。Phase 2 的 `src/synonym.rs` 语义不变。
+
+## UP-034
+
+**层级重复 · 刚好到达深度上限的词未被登记**
+
+- [semantic/concepts.rs:L217-L261](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/concepts.rs#L217-L261) 由父帧先写入邻居，再递归检查深度。刚好达到上限时子帧先返回，未在 `visited` 中标记该词，另一条路径会再次输出它。
+- [固定图及菱形图观察](../../fixtures/golden/phase-4/semantic-paths.json)中，`device` 向上两跳得到 `technology, object, object`。自定义的两条路径 `a → b → d` 和 `a → c → d` 在两个方向都输出 `b, d, c, d`。对默认图[扫描 1,680 次](../../scripts/fixtures/README.md#phase-4-语义概念层级)，32 次查询共多出 33 项。
+- [ADR 0041](../adr/0041-bounded-concept-hierarchy.md) 分开管理首次输出与允许继续展开的节点。达到上限仍只输出一次，后续从更短路径遇到时仍允许展开。
+
+## UP-035
+
+**层级遗漏 · 较长路径先占访问标记，短路径失去剩余深度**
+
+- [semantic/concepts.rs:L189-L261](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/concepts.rs#L189-L261) 先沿一条分支深度优先搜索，已展开集合没有记录到达深度。抵达同一节点的新路径即使更短，也无法继续访问邻居。[semantic/concepts.rs:L305-L316](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/concepts.rs#L305-L316) 用祖先列表判断上下位关系，也可能误报为否。
+- [固定版公开 API](../../fixtures/golden/phase-4/semantic-paths.json) 从 `object` 向下三跳，先经 `machine` 到 `vehicle`，后来跳过直达的 `vehicle`。反向 `is_a("car","object",3)` 返回真，向下却找不到 `car`。[默认图扫描](../../scripts/fixtures/README.md#phase-4-语义概念层级)核到该查询遗漏 13 个可达词。自定义图中 `a → x → b → c → d` 加上 `a → b`，原版仍判三跳无法从 `a` 到 `d`。
+- [ADR 0041](../adr/0041-bounded-concept-hierarchy.md) 遇到更短路径时按最短距离补齐范围。保留已有词的首次顺序，缺失项按层追加，不扩大最大深度。
