@@ -136,6 +136,14 @@ export { NeighborMassFootprint, neighborMassRoleSimilarity } from "./neighbor-ma
 export { makeStructuralGraph, type StructuralGraph } from "./structural.ts"
 export type { StructuralRecord } from "./model.ts"
 
+export { reviewEpistemicSignals } from "./epistemic.ts"
+export type {
+  EpistemicRecord,
+  EpistemicWindow,
+  EpistemicSignal,
+  EpistemicPhaseReport,
+  EpistemicReview,
+} from "./generated/memory.ts"
 export { previewMemoryDecay } from "./decay.ts"
 export { detectHealthInsights } from "./insights.ts"
 export { detectRelationshipInsights } from "./insight-relationships.ts"

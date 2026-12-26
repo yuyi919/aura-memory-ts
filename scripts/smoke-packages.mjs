@@ -132,6 +132,23 @@ try {
     const atRisk={...weak,graph:{...original,level:1,strength:0.1,record:{...original.record,tags:[]}}}
     assert.deepEqual(detectHealthInsights("lab",[atRisk])[0].recordIds,["p"])
     assert.deepEqual(detectHealthInsights("lab",[{...atRisk,archiveProtected:true}]),[])
+    import {reviewEpistemicSignals} from ${memory}
+    const epistemicRow={row:atRisk,semanticType:"fact",confidence:1,previousConfidence:0,supportMass:0,conflictMass:0,volatility:0}
+    const epistemicView=reviewEpistemicSignals({namespace:"lab",records:[epistemicRow]})
+    assert.equal(epistemicView.records[0].volatility,Math.fround(0.3))
+    assert.equal(epistemicView.report.volatileRecords,1)
+    let priorReads=0
+    try {
+      Object.defineProperty(Object.prototype,"previousConfidence",{configurable:true,get(){priorReads++;return 0}})
+      const noHistory={...epistemicRow}
+      delete noHistory.previousConfidence
+      assert.equal(reviewEpistemicSignals({namespace:"lab",records:[noHistory]}).records[0].volatility,0)
+    } finally {
+      Reflect.deleteProperty(Object.prototype,"previousConfidence")
+    }
+    assert.equal(priorReads,0)
+    assert.throws(()=>reviewEpistemicSignals({namespace:"other",records:[epistemicRow]}))
+    assert.equal("countNeighbors" in (await import(${memory})),false)
     import { detectRelationshipInsights } from ${memory}
     const insightSnapshot={namespace:"lab",at:100,records:[{row:atRisk,semanticType:"contradiction",lastActivated:1,activationVelocity:0}]}
     assert.deepEqual(detectRelationshipInsights(insightSnapshot)[0].recordIds,["p"])
@@ -538,6 +555,16 @@ try {
       graph,pinned:false,supersededAt:null,archiveProtected:false
     }))
     const preview:DecayPreview=previewMemoryDecay("lab",decayInput)
+    import {reviewEpistemicSignals, type EpistemicWindow, type EpistemicRecord, type EpistemicSignal, type EpistemicPhaseReport, type EpistemicReview} from ${memory}
+    const evidence:readonly EpistemicRecord[]=decayInput.map(row=>({row,semanticType:"decision",confidence:1,supportMass:0,conflictMass:0,volatility:0}))
+    const evidenceWindow:EpistemicWindow={namespace:"lab",records:evidence}
+    const epistemicReview:EpistemicReview=reviewEpistemicSignals(evidenceWindow)
+    const signalReport:EpistemicPhaseReport=epistemicReview.report
+    const nextSignal:EpistemicSignal|undefined=epistemicReview.records[0]
+    // @ts-expect-error evidence includes previous signal values
+    reviewEpistemicSignals({namespace:"lab",records:decayInput})
+    // @ts-expect-error signal outputs are immutable in the public contract
+    if(nextSignal)nextSignal.volatility=1
     const archivedIds:readonly string[]=preview.archivedIds
     import { detectHealthInsights,type Insight,type InsightPhase,type InsightEvidence,type InsightSeverity } from ${memory}
     const health:readonly Insight[]=detectHealthInsights("lab",decayInput)
@@ -1025,6 +1052,8 @@ try {
       if(scheduled.reminders.length||scheduled.overdueCount)throw new Error("unexpected scheduled task")
       import {buildMaintenanceReflection} from ${memory}
       if(typeof buildMaintenanceReflection!=="function")throw new Error("missing reflection function")
+      import {reviewEpistemicSignals} from ${memory}
+      if(reviewEpistemicSignals({namespace:"lab",records:[]}).report.updatedRecords!==0)throw new Error("unexpected epistemic update")
 
 
 

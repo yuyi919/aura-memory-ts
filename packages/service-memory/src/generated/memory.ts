@@ -1217,6 +1217,46 @@ export const ReflectionReview = Schema.Struct({
 });
 export type ReflectionReview = typeof ReflectionReview.Type;
 
+export const EpistemicRecord = Schema.Struct({
+  row: DecayRecord,
+  semanticType: Schema.String,
+  confidence: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+  previousConfidence: Schema.optionalKey(Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1))),
+  supportMass: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(4294967295)),
+  conflictMass: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(4294967295)),
+  volatility: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+});
+export type EpistemicRecord = typeof EpistemicRecord.Type;
+
+export const EpistemicWindow = Schema.Struct({
+  namespace: Schema.String,
+  records: Schema.Array(EpistemicRecord),
+});
+export type EpistemicWindow = typeof EpistemicWindow.Type;
+
+export const EpistemicSignal = Schema.Struct({
+  id: Schema.String,
+  supportMass: RelationCount,
+  conflictMass: RelationCount,
+  volatility: Schema.Number,
+  health: Schema.Number,
+});
+export type EpistemicSignal = typeof EpistemicSignal.Type;
+
+export const EpistemicPhaseReport = Schema.Struct({
+  updatedRecords: RelationCount,
+  volatileRecords: RelationCount,
+  totalSupportLinks: RelationCount,
+  totalConflictLinks: RelationCount,
+});
+export type EpistemicPhaseReport = typeof EpistemicPhaseReport.Type;
+
+export const EpistemicReview = Schema.Struct({
+  report: EpistemicPhaseReport,
+  records: Schema.Array(EpistemicSignal),
+});
+export type EpistemicReview = typeof EpistemicReview.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

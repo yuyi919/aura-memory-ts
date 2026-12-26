@@ -1099,3 +1099,9 @@ const history = summarizeMaintenanceHistory({
 ```
 
 `summary.report` 统计分组筛选后的条目。阻塞和矛盾各最多两项，趋势最多一项。调用方先按授权范围准备指标，入口无法从汇总数字还原来源。此处不保存历史，不修改信念。见 [ADR 0060](../../docs/adr/0060-maintenance-reflection.md)。
+
+### 晋升前的支持与冲突
+
+`reviewEpistemicSignals({ namespace, records })` 只读处理同域的 `EpistemicRecord[]`。每项提供衰减后的 `row`、`semanticType`、`confidence`、`supportMass`、`conflictMass`、`volatility`。如果有同一记录上一轮的置信度，可另传 `previousConfidence`。下一轮用本轮的当前置信度更新该前值。没有历史就省略。
+
+返回 `report` 和按 ID 字节序排列的 `records`，后者包含信号与 `health`。按 ID 关联回原始记录后再判断晋升。不要按输入位置配对，也不要把超出重叠预算的错误当成零冲突。调用方须在同一授权范围内准备完整快照。不会修改图或保存状态。见 [ADR 0061](../../docs/adr/0061-epistemic-signals.md)。
