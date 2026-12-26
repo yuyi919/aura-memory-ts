@@ -146,6 +146,14 @@ export type {
 } from "./generated/memory.ts"
 export { cortexSignature } from "./cortex-signature.ts"
 export { ActiveCortex } from "./cortex.ts"
+export { WordPairLearner } from "./semantic-learner.ts"
+export type {
+  SemanticLearningConfig,
+  WordCoactivation,
+  SemanticVocabulary,
+  SynonymProposal,
+  SemanticLearningPreview,
+} from "./generated/memory.ts"
 export type { ReflexPayload, ReflexQuery, ReflexCoordinates } from "./generated/memory.ts"
 export { previewMaintenanceLifecycle } from "./maintenance-lifecycle.ts"
 export type {

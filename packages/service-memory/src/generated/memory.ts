@@ -1581,6 +1581,41 @@ export const ReflexQuery = Schema.Struct({
 });
 export type ReflexQuery = typeof ReflexQuery.Type;
 
+export const SemanticLearningConfig = Schema.Struct({
+  namespace: Schema.String,
+  minCooccurrence: Schema.optionalKey(Schema.Int),
+  maxPairs: Schema.optionalKey(Schema.Int),
+});
+export type SemanticLearningConfig = typeof SemanticLearningConfig.Type;
+
+export const WordCoactivation = Schema.Struct({
+  namespace: Schema.String,
+  left: Schema.Array(Schema.String),
+  right: Schema.Array(Schema.String),
+});
+export type WordCoactivation = typeof WordCoactivation.Type;
+
+export const SemanticVocabulary = Schema.Struct({
+  namespace: Schema.String,
+  known: Schema.Array(SynonymPair),
+});
+export type SemanticVocabulary = typeof SemanticVocabulary.Type;
+
+export const SynonymProposal = Schema.Struct({
+  pair: SynonymPair,
+  observations: Schema.Int,
+});
+export type SynonymProposal = typeof SynonymProposal.Type;
+
+export const SemanticLearningPreview = Schema.Struct({
+  namespace: Schema.String,
+  cycle: Schema.String,
+  trackedPairs: Schema.Int,
+  limited: Schema.Boolean,
+  proposals: Schema.Array(SynonymProposal),
+});
+export type SemanticLearningPreview = typeof SemanticLearningPreview.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

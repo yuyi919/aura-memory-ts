@@ -228,6 +228,14 @@ try {
     assert.deepEqual({...reflexHit,record:{...reflexHit.record}},payload)
     assert.equal(cortex.getReflex({...reflexQuery,text:"wait"}),null)
     assert.equal(cortex.hitRate(),0.5)
+    import {WordPairLearner} from ${memory}
+    const wordLearner=new WordPairLearner({namespace:"lab"})
+    const wordRow={namespace:"lab",left:["credit","credit","credit"],right:["debit"]}
+    wordLearner.observe(wordRow)
+    assert.equal(wordLearner.preview({namespace:"lab",known:[]}).proposals.length,0)
+    wordLearner.observe(wordRow)
+    wordLearner.observe(wordRow)
+    assert.deepEqual(wordLearner.preview({namespace:"lab",known:[]}).proposals,[{pair:{left:"credit",right:"debit"},observations:3}])
     assert.equal("consolidateMaintenance" in (await import(${memory})),false)
     const {salience: ignoredSalience,...missingSalience}=archivalRow.graph
     assert.throws(()=>previewMaintenanceArchival({...archival,records:[{...closed,row:{...archivalRow,graph:missingSalience}}]}),/explicit archival salience/)
@@ -702,6 +710,18 @@ try {
     if(hitOrMiss) cortex.insert({...hitOrMiss,docId:1})
     // @ts-expect-error the caller must supply an explicit time
     cortex.contains({namespace:"lab",text:"Wait",identity:false})
+    import {WordPairLearner,type SemanticLearningConfig,type SemanticVocabulary,type WordCoactivation,type SemanticLearningPreview,type SynonymProposal} from ${memory}
+    const optionsForWords:SemanticLearningConfig={namespace:"lab"}
+    const wordLearner=new WordPairLearner(optionsForWords)
+    const wordRow:WordCoactivation={namespace:"lab",left:["credit"],right:["debit"]}
+    wordLearner.observe(wordRow)
+    const approvedWords:SemanticVocabulary={namespace:"lab",known:[]}
+    const wordReview:SemanticLearningPreview=wordLearner.preview(approvedWords)
+    const proposalForApproval:SynonymProposal|undefined=wordReview.proposals[0]
+    // @ts-expect-error undocumented overlap semantics cannot be enabled
+    new WordPairLearner({namespace:"lab",minOverlap:0.7})
+    // @ts-expect-error proposals require explicit approval of the nested pair
+    wordLearner.preview({namespace:"lab",known:wordReview.proposals})
     import {discoverCrossConnections,type ConnectionWindow,type IndirectConnection} from ${memory}
     const crossInput:ConnectionWindow={namespace:"lab",records:currentGraph.records,limit:3}
     const leads:readonly IndirectConnection[]=discoverCrossConnections(crossInput)
@@ -1269,6 +1289,10 @@ try {
       const cortex=new ActiveCortex("lab")
       cortex.insert({record:{id:"r",content:"Wait",namespace:"lab",pinned:true},identity:false,coords:null,intensity:0.125,docId:"18446744073709551615"})
       if(cortexSignature([])!==0xbd60acb658c79e45n||cortex.getReflex({namespace:"lab",text:"Wait",identity:false,at:1})?.docId!=="18446744073709551615")throw new Error("bad reflex cache")
+      import {WordPairLearner} from ${memory}
+      const wordLearner=new WordPairLearner({namespace:"lab",minCooccurrence:1})
+      wordLearner.observe({namespace:"lab",left:["light"],right:["bright"]})
+      if(wordLearner.preview({namespace:"lab",known:[]}).proposals[0]?.pair.right!=="light") throw new Error("bad coactivation preview")
       import {discoverCrossConnections} from ${memory}
       if(discoverCrossConnections({namespace:"lab",records:[]}).length)throw new Error("bad indirect connection")
       import {groupMaintenanceClaims} from ${memory}

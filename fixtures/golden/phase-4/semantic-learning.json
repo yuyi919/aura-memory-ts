@@ -1,0 +1,727 @@
+{
+  "cases": [
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 0 },
+        { "cycle": "2", "injected": 0, "pairs": [], "size": 0, "tracked": 0 }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 10000,
+        "minCooccurrence": 3,
+        "steps": [
+          { "left": [], "right": [] },
+          { "left": [], "right": [] }
+        ]
+      },
+      "name": "empty-cycles"
+    },
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 0 },
+        { "cycle": "2", "injected": 0, "pairs": [], "size": 0, "tracked": 0 }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [
+          { "left": [], "right": ["fast"] },
+          { "left": ["quick"], "right": [] }
+        ]
+      },
+      "name": "empty-left-then-right"
+    },
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 0 },
+        { "cycle": "2", "injected": 0, "pairs": [], "size": 0, "tracked": 0 }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [
+          { "left": [""], "right": ["fast"] },
+          { "left": ["quick"], "right": [""] }
+        ]
+      },
+      "name": "empty-words"
+    },
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 0 },
+        { "cycle": "2", "injected": 0, "pairs": [], "size": 0, "tracked": 0 }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [
+          { "left": ["a", "ab"], "right": ["alpha"] },
+          { "left": ["beta"], "right": ["c", "cd"] }
+        ]
+      },
+      "name": "short-ascii-both-sides"
+    },
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 0 },
+        { "cycle": "2", "injected": 0, "pairs": [], "size": 0, "tracked": 0 }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [
+          { "left": ["É", "Я", "λ"], "right": ["letter"] },
+          { "left": ["letter"], "right": ["é"] }
+        ]
+      },
+      "name": "two-byte-scalars"
+    },
+    {
+      "expected": [
+        {
+          "cycle": "1",
+          "injected": 1,
+          "pairs": [{ "left": "big", "right": "fat" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [{ "left": ["big"], "right": ["fat"] }]
+      },
+      "name": "three-ascii-bytes"
+    },
+    {
+      "expected": [
+        {
+          "cycle": "1",
+          "injected": 1,
+          "pairs": [{ "left": "猫", "right": "貓" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [{ "left": ["猫"], "right": ["貓"] }]
+      },
+      "name": "three-byte-scalars"
+    },
+    {
+      "expected": [
+        {
+          "cycle": "1",
+          "injected": 1,
+          "pairs": [{ "left": "été", "right": "夏" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [{ "left": ["", "go", "é", "été"], "right": ["夏", "a", "ab"] }]
+      },
+      "name": "mixed-byte-lengths"
+    },
+    {
+      "expected": [
+        {
+          "cycle": "1",
+          "injected": 1,
+          "pairs": [{ "left": "accent", "right": "é" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [{ "left": ["É", "É"], "right": ["accent"] }]
+      },
+      "name": "exactly-three-after-combining"
+    },
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        {
+          "cycle": "2",
+          "injected": 1,
+          "pairs": [{ "left": "dotted", "right": "i̇" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 2,
+        "steps": [
+          { "left": ["İ"], "right": ["Dotted"] },
+          { "left": ["DOTTED"], "right": ["i̇"] }
+        ]
+      },
+      "name": "lowercase-expands-to-three-bytes"
+    },
+    {
+      "expected": [{ "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 0 }],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [{ "left": ["K", "ẞ"], "right": ["symbol"] }]
+      },
+      "name": "lowercase-shrinks-below-three-bytes"
+    },
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 0 },
+        { "cycle": "2", "injected": 0, "pairs": [], "size": 0, "tracked": 0 }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [
+          { "left": ["FaSt"], "right": ["FAST"] },
+          { "left": ["İ"], "right": ["i̇"] }
+        ]
+      },
+      "name": "equal-after-lowercase"
+    },
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        {
+          "cycle": "2",
+          "injected": 1,
+          "pairs": [{ "left": "end", "right": "ος" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 2,
+        "steps": [
+          { "left": ["ΟΣ"], "right": ["end"] },
+          { "left": ["End"], "right": ["ος"] }
+        ]
+      },
+      "name": "final-sigma"
+    },
+    {
+      "expected": [
+        {
+          "cycle": "1",
+          "injected": 1,
+          "pairs": [{ "left": "ος", "right": "οσ" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [{ "left": ["ΟΣ"], "right": ["οσ"] }]
+      },
+      "name": "distinct-final-and-medial-sigma"
+    },
+    {
+      "expected": [
+        {
+          "cycle": "1",
+          "injected": 1,
+          "pairs": [{ "left": "café", "right": "café" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [{ "left": ["CAFÉ"], "right": ["café"] }]
+      },
+      "name": "no-unicode-normalization"
+    },
+    {
+      "expected": [
+        {
+          "cycle": "1",
+          "injected": 1,
+          "pairs": [{ "left": "", "right": "😀" }],
+          "size": 2,
+          "tracked": 1
+        },
+        {
+          "cycle": "2",
+          "injected": 1,
+          "pairs": [
+            { "left": "", "right": "😀" },
+            { "left": "𐀀", "right": "𐀁" }
+          ],
+          "size": 4,
+          "tracked": 2
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 2,
+        "minCooccurrence": 1,
+        "steps": [
+          { "left": ["😀"], "right": [""] },
+          { "left": ["𐀀"], "right": ["𐀁"] }
+        ]
+      },
+      "name": "utf8-order-vs-utf16"
+    },
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        {
+          "cycle": "2",
+          "injected": 1,
+          "pairs": [{ "left": "кіт", "right": "猫" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 2,
+        "steps": [
+          { "left": ["КІТ"], "right": ["猫"] },
+          { "left": ["猫"], "right": ["кіт"] }
+        ]
+      },
+      "name": "cross-language"
+    },
+    {
+      "expected": [
+        {
+          "cycle": "1",
+          "injected": 1,
+          "pairs": [{ "left": "n.y.c.", "right": "new york" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [{ "left": ["New York"], "right": ["N.Y.C."] }]
+      },
+      "name": "preserve-phrases-and-punctuation"
+    },
+    {
+      "expected": [
+        {
+          "cycle": "1",
+          "injected": 1,
+          "pairs": [{ "left": "__proto__", "right": "constructor" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [{ "left": ["__proto__"], "right": ["constructor"] }]
+      },
+      "name": "literal-property-names"
+    },
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        {
+          "cycle": "2",
+          "injected": 1,
+          "pairs": [{ "left": "fast", "right": "quick" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 2,
+        "steps": [
+          { "left": ["Quick"], "right": ["fast"] },
+          { "left": ["FAST"], "right": ["QUICK"] }
+        ]
+      },
+      "name": "reverse-and-mix-case"
+    },
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        { "cycle": "2", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        {
+          "cycle": "3",
+          "injected": 1,
+          "pairs": [{ "left": "fast", "right": "quick" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 10000,
+        "minCooccurrence": 3,
+        "steps": [
+          { "left": ["fast"], "right": ["quick"] },
+          { "left": ["fast"], "right": ["quick"] },
+          { "left": ["fast"], "right": ["quick"] }
+        ]
+      },
+      "name": "default-threshold-and-capacity"
+    },
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        { "cycle": "2", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        { "cycle": "3", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        { "cycle": "4", "injected": 0, "pairs": [], "size": 0, "tracked": 1 }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 5,
+        "steps": [
+          { "left": ["small"], "right": ["tiny"] },
+          { "left": ["small"], "right": ["tiny"] },
+          { "left": ["small"], "right": ["tiny"] },
+          { "left": ["small"], "right": ["tiny"] }
+        ]
+      },
+      "name": "one-below-higher-threshold"
+    },
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        { "cycle": "2", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        { "cycle": "3", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        { "cycle": "4", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        {
+          "cycle": "5",
+          "injected": 1,
+          "pairs": [{ "left": "small", "right": "tiny" }],
+          "size": 2,
+          "tracked": 1
+        },
+        {
+          "cycle": "6",
+          "injected": 0,
+          "pairs": [{ "left": "small", "right": "tiny" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 5,
+        "steps": [
+          { "left": ["small"], "right": ["tiny"] },
+          { "left": ["small"], "right": ["tiny"] },
+          { "left": ["small"], "right": ["tiny"] },
+          { "left": ["small"], "right": ["tiny"] },
+          { "left": ["small"], "right": ["tiny"] },
+          { "left": ["small"], "right": ["tiny"] }
+        ]
+      },
+      "name": "reach-and-pass-higher-threshold"
+    },
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        { "cycle": "2", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        {
+          "cycle": "3",
+          "injected": 1,
+          "pairs": [{ "left": "big", "right": "large" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 2,
+        "steps": [
+          { "left": ["large"], "right": ["big"] },
+          { "left": [], "right": [] },
+          { "left": ["big"], "right": ["large"] }
+        ]
+      },
+      "name": "gap-between-observations"
+    },
+    {
+      "expected": [
+        {
+          "cycle": "1",
+          "injected": 1,
+          "pairs": [{ "left": "auto", "right": "car" }],
+          "size": 2,
+          "tracked": 1
+        },
+        {
+          "cycle": "2",
+          "injected": 0,
+          "pairs": [{ "left": "auto", "right": "car" }],
+          "size": 2,
+          "tracked": 1
+        },
+        {
+          "cycle": "3",
+          "injected": 0,
+          "pairs": [{ "left": "auto", "right": "car" }],
+          "size": 2,
+          "tracked": 1
+        },
+        {
+          "cycle": "4",
+          "injected": 0,
+          "pairs": [{ "left": "auto", "right": "car" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [
+          { "left": ["car"], "right": ["auto"] },
+          { "left": [], "right": [] },
+          { "left": [], "right": [] },
+          { "left": ["AUTO"], "right": ["CAR"] }
+        ]
+      },
+      "name": "repeat-extraction-preserves-ring"
+    },
+    {
+      "expected": [
+        {
+          "cycle": "1",
+          "injected": 0,
+          "pairs": [
+            { "left": "cat", "right": "猫" },
+            { "left": "small", "right": "tiny" }
+          ],
+          "size": 4,
+          "tracked": 0
+        },
+        {
+          "cycle": "2",
+          "injected": 0,
+          "pairs": [
+            { "left": "cat", "right": "猫" },
+            { "left": "small", "right": "tiny" }
+          ],
+          "size": 4,
+          "tracked": 0
+        }
+      ],
+      "input": {
+        "known": [
+          { "left": "tiny", "right": "Small" },
+          { "left": "猫", "right": "Cat" }
+        ],
+        "maxPairs": 1,
+        "minCooccurrence": 2,
+        "steps": [
+          { "left": [], "right": [] },
+          { "left": [], "right": [] }
+        ]
+      },
+      "name": "known-only"
+    },
+    {
+      "expected": [
+        {
+          "cycle": "1",
+          "injected": 0,
+          "pairs": [{ "left": "fast", "right": "swift" }],
+          "size": 2,
+          "tracked": 1
+        },
+        {
+          "cycle": "2",
+          "injected": 0,
+          "pairs": [{ "left": "fast", "right": "swift" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [{ "left": "Swift", "right": "FAST" }],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [
+          { "left": ["quick"], "right": ["Fast"] },
+          { "left": ["FAST"], "right": ["quick"] }
+        ]
+      },
+      "name": "known-canonical-left"
+    },
+    {
+      "expected": [
+        {
+          "cycle": "1",
+          "injected": 0,
+          "pairs": [{ "left": "auto", "right": "car" }],
+          "size": 2,
+          "tracked": 1
+        }
+      ],
+      "input": {
+        "known": [{ "left": "Car", "right": "Auto" }],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "steps": [{ "left": ["AUTO"], "right": ["CAR"] }]
+      },
+      "name": "known-pair-reobserved"
+    },
+    {
+      "expected": [
+        {
+          "cycle": "1",
+          "injected": 1,
+          "pairs": [
+            { "left": "big", "right": "large" },
+            { "left": "cat", "right": "猫" }
+          ],
+          "size": 4,
+          "tracked": 1
+        },
+        {
+          "cycle": "2",
+          "injected": 1,
+          "pairs": [
+            { "left": "big", "right": "large" },
+            { "left": "cat", "right": "猫" },
+            { "left": "fast", "right": "quick" }
+          ],
+          "size": 6,
+          "tracked": 2
+        },
+        {
+          "cycle": "3",
+          "injected": 0,
+          "pairs": [
+            { "left": "big", "right": "large" },
+            { "left": "cat", "right": "猫" },
+            { "left": "fast", "right": "quick" }
+          ],
+          "size": 6,
+          "tracked": 2
+        }
+      ],
+      "input": {
+        "known": [{ "left": "Large", "right": "Big" }],
+        "maxPairs": 2,
+        "minCooccurrence": 1,
+        "steps": [
+          { "left": ["猫"], "right": ["CAT"] },
+          { "left": ["quick"], "right": ["Fast"] },
+          { "left": [], "right": [] }
+        ]
+      },
+      "name": "known-and-new-pairs"
+    },
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        { "cycle": "2", "injected": 0, "pairs": [], "size": 0, "tracked": 2 },
+        {
+          "cycle": "3",
+          "injected": 1,
+          "pairs": [{ "left": "cold", "right": "icy" }],
+          "size": 2,
+          "tracked": 2
+        },
+        {
+          "cycle": "4",
+          "injected": 1,
+          "pairs": [
+            { "left": "cold", "right": "icy" },
+            { "left": "hot", "right": "warm" }
+          ],
+          "size": 4,
+          "tracked": 2
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 2,
+        "minCooccurrence": 2,
+        "steps": [
+          { "left": ["cold"], "right": ["icy"] },
+          { "left": ["hot"], "right": ["warm"] },
+          { "left": ["icy"], "right": ["COLD"] },
+          { "left": ["warm"], "right": ["Hot"] }
+        ]
+      },
+      "name": "interleaved-disjoint-pairs"
+    },
+    {
+      "expected": [
+        { "cycle": "1", "injected": 0, "pairs": [], "size": 0, "tracked": 1 },
+        { "cycle": "2", "injected": 0, "pairs": [], "size": 0, "tracked": 2 },
+        {
+          "cycle": "3",
+          "injected": 2,
+          "pairs": [
+            { "left": "fast", "right": "quick" },
+            { "left": "small", "right": "tiny" }
+          ],
+          "size": 4,
+          "tracked": 4
+        },
+        {
+          "cycle": "4",
+          "injected": 0,
+          "pairs": [
+            { "left": "fast", "right": "quick" },
+            { "left": "small", "right": "tiny" }
+          ],
+          "size": 4,
+          "tracked": 4
+        }
+      ],
+      "input": {
+        "known": [],
+        "maxPairs": 4,
+        "minCooccurrence": 2,
+        "steps": [
+          { "left": ["fast"], "right": ["quick"] },
+          { "left": ["small"], "right": ["tiny"] },
+          { "left": ["small", "fast"], "right": ["quick", "tiny"] },
+          { "left": [], "right": [] }
+        ]
+      },
+      "name": "parallel-disjoint-confirmations"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/semantic_learner.rs:L11-L87",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

@@ -942,3 +942,35 @@
 - [cortex.rs:L98-L104](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/cortex.rs#L98-L104) 注释称内部用 xxHash，实际调用 Rust `DefaultHasher::new()`，并对整个 u32 切片执行 `Hash`。
 - [签名样本](../../fixtures/golden/phase-4/cortex.json) 中空切片为 `0xbd60acb658c79e45`，含长度前缀恰好 256 字节的样本为 `0x9c110ccd0eac0583`。另验证顺序、重复和无符号上界。
 - [ADR 0073](../adr/0073-scoped-reflex-cache.md) 对齐 Rust 1.100.1 的 64 位小端结果，升级前重放。签名不作持久身份。
+
+## UP-118
+
+### 单次重复用词可以越过跨记录共现门槛
+
+- [semantic_learner.rs:L49-L60](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic_learner.rs#L49-L60) 逐位置计算两边的笛卡尔积。小写和排序能合并键，不能去除一次观察内的重复贡献。
+- [原版诊断](../../fixtures/golden/phase-4/semantic-learning-issues.json) 中 `credit credit credit` 对 `debit` 一次即跨过阈值 3。`fast quick` 对 `quick fast` 也在一次内跨过阈值 2。
+- [ADR 0074](../adr/0074-semantic-learning.md) 每次观察的无向词对最多贡献一次。支持数仅代表观察次数，调用方须确保没有重放同一事件。
+
+## UP-119
+
+### 共现表超出上限时可能全部保留或全部清空
+
+- [semantic_learner.rs:L16-L26](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic_learner.rs#L16-L26) 定义最大跟踪数。[semantic_learner.rs:L62-L66](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic_learner.rs#L62-L66) 超限时按注入阈值过滤，没有按容量选优。
+- [容量对照](../../fixtures/golden/phase-4/semantic-learning-issues.json) 中容量 1、阈值 1 仍有 4 对，容量 0 仍有 1 对。容量 1、阈值 3 时，即使相同两对观察两次也会在每轮后归零。
+- [ADR 0074](../adr/0074-semantic-learning.md) 在每次成功观察后强制容量上限，按支持数降序、两端 UTF-8 升序保留。淘汰过的实例报告 `limited`，遗忘的证据不会自动恢复。
+
+## UP-120
+
+### 重叠率配置没有参与同义词判断
+
+- [semantic_learner.rs:L11-L26](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic_learner.rs#L11-L26) 声明 `min_overlap` 并默认设为 0.3。[semantic_learner.rs:L49-L82](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic_learner.rs#L49-L82) 没有读取它，也没有定义词重叠率的计算口径。
+- [原始样本](../../fixtures/golden/phase-4/semantic-learning-issues.json) 在 0 和 1 两种设置下，对无交集的 `north` 和 `south` 连续观察三次，都注入一条边。
+- [ADR 0074](../adr/0074-semantic-learning.md) 暂不开放该字段。配置含 `min_overlap` 或 `minOverlap` 时直接报错，避免误判为已启用保护。
+
+## UP-121
+
+### 词对竞争受字典序与哈希遍历次序支配
+
+- [semantic_learner.rs:L55-L57](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic_learner.rs#L55-L57) 先对端点排序。[semantic_learner.rs:L69-L82](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic_learner.rs#L69-L82) 遍历 `HashMap` 时仅检查左端是否已有同义词，写入 [synonym.rs:L24-L36](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/synonym.rs#L24-L36) 的双向词环后改变后续判断。
+- [左右对照](../../fixtures/golden/phase-4/semantic-learning-issues.json) 中已有 `alpha–omega` 时跳过 `alpha–zoo`，已有 `zoo–omega` 时却将同一建议加入词环。另让 `anchor–apply` 与 `anchor–approach` 分别出现 9 次和 3 次，[重放脚本](../../scripts/fixtures/semantic-learning-issues.rs) 两批各建 64 个实例，较强边分别胜出 28、16 次。随机次数只记到标准错误。
+- [ADR 0074](../adr/0074-semantic-learning.md) 按支持数与 UTF-8 排序，保护已知和本轮选中词对的两端。只返回待审核候选，未接入默认检索。

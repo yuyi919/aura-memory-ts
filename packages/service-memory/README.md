@@ -1192,3 +1192,11 @@ function inspect(window: PostDiscoveryWindow) {
 `cortexSignature(indices)` 只用于有序 u32 序列的 Rust 兼容性对照，返回 `bigint`。详见 [ADR 0073](../../docs/adr/0073-scoped-reflex-cache.md)。
 
 只在完整授权快照已就绪后提供查询。返回记录已冻结且无原型，请用 `Object.hasOwn` 判断可选字段。容量淘汰会使相关签名回退到常规检索，避免把部分幸存的来源误认成唯一有效记录。首次淘汰会分配 128 KiB，可能导致额外的未命中。长时间高周转时，可用最新完整快照重建缓存。
+
+### 显式评审同义词建议
+
+在一个授权域内使用 `new WordPairLearner({ namespace })`。用 `observe({ namespace, left, right })` 提交一次共同激活的两条记录的分词数组。同一观察内重复、大小写或方向不增加支持。调用方负责去重事件，语料授权或词表来源变更后重新建立实例。
+
+`preview({ namespace, known })` 接收当前已批准的 `SynonymPair[]`，返回冻结的 `proposals`、十进制 `cycle`、`trackedPairs` 与是否发生信息丢失的 `limited`。预览只推进周期。即使达到阈值，反义词也可能共现。仅将审核通过的 `proposal.pair` 加入下一次的 `known`，或显式传给 `findSimilarMemoryPairs`。默认流程不自动学习或写入。
+
+`minCooccurrence` 默认为 3。`maxPairs` 默认为 10,000，允许 0 至 10,000。单次去重、过滤后的两侧词数乘积上限为 10,000，超限整次拒绝。无定义的重叠率配置会被拒绝。容量淘汰后的计数受事件顺序影响，详见 [ADR 0074](../../docs/adr/0074-semantic-learning.md)。
