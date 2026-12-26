@@ -1,0 +1,103 @@
+{
+  "cases": [
+    { "expected": { "nodeId": "0xcbf29ce484222325" }, "input": { "text": "" }, "name": "empty" },
+    {
+      "expected": { "nodeId": "0x98b704f30e37bbb7" },
+      "input": { "text": "rec-a" },
+      "name": "ascii"
+    },
+    {
+      "expected": { "nodeId": "0x98b705f30e37bd6a" },
+      "input": { "text": "rec-b" },
+      "name": "neighbor"
+    },
+    {
+      "expected": { "nodeId": "0xc37fed5ffc044df7" },
+      "input": { "text": "REC-A" },
+      "name": "capital"
+    },
+    {
+      "expected": { "nodeId": "0xee6e0638a5b6be7f" },
+      "input": { "text": " rec-a " },
+      "name": "space"
+    },
+    {
+      "expected": { "nodeId": "0x993400f30ea146fe" },
+      "input": { "text": "rec\u0000a" },
+      "name": "embedded-nul"
+    },
+    {
+      "expected": { "nodeId": "0xaf63f24c860211ee" },
+      "input": { "text": "" },
+      "name": "utf8-1-end"
+    },
+    {
+      "expected": { "nodeId": "0x0ac55407b71abb7f" },
+      "input": { "text": "" },
+      "name": "utf8-2-first"
+    },
+    {
+      "expected": { "nodeId": "0x0b060907b751d303" },
+      "input": { "text": "߿" },
+      "name": "utf8-2-end"
+    },
+    {
+      "expected": { "nodeId": "0x4119b21b7b3f8777" },
+      "input": { "text": "ࠀ" },
+      "name": "utf8-3-first"
+    },
+    {
+      "expected": { "nodeId": "0x5b49121b8a22c02e" },
+      "input": { "text": "퟿" },
+      "name": "before-surrogates"
+    },
+    {
+      "expected": { "nodeId": "0x7580541b990d9799" },
+      "input": { "text": "" },
+      "name": "after-surrogates"
+    },
+    {
+      "expected": { "nodeId": "0x6f6d641b96585ee4" },
+      "input": { "text": "￿" },
+      "name": "utf8-3-end"
+    },
+    {
+      "expected": { "nodeId": "0x7da26c38bbcdded5" },
+      "input": { "text": "𐀀" },
+      "name": "utf8-4-first"
+    },
+    {
+      "expected": { "nodeId": "0x6eb1861c2c1fff5a" },
+      "input": { "text": "􏿿" },
+      "name": "utf8-4-end"
+    },
+    {
+      "expected": { "nodeId": "0x48e8823acfa40d89" },
+      "input": { "text": "café" },
+      "name": "precomposed"
+    },
+    {
+      "expected": { "nodeId": "0x14ecc3ece0723bb7" },
+      "input": { "text": "café" },
+      "name": "combining"
+    },
+    {
+      "expected": { "nodeId": "0x6f6d661b9658624a" },
+      "input": { "text": "�" },
+      "name": "replacement"
+    },
+    {
+      "expected": { "nodeId": "0x86e60cf9dd49e381" },
+      "input": { "text": "👩‍💻" },
+      "name": "astral-and-joiner"
+    },
+    {
+      "expected": { "nodeId": "0x40d15a90de7888b6" },
+      "input": { "text": "知识:ζ/🤔\r\n" },
+      "name": "mixed"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/topology.rs:L53-L76",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

@@ -1162,3 +1162,30 @@ for (const layer of [Bm25Memory, MultiSignalMemory]) {
 NODE
 )
 ```
+
+## Phase 4 拓扑节点 ID 与邻域足迹
+
+使用固定提交公开的 `node_id_for`、`NeighborMassFootprint` 和 `neighbor_mass_role_similarity`。通过原始 `Serialize` 读取 8 个字，u64 使用带 `0x` 前缀的 16 位十六进制，f32 用 8 位十六进制记录位值。只在压缩包的 `examples` 目录添加示例。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in topology-id neighbor-mass; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm run build:packages
+pnpm exec vp test run topology-id neighbor
+```
+
+20 个字符串覆盖 1 至 4 字节编码、组合形式、空输入、内嵌零和 UTF-16 代理区两侧。邻域文件有 18 组明确输入，另含两种各 11 组的 `series`，每组在两种语言中先验证两侧共 `2 × count` 个不同 ID。`sequence` 使用 `[0, count)` 和 `[2000, 2000 + count)`。`record` 对同一范围的 i 分别映射 `lab-a-i`、`lab-b-i`。这些均为可比样本，近似重叠的限制见 [UP-037](../../docs/references/upstream-issues.md#up-037)。

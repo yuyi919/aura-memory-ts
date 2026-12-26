@@ -130,6 +130,8 @@ export { SourceCredibility } from "./credibility.ts"
 export { SalienceScorer, type SalienceWeights, type SalienceResult } from "./salience.ts"
 export { makeProvenanceRanker } from "./provenance.ts"
 export { findSimilarMemoryPairs } from "./pairs.ts"
+export { nodeIdFor, type NodeId } from "./topology-id.ts"
+export { NeighborMassFootprint, neighborMassRoleSimilarity } from "./neighbor-mass.ts"
 export { makeStructuralGraph, type StructuralGraph } from "./structural.ts"
 export type { StructuralRecord } from "./model.ts"
 

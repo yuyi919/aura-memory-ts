@@ -1,9 +1,11 @@
 ---
 id: TASK-5.2
 title: 4.2 实现时间窗口因果模式挖掘、拓扑图与邻域足迹
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-19T21:27:57Z'
+updated_date: '2026-12-26T12:25:52Z'
 labels:
   - phase-4
   - causal
@@ -44,3 +46,9 @@ ordinal: 24000
 <!-- DOD:BEGIN -->
 - [ ] #1 补充因果提升度与反事实拦截测试用例
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+先用 TASK-5.13 验证确定性节点 ID、512 位邻域足迹及饱和边界。后续独立对照拓扑边变更和精确集合相似度、因果候选及时间配额、因果强度与反例门控。每片保留 Rust 真值与产品不变量，单独运行完整验证和审查。
+<!-- SECTION:PLAN:END -->
