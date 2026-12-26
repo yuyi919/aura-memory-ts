@@ -144,16 +144,8 @@ const parseInspection = Schema.decodeUnknownSync(BeliefInspectionInput, {
 // @aura-issue UP-022 (docs/references/upstream-issues.md#up-022)
 export function decodeInspection(input: BeliefInspectionInput) {
   const copy = captureFields(input, { optional: ["limit"] })
-  copy.records = captureList(copy.records, (item) => {
-    const row = captureFields(item)
-    row.tags = captureList(row.tags, (tag) => tag)
-    return row
-  })
-  copy.beliefs = captureList(copy.beliefs, (item) => {
-    const row = captureFields(item)
-    row.recordIds = captureList(row.recordIds, (id) => id)
-    return row
-  })
+  copy.records = captureList(copy.records, (item) => captureFields(item, { lists: ["tags"] }))
+  copy.beliefs = captureList(copy.beliefs, (item) => captureFields(item, { lists: ["recordIds"] }))
   const inspection = parseInspection(copy)
   const { namespace } = inspection
   if (!validId(namespace)) throw new TypeError("Invalid inspection namespace")

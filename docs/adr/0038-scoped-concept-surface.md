@@ -20,10 +20,16 @@ TASK-5.7 接续 [ADR 0037](0037-scoped-concept-discovery.md) 的只读候选。[
 - 逐项采集候选。先复制当前候选中作为数据属性的列表，再逐个求值访问器并立即复制返回的列表。来源、词项和标签列表只接收连续的自有数据元素。后读访问器不能改写已采集的范围或来源。调用方仍需提供稳定快照，不能隔离任意代理或提前改写尚未读取项的外部副作用。
 - 只对匹配项执行 10 / 5 / 3 配额。可传更小的非负安全整数上限。输出复制来源并附 `unverifiedBeliefIds`，保留原数组顺序，不回写记录、信念、统计或排序状态。`concept.rs` 与 `epistemic_runtime.rs` 仍为 `partial/temp`。
 
+### 同一规则用于来源输入
+
+TASK-5.8 扩查[信念检查](../../packages/service-memory/src/belief-input.ts)和[概念发现](../../packages/service-memory/src/concept-input.ts)。只复制对象字段会留下数组引用，读取置信度时能把原本的两条来源替换成一条，读取稳定性时能让两个独立信念共享记录。前置复制来源 ID 与标签可在这些入口复用同一规则，无需改变常规输入的排序和匹配。宿主应提供普通数据数组。这是 TS 接口的快照问题。
+
 ## 可重复证据
 
 - 在 Linux 按[夹具说明](../../scripts/fixtures/README.md#phase-4-概念展示)运行固定提交 `739081e6` 的公开运行时。1 与 4 线程结果逐字节相同。16 组[兼容样本](../../fixtures/golden/phase-4/concept-surface.json)覆盖模式、单精度阈值、来源、并列和配额。正序、倒序分别比对全部上游输出字段。
 - `pnpm exec vp test run concept-surface concept-window` 在 Node 26 运行。另在 Chromium 156 复测相同的 16 组对照和 10 项[产品测试](../../packages/service-memory/tests/concept-window.test.ts)。其中 [5 组观察](../../fixtures/golden/phase-4/concept-window.json)保留原版榜单和漏项，单独断言 TS 在 5 个场景都能找到目标。未验证持久化索引、鉴权服务、后台重新发现或召回重排。
+
+- `pnpm exec vp test run concept-safety inspection-safety` 新增四个反例，覆盖相邻字段改变记录 ID、信念标签和记录标签。固定版 31 组发现与 31 组检查的 Rust 样本不变。
 
 ## 回滚与复查条件
 

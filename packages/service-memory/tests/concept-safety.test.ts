@@ -239,3 +239,31 @@ test("validate hidden record boundaries before reading an accessor", () => {
     expect(reads).toBe(0)
   }
 })
+
+test("consensus getters cannot replace the seed's evidence or labels", () => {
+  const ids = ["a"]
+  const tags = ["orchard"]
+  const observed = {
+    ...seed("north", ids, tags),
+    get confidence() {
+      ids[0] = "b"
+      tags[0] = "unrelated"
+      return 1
+    },
+  }
+  expect(discoverConcepts({ ...input, beliefs: [observed, right] })).toStrictEqual(
+    discoverConcepts(input),
+  )
+})
+
+test("a content getter cannot modify the tag constraint of a record already supplied", () => {
+  const tags = ["foreign"]
+  const record = {
+    ...row("a", tags),
+    get content() {
+      tags[0] = "orchard"
+      return content
+    },
+  }
+  expect(discoverConcepts({ ...input, records: [record, row("b")] }).candidates).toStrictEqual([])
+})
