@@ -1,0 +1,2272 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 0.0,
+            "avgVolatility": -0.0,
+            "beliefIds": ["a"],
+            "beliefKeys": ["lab:claim0:fact"],
+            "highVolatilityBeliefCount": 0,
+            "id": "ef851660593d645f",
+            "maxConflictMass": -0.0,
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "sharedTags": [],
+            "totalConflictMass": -0.0,
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "summary": {
+          "avgStability": 0.0,
+          "avgVolatility": 0.0,
+          "contradictionClusterCount": 1,
+          "empty": 0,
+          "highVolatilityCount": 0,
+          "lowStabilityCount": 1,
+          "resolved": 0,
+          "singleton": 0,
+          "totalBeliefs": 1,
+          "unresolved": 1,
+          "volatilityBands": {
+            "high": 0,
+            "low": 1,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": -0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 0.0,
+            "state": "unresolved",
+            "volatility": -0.0
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "negative-zero"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 0.0,
+            "avgVolatility": 0.0,
+            "beliefIds": ["a", "b"],
+            "beliefKeys": ["lab:claim0:fact", "lab:claim1:fact"],
+            "highVolatilityBeliefCount": 0,
+            "id": "500db7f049578fb2",
+            "maxConflictMass": -0.0,
+            "namespace": "lab",
+            "recordIds": ["r", "s"],
+            "sharedTags": ["tag"],
+            "totalConflictMass": 0.0,
+            "unresolvedBeliefCount": 2
+          }
+        ],
+        "summary": {
+          "avgStability": 0.0,
+          "avgVolatility": 0.0,
+          "contradictionClusterCount": 1,
+          "empty": 0,
+          "highVolatilityCount": 0,
+          "lowStabilityCount": 2,
+          "resolved": 0,
+          "singleton": 0,
+          "totalBeliefs": 2,
+          "unresolved": 2,
+          "volatilityBands": {
+            "high": 0,
+            "low": 2,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 0.0,
+            "state": "unresolved",
+            "volatility": 0.0
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": -0.0,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 0.0,
+            "state": "unresolved",
+            "volatility": -0.0
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": ["tag"]
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": ["tag"]
+          }
+        ]
+      },
+      "name": "positive-then-negative-zero"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 0.0,
+            "avgVolatility": 0.0,
+            "beliefIds": ["a", "b"],
+            "beliefKeys": ["lab:claim0:fact", "lab:claim1:fact"],
+            "highVolatilityBeliefCount": 0,
+            "id": "500db7f049578fb2",
+            "maxConflictMass": 0.0,
+            "namespace": "lab",
+            "recordIds": ["r", "s"],
+            "sharedTags": ["tag"],
+            "totalConflictMass": 0.0,
+            "unresolvedBeliefCount": 2
+          }
+        ],
+        "summary": {
+          "avgStability": 0.0,
+          "avgVolatility": 0.0,
+          "contradictionClusterCount": 1,
+          "empty": 0,
+          "highVolatilityCount": 0,
+          "lowStabilityCount": 2,
+          "resolved": 0,
+          "singleton": 0,
+          "totalBeliefs": 2,
+          "unresolved": 2,
+          "volatilityBands": {
+            "high": 0,
+            "low": 2,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": -0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 0.0,
+            "state": "unresolved",
+            "volatility": -0.0
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 0.0,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 0.0,
+            "state": "unresolved",
+            "volatility": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": ["tag"]
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": ["tag"]
+          }
+        ]
+      },
+      "name": "negative-then-positive-zero"
+    },
+    {
+      "expected": {
+        "clusters": [],
+        "summary": {
+          "avgStability": 0.0,
+          "avgVolatility": 0.0,
+          "contradictionClusterCount": 0,
+          "empty": 0,
+          "highVolatilityCount": 0,
+          "lowStabilityCount": 0,
+          "resolved": 0,
+          "singleton": 0,
+          "totalBeliefs": 0,
+          "unresolved": 0,
+          "volatilityBands": {
+            "high": 0,
+            "low": 0,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [],
+        "namespace": "lab",
+        "records": []
+      },
+      "name": "empty-snapshot"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 0.0,
+            "avgVolatility": 0.0,
+            "beliefIds": ["claim6"],
+            "beliefKeys": ["lab:claim0:fact"],
+            "highVolatilityBeliefCount": 0,
+            "id": "c888cdfde5a7422",
+            "maxConflictMass": 0.0,
+            "namespace": "lab",
+            "recordIds": [],
+            "sharedTags": [],
+            "totalConflictMass": 0.0,
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "summary": {
+          "avgStability": 0.0,
+          "avgVolatility": 0.0,
+          "contradictionClusterCount": 1,
+          "empty": 1,
+          "highVolatilityCount": 0,
+          "lowStabilityCount": 1,
+          "resolved": 0,
+          "singleton": 0,
+          "totalBeliefs": 1,
+          "unresolved": 0,
+          "volatilityBands": {
+            "high": 0,
+            "low": 1,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "claim6",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": [],
+            "stability": 0.0,
+            "state": "empty",
+            "volatility": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "records": []
+      },
+      "name": "empty-belief"
+    },
+    {
+      "expected": {
+        "clusters": [],
+        "summary": {
+          "avgStability": 2.5,
+          "avgVolatility": 0.09999999403953552,
+          "contradictionClusterCount": 0,
+          "empty": 0,
+          "highVolatilityCount": 0,
+          "lowStabilityCount": 0,
+          "resolved": 1,
+          "singleton": 1,
+          "totalBeliefs": 2,
+          "unresolved": 0,
+          "volatilityBands": {
+            "high": 0,
+            "low": 1,
+            "medium": 1
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 2.0,
+            "state": "resolved",
+            "volatility": 0.0
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 0.0,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 3.0,
+            "state": "singleton",
+            "volatility": 0.19999998807907104
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": ["x"]
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": ["x"]
+          }
+        ]
+      },
+      "name": "healthy-resolved-and-singleton"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 1.0,
+            "avgVolatility": 0.0,
+            "beliefIds": ["a"],
+            "beliefKeys": ["lab:claim0:fact"],
+            "highVolatilityBeliefCount": 0,
+            "id": "ef851660593d645f",
+            "maxConflictMass": 0.0,
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "sharedTags": [],
+            "totalConflictMass": 0.0,
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "summary": {
+          "avgStability": 1.5,
+          "avgVolatility": 0.0,
+          "contradictionClusterCount": 1,
+          "empty": 0,
+          "highVolatilityCount": 0,
+          "lowStabilityCount": 1,
+          "resolved": 1,
+          "singleton": 1,
+          "totalBeliefs": 2,
+          "unresolved": 0,
+          "volatilityBands": {
+            "high": 0,
+            "low": 2,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 1.0,
+            "state": "singleton",
+            "volatility": 0.0
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 0.0,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 2.0,
+            "state": "resolved",
+            "volatility": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "low-stability-inclusive"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 3.0,
+            "avgVolatility": 0.0,
+            "beliefIds": ["a"],
+            "beliefKeys": ["lab:claim0:fact"],
+            "highVolatilityBeliefCount": 0,
+            "id": "ef851660593d645f",
+            "maxConflictMass": 0.0,
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "sharedTags": [],
+            "totalConflictMass": 0.0,
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "summary": {
+          "avgStability": 3.0,
+          "avgVolatility": 0.0,
+          "contradictionClusterCount": 1,
+          "empty": 0,
+          "highVolatilityCount": 0,
+          "lowStabilityCount": 0,
+          "resolved": 0,
+          "singleton": 0,
+          "totalBeliefs": 1,
+          "unresolved": 1,
+          "volatilityBands": {
+            "high": 0,
+            "low": 1,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 3.0,
+            "state": "unresolved",
+            "volatility": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "unresolved-only"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 2.0,
+            "avgVolatility": 0.0,
+            "beliefIds": ["a"],
+            "beliefKeys": ["lab:claim0:fact"],
+            "highVolatilityBeliefCount": 0,
+            "id": "ef851660593d645f",
+            "maxConflictMass": 1.401298464324817e-45,
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "sharedTags": [],
+            "totalConflictMass": 1.401298464324817e-45,
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "summary": {
+          "avgStability": 2.0,
+          "avgVolatility": 0.0,
+          "contradictionClusterCount": 1,
+          "empty": 0,
+          "highVolatilityCount": 0,
+          "lowStabilityCount": 0,
+          "resolved": 1,
+          "singleton": 0,
+          "totalBeliefs": 1,
+          "unresolved": 0,
+          "volatilityBands": {
+            "high": 0,
+            "low": 1,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 1.401298464324817e-45,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 2.0,
+            "state": "resolved",
+            "volatility": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "minimum-positive-conflict"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 3.0,
+            "avgVolatility": 1.0,
+            "beliefIds": ["d"],
+            "beliefKeys": ["lab:claim3:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "48b4e60784e48cbc",
+            "maxConflictMass": 2.5,
+            "namespace": "lab",
+            "recordIds": ["t"],
+            "sharedTags": [],
+            "totalConflictMass": 2.5,
+            "unresolvedBeliefCount": 0
+          },
+          {
+            "avgStability": 0.5,
+            "avgVolatility": 0.05000000074505806,
+            "beliefIds": ["a", "b"],
+            "beliefKeys": ["lab:claim0:fact", "lab:claim1:fact"],
+            "highVolatilityBeliefCount": 0,
+            "id": "500db7f049578fb2",
+            "maxConflictMass": 1.25,
+            "namespace": "lab",
+            "recordIds": ["r", "s"],
+            "sharedTags": ["x"],
+            "totalConflictMass": 1.25,
+            "unresolvedBeliefCount": 1
+          },
+          {
+            "avgStability": 0.0,
+            "avgVolatility": 0.0,
+            "beliefIds": ["c"],
+            "beliefKeys": ["lab:claim2:fact"],
+            "highVolatilityBeliefCount": 0,
+            "id": "3e3a7b5ffa0dc9e7",
+            "maxConflictMass": 0.0,
+            "namespace": "lab",
+            "recordIds": [],
+            "sharedTags": [],
+            "totalConflictMass": 0.0,
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "summary": {
+          "avgStability": 1.0,
+          "avgVolatility": 0.2750000059604645,
+          "contradictionClusterCount": 3,
+          "empty": 1,
+          "highVolatilityCount": 1,
+          "lowStabilityCount": 3,
+          "resolved": 1,
+          "singleton": 1,
+          "totalBeliefs": 4,
+          "unresolved": 1,
+          "volatilityBands": {
+            "high": 1,
+            "low": 2,
+            "medium": 1
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 1.0,
+            "state": "singleton",
+            "volatility": 0.0
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 1.25,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 0.0,
+            "state": "unresolved",
+            "volatility": 0.10000000149011612
+          },
+          {
+            "beliefId": "c",
+            "conflictMass": 0.0,
+            "key": "lab:claim2:fact",
+            "namespace": "lab",
+            "recordIds": [],
+            "stability": 0.0,
+            "state": "empty",
+            "volatility": 0.0
+          },
+          {
+            "beliefId": "d",
+            "conflictMass": 2.5,
+            "key": "lab:claim3:fact",
+            "namespace": "lab",
+            "recordIds": ["t"],
+            "stability": 3.0,
+            "state": "resolved",
+            "volatility": 1.0
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": ["x"]
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": ["x"]
+          },
+          {
+            "id": "t",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "all-states"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 4.0,
+            "avgVolatility": 0.1875,
+            "beliefIds": ["a", "b"],
+            "beliefKeys": ["lab:claim1:fact", "lab:claim0:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "500db7f049578fb2",
+            "maxConflictMass": 0.5,
+            "namespace": "lab",
+            "recordIds": ["a", "c", "z"],
+            "sharedTags": [],
+            "totalConflictMass": 0.5,
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "summary": {
+          "avgStability": 4.0,
+          "avgVolatility": 0.1875,
+          "contradictionClusterCount": 1,
+          "empty": 0,
+          "highVolatilityCount": 1,
+          "lowStabilityCount": 1,
+          "resolved": 1,
+          "singleton": 0,
+          "totalBeliefs": 2,
+          "unresolved": 1,
+          "volatilityBands": {
+            "high": 1,
+            "low": 0,
+            "medium": 1
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "b",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["z", "a"],
+            "stability": 7.0,
+            "state": "resolved",
+            "volatility": 0.25
+          },
+          {
+            "beliefId": "a",
+            "conflictMass": 0.5,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["c", "z"],
+            "stability": 1.0,
+            "state": "unresolved",
+            "volatility": 0.125
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "z",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "id": "a",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "id": "c",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "shared-record-without-tags"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 1.5,
+            "avgVolatility": 0.20000000298023224,
+            "beliefIds": ["a", "b"],
+            "beliefKeys": ["lab:claim0:fact", "lab:claim1:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "500db7f049578fb2",
+            "maxConflictMass": 1.2000000476837158,
+            "namespace": "lab",
+            "recordIds": ["r", "s", "t"],
+            "sharedTags": ["same"],
+            "totalConflictMass": 2.0,
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "summary": {
+          "avgStability": 1.5,
+          "avgVolatility": 0.20000000298023224,
+          "contradictionClusterCount": 1,
+          "empty": 0,
+          "highVolatilityCount": 1,
+          "lowStabilityCount": 1,
+          "resolved": 0,
+          "singleton": 1,
+          "totalBeliefs": 2,
+          "unresolved": 1,
+          "volatilityBands": {
+            "high": 1,
+            "low": 0,
+            "medium": 1
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.800000011920929,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r", "s"],
+            "stability": 1.0,
+            "state": "unresolved",
+            "volatility": 0.10000000149011612
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 1.2000000476837158,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["t"],
+            "stability": 2.0,
+            "state": "singleton",
+            "volatility": 0.30000001192092896
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": ["x", "x", "same"]
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": ["x", "same"]
+          },
+          {
+            "id": "t",
+            "namespace": "lab",
+            "tags": ["y", "same"]
+          }
+        ]
+      },
+      "name": "shared-tag-counts-beliefs"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 1.5,
+            "avgVolatility": 0.5,
+            "beliefIds": ["a", "b"],
+            "beliefKeys": ["lab:claim0:fact", "lab:claim1:fact"],
+            "highVolatilityBeliefCount": 2,
+            "id": "500db7f049578fb2",
+            "maxConflictMass": 0.0,
+            "namespace": "lab",
+            "recordIds": ["r", "s"],
+            "sharedTags": ["a", "b", "c", "d"],
+            "totalConflictMass": 0.0,
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "summary": {
+          "avgStability": 1.5,
+          "avgVolatility": 0.5,
+          "contradictionClusterCount": 1,
+          "empty": 0,
+          "highVolatilityCount": 2,
+          "lowStabilityCount": 1,
+          "resolved": 1,
+          "singleton": 1,
+          "totalBeliefs": 2,
+          "unresolved": 0,
+          "volatilityBands": {
+            "high": 2,
+            "low": 0,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 0.0,
+            "state": "singleton",
+            "volatility": 0.5
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 0.0,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 3.0,
+            "state": "resolved",
+            "volatility": 0.5
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": ["x", "b", "c", "a", "d"]
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": ["d", "b", "a", "c", "y"]
+          }
+        ]
+      },
+      "name": "shared-tags-not-truncated"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 1.0,
+            "avgVolatility": 0.0,
+            "beliefIds": ["a"],
+            "beliefKeys": ["lab:claim0:fact"],
+            "highVolatilityBeliefCount": 0,
+            "id": "ef851660593d645f",
+            "maxConflictMass": 0.0,
+            "namespace": "lab",
+            "recordIds": ["r", "s"],
+            "sharedTags": ["a", "b", "c"],
+            "totalConflictMass": 0.0,
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "summary": {
+          "avgStability": 1.0,
+          "avgVolatility": 0.0,
+          "contradictionClusterCount": 1,
+          "empty": 0,
+          "highVolatilityCount": 0,
+          "lowStabilityCount": 1,
+          "resolved": 1,
+          "singleton": 0,
+          "totalBeliefs": 1,
+          "unresolved": 0,
+          "volatilityBands": {
+            "high": 0,
+            "low": 1,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r", "s"],
+            "stability": 1.0,
+            "state": "resolved",
+            "volatility": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": ["x", "b", "a", "d"]
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": ["d", "c", "x"]
+          }
+        ]
+      },
+      "name": "fallback-first-three-tags"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 0.5,
+            "avgVolatility": 0.25,
+            "beliefIds": ["", "🌌"],
+            "beliefKeys": ["lab:claim1:fact", "lab:claim0:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "625fd3ec2c4059ae",
+            "maxConflictMass": 2.5,
+            "namespace": "lab",
+            "recordIds": ["", "🌌"],
+            "sharedTags": ["海", "", "🌌"],
+            "totalConflictMass": 2.5,
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "summary": {
+          "avgStability": 0.5,
+          "avgVolatility": 0.25,
+          "contradictionClusterCount": 1,
+          "empty": 0,
+          "highVolatilityCount": 1,
+          "lowStabilityCount": 2,
+          "resolved": 0,
+          "singleton": 1,
+          "totalBeliefs": 2,
+          "unresolved": 1,
+          "volatilityBands": {
+            "high": 1,
+            "low": 1,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "🌌",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["🌌"],
+            "stability": 1.0,
+            "state": "singleton",
+            "volatility": 0.0
+          },
+          {
+            "beliefId": "",
+            "conflictMass": 2.5,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": [""],
+            "stability": 0.0,
+            "state": "unresolved",
+            "volatility": 0.5
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "🌌",
+            "namespace": "lab",
+            "tags": ["🌌", "", "海"]
+          },
+          {
+            "id": "",
+            "namespace": "lab",
+            "tags": ["", "海", "🌌"]
+          }
+        ]
+      },
+      "name": "unicode-byte-order"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 0.0,
+            "avgVolatility": 0.30000001192092896,
+            "beliefIds": ["b"],
+            "beliefKeys": ["lab:claim1:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "2642d98f76c3a2a3",
+            "maxConflictMass": 0.0,
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "sharedTags": ["tag"],
+            "totalConflictMass": 0.0,
+            "unresolvedBeliefCount": 0
+          },
+          {
+            "avgStability": 0.0,
+            "avgVolatility": 0.10000000149011612,
+            "beliefIds": ["a"],
+            "beliefKeys": ["lab:claim0:fact"],
+            "highVolatilityBeliefCount": 0,
+            "id": "ef851660593d645f",
+            "maxConflictMass": 0.0,
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "sharedTags": ["Tag"],
+            "totalConflictMass": 0.0,
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "summary": {
+          "avgStability": 0.0,
+          "avgVolatility": 0.20000000298023224,
+          "contradictionClusterCount": 2,
+          "empty": 0,
+          "highVolatilityCount": 1,
+          "lowStabilityCount": 2,
+          "resolved": 0,
+          "singleton": 1,
+          "totalBeliefs": 2,
+          "unresolved": 1,
+          "volatilityBands": {
+            "high": 1,
+            "low": 0,
+            "medium": 1
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 0.0,
+            "state": "unresolved",
+            "volatility": 0.10000000149011612
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 0.0,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 0.0,
+            "state": "singleton",
+            "volatility": 0.30000001192092896
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": ["Tag"]
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": ["tag"]
+          }
+        ]
+      },
+      "name": "tag-case-sensitive"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 1.0,
+            "avgVolatility": 0.0,
+            "beliefIds": ["a"],
+            "beliefKeys": ["lab:claim0:fact"],
+            "highVolatilityBeliefCount": 0,
+            "id": "ef851660593d645f",
+            "maxConflictMass": 0.0,
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "sharedTags": ["x"],
+            "totalConflictMass": 0.0,
+            "unresolvedBeliefCount": 0
+          },
+          {
+            "avgStability": 1.0,
+            "avgVolatility": 0.0,
+            "beliefIds": ["c"],
+            "beliefKeys": ["lab:claim2:fact"],
+            "highVolatilityBeliefCount": 0,
+            "id": "3e3a7b5ffa0dc9e7",
+            "maxConflictMass": 0.0,
+            "namespace": "lab",
+            "recordIds": ["t"],
+            "sharedTags": ["y"],
+            "totalConflictMass": 0.0,
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "summary": {
+          "avgStability": 1.3333333730697632,
+          "avgVolatility": 0.0,
+          "contradictionClusterCount": 2,
+          "empty": 0,
+          "highVolatilityCount": 0,
+          "lowStabilityCount": 2,
+          "resolved": 3,
+          "singleton": 0,
+          "totalBeliefs": 3,
+          "unresolved": 0,
+          "volatilityBands": {
+            "high": 0,
+            "low": 3,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 1.0,
+            "state": "resolved",
+            "volatility": 0.0
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 0.0,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 2.0,
+            "state": "resolved",
+            "volatility": 0.0
+          },
+          {
+            "beliefId": "c",
+            "conflictMass": 0.0,
+            "key": "lab:claim2:fact",
+            "namespace": "lab",
+            "recordIds": ["t"],
+            "stability": 1.0,
+            "state": "resolved",
+            "volatility": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": ["x"]
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": ["x", "y"]
+          },
+          {
+            "id": "t",
+            "namespace": "lab",
+            "tags": ["y"]
+          }
+        ]
+      },
+      "name": "healthy-bridge-filtered"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 5592405.5,
+            "avgVolatility": 0.3333333432674408,
+            "beliefIds": ["a", "b", "c"],
+            "beliefKeys": ["lab:claim2:fact", "lab:claim1:fact", "lab:claim0:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "f4242819fe58d16c",
+            "maxConflictMass": 16777216.0,
+            "namespace": "lab",
+            "recordIds": ["r", "s", "t"],
+            "sharedTags": ["link"],
+            "totalConflictMass": 16777216.0,
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "summary": {
+          "avgStability": 5592405.5,
+          "avgVolatility": 0.3333333432674408,
+          "contradictionClusterCount": 1,
+          "empty": 0,
+          "highVolatilityCount": 1,
+          "lowStabilityCount": 2,
+          "resolved": 1,
+          "singleton": 1,
+          "totalBeliefs": 3,
+          "unresolved": 1,
+          "volatilityBands": {
+            "high": 1,
+            "low": 2,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "c",
+            "conflictMass": 1.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["t"],
+            "stability": 1.0,
+            "state": "resolved",
+            "volatility": 5.960464477539063e-8
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 1.0,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["s", "r"],
+            "stability": 1.0,
+            "state": "singleton",
+            "volatility": 5.960464477539063e-8
+          },
+          {
+            "beliefId": "a",
+            "conflictMass": 16777216.0,
+            "key": "lab:claim2:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 16777216.0,
+            "state": "unresolved",
+            "volatility": 1.0
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": ["link"]
+          },
+          {
+            "id": "t",
+            "namespace": "lab",
+            "tags": ["link"]
+          }
+        ]
+      },
+      "name": "record-to-tag-chain-f32-order"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 2.0,
+            "avgVolatility": 0.20000001788139343,
+            "beliefIds": ["b"],
+            "beliefKeys": ["lab:claim1:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "2642d98f76c3a2a3",
+            "maxConflictMass": 0.0,
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "sharedTags": [],
+            "totalConflictMass": 0.0,
+            "unresolvedBeliefCount": 0
+          },
+          {
+            "avgStability": 2.0,
+            "avgVolatility": 0.20000000298023224,
+            "beliefIds": ["a"],
+            "beliefKeys": ["lab:claim0:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "ef851660593d645f",
+            "maxConflictMass": 100.0,
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "sharedTags": [],
+            "totalConflictMass": 100.0,
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "summary": {
+          "avgStability": 2.0,
+          "avgVolatility": 0.20000001788139343,
+          "contradictionClusterCount": 2,
+          "empty": 0,
+          "highVolatilityCount": 2,
+          "lowStabilityCount": 0,
+          "resolved": 1,
+          "singleton": 1,
+          "totalBeliefs": 2,
+          "unresolved": 0,
+          "volatilityBands": {
+            "high": 2,
+            "low": 0,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 100.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 2.0,
+            "state": "resolved",
+            "volatility": 0.20000000298023224
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 0.0,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 2.0,
+            "state": "singleton",
+            "volatility": 0.20000001788139343
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "volatility-before-conflict"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 0.0,
+            "avgVolatility": 0.25,
+            "beliefIds": ["c"],
+            "beliefKeys": ["lab:claim2:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "3e3a7b5ffa0dc9e7",
+            "maxConflictMass": 4.0,
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "sharedTags": [],
+            "totalConflictMass": 4.0,
+            "unresolvedBeliefCount": 1
+          },
+          {
+            "avgStability": 1.0,
+            "avgVolatility": 0.25,
+            "beliefIds": ["a", "b"],
+            "beliefKeys": ["lab:claim0:fact", "lab:claim1:fact"],
+            "highVolatilityBeliefCount": 2,
+            "id": "500db7f049578fb2",
+            "maxConflictMass": 2.0,
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "sharedTags": [],
+            "totalConflictMass": 3.0,
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "summary": {
+          "avgStability": 0.6666666865348816,
+          "avgVolatility": 0.25,
+          "contradictionClusterCount": 2,
+          "empty": 0,
+          "highVolatilityCount": 3,
+          "lowStabilityCount": 3,
+          "resolved": 0,
+          "singleton": 2,
+          "totalBeliefs": 3,
+          "unresolved": 1,
+          "volatilityBands": {
+            "high": 3,
+            "low": 0,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 1.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 1.0,
+            "state": "singleton",
+            "volatility": 0.25
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 2.0,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 1.0,
+            "state": "singleton",
+            "volatility": 0.25
+          },
+          {
+            "beliefId": "c",
+            "conflictMass": 4.0,
+            "key": "lab:claim2:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 0.0,
+            "state": "unresolved",
+            "volatility": 0.25
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "total-conflict-before-size"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 1.0,
+            "avgVolatility": 0.25,
+            "beliefIds": ["b", "c"],
+            "beliefKeys": ["lab:claim1:fact", "lab:claim2:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "1cf82eb9ed0ad60f",
+            "maxConflictMass": 2.0,
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "sharedTags": [],
+            "totalConflictMass": 3.0,
+            "unresolvedBeliefCount": 0
+          },
+          {
+            "avgStability": 0.0,
+            "avgVolatility": 0.25,
+            "beliefIds": ["a"],
+            "beliefKeys": ["lab:claim0:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "ef851660593d645f",
+            "maxConflictMass": 3.0,
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "sharedTags": [],
+            "totalConflictMass": 3.0,
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "summary": {
+          "avgStability": 0.6666666865348816,
+          "avgVolatility": 0.25,
+          "contradictionClusterCount": 2,
+          "empty": 0,
+          "highVolatilityCount": 2,
+          "lowStabilityCount": 3,
+          "resolved": 0,
+          "singleton": 2,
+          "totalBeliefs": 3,
+          "unresolved": 1,
+          "volatilityBands": {
+            "high": 2,
+            "low": 0,
+            "medium": 1
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 3.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 0.0,
+            "state": "unresolved",
+            "volatility": 0.25
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 1.0,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 1.0,
+            "state": "singleton",
+            "volatility": 0.125
+          },
+          {
+            "beliefId": "c",
+            "conflictMass": 2.0,
+            "key": "lab:claim2:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 1.0,
+            "state": "singleton",
+            "volatility": 0.375
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "larger-cluster-breaks-tie"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 3.0,
+            "avgVolatility": 0.25,
+            "beliefIds": ["a"],
+            "beliefKeys": ["lab:claim2:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "ef851660593d645f",
+            "maxConflictMass": 1.0,
+            "namespace": "lab",
+            "recordIds": ["t"],
+            "sharedTags": [],
+            "totalConflictMass": 1.0,
+            "unresolvedBeliefCount": 0
+          },
+          {
+            "avgStability": 1.0,
+            "avgVolatility": 0.25,
+            "beliefIds": ["b"],
+            "beliefKeys": ["lab:claim1:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "2642d98f76c3a2a3",
+            "maxConflictMass": 1.0,
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "sharedTags": [],
+            "totalConflictMass": 1.0,
+            "unresolvedBeliefCount": 0
+          },
+          {
+            "avgStability": 0.0,
+            "avgVolatility": 0.25,
+            "beliefIds": ["z"],
+            "beliefKeys": ["lab:claim0:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "e1aa8db3a7587b6c",
+            "maxConflictMass": 1.0,
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "sharedTags": [],
+            "totalConflictMass": 1.0,
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "summary": {
+          "avgStability": 1.3333333730697632,
+          "avgVolatility": 0.25,
+          "contradictionClusterCount": 3,
+          "empty": 0,
+          "highVolatilityCount": 3,
+          "lowStabilityCount": 2,
+          "resolved": 1,
+          "singleton": 1,
+          "totalBeliefs": 3,
+          "unresolved": 1,
+          "volatilityBands": {
+            "high": 3,
+            "low": 0,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "z",
+            "conflictMass": 1.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 0.0,
+            "state": "unresolved",
+            "volatility": 0.25
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 1.0,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 1.0,
+            "state": "singleton",
+            "volatility": 0.25
+          },
+          {
+            "beliefId": "a",
+            "conflictMass": 1.0,
+            "key": "lab:claim2:fact",
+            "namespace": "lab",
+            "recordIds": ["t"],
+            "stability": 3.0,
+            "state": "resolved",
+            "volatility": 0.25
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "id": "t",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "stable-complete-tie"
+    },
+    {
+      "expected": {
+        "clusters": [],
+        "summary": {
+          "avgStability": 2.0,
+          "avgVolatility": 0.04999999701976776,
+          "contradictionClusterCount": 0,
+          "empty": 0,
+          "highVolatilityCount": 0,
+          "lowStabilityCount": 0,
+          "resolved": 1,
+          "singleton": 0,
+          "totalBeliefs": 1,
+          "unresolved": 0,
+          "volatilityBands": {
+            "high": 0,
+            "low": 1,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 2.0,
+            "state": "resolved",
+            "volatility": 0.04999999701976776
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "below-medium"
+    },
+    {
+      "expected": {
+        "clusters": [],
+        "summary": {
+          "avgStability": 2.0,
+          "avgVolatility": 0.05000000074505806,
+          "contradictionClusterCount": 0,
+          "empty": 0,
+          "highVolatilityCount": 0,
+          "lowStabilityCount": 0,
+          "resolved": 1,
+          "singleton": 0,
+          "totalBeliefs": 1,
+          "unresolved": 0,
+          "volatilityBands": {
+            "high": 0,
+            "low": 0,
+            "medium": 1
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 2.0,
+            "state": "resolved",
+            "volatility": 0.05000000074505806
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "at-medium"
+    },
+    {
+      "expected": {
+        "clusters": [],
+        "summary": {
+          "avgStability": 2.0,
+          "avgVolatility": 0.05000000447034836,
+          "contradictionClusterCount": 0,
+          "empty": 0,
+          "highVolatilityCount": 0,
+          "lowStabilityCount": 0,
+          "resolved": 1,
+          "singleton": 0,
+          "totalBeliefs": 1,
+          "unresolved": 0,
+          "volatilityBands": {
+            "high": 0,
+            "low": 0,
+            "medium": 1
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 2.0,
+            "state": "resolved",
+            "volatility": 0.05000000447034836
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "above-medium"
+    },
+    {
+      "expected": {
+        "clusters": [],
+        "summary": {
+          "avgStability": 2.0,
+          "avgVolatility": 0.19999998807907104,
+          "contradictionClusterCount": 0,
+          "empty": 0,
+          "highVolatilityCount": 0,
+          "lowStabilityCount": 0,
+          "resolved": 1,
+          "singleton": 0,
+          "totalBeliefs": 1,
+          "unresolved": 0,
+          "volatilityBands": {
+            "high": 0,
+            "low": 0,
+            "medium": 1
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 2.0,
+            "state": "resolved",
+            "volatility": 0.19999998807907104
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "below-high"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 2.0,
+            "avgVolatility": 0.20000000298023224,
+            "beliefIds": ["a"],
+            "beliefKeys": ["lab:claim0:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "ef851660593d645f",
+            "maxConflictMass": 0.0,
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "sharedTags": [],
+            "totalConflictMass": 0.0,
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "summary": {
+          "avgStability": 2.0,
+          "avgVolatility": 0.20000000298023224,
+          "contradictionClusterCount": 1,
+          "empty": 0,
+          "highVolatilityCount": 1,
+          "lowStabilityCount": 0,
+          "resolved": 1,
+          "singleton": 0,
+          "totalBeliefs": 1,
+          "unresolved": 0,
+          "volatilityBands": {
+            "high": 1,
+            "low": 0,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 2.0,
+            "state": "resolved",
+            "volatility": 0.20000000298023224
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "at-high"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 2.0,
+            "avgVolatility": 0.20000001788139343,
+            "beliefIds": ["a"],
+            "beliefKeys": ["lab:claim0:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "ef851660593d645f",
+            "maxConflictMass": 0.0,
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "sharedTags": [],
+            "totalConflictMass": 0.0,
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "summary": {
+          "avgStability": 2.0,
+          "avgVolatility": 0.20000001788139343,
+          "contradictionClusterCount": 1,
+          "empty": 0,
+          "highVolatilityCount": 1,
+          "lowStabilityCount": 0,
+          "resolved": 1,
+          "singleton": 0,
+          "totalBeliefs": 1,
+          "unresolved": 0,
+          "volatilityBands": {
+            "high": 1,
+            "low": 0,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 0.0,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 2.0,
+            "state": "resolved",
+            "volatility": 0.20000001788139343
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "above-high"
+    },
+    {
+      "expected": {
+        "clusters": [],
+        "summary": {
+          "avgStability": 1.0,
+          "avgVolatility": 0.5,
+          "contradictionClusterCount": 2,
+          "empty": 0,
+          "highVolatilityCount": 2,
+          "lowStabilityCount": 1,
+          "resolved": 0,
+          "singleton": 1,
+          "totalBeliefs": 2,
+          "unresolved": 1,
+          "volatilityBands": {
+            "high": 2,
+            "low": 0,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 1.5,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 0.0,
+            "state": "unresolved",
+            "volatility": 0.5
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 3.0,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 2.0,
+            "state": "singleton",
+            "volatility": 0.5
+          }
+        ],
+        "limit": 0,
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "limit-zero"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 2.0,
+            "avgVolatility": 0.5,
+            "beliefIds": ["b"],
+            "beliefKeys": ["lab:claim1:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "2642d98f76c3a2a3",
+            "maxConflictMass": 3.0,
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "sharedTags": [],
+            "totalConflictMass": 3.0,
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "summary": {
+          "avgStability": 1.0,
+          "avgVolatility": 0.5,
+          "contradictionClusterCount": 2,
+          "empty": 0,
+          "highVolatilityCount": 2,
+          "lowStabilityCount": 1,
+          "resolved": 0,
+          "singleton": 1,
+          "totalBeliefs": 2,
+          "unresolved": 1,
+          "volatilityBands": {
+            "high": 2,
+            "low": 0,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 1.5,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 0.0,
+            "state": "unresolved",
+            "volatility": 0.5
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 3.0,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 2.0,
+            "state": "singleton",
+            "volatility": 0.5
+          }
+        ],
+        "limit": 1,
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "limit-one"
+    },
+    {
+      "expected": {
+        "clusters": [
+          {
+            "avgStability": 2.0,
+            "avgVolatility": 0.5,
+            "beliefIds": ["b"],
+            "beliefKeys": ["lab:claim1:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "2642d98f76c3a2a3",
+            "maxConflictMass": 3.0,
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "sharedTags": [],
+            "totalConflictMass": 3.0,
+            "unresolvedBeliefCount": 0
+          },
+          {
+            "avgStability": 0.0,
+            "avgVolatility": 0.5,
+            "beliefIds": ["a"],
+            "beliefKeys": ["lab:claim0:fact"],
+            "highVolatilityBeliefCount": 1,
+            "id": "ef851660593d645f",
+            "maxConflictMass": 1.5,
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "sharedTags": [],
+            "totalConflictMass": 1.5,
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "summary": {
+          "avgStability": 1.0,
+          "avgVolatility": 0.5,
+          "contradictionClusterCount": 2,
+          "empty": 0,
+          "highVolatilityCount": 2,
+          "lowStabilityCount": 1,
+          "resolved": 0,
+          "singleton": 1,
+          "totalBeliefs": 2,
+          "unresolved": 1,
+          "volatilityBands": {
+            "high": 2,
+            "low": 0,
+            "medium": 0
+          }
+        }
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "conflictMass": 1.5,
+            "key": "lab:claim0:fact",
+            "namespace": "lab",
+            "recordIds": ["r"],
+            "stability": 0.0,
+            "state": "unresolved",
+            "volatility": 0.5
+          },
+          {
+            "beliefId": "b",
+            "conflictMass": 3.0,
+            "key": "lab:claim1:fact",
+            "namespace": "lab",
+            "recordIds": ["s"],
+            "stability": 2.0,
+            "state": "singleton",
+            "volatility": 0.5
+          }
+        ],
+        "limit": 1000,
+        "namespace": "lab",
+        "records": [
+          {
+            "id": "r",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "id": "s",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "limit-large"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/epistemic_runtime.rs:L240-L469",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

@@ -207,6 +207,11 @@ try {
     assert.equal(scoreHypothesis(atMidpoint).recency,0.5065252184867859)
     import { resolveBelief } from ${memory}
     const ruling = { group:atMidpoint, previous:null, contradictions:[], opposingIds:[] }
+    import { inspectBeliefs } from ${memory}
+    const emptyView={namespace:"lab",records:[],beliefs:[]}
+    assert.equal(inspectBeliefs(emptyView).summary.totalBeliefs,0)
+    assert.throws(()=>inspectBeliefs({...emptyView,limit:undefined}))
+    assert.throws(()=>inspectBeliefs({...emptyView,records:[{namespace:"foreign",id:"a",tags:[]}]}))
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -458,6 +463,18 @@ try {
     const round: BeliefInput = { group:proofInput, previous:lastWinner, contradictions:opposition, opposingIds:[] }
     const decision: BeliefResolution = resolveBelief(round)
     const consensus: BeliefState = decision.state
+    import { inspectBeliefs, type BeliefInspectionInput, type BeliefInspection, type BeliefRecordTags, type BeliefObservation, type ContradictionCluster, type BeliefInstabilitySummary, type BeliefVolatilityBands } from ${memory}
+    const annotated: BeliefRecordTags = {namespace:"lab",id:"a",tags:["fruit"]}
+    const viewRow: BeliefObservation = {namespace:"lab",beliefId:"b",key:"lab:b",state:consensus,recordIds:["a"],volatility:0,stability:decision.stability,conflictMass:decision.conflictMass}
+    const inspection: BeliefInspectionInput = {namespace:"lab",records:[annotated],beliefs:[viewRow]}
+    const inspected: BeliefInspection = inspectBeliefs(inspection)
+    const clusters: readonly ContradictionCluster[] = inspected.clusters
+    const unstable: BeliefInstabilitySummary = inspected.summary
+    const bands: BeliefVolatilityBands = unstable.volatilityBands
+    // @ts-expect-error an explicit namespace is mandatory
+    inspectBeliefs({records:[annotated],beliefs:[viewRow]})
+    // @ts-expect-error undefined cannot be supplied as an explicit cap
+    inspectBeliefs({...inspection,limit:undefined})
     // @ts-expect-error contradiction edges must be supplied explicitly
     resolveBelief({group:proofInput,previous:null,opposingIds:[]})
     // @ts-expect-error no inherited winner across domains
@@ -562,6 +579,10 @@ try {
       const beliefGroup={namespace:"lab",beliefId:"age",at:0,evidence:[epoch,{...epoch,id:"later",confidence:0.99}]}
       const ruling=resolveBelief({group:beliefGroup,previous:null,opposingIds:[],contradictions:[{left:"epoch",right:"later"}]})
       if(ruling.state!=="unresolved"||ruling.winnerId!==null) throw new Error("belief tie")
+      import { inspectBeliefs } from ${memory}
+      const groupReport=inspectBeliefs({namespace:"lab",records:[{namespace:"lab",id:"epoch",tags:["fruit"]}],
+        beliefs:[{namespace:"lab",beliefId:"age",key:"lab:fruit:fact",state:"singleton",recordIds:["epoch"],volatility:0.2,stability:2,conflictMass:0}]})
+      if(groupReport.summary.volatilityBands.high!==1||groupReport.clusters.length!==1) throw new Error("volatility band")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")
