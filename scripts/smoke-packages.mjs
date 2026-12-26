@@ -128,6 +128,12 @@ try {
     assert.deepEqual(pending.archivedIds,["p"])
     assert.equal(previewMemoryDecay("lab",[{...weak,supersededAt:0}]).archived,0)
     assert.throws(()=>previewMemoryDecay("other",[weak]))
+    import { detectHealthInsights } from ${memory}
+    const atRisk={...weak,graph:{...original,level:1,strength:0.1,record:{...original.record,tags:[]}}}
+    assert.deepEqual(detectHealthInsights("lab",[atRisk])[0].recordIds,["p"])
+    assert.deepEqual(detectHealthInsights("lab",[{...atRisk,archiveProtected:true}]),[])
+    for (const name of ["insight","insightFields","lifecycleProtected","readDecayRows","promotionBlock","captureInsightRow"]) assert.equal(name in (await import(${memory})),false)
+
     assert.deepEqual(maintenance.snapshot().records,[merged])
     assert.equal(batches.length,1)
     await Effect.runPromise(maintenance.apply({kind:"remove",removeId:"p"}))
@@ -497,6 +503,16 @@ try {
     }))
     const preview:DecayPreview=previewMemoryDecay("lab",decayInput)
     const archivedIds:readonly string[]=preview.archivedIds
+    import { detectHealthInsights,type Insight,type InsightPhase,type InsightEvidence,type InsightSeverity } from ${memory}
+    const health:readonly Insight[]=detectHealthInsights("lab",decayInput)
+    const healthPhase:InsightPhase|undefined=health[0]?.phase
+    const healthLevel:InsightSeverity|undefined=health[0]?.severity
+    const healthEvidence:readonly InsightEvidence[]|undefined=health[0]?.evidence
+    // @ts-expect-error health checks require lifecycle protections
+    detectHealthInsights("lab",currentGraph.records)
+    // @ts-expect-error read-only record set
+    if(health[0]) health[0].recordIds.pop()
+
     for(const graph of documents){
       // @ts-expect-error the tag policy decision must be supplied
       previewMemoryDecay("lab",[{graph,pinned:false,supersededAt:null}])
@@ -915,6 +931,9 @@ try {
       import { SalienceScorer } from ${memory}
       if (new SalienceScorer().computeSalience("hello",[0.0957,1]).resonance!==0.30935418605804443) throw new Error("invalid resonance")
       if(previewMemoryDecay("lab",[]).archived!==0) throw new Error("unexpected archive")
+      import {detectHealthInsights} from ${memory}
+      if(detectHealthInsights("lab",[]).length) throw new Error("unexpected health report")
+
       const maintenance = makeMaintenanceGraph("lab",[],()=>Effect.void)
       await Effect.runPromise(maintenance.apply({kind:"remove",removeId:"missing"}))
       if ((await Effect.runPromise(maintenance.consolidate())).checked!==0) throw new Error("empty graph")

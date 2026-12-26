@@ -137,6 +137,8 @@ export { makeStructuralGraph, type StructuralGraph } from "./structural.ts"
 export type { StructuralRecord } from "./model.ts"
 
 export { previewMemoryDecay } from "./decay.ts"
+export { detectHealthInsights } from "./insights.ts"
+export type { Insight, InsightPhase, InsightSeverity, InsightEvidence } from "./generated/memory.ts"
 export type { MergePolicy } from "./consolidation.ts"
 export { makeMaintenanceGraph, type GraphChange, type GraphSnapshot } from "./maintenance-graph.ts"
 export {

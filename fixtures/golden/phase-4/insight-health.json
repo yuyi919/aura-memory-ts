@@ -1,0 +1,1432 @@
+{
+  "cases": [
+    {
+      "expected": [],
+      "input": [],
+      "name": "empty"
+    },
+    {
+      "expected": [],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "00000000",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "zero"
+    },
+    {
+      "expected": [],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d4ccccc",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "below-floor"
+    },
+    {
+      "expected": [
+        {
+          "description": "1 records at risk of archival (strength < 0.15)",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "decay_risks",
+          "phase": "RecordHealth",
+          "recordIds": ["record"],
+          "severity": "High"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d4ccccd",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "at-floor"
+    },
+    {
+      "expected": [
+        {
+          "description": "1 records at risk of archival (strength < 0.15)",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "decay_risks",
+          "phase": "RecordHealth",
+          "recordIds": ["record"],
+          "severity": "High"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d4cccce",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "above-floor"
+    },
+    {
+      "expected": [
+        {
+          "description": "1 records at risk of archival (strength < 0.15)",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "decay_risks",
+          "phase": "RecordHealth",
+          "recordIds": ["record"],
+          "severity": "High"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3e199999",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "below-risk-limit"
+    },
+    {
+      "expected": [],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3e19999a",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "at-risk-limit"
+    },
+    {
+      "expected": [],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3e19999b",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "above-risk-limit"
+    },
+    {
+      "expected": [],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3f333332",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "below-promotion"
+    },
+    {
+      "expected": [
+        {
+          "description": "1 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["record"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "at-promotion"
+    },
+    {
+      "expected": [
+        {
+          "description": "1 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["record"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3f333334",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "above-promotion"
+    },
+    {
+      "expected": [
+        {
+          "description": "1 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["record"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3f800000",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "one"
+    },
+    {
+      "expected": [],
+      "input": [
+        {
+          "activationCount": 4,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-1-visits-4"
+    },
+    {
+      "expected": [
+        {
+          "description": "1 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["record"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-1-visits-5"
+    },
+    {
+      "expected": [
+        {
+          "description": "1 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["record"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 20,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-1-visits-20"
+    },
+    {
+      "expected": [
+        {
+          "description": "1 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["record"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 4294967295,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-1-visits-4294967295"
+    },
+    {
+      "expected": [],
+      "input": [
+        {
+          "activationCount": 4,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 2,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-2-visits-4"
+    },
+    {
+      "expected": [
+        {
+          "description": "1 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["record"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 2,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-2-visits-5"
+    },
+    {
+      "expected": [
+        {
+          "description": "1 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["record"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 20,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 2,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-2-visits-20"
+    },
+    {
+      "expected": [
+        {
+          "description": "1 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["record"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 4294967295,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 2,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-2-visits-4294967295"
+    },
+    {
+      "expected": [],
+      "input": [
+        {
+          "activationCount": 4,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 3,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-3-visits-4"
+    },
+    {
+      "expected": [
+        {
+          "description": "1 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["record"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 3,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-3-visits-5"
+    },
+    {
+      "expected": [
+        {
+          "description": "1 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["record"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 20,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 3,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-3-visits-20"
+    },
+    {
+      "expected": [
+        {
+          "description": "1 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["record"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 4294967295,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 3,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-3-visits-4294967295"
+    },
+    {
+      "expected": [],
+      "input": [
+        {
+          "activationCount": 4,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 4,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-4-visits-4"
+    },
+    {
+      "expected": [],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 4,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-4-visits-5"
+    },
+    {
+      "expected": [],
+      "input": [
+        {
+          "activationCount": 20,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 4,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-4-visits-20"
+    },
+    {
+      "expected": [],
+      "input": [
+        {
+          "activationCount": 4294967295,
+          "archiveProtected": false,
+          "id": "record",
+          "level": 4,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "level-4-visits-4294967295"
+    },
+    {
+      "expected": [
+        {
+          "description": "2 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "2"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["domain", "ready"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 20,
+          "archiveProtected": false,
+          "id": "ready",
+          "level": 3,
+          "pinned": false,
+          "strengthHex": "3f666666",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 19,
+          "archiveProtected": false,
+          "id": "domain",
+          "level": 3,
+          "pinned": false,
+          "strengthHex": "3f666666",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "domain-tenure"
+    },
+    {
+      "expected": [
+        {
+          "description": "5 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "5"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["closed", "contact", "pinned", "refuted", "superseded"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "pinned",
+          "level": 1,
+          "pinned": true,
+          "strengthHex": "3f4ccccd",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 20,
+          "archiveProtected": true,
+          "id": "contact",
+          "level": 2,
+          "pinned": false,
+          "strengthHex": "3f666666",
+          "supersededAt": null,
+          "tags": ["contact"],
+          "validUntil": null
+        },
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "refuted",
+          "level": 3,
+          "pinned": false,
+          "strengthHex": "3f800000",
+          "supersededAt": null,
+          "tags": ["consequence-refute"],
+          "validUntil": null
+        },
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "closed",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3f800000",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": 0.0
+        },
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "superseded",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3f800000",
+          "supersededAt": 0.0,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "protected-promotion"
+    },
+    {
+      "expected": [
+        {
+          "description": "3 records at risk of archival (strength < 0.15)",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "3"
+            }
+          ],
+          "insightType": "decay_risks",
+          "phase": "RecordHealth",
+          "recordIds": ["case", "sensitive", "uppercase"],
+          "severity": "High"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 0,
+          "archiveProtected": false,
+          "id": "uppercase",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": ["Contact"],
+          "validUntil": null
+        },
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "case",
+          "level": 3,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": ["CONSEQUENCE-REFUTE"],
+          "validUntil": null
+        },
+        {
+          "activationCount": 4294967295,
+          "archiveProtected": false,
+          "id": "sensitive",
+          "level": 2,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": ["financial"],
+          "validUntil": null
+        }
+      ],
+      "name": "exact-tag-matching"
+    },
+    {
+      "expected": [
+        {
+          "description": "3 records at risk of archival (strength < 0.15)",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "3"
+            }
+          ],
+          "insightType": "decay_risks",
+          "phase": "RecordHealth",
+          "recordIds": ["r文", "r", "r𐀀"],
+          "severity": "High"
+        },
+        {
+          "description": "3 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "3"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["p文", "p", "p𐀀"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 20,
+          "archiveProtected": false,
+          "id": "p𐀀",
+          "level": 3,
+          "pinned": false,
+          "strengthHex": "3f666666",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 20,
+          "archiveProtected": false,
+          "id": "r𐀀",
+          "level": 2,
+          "pinned": false,
+          "strengthHex": "3dcccccd",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "p",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3f800000",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 4,
+          "archiveProtected": false,
+          "id": "r",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d4ccccd",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 4294967295,
+          "archiveProtected": false,
+          "id": "p文",
+          "level": 2,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 0,
+          "archiveProtected": false,
+          "id": "r文",
+          "level": 3,
+          "pinned": false,
+          "strengthHex": "3da3d70a",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "utf8-order"
+    },
+    {
+      "expected": [
+        {
+          "description": "2 records at risk of archival (strength < 0.15)",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "2"
+            }
+          ],
+          "insightType": "decay_risks",
+          "phase": "RecordHealth",
+          "recordIds": ["below-limit", "weak"],
+          "severity": "High"
+        },
+        {
+          "description": "2 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "2"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["eligible", "strong"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "strong",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3f800000",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 0,
+          "archiveProtected": false,
+          "id": "weak",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "dead",
+          "level": 3,
+          "pinned": false,
+          "strengthHex": "3d23d70a",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "below-limit",
+          "level": 2,
+          "pinned": false,
+          "strengthHex": "3e199999",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "limit",
+          "level": 2,
+          "pinned": false,
+          "strengthHex": "3e19999a",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 4294967295,
+          "archiveProtected": false,
+          "id": "ceiling",
+          "level": 4,
+          "pinned": false,
+          "strengthHex": "3f800000",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 4,
+          "archiveProtected": false,
+          "id": "infrequent",
+          "level": 3,
+          "pinned": false,
+          "strengthHex": "3f800000",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "eligible",
+          "level": 2,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "name": "mixed-boundaries"
+    }
+  ],
+  "observations": [
+    {
+      "archived": [],
+      "expected": [
+        {
+          "description": "1 records at risk of archival (strength < 0.15)",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "decay_risks",
+          "phase": "RecordHealth",
+          "recordIds": ["pinned"],
+          "severity": "High"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 0,
+          "archiveProtected": false,
+          "id": "pinned",
+          "level": 1,
+          "pinned": true,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "issue": "UP-066",
+      "name": "pinned",
+      "protected": ["pinned"]
+    },
+    {
+      "archived": [],
+      "expected": [
+        {
+          "description": "1 records at risk of archival (strength < 0.15)",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "decay_risks",
+          "phase": "RecordHealth",
+          "recordIds": ["identity"],
+          "severity": "High"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 0,
+          "archiveProtected": false,
+          "id": "identity",
+          "level": 4,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "issue": "UP-066",
+      "name": "identity",
+      "protected": ["identity"]
+    },
+    {
+      "archived": [],
+      "expected": [
+        {
+          "description": "1 records at risk of archival (strength < 0.15)",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "decay_risks",
+          "phase": "RecordHealth",
+          "recordIds": ["refuted"],
+          "severity": "High"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 0,
+          "archiveProtected": false,
+          "id": "refuted",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": ["consequence-refute"],
+          "validUntil": null
+        }
+      ],
+      "issue": "UP-066",
+      "name": "refuted",
+      "protected": ["refuted"]
+    },
+    {
+      "archived": [],
+      "expected": [
+        {
+          "description": "1 records at risk of archival (strength < 0.15)",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "decay_risks",
+          "phase": "RecordHealth",
+          "recordIds": ["valid-until"],
+          "severity": "High"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 0,
+          "archiveProtected": false,
+          "id": "valid-until",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": 0.0
+        }
+      ],
+      "issue": "UP-066",
+      "name": "valid-until",
+      "protected": ["valid-until"]
+    },
+    {
+      "archived": [],
+      "expected": [
+        {
+          "description": "1 records at risk of archival (strength < 0.15)",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "decay_risks",
+          "phase": "RecordHealth",
+          "recordIds": ["superseded-at"],
+          "severity": "High"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 0,
+          "archiveProtected": false,
+          "id": "superseded-at",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": 0.0,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "issue": "UP-066",
+      "name": "superseded-at",
+      "protected": ["superseded-at"]
+    },
+    {
+      "archived": [],
+      "expected": [
+        {
+          "description": "1 records at risk of archival (strength < 0.15)",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "1"
+            }
+          ],
+          "insightType": "decay_risks",
+          "phase": "RecordHealth",
+          "recordIds": ["contact"],
+          "severity": "High"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 0,
+          "archiveProtected": true,
+          "id": "contact",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": ["contact"],
+          "validUntil": null
+        }
+      ],
+      "issue": "UP-066",
+      "name": "contact",
+      "protected": ["contact"]
+    },
+    {
+      "archived": ["ordinary-a", "ordinary-b"],
+      "expected": [
+        {
+          "description": "8 records at risk of archival (strength < 0.15)",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "8"
+            }
+          ],
+          "insightType": "decay_risks",
+          "phase": "RecordHealth",
+          "recordIds": [
+            "contact",
+            "identity",
+            "ordinary-a",
+            "ordinary-b",
+            "pinned",
+            "refuted",
+            "superseded-at",
+            "valid-until"
+          ],
+          "severity": "High"
+        },
+        {
+          "description": "2 records eligible for promotion",
+          "evidence": [
+            {
+              "key": "count",
+              "value": "2"
+            }
+          ],
+          "insightType": "promotion_candidates",
+          "phase": "RecordHealth",
+          "recordIds": ["domain", "promotable"],
+          "severity": "Medium"
+        }
+      ],
+      "input": [
+        {
+          "activationCount": 0,
+          "archiveProtected": false,
+          "id": "pinned",
+          "level": 1,
+          "pinned": true,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 0,
+          "archiveProtected": false,
+          "id": "identity",
+          "level": 4,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 0,
+          "archiveProtected": false,
+          "id": "refuted",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": ["consequence-refute"],
+          "validUntil": null
+        },
+        {
+          "activationCount": 0,
+          "archiveProtected": false,
+          "id": "valid-until",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": 0.0
+        },
+        {
+          "activationCount": 0,
+          "archiveProtected": false,
+          "id": "superseded-at",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": 0.0,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 0,
+          "archiveProtected": true,
+          "id": "contact",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": ["contact"],
+          "validUntil": null
+        },
+        {
+          "activationCount": 0,
+          "archiveProtected": false,
+          "id": "ordinary-b",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 19,
+          "archiveProtected": false,
+          "id": "domain",
+          "level": 3,
+          "pinned": false,
+          "strengthHex": "3f666666",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 0,
+          "archiveProtected": false,
+          "id": "ordinary-a",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3d75c28f",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        },
+        {
+          "activationCount": 5,
+          "archiveProtected": false,
+          "id": "promotable",
+          "level": 1,
+          "pinned": false,
+          "strengthHex": "3f333333",
+          "supersededAt": null,
+          "tags": [],
+          "validUntil": null
+        }
+      ],
+      "issue": "UP-066",
+      "name": "mixed",
+      "protected": ["contact", "identity", "pinned", "refuted", "superseded-at", "valid-until"]
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/insights.rs:L60-L65",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

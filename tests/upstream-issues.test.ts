@@ -10,6 +10,7 @@ import causalGap from "../fixtures/golden/phase-4/causal-gap.json" with { type: 
 import causalIdentity from "../fixtures/golden/phase-4/causal-identity.json" with { type: "json" }
 import causalWindow from "../fixtures/golden/phase-4/causal-window.json" with { type: "json" }
 import policyAmbiguity from "../fixtures/golden/phase-4/policy-ambiguity.json" with { type: "json" }
+import insightHealth from "../fixtures/golden/phase-4/insight-health.json" with { type: "json" }
 import policyPresentation from "../fixtures/golden/phase-4/policy-presentation.json" with { type: "json" }
 import policyRebuild from "../fixtures/golden/phase-4/policy-rebuild.json" with { type: "json" }
 import causalEdges from "../fixtures/golden/phase-4/causal-edges.json" with { type: "json" }
@@ -29,7 +30,7 @@ const ids = Array.from(ledger.matchAll(/^## (UP-\d{3})$/gm), (match) => match[1]
 const path = "docs/references/upstream-issues.md#"
 
 test("upstream observations and one-line source references point to unique, stable headings", () => {
-  expect(ids.length).toBeGreaterThanOrEqual(65)
+  expect(ids.length).toBeGreaterThanOrEqual(66)
   expect(new Set(ids).size).toBe(ids.length)
   for (const { issue } of [
     ...observations.cases,
@@ -46,6 +47,7 @@ test("upstream observations and one-line source references point to unique, stab
     ...causalEdges.observations,
     ...policyRebuild.cases,
     ...policyPresentation.observations,
+    ...insightHealth.observations,
     ...policyAmbiguity.cases,
     ...policyGates.cases,
     ...causalGap.cases,
@@ -134,6 +136,7 @@ test("upstream observations and one-line source references point to unique, stab
     "UP-063",
     "UP-064",
     "UP-065",
+    "UP-066",
   ])
     expect(counts.has(id), id).toBe(true)
 })
