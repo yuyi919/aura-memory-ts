@@ -2031,3 +2031,35 @@ done
 ```
 
 `pnpm exec vp test run winner-concepts` 在 TS 侧重放 80 轮，对正常样本核对最后一轮完整输出，原版问题按 [ADR 0068](../../docs/adr/0068-winner-concepts.md) 单独检验。
+
+## Phase 4 策略与世界判定
+
+`policy-verdicts` 与 `policy-verdict-issues` 使用同一固定归档，只替换信念时钟。单轮真实信念、因果、策略引擎与反馈，无人工分数。首次胜出还不能生成概念，使用空概念引擎。正常样本每例用八个独立引擎，含三组先证伪再显式清除。诊断每例用十六个独立引擎。按真实成员、提示和模式验证 UUID 关联后，按端点角色与来源类型排序。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+cp scripts/fixtures/clocks/mod.rs "$work/src/clocks.rs"
+printf '\npub mod clocks;\n' >> "$work/src/lib.rs"
+path="$work/src/belief.rs"
+sed 's/^use std::time::{SystemTime, UNIX_EPOCH};$/use crate::clocks::SystemTime; use std::time::UNIX_EPOCH;/' "$path" > "$path.new"
+grep -q '^use crate::clocks::SystemTime;' "$path.new"
+mv "$path.new" "$path"
+export CARGO_TARGET_DIR="$work/target"
+for name in policy-verdicts policy-verdict-issues; do
+cp "scripts/fixtures/$name.rs" "$work/examples/"
+for threads in 1 4; do
+RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+--manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+--example "$name" > "$work/$name-$threads.json"
+done
+cmp "$work/$name-1.json" "$work/$name-4.json"
+fixture="fixtures/golden/phase-4/$name.json"
+pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+cmp "$work/formatted.json" "$fixture"
+done
+```
+
+`pnpm exec vp test run policy-verdict` 重放 41 组正常样本和 8 组原版对照。反馈逐项核对请求值、实际分摊、前后值及原因，业务验收见 [ADR 0069](../../docs/adr/0069-policy-verdicts.md)。

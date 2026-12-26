@@ -170,7 +170,14 @@ export class CausalHistory {
       return {
         namespace,
         at,
-        ...applyLayerFeedback(targets, policy.hints, active.map(feedbackPattern)),
+        // @aura-issue UP-109 (docs/references/upstream-issues.md#up-109)
+        ...applyLayerFeedback(
+          targets,
+          policy.hints,
+          active
+            .filter((p) => !snapshot.blocked.has(p.id) || p.score.assessment.state === "Rejected")
+            .map(feedbackPattern),
+        ),
       }
     })
   }

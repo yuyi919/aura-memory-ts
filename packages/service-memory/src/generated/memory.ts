@@ -918,12 +918,21 @@ export const PolicyOrigin = Schema.Struct({
 });
 export type PolicyOrigin = typeof PolicyOrigin.Type;
 
+export const WinnerVerdict = Schema.Struct({
+  namespace: Schema.String,
+  beliefId: Schema.String,
+  winnerId: Schema.String,
+  worldVerdict: WorldVerdict,
+});
+export type WinnerVerdict = typeof WinnerVerdict.Type;
+
 export const PolicyInput = Schema.Struct({
   window: CausalWindow,
   at: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
   origins: Schema.Array(PolicyOrigin),
   beliefs: Schema.Array(BeliefResolution),
   concepts: Schema.Array(ConceptCandidate),
+  verdicts: Schema.optionalKey(Schema.Array(WinnerVerdict)),
 });
 export type PolicyInput = typeof PolicyInput.Type;
 
@@ -1447,14 +1456,6 @@ export const BeliefRoundReport = Schema.Struct({
   churnRate: Schema.Number,
 });
 export type BeliefRoundReport = typeof BeliefRoundReport.Type;
-
-export const WinnerVerdict = Schema.Struct({
-  namespace: Schema.String,
-  beliefId: Schema.String,
-  winnerId: Schema.String,
-  worldVerdict: WorldVerdict,
-});
-export type WinnerVerdict = typeof WinnerVerdict.Type;
 
 export const ConceptSeedExclusion = Schema.Struct({
   beliefId: Schema.String,

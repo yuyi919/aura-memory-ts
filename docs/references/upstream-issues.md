@@ -870,3 +870,19 @@
 - [record.rs:L382-L406](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L382-L406) 将 `consequence-refute` 认定为已证伪。[concept.rs:L759-L777](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L759-L777) 只检查信念状态、稳定次数和置信度，没有读取该标记。这与信念层的 [UP-026](#up-026) 是两条独立路径。
 - [四条记录对照](../../fixtures/golden/phase-4/winner-issues.json) 的第一组赢家包含 `a`、`b`。给两条记录增加证伪标记后，原版仍给出相同的稳定等级、支持量 8 与分数位型 `3f5ae147`。
 - [ADR 0068](../adr/0068-winner-concepts.md) 要求赢家中任一成员已证伪就排除整条种子，即使它带有外部确认。已投影的概念发现入口也检查来源，策略拒绝用带证伪标记的成员支撑已核实的稳定概念。
+
+## UP-109
+
+### 已经外部证伪的信念仍触发稳定推荐和双端加分
+
+- [belief.rs:L417-L429](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L417-L429) 允许外部证伪。[policy.rs:L659-L682](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L659-L682) 只读取胜出状态与置信度，[policy.rs:L442-L497](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L442-L497) 用结果票数决定行动。[belief.rs:L1882-L1959](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1882-L1959) 按策略和因果两路反馈，没有核对两端世界判定。
+- [实际引擎对照](../../scripts/fixtures/policy-verdict-issues.rs) 用两个迁移动作、两个成功结果和两条显式边，分别证伪原因、结果或两端。[原始样本](../../fixtures/golden/phase-4/policy-verdict-issues.json) 的判定仍为 `Refuted`，提示仍为稳定的 `Recommend`，强度位型 `3f5afe6a`，两端置信度都从 0.85 增至 `3f62d5d4`，约 0.886075。
+- [ADR 0069](../adr/0069-policy-verdicts.md) 以完整的同域赢家判定拦截两端相关的正向策略和因果增强。保留因果审计、负向证据及风险提示。调用方必须传入已掌握的当前判定。
+
+## UP-110
+
+### 记录证伪标记可被结果多数票掩盖
+
+- [record.rs:L382-L406](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L382-L406) 规定反驳标记优先。[outcome.rs:L50-L74](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/outcome.rs#L50-L74) 将该标记记一张反对票。[policy.rs:L442-L485](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L442-L485) 仅统计结果记录的票数，原因端的证伪完全不参与，结果端则可能被其他票数超过。
+- [两个正向反例](../../fixtures/golden/phase-4/policy-verdict-issues.json) 中，`cause-scar` 给原因记录加证伪标记，仍是 2 票支持、0 票反对。`effect-conflicting-scar` 的结果同时带支持、反驳和正向元数据，共 4 票支持、2 票反对。两者都推荐并增强了两个目标。另存原生负向对照 `effect-scar-risk`。
+- [ADR 0069](../adr/0069-policy-verdicts.md) 检查完整胜出成员和直接因果端点。保留真实计票与警告，禁止用证伪来源生成正向提示或增强。当受限的强推荐与另一风险提示冲突时，前者也不能压制后者。

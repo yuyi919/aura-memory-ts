@@ -1,21 +1,20 @@
-import { Schema } from "effect"
 import { validId } from "./belief-input.ts"
 import { discoverConcepts } from "./concept.ts"
 import { routeStateOf } from "./dynamics.ts"
-import {
+import type {
   WinnerVerdict,
-  type BeliefResolution,
-  type BeliefEvidenceRecord,
-  type ClaimGroup,
-  type ConceptBelief,
-  type ConceptSeedExclusion,
-  type MemoryRecord,
-  type WinnerConceptReport,
+  BeliefResolution,
+  BeliefEvidenceRecord,
+  ClaimGroup,
+  ConceptBelief,
+  ConceptSeedExclusion,
+  MemoryRecord,
+  WinnerConceptReport,
 } from "./generated/memory.ts"
-import { dataFields, dataList, ownField } from "./list-input.ts"
+import { ownField } from "./list-input.ts"
 import { hasText } from "./model.ts"
+import { currentVerdict, readVerdicts } from "./winner-verdicts.ts"
 
-const decode = Schema.decodeUnknownSync(WinnerVerdict, { onExcessProperty: "error" })
 export type WinnerSeed = {
   readonly belief: Omit<ConceptBelief, "worldVerdict">
   readonly winnerId: string
@@ -84,22 +83,14 @@ export function discoverWinners(
   seeds: readonly WinnerSeed[],
   input: readonly WinnerVerdict[],
 ): WinnerConceptReport {
-  const verdicts = new Map<string, WinnerVerdict>()
-  for (const row of dataList(input)) {
-    const v = decode(dataFields(row))
-    if (v.namespace !== namespace || verdicts.has(v.beliefId))
-      throw new TypeError("Mismatched or duplicate concept verdict")
-    verdicts.set(v.beliefId, v)
-  }
+  const verdicts = readVerdicts(input)
   if (verdicts.size !== seeds.length) throw new TypeError("Expected one verdict per current winner")
   const excluded: ConceptSeedExclusion[] = []
   const beliefs: ConceptBelief[] = []
   const records: MemoryRecord[] = []
   for (const seed of seeds) {
     const { beliefId } = seed.belief
-    const verdict = verdicts.get(beliefId)
-    if (!verdict || verdict.winnerId !== seed.winnerId)
-      throw new TypeError("Missing or stale concept verdict")
+    const verdict = currentVerdict(verdicts, seed.belief, seed.winnerId)
     const reason = exclude(seed, verdict)
     if (reason) {
       excluded.push({ beliefId, reason })

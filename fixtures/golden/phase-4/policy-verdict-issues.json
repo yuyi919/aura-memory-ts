@@ -1,0 +1,503 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "boosted": 2,
+        "causeConfidence": "3f62d5d4",
+        "dampened": 0,
+        "effectConfidence": "3f62d5d4",
+        "negative": 0,
+        "policyStrength": "3f5afe6a",
+        "positive": 2,
+        "state": "Stable",
+        "strength": "3f31b254"
+      },
+      "input": {
+        "causeVerdict": "EvidenceDebt",
+        "effectVerdict": "EvidenceDebt",
+        "records": [
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "a",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "b",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "a",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "c",
+            "metadataOutcome": "positive",
+            "strength": "3f400000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "b",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "d",
+            "metadataOutcome": "positive",
+            "strength": "3f400000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "issue": "UP-109",
+      "name": "baseline"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "boosted": 2,
+        "causeConfidence": "3f62d5d4",
+        "dampened": 0,
+        "effectConfidence": "3f62d5d4",
+        "negative": 0,
+        "policyStrength": "3f5afe6a",
+        "positive": 2,
+        "state": "Stable",
+        "strength": "3f31b254"
+      },
+      "input": {
+        "causeVerdict": "Refuted",
+        "effectVerdict": "EvidenceDebt",
+        "records": [
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "a",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "b",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "a",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "c",
+            "metadataOutcome": "positive",
+            "strength": "3f400000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "b",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "d",
+            "metadataOutcome": "positive",
+            "strength": "3f400000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "issue": "UP-109",
+      "name": "cause-refuted"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "boosted": 2,
+        "causeConfidence": "3f62d5d4",
+        "dampened": 0,
+        "effectConfidence": "3f62d5d4",
+        "negative": 0,
+        "policyStrength": "3f5afe6a",
+        "positive": 2,
+        "state": "Stable",
+        "strength": "3f31b254"
+      },
+      "input": {
+        "causeVerdict": "EvidenceDebt",
+        "effectVerdict": "Refuted",
+        "records": [
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "a",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "b",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "a",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "c",
+            "metadataOutcome": "positive",
+            "strength": "3f400000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "b",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "d",
+            "metadataOutcome": "positive",
+            "strength": "3f400000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "issue": "UP-109",
+      "name": "effect-refuted"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "boosted": 2,
+        "causeConfidence": "3f62d5d4",
+        "dampened": 0,
+        "effectConfidence": "3f62d5d4",
+        "negative": 0,
+        "policyStrength": "3f5afe6a",
+        "positive": 2,
+        "state": "Stable",
+        "strength": "3f31b254"
+      },
+      "input": {
+        "causeVerdict": "Refuted",
+        "effectVerdict": "Refuted",
+        "records": [
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "a",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "b",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "a",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "c",
+            "metadataOutcome": "positive",
+            "strength": "3f400000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "b",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "d",
+            "metadataOutcome": "positive",
+            "strength": "3f400000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "issue": "UP-109",
+      "name": "both-refuted"
+    },
+    {
+      "expected": {
+        "actionKind": "VerifyFirst",
+        "boosted": 0,
+        "causeConfidence": "3f4f2036",
+        "dampened": 2,
+        "effectConfidence": "3f4f2036",
+        "negative": 2,
+        "policyStrength": "3f5afe6a",
+        "positive": 0,
+        "state": "Stable",
+        "strength": "3f31b254"
+      },
+      "input": {
+        "causeVerdict": "Refuted",
+        "effectVerdict": "EvidenceDebt",
+        "records": [
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "a",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "b",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "a",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "c",
+            "metadataOutcome": "negative",
+            "strength": "3f400000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "b",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "d",
+            "metadataOutcome": "negative",
+            "strength": "3f400000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "issue": "UP-109",
+      "name": "cause-refuted-risk"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "boosted": 2,
+        "causeConfidence": "3f62d5d4",
+        "dampened": 0,
+        "effectConfidence": "3f62d5d4",
+        "negative": 0,
+        "policyStrength": "3f5afe6a",
+        "positive": 2,
+        "state": "Stable",
+        "strength": "3f31b254"
+      },
+      "input": {
+        "causeVerdict": "EvidenceDebt",
+        "effectVerdict": "EvidenceDebt",
+        "records": [
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "a",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy", "consequence-refute"]
+          },
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "b",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy", "consequence-refute"]
+          },
+          {
+            "causedById": "a",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "c",
+            "metadataOutcome": "positive",
+            "strength": "3f400000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "b",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "d",
+            "metadataOutcome": "positive",
+            "strength": "3f400000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "issue": "UP-110",
+      "name": "cause-scar"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "boosted": 2,
+        "causeConfidence": "3f62d5d4",
+        "dampened": 0,
+        "effectConfidence": "3f62d5d4",
+        "negative": 2,
+        "policyStrength": "3f5afe6a",
+        "positive": 4,
+        "state": "Stable",
+        "strength": "3f31b254"
+      },
+      "input": {
+        "causeVerdict": "EvidenceDebt",
+        "effectVerdict": "EvidenceDebt",
+        "records": [
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "a",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "b",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "a",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "c",
+            "metadataOutcome": "positive",
+            "strength": "3f400000",
+            "tags": ["result", "consequence-refute", "consequence-support"]
+          },
+          {
+            "causedById": "b",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "d",
+            "metadataOutcome": "positive",
+            "strength": "3f400000",
+            "tags": ["result", "consequence-refute", "consequence-support"]
+          }
+        ]
+      },
+      "issue": "UP-110",
+      "name": "effect-conflicting-scar"
+    },
+    {
+      "expected": {
+        "actionKind": "VerifyFirst",
+        "boosted": 0,
+        "causeConfidence": "3f4f2036",
+        "dampened": 2,
+        "effectConfidence": "3f4f2036",
+        "negative": 4,
+        "policyStrength": "3f5afe6a",
+        "positive": 0,
+        "state": "Stable",
+        "strength": "3f31b254"
+      },
+      "input": {
+        "causeVerdict": "EvidenceDebt",
+        "effectVerdict": "EvidenceDebt",
+        "records": [
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "a",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": null,
+            "confidence": "3f59999a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "b",
+            "metadataOutcome": null,
+            "strength": "3f400000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "a",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "c",
+            "metadataOutcome": "negative",
+            "strength": "3f400000",
+            "tags": ["result", "consequence-refute"]
+          },
+          {
+            "causedById": "b",
+            "confidence": "3f59999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "d",
+            "metadataOutcome": "negative",
+            "strength": "3f400000",
+            "tags": ["result", "consequence-refute"]
+          }
+        ]
+      },
+      "issue": "UP-110",
+      "name": "effect-scar-risk"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/policy.rs:L442-L497",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
