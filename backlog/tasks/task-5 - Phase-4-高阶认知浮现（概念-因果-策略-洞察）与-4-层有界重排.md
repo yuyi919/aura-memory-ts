@@ -1,9 +1,11 @@
 ---
 id: TASK-5
 title: 'Phase 4: 高阶认知浮现（概念/因果/策略/洞察）与 4 层有界重排'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-19T21:27:57Z'
+updated_date: '2026-12-26T10:59:36Z'
 labels:
   - phase-4
   - cognitive
@@ -36,3 +38,9 @@ ordinal: 22000
 <!-- DOD:BEGIN -->
 - [ ] #1 所有 Phase 4 子任务与门禁 TASK-5.5 完成且回归测试通过
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+按 TASK-4.4 的准入条件推进。先对照上游实际构造器做只读概念发现、浮现和时钟语义，通过独立样本及产品不变量后再做因果、策略和有界重排。每个切片独立 PR，通过四道门禁后合并。
+<!-- SECTION:PLAN:END -->
