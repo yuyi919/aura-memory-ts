@@ -275,13 +275,15 @@ done
 
 沿用上方固定提交的 `work`。`temporal` 在每组的临时库中调用 `Aura::store_temporal`、`recall_as_of`、`recall_at` 与 `get`。以稳定别名表示随机 ID 和精确写入时点，以字符串表示非有限时间。关闭扩散与时效加成，保留实际信任乘数。`hits` 中的激活次数来自当次返回的记录，`activationCounts` 来自操作后的库内状态。
 
-`activation` 直接调用 `activate_and_strengthen`，不传会话。每轮对比上次的记录副本，保留激活补丁的强度、次数、速度和边权。远期和远古的上次激活时间使速率上限及未封顶速率在墙钟变化时保持稳定。生成器检查实际激活时间落在调用前后两个时刻之间，TS 侧另外注入确定时钟。
+`activation` 直接调用 `activate_and_strengthen`，不传会话。每轮对比上次的记录副本，保留激活补丁的强度、次数、速度和边权。远期和远古的上次激活时间使速率上限及未封顶速率在墙钟变化时保持稳定。生成器检查实际激活时间落在调用前后两个时刻之间，TS 侧另外注入确定时钟。激活样本使用上游发布配置。`u32::MAX + 1` 在此配置下回到零，默认调试构建会因溢出检查而中止。
 
 ```bash
 for example in temporal activation; do
+  options=()
+  if [[ $example == activation ]]; then options+=(--release); fi
   cp "scripts/fixtures/$example.rs" "$work/examples/"
   for run in 1 2; do
-    CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+    CARGO_PROFILE_DEV_DEBUG=0 cargo run "${options[@]}" --manifest-path "$work/Cargo.toml" \
       --frozen --locked --no-default-features --example "$example" \
       > "$work/$run.json" 2> "$work/$run.log" || { cat "$work/$run.log"; exit 1; }
     if grep -F 'failed to close on drop' "$work/$run.log"; then exit 1; fi
@@ -593,4 +595,26 @@ cmp "$work/1.json" "$work/4.json"
 fixture=fixtures/golden/phase-3/consolidation.json
 pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
 cmp "$work/formatted.json" "$fixture"
+```
+
+## Phase 3 稳定性阈值与保留策略
+
+[阈值生成器](gates.rs)逐一读取上游的 22 个常量，把 `f32` 扩为 `f64` 后再输出。[策略生成器](retention.rs)直接调用 `RetentionPolicy::default` 与 `is_active`。输入采用十进制文本，能无损携带 64 位计数、半个最小正 `f32` 两侧的 `f64`，以及 JSON 数值无法表达的非有限值。下列命令需要 64 位 Rust 宿主和已缓存的锁定依赖。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for example in gates retention; do
+  cp "scripts/fixtures/$example.rs" "$work/examples/"
+  for run in 1 2; do
+    CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+      --frozen --locked --no-default-features --example "$example" > "$work/$run.json"
+  done
+  cmp "$work/1.json" "$work/2.json"
+  fixture="fixtures/golden/phase-3/$example.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
 ```

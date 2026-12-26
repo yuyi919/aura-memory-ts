@@ -679,6 +679,127 @@
         "rounds": 1
       },
       "name": "empty"
+    },
+    {
+      "expected": [
+        [
+          {
+            "activationCount": 4294967295,
+            "activationVelocity": 30.000001907348633,
+            "connections": {},
+            "id": "almost",
+            "strength": 0.4000000059604645
+          }
+        ],
+        [
+          {
+            "activationCount": 0,
+            "activationVelocity": 51.000003814697266,
+            "connections": {},
+            "id": "almost",
+            "strength": 0.6000000238418579
+          }
+        ],
+        [
+          {
+            "activationCount": 1,
+            "activationVelocity": 65.70000457763672,
+            "connections": {},
+            "id": "almost",
+            "strength": 0.800000011920929
+          }
+        ]
+      ],
+      "input": {
+        "rankedIds": ["almost"],
+        "records": [
+          {
+            "activationCount": 4294967294,
+            "activationVelocity": 0.0,
+            "connections": {},
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "almost",
+            "lastActivated": 1e25,
+            "strength": 0.20000000298023224
+          }
+        ],
+        "rounds": 3
+      },
+      "name": "release-count-wrap"
+    },
+    {
+      "expected": [
+        [
+          {
+            "activationCount": 0,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "signed": 0.762499988079071
+            },
+            "id": "blocked",
+            "strength": 0.30000001192092896
+          },
+          {
+            "activationCount": 2147483648,
+            "activationVelocity": 30.000001907348633,
+            "connections": {
+              "blocked": 0.762499988079071
+            },
+            "id": "signed",
+            "strength": 0.30000001192092896
+          }
+        ],
+        [
+          {
+            "activationCount": 1,
+            "activationVelocity": 51.000003814697266,
+            "connections": {
+              "signed": 0.7743749618530273
+            },
+            "id": "blocked",
+            "strength": 0.30000001192092896
+          },
+          {
+            "activationCount": 2147483649,
+            "activationVelocity": 51.000003814697266,
+            "connections": {
+              "blocked": 0.7743749618530273
+            },
+            "id": "signed",
+            "strength": 0.5
+          }
+        ]
+      ],
+      "input": {
+        "rankedIds": ["blocked", "signed"],
+        "records": [
+          {
+            "activationCount": 4294967295,
+            "activationVelocity": 0.0,
+            "connections": {
+              "signed": 0.75
+            },
+            "feedbackNegative": 1,
+            "feedbackPositive": null,
+            "id": "blocked",
+            "lastActivated": 1e25,
+            "strength": 0.30000001192092896
+          },
+          {
+            "activationCount": 2147483647,
+            "activationVelocity": 0.0,
+            "connections": {},
+            "feedbackNegative": null,
+            "feedbackPositive": null,
+            "id": "signed",
+            "lastActivated": 1e25,
+            "strength": 0.10000000149011612
+          }
+        ],
+        "rounds": 2
+      },
+      "name": "release-count-feedback"
     }
   ],
   "recordAnchor": "src/record.rs:L327-L356",

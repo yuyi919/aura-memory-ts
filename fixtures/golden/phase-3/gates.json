@@ -1,0 +1,139 @@
+{
+  "cases": [
+    {
+      "expected": 0.15000000596046448,
+      "input": {
+        "name": "BELIEF_CHURN_SHADOW_MAX"
+      }
+    },
+    {
+      "expected": 0.10000000149011612,
+      "input": {
+        "name": "BELIEF_CHURN_STABLE_MAX"
+      }
+    },
+    {
+      "expected": 0.05000000074505806,
+      "input": {
+        "name": "CONCEPT_FALSE_MERGE_MAX"
+      }
+    },
+    {
+      "expected": 0.05000000074505806,
+      "input": {
+        "name": "CONCEPT_MISLEADING_MAX"
+      }
+    },
+    {
+      "expected": 0.20000000298023224,
+      "input": {
+        "name": "CONCEPT_CHURN_SHADOW_MAX"
+      }
+    },
+    {
+      "expected": 0.25,
+      "input": {
+        "name": "CONCEPT_CHURN_RELAXED_MAX"
+      }
+    },
+    {
+      "expected": 0.15000000596046448,
+      "input": {
+        "name": "CONCEPT_CHURN_STABLE_MAX"
+      }
+    },
+    {
+      "expected": 0.20000000298023224,
+      "input": {
+        "name": "CAUSAL_CHURN_SHADOW_MAX"
+      }
+    },
+    {
+      "expected": 0.25,
+      "input": {
+        "name": "CAUSAL_CHURN_RELAXED_MAX"
+      }
+    },
+    {
+      "expected": 0.15000000596046448,
+      "input": {
+        "name": "CAUSAL_CHURN_STABLE_MAX"
+      }
+    },
+    {
+      "expected": 0.20000000298023224,
+      "input": {
+        "name": "POLICY_CHURN_SHADOW_MAX"
+      }
+    },
+    {
+      "expected": 0.25,
+      "input": {
+        "name": "POLICY_CHURN_RELAXED_MAX"
+      }
+    },
+    {
+      "expected": 0.15000000596046448,
+      "input": {
+        "name": "POLICY_CHURN_STABLE_MAX"
+      }
+    },
+    {
+      "expected": 1,
+      "input": {
+        "name": "CONCEPT_REPLAY_COUNT_DRIFT_MAX"
+      }
+    },
+    {
+      "expected": 4,
+      "input": {
+        "name": "CONCEPT_REPLAY_CHURN_BASELINE_MAX"
+      }
+    },
+    {
+      "expected": 7,
+      "input": {
+        "name": "CONCEPT_REPLAY_CHURN_ADAPTIVE_MAX"
+      }
+    },
+    {
+      "expected": 8,
+      "input": {
+        "name": "CONCEPT_REPLAY_DISTINCT_LATE_MAX"
+      }
+    },
+    {
+      "expected": 2,
+      "input": {
+        "name": "CONCEPT_REPLAY_DOMINANT_LATE_MIN"
+      }
+    },
+    {
+      "expected": 1,
+      "input": {
+        "name": "SURFACED_CONCEPT_REPLAY_COUNT_DRIFT_MAX"
+      }
+    },
+    {
+      "expected": 4,
+      "input": {
+        "name": "SURFACED_CONCEPT_REPLAY_DISTINCT_LATE_MAX"
+      }
+    },
+    {
+      "expected": 2,
+      "input": {
+        "name": "SURFACED_CONCEPT_REPLAY_DOMINANT_LATE_MIN"
+      }
+    },
+    {
+      "expected": 2.0,
+      "input": {
+        "name": "RECALL_LATENCY_MAX_MS"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/gates.rs:L8-L38",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

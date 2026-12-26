@@ -1,11 +1,11 @@
 ---
 id: TASK-4.1
 title: 3.1 实现激活、共召回强化、自适应衰减与受控晋升门禁
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:56Z'
-updated_date: '2026-12-26T07:19:03Z'
+updated_date: '2026-12-26T07:37:05Z'
 labels:
   - phase-3
   - decay
@@ -30,6 +30,7 @@ documentation:
   - docs/adr/0025-maintenance-decay.md
   - docs/adr/0026-temporal-feedback.md
   - docs/adr/0027-controlled-consolidation.md
+  - docs/adr/0028-stability-and-retention.md
 parent_task_id: TASK-4
 priority: high
 ordinal: 18000
@@ -72,4 +73,12 @@ TASK-4.6 以固定 Rust 维护段和完整初始流程交叉验证批量路由�
 TASK-4.6 的维护边处理和 TASK-4.7 的反馈激活合并满足 AC3。TASK-4.5 晋升边界、时间推进及当前反馈测试覆盖 DoD。完整子任务仍待 consolidation、gates、retention 补齐。
 
 TASK-4.8 受控合并已按原始签名遍历、事务日志及逐帧重开验证。剩余 gates.rs 与 retention.rs 的阈值和启用条件需独立核查。
+
+TASK-4.9 完成两个只读模块，TASK-4.10 修复激活 u32 上限问题。合计新增 47 组真实样本。复核 TASK-4.5 至 TASK-4.10 和 ADR 0024 至 0028 后通过，完整跨阶段维护编排留给 TASK-5.3。
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+已按原始规则分别实现两种衰减，核验伤疤保护、归档、边清理、反馈抑制激活、共召回与受控晋升。补齐按签名顺序的受控合并、稳定性阈值及保留策略启用判断。Node 与 Chromium 重放，verify 13/13，979 项测试通过，独立 High 审查无阻断项。未接入后台清理或自动删除。
+<!-- SECTION:FINAL_SUMMARY:END -->

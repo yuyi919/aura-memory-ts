@@ -11,6 +11,8 @@ test("the Rust cases cover both rankings of the asymmetric pair and repeated act
     ["top-ten", 1],
     ["isolated-uncapped", 1],
     ["empty", 1],
+    ["release-count-wrap", 3],
+    ["release-count-feedback", 2],
   ])
 })
 

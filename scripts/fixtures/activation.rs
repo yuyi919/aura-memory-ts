@@ -99,6 +99,16 @@ fn main() {
     many[0].connections.insert("k".into(), 0.17);
     many[10].connections.insert("j".into(), 0.67);
 
+    let mut almost = node("almost", 0.2, &[]);
+    almost.activation_count = u32::MAX - 1;
+    let mut blocked = node("blocked", 0.3, &[("signed", 0.75)]);
+    blocked.activation_count = u32::MAX;
+    blocked
+        .metadata
+        .insert("feedback_negative".into(), "1".into());
+    let mut signed = node("signed", 0.1, &[]);
+    signed.activation_count = i32::MAX as u32;
+
     let cases = [
         case("higher-ranked-b", asymmetric.clone(), &["b", "a"], 1),
         case("higher-ranked-a", asymmetric, &["a", "b"], 1),
@@ -130,6 +140,14 @@ fn main() {
             1,
         ),
         case("empty", vec![node("unused", 0.1, &[])], &[], 1),
+        // Use the pinned release profile. Debug overflow checks panic on MAX + 1.
+        case("release-count-wrap", vec![almost], &["almost"], 3),
+        case(
+            "release-count-feedback",
+            vec![blocked, signed],
+            &["blocked", "signed"],
+            2,
+        ),
     ];
     let fixture = json!({
         "schemaVersion": 1,

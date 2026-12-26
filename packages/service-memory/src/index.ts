@@ -71,6 +71,8 @@ export type { MultiSignalOptions, RecallNode, RecallProvenance } from "./expansi
 export type { TrustSettings } from "./trust.ts"
 export type { WriteSettings } from "./stamp.ts"
 export { makeTemporalMemory, type TemporalMemoryOptions } from "./temporal.ts"
+export { GateRegistry } from "./gates.ts"
+export { isRetentionActive, type RetentionPolicy } from "./retention.ts"
 export { describeMemoryLevel } from "./levels.ts"
 export { SourceCredibility } from "./credibility.ts"
 export { makeProvenanceRanker } from "./provenance.ts"

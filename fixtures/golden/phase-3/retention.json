@@ -1,0 +1,215 @@
+{
+  "cases": [
+    {
+      "expected": false,
+      "input": {},
+      "name": "default"
+    },
+    {
+      "expected": false,
+      "input": {
+        "autoDeleteBelowStrength": "0",
+        "maxAgeDays": "0",
+        "maxRecords": "0"
+      },
+      "name": "explicit zero"
+    },
+    {
+      "expected": false,
+      "input": {
+        "autoDeleteBelowStrength": "-0",
+        "maxAgeDays": "-0",
+        "maxRecords": "0"
+      },
+      "name": "negative zero"
+    },
+    {
+      "expected": false,
+      "input": {
+        "autoDeleteBelowStrength": "-0.1",
+        "maxAgeDays": "-1",
+        "maxRecords": "0"
+      },
+      "name": "negative values"
+    },
+    {
+      "expected": true,
+      "input": {
+        "autoDeleteBelowStrength": "-1",
+        "maxAgeDays": "0.125",
+        "maxRecords": "0"
+      },
+      "name": "positive age"
+    },
+    {
+      "expected": true,
+      "input": {
+        "autoDeleteBelowStrength": "0",
+        "maxAgeDays": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005",
+        "maxRecords": "0"
+      },
+      "name": "minimum positive age"
+    },
+    {
+      "expected": true,
+      "input": {
+        "autoDeleteBelowStrength": "0.000000000000000000000000000000000000000000001401298464324817",
+        "maxAgeDays": "0",
+        "maxRecords": "0"
+      },
+      "name": "minimum positive strength"
+    },
+    {
+      "expected": false,
+      "input": {
+        "autoDeleteBelowStrength": "0.0000000000000000000000000000000000000000000007006492321624085",
+        "maxAgeDays": "0",
+        "maxRecords": "0"
+      },
+      "name": "half to zero"
+    },
+    {
+      "expected": false,
+      "input": {
+        "autoDeleteBelowStrength": "0.00000000000000000000000000000000000000000000070064923216240846",
+        "maxAgeDays": "0",
+        "maxRecords": "0"
+      },
+      "name": "before halfway"
+    },
+    {
+      "expected": true,
+      "input": {
+        "autoDeleteBelowStrength": "0.0000000000000000000000000000000000000000000007006492321624087",
+        "maxAgeDays": "0",
+        "maxRecords": "0"
+      },
+      "name": "after halfway"
+    },
+    {
+      "expected": true,
+      "input": {
+        "autoDeleteBelowStrength": "2",
+        "maxAgeDays": "-3",
+        "maxRecords": "0"
+      },
+      "name": "high strength"
+    },
+    {
+      "expected": true,
+      "input": {
+        "autoDeleteBelowStrength": "0",
+        "maxAgeDays": "0",
+        "maxRecords": "1"
+      },
+      "name": "only count"
+    },
+    {
+      "expected": true,
+      "input": {
+        "autoDeleteBelowStrength": "0",
+        "maxAgeDays": "0",
+        "maxRecords": "9007199254740991"
+      },
+      "name": "safe limit"
+    },
+    {
+      "expected": true,
+      "input": {
+        "autoDeleteBelowStrength": "0",
+        "maxAgeDays": "0",
+        "maxRecords": "9007199254740993"
+      },
+      "name": "beyond safe limit"
+    },
+    {
+      "expected": true,
+      "input": {
+        "autoDeleteBelowStrength": "0",
+        "maxAgeDays": "0",
+        "maxRecords": "18446744073709551615"
+      },
+      "name": "usize max"
+    },
+    {
+      "expected": true,
+      "input": {
+        "autoDeleteBelowStrength": "0.1",
+        "maxAgeDays": "1",
+        "maxRecords": "10"
+      },
+      "name": "combined"
+    },
+    {
+      "expected": false,
+      "input": {
+        "autoDeleteBelowStrength": "NaN",
+        "maxAgeDays": "NaN",
+        "maxRecords": "0"
+      },
+      "name": "quiet NaNs"
+    },
+    {
+      "expected": true,
+      "input": {
+        "autoDeleteBelowStrength": "0.1",
+        "maxAgeDays": "NaN",
+        "maxRecords": "0"
+      },
+      "name": "NaN age"
+    },
+    {
+      "expected": true,
+      "input": {
+        "autoDeleteBelowStrength": "NaN",
+        "maxAgeDays": "1",
+        "maxRecords": "0"
+      },
+      "name": "NaN strength"
+    },
+    {
+      "expected": true,
+      "input": {
+        "autoDeleteBelowStrength": "NaN",
+        "maxAgeDays": "NaN",
+        "maxRecords": "2"
+      },
+      "name": "count overrides NaNs"
+    },
+    {
+      "expected": true,
+      "input": {
+        "autoDeleteBelowStrength": "-Infinity",
+        "maxAgeDays": "Infinity",
+        "maxRecords": "0"
+      },
+      "name": "infinite age"
+    },
+    {
+      "expected": true,
+      "input": {
+        "autoDeleteBelowStrength": "Infinity",
+        "maxAgeDays": "-Infinity",
+        "maxRecords": "0"
+      },
+      "name": "infinite strength"
+    },
+    {
+      "expected": false,
+      "input": {
+        "autoDeleteBelowStrength": "-Infinity",
+        "maxAgeDays": "-Infinity",
+        "maxRecords": "0"
+      },
+      "name": "negative infinities"
+    }
+  ],
+  "defaults": {
+    "autoDeleteBelowStrength": 0.0,
+    "maxAgeDays": 0.0,
+    "maxRecords": "0"
+  },
+  "schemaVersion": 1,
+  "sourceAnchor": "src/retention.rs:L7-L31",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
