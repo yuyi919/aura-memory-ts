@@ -1999,3 +1999,35 @@ node scripts/fixtures/belief-round-scan.mjs < "$work/scan-1.txt"
 ```
 
 `pnpm exec vp test run belief-round` 覆盖 41 组 106 步、1 组四轮不变对照及 5 组改写后诊断。扩展脚本枚举四条记录间六条无向边的所有组合，再枚举任意前后两组，检查 4,096 种转换的计数、修订率、赢家成员、得分、状态和连续次数。
+
+## Phase 4 赢家概念证据
+
+`winner-concepts` 和 `winner-issues` 在同一份固定归档中仅替换 `belief.rs` 的时钟。以 Unix 秒 100 更新信念，再执行标准概念发现。前者对 33 组输入各以 8 个独立引擎复测，仅在输出时将 UUID 投影为实际赢家成员。后者对落败文本、落败支持量及记录证伪各保留一对原始诊断，每例以 16 个独立引擎复测。两类样本分开计数。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+cp scripts/fixtures/clocks/mod.rs "$work/src/clocks.rs"
+printf '\npub mod clocks;\n' >> "$work/src/lib.rs"
+path="$work/src/belief.rs"
+sed 's/^use std::time::{SystemTime, UNIX_EPOCH};$/use crate::clocks::SystemTime; use std::time::UNIX_EPOCH;/' "$path" > "$path.new"
+grep -q '^use crate::clocks::SystemTime;' "$path.new"
+mv "$path.new" "$path"
+export CARGO_TARGET_DIR="$work/target"
+for name in winner-concepts winner-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```
+
+`pnpm exec vp test run winner-concepts` 在 TS 侧重放 80 轮，对正常样本核对最后一轮完整输出，原版问题按 [ADR 0068](../../docs/adr/0068-winner-concepts.md) 单独检验。

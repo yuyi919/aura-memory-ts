@@ -194,7 +194,19 @@ export function matchesConcept(row: ConceptCandidate, beliefs: readonly BeliefRe
   )
     return false
   function matches(order: readonly BeliefResolution[]) {
-    const result = metrics(order, row.cohesion)
+    // @aura-issue UP-107 (docs/references/upstream-issues.md#up-107)
+    const sources = order.map(({ winnerId, hypotheses, stability, confidence }) => {
+      const winner = hypotheses.find((h) => h.id === winnerId)
+      if (
+        !winner ||
+        winner.supportMass < 0 ||
+        !Number.isFinite(winner.supportMass) ||
+        winner.supportMass !== f32(winner.supportMass)
+      )
+        throw new TypeError("Invalid winning support")
+      return { stability, confidence, supportMass: winner.supportMass }
+    })
+    const result = metrics(sources, row.cohesion)
     return (
       result.state === row.state &&
       result.abstractionScore === row.abstractionScore &&

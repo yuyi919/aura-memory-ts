@@ -3,6 +3,7 @@ import { captureFields, validId } from "./belief-input.ts"
 import { readCausalSnapshot } from "./causal-discovery.ts"
 import type { CausalTopology } from "./causal-edges.ts"
 import { matchesConcept } from "./concept.ts"
+import { routeStateOf } from "./dynamics.ts"
 import { readCandidate } from "./concept-surface.ts"
 import {
   PolicyOrigin,
@@ -82,7 +83,12 @@ function currentWinners(
 
 // @aura-source src/policy.rs:L794-L807
 // @aura-source src/concept.rs:L573-L644
-function conceptIndex(rows: unknown, namespace: string, winners: ReadonlyMap<string, Winner>) {
+function conceptIndex(
+  rows: unknown,
+  namespace: string,
+  winners: ReadonlyMap<string, Winner>,
+  records: ReadonlyMap<string, CausalRecord>,
+) {
   const index = new Map<string, string[]>()
   const seen = new Set<string>()
   for (const value of dataList(rows)) {
@@ -97,7 +103,12 @@ function conceptIndex(rows: unknown, namespace: string, winners: ReadonlyMap<str
       const winner = winners.get(id)
       if (!winner) throw new TypeError("Missing policy concept belief")
       sources.push(winner.belief)
-      for (const rid of winner.prototypeRecordIds) members.add(rid)
+      for (const rid of winner.prototypeRecordIds) {
+        // @aura-issue UP-108 (docs/references/upstream-issues.md#up-108)
+        if (routeStateOf(records.get(rid)?.tags ?? []) === "Refuted")
+          throw new TypeError("Refuted policy concept member")
+        members.add(rid)
+      }
       const refs = index.get(id) ?? []
       refs.push(concept.id)
       index.set(id, refs)
@@ -138,7 +149,7 @@ export function readPolicyInput(
     if (row.createdAt > at) throw new TypeError("Future policy evidence")
   const origins = readOrigins(fields.origins, records)
   const winners = currentWinners(beliefs, at, origins)
-  const concepts = conceptIndex(fields.concepts, namespace, winners)
+  const concepts = conceptIndex(fields.concepts, namespace, winners, records)
   return { at, namespace, records, origins, winners, concepts, patterns, mode, beliefs }
 }
 

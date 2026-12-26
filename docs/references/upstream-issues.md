@@ -846,3 +846,27 @@
 - [belief.rs:L233-L252](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L233-L252) 只用信念 ID 与成员 ID 确定假设，[belief.rs:L1534-L1545](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1534-L1545) 按分组键复用信念。[belief.rs:L456-L481](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L456-L481) 与 [belief.rs:L503-L524](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L503-L524) 用赢家 ID 判断连续性。[belief.rs:L394-L408](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L394-L408) 的外部确认属于整个信念，重建假设没有核对事实版本。
 - [未改动时钟和算法的引擎实验](../../scripts/fixtures/belief-version.rs) 中，同一组的两条证据在第二轮得到外部确认，第三轮把正 300 分改为负 300 分。每次都从当前正文重算 SDR，排除了 [UP-096](#up-096) 的旧缓存因素。[五条原始轨迹](../../fixtures/golden/phase-4/belief-version.json) 在正负反转、主客体互换、来源、有效起点和创建时间变更后仍保留 `Confirmed`，稳定次数 2 变 3，修订数为 0。
 - [ADR 0067](../adr/0067-belief-round.md) 将正文、来源类型、创建时点和有效区间绑定到同域成员版本，任一字段改变就结束旧身份。新目标从第一次胜出起算，旧确认事件不能跨目标应用。保留旧目标的证伪记录，参见 [ADR 0036](../adr/0036-scoped-world-verdict.md)。该轮只产出共识，不自动转移外部结论。
+
+## UP-106
+
+### 落败假设的正文能让无关的赢家聚成稳定概念
+
+- [concept.rs:L780-L831](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L780-L831) 收集信念下所有假设的原型记录和 SDR 位。[concept.rs:L891-L950](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L891-L950) 使用这些文本和标签连边，[concept.rs:L573-L630](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L573-L630) 再从所有来源抽取词项。
+- [两轮公开引擎实验](../../scripts/fixtures/winner-issues.rs) 中，天文记录 `a` 和报销记录 `c` 始终胜出。[对照组](../../fixtures/golden/phase-4/winner-issues.json) 没有概念。仅给落败的 `b` 和 `d` 各追加相同的八个词，原版就产出一个含四条记录、23 个外层词的稳定概念，分数位型 `3f41002d`。
+- [ADR 0068](../adr/0068-winner-concepts.md) 只从当前赢家取得标签、正文和 SDR。两组输入都没有概念，落败的假设保留在信念裁决中。
+
+## UP-107
+
+### 仅给落败假设增加支持量即可升格概念
+
+- [belief.rs:L515-L518](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L515-L518) 记录了胜者的得分和置信度，却合计所有假设的支持量。[concept.rs:L647-L672](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L647-L672) 直接用该总量计算支持分。
+- [固定相同正文和胜者的对照](../../fixtures/golden/phase-4/winner-issues.json) 中，赢家 `a`、`c` 的支持量均为 0。仅给败方 `b`、`d` 各增加 1 单位支持，概念支持量从 0 变为 2，分数从 `3f070a3e` 变为 `3f60a3d6`，超过稳定阈值 0.75。
+- [ADR 0068](../adr/0068-winner-concepts.md) 让概念与策略按相同赢家的成员和支持量核对，两组都保留候选等级及原始零支持的分数。原裁决的总支持量仍可审计。
+
+## UP-108
+
+### 有证伪标记的赢家仍能支撑稳定概念
+
+- [record.rs:L382-L406](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L382-L406) 将 `consequence-refute` 认定为已证伪。[concept.rs:L759-L777](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L759-L777) 只检查信念状态、稳定次数和置信度，没有读取该标记。这与信念层的 [UP-026](#up-026) 是两条独立路径。
+- [四条记录对照](../../fixtures/golden/phase-4/winner-issues.json) 的第一组赢家包含 `a`、`b`。给两条记录增加证伪标记后，原版仍给出相同的稳定等级、支持量 8 与分数位型 `3f5ae147`。
+- [ADR 0068](../adr/0068-winner-concepts.md) 要求赢家中任一成员已证伪就排除整条种子，即使它带有外部确认。已投影的概念发现入口也检查来源，策略拒绝用带证伪标记的成员支撑已核实的稳定概念。

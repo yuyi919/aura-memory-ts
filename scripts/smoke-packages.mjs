@@ -182,6 +182,9 @@ try {
     const roundInput={...claimBatch,records:claimBatch.records.map(record=>({record,createdAt:10})),contradictions:[]}
     const priorRound=new BeliefRound(roundInput)
     assert.equal(priorRound.report.beliefsCreated,1)
+    const approvedWinners=priorRound.beliefs.map(({namespace,beliefId,winnerId})=>({namespace,beliefId,winnerId,worldVerdict:"Confirmed"}))
+    assert.deepEqual(priorRound.discoverConcepts(approvedWinners).discovery.candidates,[])
+    assert.throws(()=>priorRound.discoverConcepts([]))
     assert.equal(new BeliefRound(roundInput,priorRound).beliefs[0].stability,2)
     assert.throws(()=>new BeliefRound(roundInput,{...priorRound}))
     assert.equal("groupClaimRows" in (await import(${memory})),false)
@@ -650,6 +653,12 @@ try {
     const roundInput:BeliefRoundInput={...claimSnapshot,records:membersForBelief,contradictions:[]}
     const priorRound=new BeliefRound(roundInput)
     const roundReport:BeliefRoundReport=new BeliefRound(roundInput,priorRound).report
+    import type {WinnerVerdict,WinnerConceptReport,ConceptSeedExclusion} from ${memory}
+    const externalVotes:WinnerVerdict[]=priorRound.beliefs.flatMap(({namespace,beliefId,winnerId})=>winnerId?[{namespace,beliefId,winnerId,worldVerdict:"EvidenceDebt"}]:[])
+    const winningConcepts:WinnerConceptReport=priorRound.discoverConcepts(externalVotes)
+    const omittedSeed:ConceptSeedExclusion|undefined=winningConcepts.excluded[0]
+    // @ts-expect-error a belief verdict also needs the winning hypothesis
+    priorRound.discoverConcepts([{namespace:"lab",beliefId:"b",worldVerdict:"Confirmed"}])
     // @ts-expect-error a plain copy cannot provide continuity
     new BeliefRound(roundInput,{...priorRound})
     // @ts-expect-error belief round counters are immutable
@@ -1182,6 +1191,7 @@ try {
       if(groupMaintenanceClaims({namespace:"lab",records:[],at:0}).length)throw new Error("bad claim window")
       import {BeliefRound} from ${memory}
       if(new BeliefRound({namespace:"lab",records:[],at:0,contradictions:[]}).report.churnRate!==0) throw new Error("bad initial belief history")
+      if(new BeliefRound({namespace:"lab",records:[],at:0,contradictions:[]}).discoverConcepts([]).discovery.seedsFound!==0) throw new Error("unexpected winning seed")
 
 
 

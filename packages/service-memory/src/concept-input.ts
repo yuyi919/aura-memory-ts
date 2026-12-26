@@ -1,6 +1,7 @@
 import { Schema } from "effect"
 import { captureFields, validId } from "./belief-input.ts"
 import { ConceptInput, type ConceptBelief, type MemoryRecord } from "./generated/memory.ts"
+import { routeStateOf } from "./dynamics.ts"
 import { compareUtf8, isVisible } from "./lexical.ts"
 import { captureList } from "./list-input.ts"
 import { hasText } from "./model.ts"
@@ -84,6 +85,9 @@ export function prepareConcepts(input: ConceptInput) {
     ids.add(row.beliefId)
     const belief = validate(row, records)
     if (!eligible(belief)) continue
+    // @aura-issue UP-108 (docs/references/upstream-issues.md#up-108)
+    if (belief.recordIds.some((id) => routeStateOf(records.get(id)?.tags ?? []) === "Refuted"))
+      continue
     seedsFound++
     const part = partitions.get(belief.semanticType) ?? []
     part.push(belief)

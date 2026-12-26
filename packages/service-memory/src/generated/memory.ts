@@ -1448,6 +1448,26 @@ export const BeliefRoundReport = Schema.Struct({
 });
 export type BeliefRoundReport = typeof BeliefRoundReport.Type;
 
+export const WinnerVerdict = Schema.Struct({
+  namespace: Schema.String,
+  beliefId: Schema.String,
+  winnerId: Schema.String,
+  worldVerdict: WorldVerdict,
+});
+export type WinnerVerdict = typeof WinnerVerdict.Type;
+
+export const ConceptSeedExclusion = Schema.Struct({
+  beliefId: Schema.String,
+  reason: Schema.Literals(["refutedBelief", "refutedRecord", "ambiguousLabel"]),
+});
+export type ConceptSeedExclusion = typeof ConceptSeedExclusion.Type;
+
+export const WinnerConceptReport = Schema.Struct({
+  discovery: ConceptDiscovery,
+  excluded: Schema.Array(ConceptSeedExclusion),
+});
+export type WinnerConceptReport = typeof WinnerConceptReport.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

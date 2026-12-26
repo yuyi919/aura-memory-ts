@@ -1,0 +1,2092 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 0,
+        "seedsCapped": 0,
+        "seedsFound": 0
+      },
+      "input": { "cycles": 2, "records": [] },
+      "name": "empty"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 0,
+        "seedsCapped": 0,
+        "seedsFound": 0
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab"]
+          }
+        ]
+      },
+      "name": "single-record"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 0,
+        "seedsCapped": 0,
+        "seedsFound": 1
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab"]
+          }
+        ]
+      },
+      "name": "single-belief"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 0,
+        "seedsCapped": 0,
+        "seedsFound": 1
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "123456789",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "123456789",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "below-ten-bytes"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f5147ae",
+            "cohesion": "3f800000",
+            "confidence": "3f400000",
+            "coreTerms": ["1234567890"],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-b5e768848feeb90d",
+            "key": "ops:east,lab,west:fact:1234567890:dc6bf304",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40000000",
+            "state": "stable",
+            "supportMass": "40800000",
+            "tags": ["east", "lab", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "1234567890",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "1234567890",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "1234567890",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "1234567890",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "at-ten-bytes"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 0,
+        "seedsCapped": 0,
+        "seedsFound": 1
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": []
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": []
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab"]
+          }
+        ]
+      },
+      "name": "untagged"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 0,
+        "seedsCapped": 0,
+        "seedsFound": 0
+      },
+      "input": {
+        "cycles": 1,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "first-win"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f5147ae",
+            "cohesion": "3f800000",
+            "confidence": "3f400000",
+            "coreTerms": ["cabinet", "green", "logs", "observatory", "photometry", "stores"],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-9d564ad269c8ffca",
+            "key": "ops:east,lab,west:fact:cabinet,green,logs,observatory,photometry:f3b17325",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40000000",
+            "state": "stable",
+            "supportMass": "40800000",
+            "tags": ["east", "lab", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "second-win"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f633333",
+            "cohesion": "3f800000",
+            "confidence": "3f400000",
+            "coreTerms": ["cabinet", "green", "logs", "observatory", "photometry", "stores"],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-9d564ad269c8ffca",
+            "key": "ops:east,lab,west:fact:cabinet,green,logs,observatory,photometry:f3b17325",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "41100000",
+            "state": "stable",
+            "supportMass": "40800000",
+            "tags": ["east", "lab", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 9,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "ninth-win"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 0,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "decision",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "decision",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "semantic-partitions"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["west"]
+          }
+        ]
+      },
+      "name": "disjoint-tags"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["OPS"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["OPS"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["ops"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["ops"]
+          }
+        ]
+      },
+      "name": "tag-case-barrier"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Quarterly travel refunds require receipts and signed approval.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Quarterly travel refunds require receipts and signed approval.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "below-similarity"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 0,
+        "seedsCapped": 0,
+        "seedsFound": 1
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3e800000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3e800000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "low-confidence"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 0,
+        "seedsCapped": 0,
+        "seedsFound": 1
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f0ccccc",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f0ccccc",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "below-confidence"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f4ae147",
+            "cohesion": "3f800000",
+            "confidence": "3f266666",
+            "coreTerms": ["cabinet", "green", "logs", "observatory", "photometry", "stores"],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-9d564ad269c8ffca",
+            "key": "ops:east,lab,west:fact:cabinet,green,logs,observatory,photometry:f3b17325",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40000000",
+            "state": "stable",
+            "supportMass": "40800000",
+            "tags": ["east", "lab", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f0ccccd",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f0ccccd",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "at-confidence"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f4ae147",
+            "cohesion": "3f800000",
+            "confidence": "3f266667",
+            "coreTerms": ["cabinet", "green", "logs", "observatory", "photometry", "stores"],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-9d564ad269c8ffca",
+            "key": "ops:east,lab,west:fact:cabinet,green,logs,observatory,photometry:f3b17325",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40000000",
+            "state": "stable",
+            "supportMass": "40800000",
+            "tags": ["east", "lab", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f0cccce",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f0cccce",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "above-confidence"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3eef5c2a",
+            "cohesion": "3f800000",
+            "confidence": "3f400000",
+            "coreTerms": ["cabinet", "green", "logs", "observatory", "photometry", "stores"],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-9d564ad269c8ffca",
+            "key": "ops:east,lab,west:fact:cabinet,green,logs,observatory,photometry:f3b17325",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40000000",
+            "state": "rejected",
+            "supportMass": "00000000",
+            "tags": ["east", "lab", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 0,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 0,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 0,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 0,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "no-support"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f35c936",
+            "cohesion": "3f800000",
+            "confidence": "3f400000",
+            "coreTerms": ["cabinet", "green", "logs", "observatory", "photometry", "stores"],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-9d564ad269c8ffca",
+            "key": "ops:east,lab,west:fact:cabinet,green,logs,observatory,photometry:f3b17325",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40000000",
+            "state": "candidate",
+            "supportMass": "3f800000",
+            "tags": ["east", "lab", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 0,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 0,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 0,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "one-support"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f5147ae",
+            "cohesion": "3f800000",
+            "confidence": "3f400000",
+            "coreTerms": ["cabinet", "green", "logs", "observatory", "photometry", "stores"],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-9d564ad269c8ffca",
+            "key": "ops:east,lab,west:fact:cabinet,green,logs,observatory,photometry:f3b17325",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40000000",
+            "state": "stable",
+            "supportMass": "40000000",
+            "tags": ["east", "lab", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 2,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 0,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 0,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 0,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "two-support"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f033333",
+            "cohesion": "3f800000",
+            "confidence": "3f400000",
+            "coreTerms": ["cabinet", "green", "logs", "observatory", "photometry", "stores"],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-9d564ad269c8ffca",
+            "key": "ops:east,lab,west:fact:cabinet,green,logs,observatory,photometry:f3b17325",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40a00000",
+            "state": "candidate",
+            "supportMass": "00000000",
+            "tags": ["east", "lab", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 5,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 0,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 0,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 0,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 0,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "older-without-support"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f546667",
+            "cohesion": "3f800000",
+            "confidence": "3f380000",
+            "coreTerms": ["cabinet", "green", "logs", "observatory", "photometry", "stores"],
+            "groups": [
+              ["a1", "a2", "a3", "a4"],
+              ["b1", "b2"]
+            ],
+            "id": "c-9d564ad269c8ffca",
+            "key": "ops:east,lab,west:fact:cabinet,green,logs,observatory,photometry:f3b17325",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "a3", "a4", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40400000",
+            "state": "stable",
+            "supportMass": "41b00000",
+            "tags": ["east", "lab", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 3,
+        "records": [
+          {
+            "confidence": "3e800000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f800000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 17,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a3",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "east"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a4",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          }
+        ]
+      },
+      "name": "unequal-group-sizes"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f5147ae",
+            "cohesion": "3f800000",
+            "confidence": "3f400000",
+            "coreTerms": ["cabinet", "green", "logs", "observatory", "photometry", "stores"],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-9d564ad269c8ffca",
+            "key": "ops:east,lab,west:fact:cabinet,green,logs,observatory,photometry:f3b17325",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40000000",
+            "state": "stable",
+            "supportMass": "40800000",
+            "tags": ["east", "lab", "west"]
+          },
+          {
+            "abstractionScore": "3f5147ae",
+            "cohesion": "3f800000",
+            "confidence": "3f400000",
+            "coreTerms": [
+              "approval",
+              "quarterly",
+              "receipts",
+              "refunds",
+              "require",
+              "signed",
+              "travel"
+            ],
+            "groups": [
+              ["c1", "c2"],
+              ["d1", "d2"]
+            ],
+            "id": "c-18b3532f8a355e30",
+            "key": "ops:north,pay,south:fact:approval,quarterly,receipts,refunds,require:fd92aca7",
+            "namespace": "ops",
+            "recordIds": ["c1", "c2", "d1", "d2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40000000",
+            "state": "stable",
+            "supportMass": "40800000",
+            "tags": ["north", "pay", "south"]
+          }
+        ],
+        "pairwiseAboveThreshold": 2,
+        "pairwiseComparisons": 6,
+        "seedsCapped": 0,
+        "seedsFound": 4
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Quarterly travel refunds require receipts and signed approval.",
+            "id": "c1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["pay", "north"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Quarterly travel refunds require receipts and signed approval.",
+            "id": "c2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["pay", "north"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Quarterly travel refunds require receipts and signed approval.",
+            "id": "d1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["pay", "south"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Quarterly travel refunds require receipts and signed approval.",
+            "id": "d2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["pay", "south"]
+          }
+        ]
+      },
+      "name": "two-components"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f5147ae",
+            "cohesion": "3f800000",
+            "confidence": "3f400000",
+            "coreTerms": ["cabinet", "green", "logs", "observatory", "photometry", "stores"],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-9d564ad269c8ffca",
+            "key": "ops:east,lab,west:fact:cabinet,green,logs,observatory,photometry:f3b17325",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40000000",
+            "state": "stable",
+            "supportMass": "40800000",
+            "tags": ["east", "lab", "west"]
+          },
+          {
+            "abstractionScore": "3f5147ae",
+            "cohesion": "3f800000",
+            "confidence": "3f400000",
+            "coreTerms": [
+              "approval",
+              "quarterly",
+              "receipts",
+              "refunds",
+              "require",
+              "signed",
+              "travel"
+            ],
+            "groups": [
+              ["c1", "c2"],
+              ["d1", "d2"]
+            ],
+            "id": "c-e8833400dd6cf838",
+            "key": "ops:north,pay,south:decision:approval,quarterly,receipts,refunds,require:fd92aca7",
+            "namespace": "ops",
+            "recordIds": ["c1", "c2", "d1", "d2"],
+            "semanticType": "decision",
+            "shellTerms": [],
+            "stability": "40000000",
+            "state": "stable",
+            "supportMass": "40800000",
+            "tags": ["north", "pay", "south"]
+          }
+        ],
+        "pairwiseAboveThreshold": 2,
+        "pairwiseComparisons": 2,
+        "seedsCapped": 0,
+        "seedsFound": 4
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Quarterly travel refunds require receipts and signed approval.",
+            "id": "c1",
+            "semanticType": "decision",
+            "supportMass": 1,
+            "tags": ["pay", "north"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Quarterly travel refunds require receipts and signed approval.",
+            "id": "c2",
+            "semanticType": "decision",
+            "supportMass": 1,
+            "tags": ["pay", "north"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Quarterly travel refunds require receipts and signed approval.",
+            "id": "d1",
+            "semanticType": "decision",
+            "supportMass": 1,
+            "tags": ["pay", "south"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Quarterly travel refunds require receipts and signed approval.",
+            "id": "d2",
+            "semanticType": "decision",
+            "supportMass": 1,
+            "tags": ["pay", "south"]
+          }
+        ]
+      },
+      "name": "two-semantic-components"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f5147ae",
+            "cohesion": "3f800000",
+            "confidence": "3f400000",
+            "coreTerms": ["cabinet", "green", "logs", "observatory", "photometry", "stores"],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-9d564ad269c8ffca",
+            "key": "ops:east,lab,west:fact:cabinet,green,logs,observatory,photometry:f3b17325",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40000000",
+            "state": "stable",
+            "supportMass": "40800000",
+            "tags": ["east", "lab", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3e000000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "c1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "north"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "c2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "north"]
+          }
+        ]
+      },
+      "name": "one-filtered-source"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f566667",
+            "cohesion": "3f800000",
+            "confidence": "3f400000",
+            "coreTerms": ["cabinet", "green", "logs", "observatory", "photometry", "stores"],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"],
+              ["c1", "c2"]
+            ],
+            "id": "c-4b108b34aef24da9",
+            "key": "ops:east,west:fact:cabinet,green,logs,observatory,photometry:f3b17325",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2", "c1", "c2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40400000",
+            "state": "stable",
+            "supportMass": "40c00000",
+            "tags": ["east", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 3,
+        "pairwiseComparisons": 3,
+        "seedsCapped": 0,
+        "seedsFound": 3
+      },
+      "input": {
+        "cycles": 3,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "c1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "c2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["west"]
+          }
+        ]
+      },
+      "name": "transitive-tag-chain"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f1e5f2a",
+            "cohesion": "3bbab656",
+            "confidence": "3f400000",
+            "coreTerms": [],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-a20874ae8b557b15",
+            "key": "ops:east,lab,west:fact::1696fa7b",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": ["greenhouse", "observatory"],
+            "stability": "40000000",
+            "state": "candidate",
+            "supportMass": "40800000",
+            "tags": ["east", "lab", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "Observatory",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Observatory",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Greenhouse",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Greenhouse",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "tags-only-overlap"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f237de3",
+            "cohesion": "3bbab656",
+            "confidence": "3f400000",
+            "coreTerms": [],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-22f6468cedefb61a",
+            "key": "ops:east,field,lab,west:fact::1696fa7b",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": ["greenhouse", "observatory"],
+            "stability": "40400000",
+            "state": "candidate",
+            "supportMass": "40800000",
+            "tags": ["east", "field", "lab", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 3,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "Observatory",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "field", "east"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Observatory",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "field", "east"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Greenhouse",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["field", "west", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Greenhouse",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["field", "west", "lab"]
+          }
+        ]
+      },
+      "name": "two-shared-tags"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f34924a",
+            "cohesion": "3eadb6db",
+            "confidence": "3f400000",
+            "coreTerms": [],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-80b4a126545e9639",
+            "key": "ops:east,lab,west:fact::ed4ee311",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": ["deployment", "deploys", "monitored", "monitors", "mysql", "postgresql"],
+            "stability": "40400000",
+            "state": "candidate",
+            "supportMass": "40800000",
+            "tags": ["east", "lab", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 3,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "PostgreSQL deploys monitored",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "PostgreSQL deploys monitored",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "MySQL deployment monitors",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "MySQL deployment monitors",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "canonical-equivalents"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f44cddd",
+            "cohesion": "3f28054b",
+            "confidence": "3f400000",
+            "coreTerms": ["charts", "observatory", "stores"],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-47c83dcf9f9dca21",
+            "key": "ops:east,lab,west:fact:charts,observatory,stores:117106e4",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": ["lunar", "solar"],
+            "stability": "40400000",
+            "state": "stable",
+            "supportMass": "40800000",
+            "tags": ["east", "lab", "west"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 3,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "Observatory stores solar charts",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Observatory stores solar charts",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["east", "lab"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Observatory stores lunar charts",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "Observatory stores lunar charts",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["lab", "west"]
+          }
+        ]
+      },
+      "name": "distinct-shell-terms"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f5147ae",
+            "cohesion": "3f800000",
+            "confidence": "3f400000",
+            "coreTerms": ["cabinet", "green", "logs", "observatory", "photometry", "stores"],
+            "groups": [
+              ["a1", "a2"],
+              ["b1", "b2"]
+            ],
+            "id": "c-283975a094ea5a3a",
+            "key": "ops:alpha,beta,echo,foxtrot,gamma,lima:fact:cabinet,green,logs,observatory,photometry:f3b17325",
+            "namespace": "ops",
+            "recordIds": ["a1", "a2", "b1", "b2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40000000",
+            "state": "stable",
+            "supportMass": "40800000",
+            "tags": ["alpha", "beta", "echo", "foxtrot", "gamma", "lima"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["zoo", "alpha", "beta", "gamma"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["zoo", "alpha", "beta", "gamma"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["zoo", "lima", "echo", "foxtrot"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["zoo", "lima", "echo", "foxtrot"]
+          }
+        ]
+      },
+      "name": "fourth-tag-bridge"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f2b43ea",
+            "cohesion": "3e83da54",
+            "confidence": "3f400000",
+            "coreTerms": ["报销", "收据", "需要"],
+            "groups": [
+              ["乙1", "乙2"],
+              ["甲1", "甲2"]
+            ],
+            "id": "c-d10f1386ede442ca",
+            "key": "ops:东区,西区,财务:fact:报销,收据,需要:63c97589",
+            "namespace": "ops",
+            "recordIds": ["乙1", "乙2", "甲1", "甲2"],
+            "semanticType": "fact",
+            "shellTerms": ["电子", "纸质"],
+            "stability": "40000000",
+            "state": "candidate",
+            "supportMass": "40800000",
+            "tags": ["东区", "西区", "财务"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "报销 需要 纸质 收据",
+            "id": "甲1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["财务", "东区"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "报销 需要 纸质 收据",
+            "id": "甲2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["财务", "东区"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "报销 需要 电子 收据",
+            "id": "乙1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["西区", "财务"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "报销 需要 电子 收据",
+            "id": "乙2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["西区", "财务"]
+          }
+        ]
+      },
+      "name": "chinese"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": "3f5147ae",
+            "cohesion": "3f800000",
+            "confidence": "3f400000",
+            "coreTerms": ["café", "i̇σος", "λαβα", "文", "正", "﨑", "𐐨"],
+            "groups": [
+              ["﨑1", "﨑2"],
+              ["𐐀1", "𐐀2"]
+            ],
+            "id": "c-e72fce9451eacc6f",
+            "key": "ops:共用,﨑,𐐀:fact:café,i̇σος,λαβα,文,正:73ac03d6",
+            "namespace": "ops",
+            "recordIds": ["﨑1", "﨑2", "𐐀1", "𐐀2"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": "40000000",
+            "state": "stable",
+            "supportMass": "40800000",
+            "tags": ["共用", "﨑", "𐐀"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "cycles": 2,
+        "records": [
+          {
+            "confidence": "3f400000",
+            "content": "正 文 﨑 𐐀 Café İΣΟΣ ΛΑΒΑ",
+            "id": "𐐀1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["𐐀", "共用"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "正 文 﨑 𐐀 Café İΣΟΣ ΛΑΒΑ",
+            "id": "𐐀2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["𐐀", "共用"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "正 文 﨑 𐐀 Café İΣΟΣ ΛΑΒΑ",
+            "id": "﨑1",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["共用", "﨑"]
+          },
+          {
+            "confidence": "3f400000",
+            "content": "正 文 﨑 𐐀 Café İΣΟΣ ΛΑΒΑ",
+            "id": "﨑2",
+            "semanticType": "fact",
+            "supportMass": 1,
+            "tags": ["共用", "﨑"]
+          }
+        ]
+      },
+      "name": "utf8-order"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/concept.rs:L357-L731",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
