@@ -236,6 +236,13 @@ try {
     wordLearner.observe(wordRow)
     wordLearner.observe(wordRow)
     assert.deepEqual(wordLearner.preview({namespace:"lab",known:[]}).proposals,[{pair:{left:"credit",right:"debit"},observations:3}])
+    import {LearnedCanonicalMap} from ${memory}
+    const learnedMap=new LearnedCanonicalMap({namespace:"lab"})
+    assert.equal(learnedMap.seed({namespace:"lab",at:42,pairs:[{token:"car",canonical:"auto"}]}),1)
+    assert.equal(learnedMap.project("lab","Car carpet"),"auto carpet")
+    const replayMap=new LearnedCanonicalMap({namespace:"lab"},learnedMap.snapshot("lab"))
+    assert.equal(replayMap.lookup("lab","car"),"auto")
+    assert.throws(()=>replayMap.project("unrelated","car"))
     assert.equal("consolidateMaintenance" in (await import(${memory})),false)
     const {salience: ignoredSalience,...missingSalience}=archivalRow.graph
     assert.throws(()=>previewMaintenanceArchival({...archival,records:[{...closed,row:{...archivalRow,graph:missingSalience}}]}),/explicit archival salience/)
@@ -722,6 +729,19 @@ try {
     new WordPairLearner({namespace:"lab",minOverlap:0.7})
     // @ts-expect-error proposals require explicit approval of the nested pair
     wordLearner.preview({namespace:"lab",known:wordReview.proposals})
+    import {LearnedCanonicalMap,type LearnedPair,type LearnedMapSettings,type LearnedSeedBatch,type LearnedMapSnapshot,type LearnedEntry,type LearnedOrigin} from ${memory}
+    const learnedSettings:LearnedMapSettings={namespace:"lab"}
+    const learnedMap=new LearnedCanonicalMap(learnedSettings)
+    const learnedBatch:LearnedSeedBatch={namespace:"lab",at:3,pairs:[{token:"car",canonical:"auto"}]}
+    const seededCount:number=learnedMap.seed(learnedBatch)
+    const learnedCopy:LearnedMapSnapshot=learnedMap.snapshot("lab")
+    const seededPair:LearnedPair|undefined=learnedMap.projection("lab")[0]
+    const learnedHead:LearnedEntry|undefined=learnedCopy.entries[0]
+    const learnedSource:LearnedOrigin|undefined=learnedHead?.source
+    // @ts-expect-error cycles are decimal u64 strings
+    new LearnedCanonicalMap(learnedSettings,{...learnedCopy,totalCycles:1})
+    // @ts-expect-error a namespace is required for each projection
+    learnedMap.project("car")
     import {discoverCrossConnections,type ConnectionWindow,type IndirectConnection} from ${memory}
     const crossInput:ConnectionWindow={namespace:"lab",records:currentGraph.records,limit:3}
     const leads:readonly IndirectConnection[]=discoverCrossConnections(crossInput)
@@ -1293,6 +1313,10 @@ try {
       const wordLearner=new WordPairLearner({namespace:"lab",minCooccurrence:1})
       wordLearner.observe({namespace:"lab",left:["light"],right:["bright"]})
       if(wordLearner.preview({namespace:"lab",known:[]}).proposals[0]?.pair.right!=="light") throw new Error("bad coactivation preview")
+      import {LearnedCanonicalMap} from ${memory}
+      const learnedMap=new LearnedCanonicalMap({namespace:"lab"})
+      learnedMap.seed({namespace:"lab",at:5,pairs:[{token:"foo",canonical:"bar"},{token:"bar",canonical:"baz"}]})
+      if(learnedMap.project("lab","FOO food")!=="bar food")throw new Error("bad learned projection")
       import {discoverCrossConnections} from ${memory}
       if(discoverCrossConnections({namespace:"lab",records:[]}).length)throw new Error("bad indirect connection")
       import {groupMaintenanceClaims} from ${memory}

@@ -2215,3 +2215,27 @@ for name in semantic-learning semantic-learning-issues; do
 done
 pnpm exec vp test run semantic-learning
 ```
+
+## Phase 4 学习词表投影
+
+[ADR 0075](../../docs/adr/0075-learned-map-projection.md) 重放 `SemanticLearner` 的公开接口。每组单独使用 Rust 临时目录，记录种子新增数、按 token 排序的词表和投影表、精确键查找和全文投影。保存后重开并读取 `LearnedCanonicalMap`。确认种子两处时间相等且在调用区间内，机器时间不写进 JSON。35 组常规用例不含子串或级联歧义。另 8 组原版诊断与链式替换实验单列。每批 64 次随机顺序只向标准错误报告，重放时不固定胜出次数。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in learned-map learned-map-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run learned-map
+```

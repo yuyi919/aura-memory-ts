@@ -17,6 +17,7 @@ import schedule from "../fixtures/golden/phase-4/maintenance-schedule.json" with
 import claimCases from "../fixtures/golden/phase-4/claim-diagnostics.json" with { type: "json" }
 import winnerIssues from "../fixtures/golden/phase-4/winner-issues.json" with { type: "json" }
 import policyVerdictIssues from "../fixtures/golden/phase-4/policy-verdict-issues.json" with { type: "json" }
+import learnedMapIssues from "../fixtures/golden/phase-4/learned-map-issues.json" with { type: "json" }
 import learningIssues from "../fixtures/golden/phase-4/semantic-learning-issues.json" with { type: "json" }
 import cortexIssues from "../fixtures/golden/phase-4/cortex-issues.json" with { type: "json" }
 import cycleIssues from "../fixtures/golden/phase-4/maintenance-cycle-issues.json" with { type: "json" }
@@ -52,7 +53,7 @@ const ids = Array.from(ledger.matchAll(/^## (UP-\d{3})$/gm), (match) => match[1]
 const path = "docs/references/upstream-issues.md#"
 
 test("upstream observations and one-line source references point to unique, stable headings", () => {
-  expect(ids.length).toBeGreaterThanOrEqual(121)
+  expect(ids.length).toBeGreaterThanOrEqual(125)
   expect(new Set(ids).size).toBe(ids.length)
   for (const { issue } of [
     ...observations.cases,
@@ -85,6 +86,7 @@ test("upstream observations and one-line source references point to unique, stab
     ...cycleIssues.cases,
     ...cortexIssues.cases,
     ...learningIssues.cases,
+    ...learnedMapIssues.cases,
     ...policyVerdictIssues.cases,
     ...winnerIssues.cases,
     ...claimCases.observations,
@@ -237,6 +239,10 @@ test("upstream observations and one-line source references point to unique, stab
     "UP-119",
     "UP-120",
     "UP-121",
+    "UP-122",
+    "UP-123",
+    "UP-124",
+    "UP-125",
   ])
     expect(counts.has(id), id).toBe(true)
 })

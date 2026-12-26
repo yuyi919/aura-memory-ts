@@ -146,6 +146,15 @@ export type {
 } from "./generated/memory.ts"
 export { cortexSignature } from "./cortex-signature.ts"
 export { ActiveCortex } from "./cortex.ts"
+export { LearnedCanonicalMap } from "./learned-map.ts"
+export type {
+  LearnedPair,
+  LearnedOrigin,
+  LearnedEntry,
+  LearnedMapSnapshot,
+  LearnedMapSettings,
+  LearnedSeedBatch,
+} from "./generated/memory.ts"
 export { WordPairLearner } from "./semantic-learner.ts"
 export type {
   SemanticLearningConfig,
