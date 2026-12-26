@@ -2315,3 +2315,29 @@ done
 ```
 
 `pnpm exec vp test run belief-rerank bounded-order` 同时检查当前普通语义、原始失败诊断、形状完整性与大页位移。见 [ADR 0078](../../docs/adr/0078-bounded-belief-rerank.md)。
+
+## Phase 4 四层重排
+
+[常规样本生成器](rerank-signals.rs) 为原版引擎填入合成的单域成员关系和候选页。按服务调用顺序执行未改动的四个 `apply_*_rerank`，导出各层报告和最终次序。[反例生成器](rerank-issues.rs) 覆盖 UP-135 至 UP-138。需要同级源码检出和已填充的 Cargo 缓存。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+cp scripts/fixtures/{belief-rerank,layer-feedback}.rs "$work/examples/"
+for name in rerank-signals rerank-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```
+
+`pnpm exec vp test run rerank-signals rerank-discovery` 检查 81 组正常输入、10 组诊断，以及真实发现输出驱动全部可选层。UP-137 运行 64 次，stderr 的次数会变，JSON 按位型保留两种不同结果。见 [ADR 0079](../../docs/adr/0079-cognitive-rerank-signals.md)。

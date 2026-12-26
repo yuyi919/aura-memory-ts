@@ -1749,16 +1749,25 @@ export const LearningCyclePreview = Schema.Struct({
 });
 export type LearningCyclePreview = typeof LearningCyclePreview.Type;
 
+export const RerankCausality = Schema.Struct({
+  mode: CausalEvidenceMode,
+  patterns: Schema.Array(CausalPattern),
+});
+export type RerankCausality = typeof RerankCausality.Type;
+
 export const RerankEvidence = Schema.Struct({
   namespace: Schema.String,
   at: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
   records: Schema.Array(MemoryRecord),
   beliefs: Schema.optionalKey(Schema.Array(BeliefResolution)),
+  concepts: Schema.optionalKey(Schema.Array(ConceptCandidate)),
+  causal: Schema.optionalKey(RerankCausality),
+  hints: Schema.optionalKey(Schema.Array(PolicyHint)),
 });
 export type RerankEvidence = typeof RerankEvidence.Type;
 
 export const RerankReport = Schema.Struct({
-  layer: Schema.String,
+  layer: Schema.Literals(["belief", "concept", "causal", "policy"]),
   wasApplied: Schema.Boolean,
   skipReason: Schema.String,
   recordsMoved: Schema.Int,

@@ -525,6 +525,12 @@ try {
     assert.equal(rankedPage.hits[0].score,Math.fround(1.02))
     assert.equal(rankedPage.reports[0].coverage,0.25)
     assert.equal(rankedPage.hits.length,4)
+    const rankConcept={namespace:"lab",id:"lab-fact",key:"lab:fact:example",semanticType:"fact",beliefIds:["a","b"],recordIds:["epoch"],unverifiedBeliefIds:[],tags:[],coreTerms:["example"],shellTerms:[],supportMass:1,confidence:.85,stability:2,cohesion:.9,abstractionScore:.8,state:"stable"}
+    const allRanks=previewCognitiveRerank({...rankEvidence,concepts:[rankConcept],causal:{mode:"StrictRepeatedWindows",patterns:[]},hints:[]},rerankPage,3)
+    assert.deepEqual(allRanks.reports.map(r=>r.layer),["belief","concept","causal","policy"])
+    assert.equal(allRanks.hits[0].score,Math.fround(rankedPage.hits[0].score*Math.fround(1.04)))
+    assert.throws(()=>previewCognitiveRerank({...rankEvidence,concepts:[{...rankConcept,recordIds:["missing"]}]},rerankPage,3))
+    for(const name of ["captureSignals","appendSignals"]) assert.equal(name in (await import(${memory})),false)
     assert.throws(()=>previewCognitiveRerank({...rankEvidence,namespace:"else"},rerankPage,2))
     for(const name of ["applyRerank","beliefSignal","boundedOrder"])assert.equal(name in (await import(${memory})),false)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
@@ -972,6 +978,11 @@ try {
     previewCognitiveRerank({namespace:"lab",records:[]},[],5)
     // @ts-expect-error immutable reports
     rankResult.reports.pop()
+    import {type RerankCausality} from ${memory}
+    const rankCausal:RerankCausality={mode:"StrictRepeatedWindows",patterns:[]}
+    previewCognitiveRerank({...rankData,causal:rankCausal,concepts:[],hints:[]},[],2)
+    // @ts-expect-error causal replay always needs its mode
+    previewCognitiveRerank({...rankData,causal:{patterns:[]}},[],2)
     const consensus: BeliefState = decision.state
     import { inspectBeliefs, type BeliefInspectionInput, type BeliefInspection, type BeliefRecordTags, type BeliefObservation, type ContradictionCluster, type BeliefInstabilitySummary, type BeliefVolatilityBands } from ${memory}
     const annotated: BeliefRecordTags = {namespace:"lab",id:"a",tags:["fruit"]}
@@ -1264,6 +1275,9 @@ try {
       const rerankRecords=["epoch","later","third","fourth"].map(id=>({id,namespace:"lab",content:id}))
       const rerankPage=previewCognitiveRerank({namespace:"lab",at:0,records:rerankRecords,beliefs:[ruling]},rerankRecords.map((record,i)=>({record,score:1-i/10})),4)
       if(rerankPage.reports[0]?.coverage!==0.5||rerankPage.hits[0]?.score!==Math.fround(0.97))throw new Error("rerank role")
+      const rankConcept={namespace:"lab",id:"lab-fact",key:"lab:fact:example",semanticType:"fact",beliefIds:["a","b"],recordIds:["epoch"],unverifiedBeliefIds:[],tags:[],coreTerms:["example"],shellTerms:[],supportMass:1,confidence:.85,stability:2,cohesion:.9,abstractionScore:.8,state:"stable"}
+      const rankByConcept=previewCognitiveRerank({namespace:"lab",at:0,records:rerankRecords,concepts:[rankConcept],causal:{mode:"StrictRepeatedWindows",patterns:[]},hints:[]},rerankPage.hits,4)
+      if(rankByConcept.reports.length!==3||rankByConcept.hits[0].score!==Math.fround(Math.fround(0.97)*Math.fround(1.04)))throw new Error("layer order")
       import { inspectBeliefs } from ${memory}
       const groupReport=inspectBeliefs({namespace:"lab",records:[{namespace:"lab",id:"epoch",tags:["fruit"]}],
         beliefs:[{namespace:"lab",beliefId:"age",key:"lab:fruit:fact",state:"singleton",recordIds:["epoch"],volatility:0.2,stability:2,conflictMass:0}]})

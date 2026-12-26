@@ -4,13 +4,13 @@ import type { Hit, RerankPreview, RerankReport } from "./generated/memory.ts"
 
 const f = Math.fround
 export type RankSignal = {
-  readonly layer: string
+  readonly layer: RerankReport["layer"]
   readonly cap: number
   readonly factors: ReadonlyMap<string, number>
 }
 
 // @aura-source src/recall.rs:L1931-L1945
-function skipped(layer: string, skipReason: string): RerankReport {
+function skipped(layer: RerankReport["layer"], skipReason: string): RerankReport {
   return Object.freeze({
     layer,
     skipReason,
@@ -37,6 +37,9 @@ function adjust(value: number, multiplier: number, cap: number) {
 }
 
 // @aura-source src/recall.rs:L1958-L2113
+// @aura-source src/recall.rs:L2420-L2558
+// @aura-source src/recall.rs:L2675-L2811
+// @aura-source src/recall.rs:L2922-L3055
 function applySignal(hits: readonly Hit[], topK: number, signal: RankSignal) {
   const { layer, factors } = signal
   const n = hits.length

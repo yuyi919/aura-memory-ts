@@ -1226,3 +1226,9 @@ function inspect(window: PostDiscoveryWindow) {
 `previewCognitiveRerank(evidence, hits, topK)` 接受同域、同一时点的授权证据和已有候选页。`evidence` 提供 `namespace`、Unix 秒 `at`、涵盖候选和所有参与记录的 `records`。可选 `beliefs` 使用该时点 `resolveBelief` 或 `BeliefRound` 的输出。省略则关闭，传入空数组则按门槛返回跳过原因。不能仅提供赢家而丢弃对立假设。宿主保证授权、来源和版本绑定，输入只能使用普通数据。
 
 `hits` 是有序记录与分数，支持 1 至 100 的 `topK`，预览保留整页。信念层在至少四条、`topK` 不超过 20 且有覆盖时启用，按赢家、失利、单项和未决使用不同系数。返回冻结的 `hits` 和 `reports`。因为每条记录最多移动两位，结果可能不按分数单调排列。调用方应保留返回次序。此预览不会写入、激活或修改默认召回。见 [ADR 0078](../../docs/adr/0078-bounded-belief-rerank.md)。
+
+### 四层信号
+
+同一个 `previewCognitiveRerank` 可选传入 `concepts`、`causal`、`hints`。分别使用同一次 `DiscoveryRound` 的 `concept.discovery.candidates`、`{ mode: causal.mode, patterns: causal.patterns }` 和 `policy.hints`。与 `beliefs` 一起按信念、概念、因果、策略顺序执行。每层相对其输入最多移动两位，累计可以更多。仅传入可信、当前的证据，`records` 覆盖所有参与记录，包含页外成员。缺少成员、跨域、过期提示和与模式不一致的因果评估会失败。
+
+强因果候选只提升结果侧。概念和正向提示拒绝带有证伪标记的成员。任一直接因果端点已证伪时保留记录和原始模式，跳过该模式的加分。不同策略共享支持记录时稳定的 `Avoid` 优先，正向取最大值。关闭某层可省略对应字段。见 [ADR 0079](../../docs/adr/0079-cognitive-rerank-signals.md)。
