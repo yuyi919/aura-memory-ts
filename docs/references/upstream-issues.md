@@ -185,3 +185,19 @@
 - [epistemic_runtime.rs:L341-L383](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/epistemic_runtime.rs#L341-L383) 对 `belief_ids` 单独排序，`belief_keys` 仍按深度优先遍历顺序返回。即使固定映射顺序，三个彼此相连的节点也可能按 `a,c,b` 出栈。
 - [64 个公开运行时进程](../../scripts/fixtures/README.md#phase-3-信念检查)中，仅 11 次能够按位置正确配对。固定五个节点的额外图扫描中，3,144 个键数组与对应 ID 的顺序不同。键集合本身完整，未发现持久化记录因此被修改。
 - [ADR 0035](../adr/0035-belief-inspection.md) 按信念 ID 同步排列两个列表。统计量仍按原遍历顺序进行单精度累加。
+
+## UP-024
+
+**持久化越域改写 · 一条外域结果能确认或证伪本域信念**
+
+- [aura.rs:L2022-L2062](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L2022-L2062) 验证结果自身的域。[aura.rs:L2084-L2099](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L2084-L2099) 忽略图连接的错误，即使 [aura.rs:L5305-L5342](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L5305-L5342) 拒绝跨域连接，[aura.rs:L2185-L2237](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L2185-L2237) 仍独立解析每个链接，按信念 ID 或记录反查找到信念，未比对目标域即调用 [belief.rs:L403-L429](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L403-L429) 并保存。
+- [真实临时库对照](../../scripts/fixtures/README.md#phase-3-信念事实判定)先在 `lab` 建立待验证信念。`lab` 的反驳按记录 ID、信念 ID、带 `belief:` 前缀的信念 ID 均可生效。改从 `other` 发出同样三次反驳，三个独立库中 `lab` 的信念也都变为 `Refuted`。再用新库从 `other` 通过记录 ID 支持，目标变为 `Confirmed`。四次跨域结果都存入 `other`，均未连接原记录，重开后改写仍在。两域名均通过公开写入，和 [UP-022](#up-022) 的构造输入不同。
+- [ADR 0036](../adr/0036-scoped-world-verdict.md) 只预览显式绑定的单个信念。先核对结果和目标的域及 ID，再读结果。无全局反查、自动连边或落库。域相等不能证明调用者具备授权。
+
+## UP-025
+
+**矛盾信号偏向确认 · 支持词与负信任、反驳词与正信任都判为支持**
+
+- [consequence.rs:L45-L66](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/consequence.rs#L45-L66) 先判断正信任或支持词，任一命中就跳过反驳分支。[aura.rs:L2224-L2236](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L2224-L2236) 依据极性更新并保存信念。
+- [两个独立同域库](../../scripts/fixtures/README.md#phase-3-信念事实判定)分别传 `REFUTES` 和 `+1`、`SUPPORTS` 和 `-1`。两次极性都是 `supports`，待验证信念都变为 `Confirmed`，重开仍保留。上游未说明冲突的方向应由哪一个字段决定。
+- [ADR 0036](../adr/0036-scoped-world-verdict.md) 拒绝这两类矛盾输入，交给调用者核实。未知词与非零信任继续按信任方向判定。

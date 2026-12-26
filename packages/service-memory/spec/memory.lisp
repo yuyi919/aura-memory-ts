@@ -136,6 +136,15 @@
                             :avgVolatility Float :avgStability Float
                             :totalConflictMass Float :maxConflictMass Float})
 (type BeliefInspection {:summary BeliefInstabilitySummary :clusters (List ContradictionCluster)})
+(type WorldVerdict (Union :EvidenceDebt :Confirmed :Refuted))
+(type ScopedVerdict {:namespace String :beliefId String :worldVerdict WorldVerdict})
+(type ConsequencePolarity (Union :supports :refutes :inconclusive))
+(type LinkedConsequence {:namespace String :beliefId String :consequence String
+                         :trust (Int :min -2147483648 :max 2147483647)})
+(type RefutationCorrection {:namespace String :beliefId String :reason String})
+(type VerdictPreview {:next ScopedVerdict :changed Bool :needsVerification Bool})
+(type ConsequencePreview {:next ScopedVerdict :changed Bool :needsVerification Bool
+                          :polarity ConsequencePolarity})
 (type ExperienceSource (Union :world_fact :human_statement :model_inference :internal_hypothesis))
 (type GeneratedClaimInput {:certainty ClaimCertainty :level (Int :min 1 :max 4)
                            :confidence (Optional (Float :finite true :min 0.0 :max 1.0))
@@ -224,4 +233,4 @@
   (let [hits (recall request)]
     (AuraAlgorithm.pack hits request.namespace budget)))
 
-(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity MemoryDynamicsInput MemoryLevel RouteStateClass PromotionBlock MemoryDynamics WriteStamp EmbedKind EmbeddingError ClaimCertainty ClaimAssessment HypothesisEvidence HypothesisInput BeliefHypothesis ContradictionEdge PreviousWinner BeliefInput BeliefState BeliefResolution BeliefRecordTags BeliefObservation BeliefInspectionInput BeliefVolatilityBands BeliefInstabilitySummary ContradictionCluster BeliefInspection ExperienceSource GeneratedClaimInput GeneratedClaimAssessment ClassificationError AuraClaimClassifier consultClaim AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest GraphConnection GraphConnectionType GraphRecord ConsolidationFailure ConsolidationReport DecayRecord DecayPreview GraphMutationKind GraphMutation GraphFrame AuraGraphWriter appendGraphFrame SynonymPair SimilarMemoryPair MemoryFeedback AuraFeedback recordFeedback memoryFeedback)
+(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity MemoryDynamicsInput MemoryLevel RouteStateClass PromotionBlock MemoryDynamics WriteStamp EmbedKind EmbeddingError ClaimCertainty ClaimAssessment HypothesisEvidence HypothesisInput BeliefHypothesis ContradictionEdge PreviousWinner BeliefInput BeliefState BeliefResolution BeliefRecordTags BeliefObservation BeliefInspectionInput BeliefVolatilityBands BeliefInstabilitySummary ContradictionCluster BeliefInspection WorldVerdict ScopedVerdict ConsequencePolarity LinkedConsequence RefutationCorrection VerdictPreview ConsequencePreview ExperienceSource GeneratedClaimInput GeneratedClaimAssessment ClassificationError AuraClaimClassifier consultClaim AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest GraphConnection GraphConnectionType GraphRecord ConsolidationFailure ConsolidationReport DecayRecord DecayPreview GraphMutationKind GraphMutation GraphFrame AuraGraphWriter appendGraphFrame SynonymPair SimilarMemoryPair MemoryFeedback AuraFeedback recordFeedback memoryFeedback)

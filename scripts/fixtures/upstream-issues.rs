@@ -665,6 +665,82 @@ fn cluster_observations() -> Vec<Value> {
     out
 }
 
+fn linked_verdict(namespace: &str, target: &str, outcome: &str, trust: i32) -> Value {
+    let root = tempfile::tempdir().unwrap();
+    let db = Aura::open(root.path().to_str().unwrap()).unwrap();
+    let mut cfg = db.get_maintenance_config();
+    cfg.consolidation_enabled = false;
+    db.configure_maintenance(cfg);
+    let original = "The north gate of the orchard opens to visitors every Monday at 9 AM";
+    let related = "The north gate of the orchard opens to visitors every Monday morning";
+    let store = |text: &str| {
+        db.store(
+            text,
+            Some(Level::Working),
+            Some(vec!["orchard".into(), "gate".into(), "hours".into()]),
+            None,
+            None,
+            Some("recorded"),
+            None,
+            Some(false),
+            None,
+            Some("lab"),
+            Some("fact"),
+        )
+        .unwrap()
+    };
+    let record = store(original);
+    let _related = store(related);
+    let _ = db.run_maintenance();
+    let belief = db
+        .get_belief_for_record(&record.id)
+        .expect("missing belief after maintenance");
+
+    let key = match target {
+        "record" => record.id.clone(),
+        "belief" => belief.id.clone(),
+        "prefixed" => format!("belief:{}", belief.id),
+        _ => unreachable!(),
+    };
+    let links = [("evidence".to_string(), key)].into_iter().collect();
+    let unit = db
+        .capture_consequence(
+            "visit orchard",
+            "check gate",
+            outcome,
+            trust,
+            None,
+            None,
+            Some(links),
+            Some(namespace),
+        )
+        .unwrap();
+    let verdict = |a: &Aura| {
+        format!(
+            "{:?}",
+            a.get_beliefs(None)
+                .iter()
+                .find(|b| b.id == belief.id)
+                .unwrap()
+                .world_verdict
+        )
+    };
+    let after = verdict(&db);
+    let row = db.get(&unit.record_id).unwrap();
+    let edge = row.connections.contains_key(&record.id);
+    let stored = row.namespace.clone();
+    let polarity = unit.polarity().as_str();
+    db.close().unwrap();
+    drop(db);
+    let db = Aura::open(root.path().to_str().unwrap()).unwrap();
+    let reopened = verdict(&db);
+    db.close().unwrap();
+    let conflicting = matches!((outcome, trust), ("REFUTES", 1) | ("SUPPORTS", -1));
+    json!({"issue":if conflicting {"UP-025"} else {"UP-024"},
+      "input":{"namespace":namespace,"target":target,"targetNamespace":"lab","outcome":outcome,"trust":trust},
+      "expected":{"before":format!("{:?}",belief.world_verdict),"after":after,"reopened":reopened,"edge":edge,"storedIn":stored,"polarity":polarity}})
+}
+
 fn main() {
     if std::env::args().nth(1).as_deref() == Some("--observe-clusters") {
         println!("{}", observe_cluster_order());
@@ -728,6 +804,14 @@ fn main() {
     }
     cases.push(stale_stats());
     cases.extend(cluster_observations());
+    for namespace in ["lab", "other"] {
+        for target in ["record", "belief", "prefixed"] {
+            cases.push(linked_verdict(namespace, target, "REFUTES", -1));
+        }
+    }
+    cases.push(linked_verdict("other", "record", "SUPPORTS", 1));
+    cases.push(linked_verdict("lab", "record", "REFUTES", 1));
+    cases.push(linked_verdict("lab", "record", "SUPPORTS", -1));
     println!(
         "{}",
         json!({"schemaVersion":1,"upstreamCommit":"739081e6d9c5ed3b1411f97ac27ea663be36e29f","sourceAnchor":"src/aura.rs:L870-L884","cases":cases})

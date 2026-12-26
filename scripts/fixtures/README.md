@@ -601,7 +601,7 @@ cmp "$work/formatted.json" "$fixture"
 
 ## Phase 3 上游问题观察
 
-[生成器](upstream-issues.rs)仅用上游公开接口和临时库。42 个确定性观察分别记录四级显式取消固定后两次重开、两个有效期边界、两种其他域标签分布、两种事实在启用或禁用合并时的维护结果，5 次显式规则与身份块观察，[11 次经验观察](#phase-3-经验置信度与重合度)、[5 次信念观察](#phase-3-信念假设)、[6 次裁决观察](#phase-3-信念裁决)及 [6 次矛盾簇观察](#phase-3-信念检查)。`expected` 是原版的观察值。见[问题台账](../../docs/references/upstream-issues.md)和[产品侧重开测试](../../packages/infra-storage-node/tests/fact-preservation.test.ts)。
+[生成器](upstream-issues.rs)仅用上游公开接口和临时库。51 个确定性观察分别记录四级显式取消固定后两次重开、两个有效期边界、两种其他域标签分布、两种事实在启用或禁用合并时的维护结果，5 次显式规则与身份块观察，[11 次经验观察](#phase-3-经验置信度与重合度)、[5 次信念观察](#phase-3-信念假设)、[6 次裁决观察](#phase-3-信念裁决)、[6 次矛盾簇观察](#phase-3-信念检查)及 [9 次外部结果观察](#phase-3-信念事实判定)。`expected` 是原版的观察值。见[问题台账](../../docs/references/upstream-issues.md)和[产品侧重开测试](../../packages/infra-storage-node/tests/fact-preservation.test.ts)。
 
 ```bash
 set -euo pipefail
@@ -905,3 +905,31 @@ done | sort | uniq -c
 [扩展扫描](inspection-scan.mjs)分别用共享标签、共享记录、混合关联和含健康信念筛选的混合关联构造输入，每种枚举五节点间 1,024 种连边。保留 Rust 的原始键数组，核对键集合，再以原始输入验证 TS 结果按 ID 对应。其余字段严格相等。4,096 组输入观察到 3,144 个原始键数组错位，单独诊断，不计入固定零偏差样本。
 
 [公开 API 实验](upstream-issues.rs)还原总量截断与手工域名反例。`--observe-clusters` 在三个信念中加入相同标签，按排序后的 ID 找出实际键的下标。一次 64 进程复测中，排列 `012/021/102/120/201/210` 依次出现 11、10、14、11、7、11 次。只有 `012` 可以直接配对，出现次数随机。见 [UP-021 至 UP-023](../../docs/references/upstream-issues.md#up-021)。
+
+## Phase 3 信念事实判定
+
+[verdict.rs](verdict.rs) 从上游 `Belief::new` 出发，通过公开方法到达三个初始状态，调用 `ConsequencePolarity::from_consequence`、确认、证伪、撤销及 `should_abstain`。36 组覆盖三种状态与四种操作的完整矩阵、14 个关键词、i32 两端及 Unicode 边界。`reason` 是 TS 要求的撤销输入，上游无理由参数。结果只比较两端共享的语义。
+
+[upstream-issues.rs](upstream-issues.rs) 的 `linked_verdict` 每次用新的临时库，在 `lab` 写两条同标签事实，关闭合并并维护得到信念。经公开 `capture_consequence` 写入后查询该信念、结果所在域和连接，再关闭、重开、复查判定。三次同域控制、四次跨域和两次冲突观察单列于 [UP-024](../../docs/references/upstream-issues.md#up-024) 与 [UP-025](../../docs/references/upstream-issues.md#up-025)。不把诊断计为 TS 对齐样本。
+
+从仓库根目录执行。先按本文件的通用说明准备 Rust 依赖缓存。
+
+```sh
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in verdict upstream-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-3/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run verdict
+```

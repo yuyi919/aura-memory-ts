@@ -785,3 +785,23 @@ const view = inspectBeliefs({
 `key` 是调用方给出的域内唯一键，`volatility` 由调用方提供，示例处于高波动阈值。`view.summary` 汇总所有信念，发车时间争议在 `view.clusters` 中出现一次。候选还包括稳定性不高于 1、高波动或有冲突量的信念。簇是待核查的集合，可能只有一个成员。没有重复标签时 `sharedTags` 返回最多三个代表标签。
 
 每个记录 ID 必须有唯一的同域标签条目。域、信念、记录 ID 需非空且无 NUL，标签需为非空白文本。无效快照同步抛错。列表默认 20、最多 100 个簇，`limit: 0` 只读汇总。`summary.contradictionClusterCount` 始终反映全部候选分量。见 [ADR 0035](../../docs/adr/0035-belief-inspection.md)。
+
+## 预览外部结果对一个信念的影响
+
+由调用方核实目标和证据来源。`previewConsequence` 与 `previewRefutationClear` 只返回新快照。它们不读取记录，不写入存储，也不会从内部共识推导实际真伪。
+
+```ts
+import { previewConsequence, previewRefutationClear } from "@aura-memory/service-memory"
+
+const target = { namespace: "lab", beliefId: "orchard" }
+const observed = previewConsequence(
+  { ...target, worldVerdict: "EvidenceDebt" },
+  { ...target, consequence: "failed", trust: -1 },
+)
+const reopened = previewRefutationClear(observed.next, {
+  ...target,
+  reason: "原观测设备故障，须复测",
+})
+```
+
+`observed.next.worldVerdict` 为 `Refuted`，普通支持不能解除证伪。显式撤销后 `reopened.next.worldVerdict` 为 `EvidenceDebt`。`needsVerification` 仅表示待验证，不能把 `false` 当作已确认。结果和目标的域或信念 ID 不同、已知方向与信任值相反时同步抛错。详见 [ADR 0036](../../docs/adr/0036-scoped-world-verdict.md)。
