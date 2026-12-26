@@ -971,3 +971,9 @@ const removed = topology.weakenEdge(right, shared, 0.5, 0.1) // 2 条有向边
 `assessCausalEvidence(input, mode)` 评估单个同域模式的统计快照。由调用方核对证据来源和去重，仅传归一化提升度与强度。默认 `StrictRepeatedWindows` 要求两条显式边或两个时间桶。`TemporalClusterRecovery` 和 `ExplicitTrusted` 必须显式选择，任何模式都至少要两条支持边才能晋级。
 
 `state` 是评分状态，`kind` 可能为空。例如稳定但正负持平的高提升度模式不会得到 `causes`。竞争占比超过 0.5 时拒绝，满足数量和重复条件的只保留 `precedes` 弱提示。标签不证明干预有效，核心不会据此执行动作。参数和原版差异见 [ADR 0046](../../docs/adr/0046-causal-evidence.md)。
+
+## 单个因果模式评分
+
+`scoreCausalPattern(input, mode)` 需要同域内完整可见的 `records` 和已归入同一个模式的 `edges`。每条边给出 `causeId`、`effectId`、`explicit`。`competingSupport` 和 `competingOutcomes` 分别是同一原因指向其他结果的显式边数与结果种类数。来源和分组由调用方核实。时间为 Unix 秒，效果记录可带 `metadataOutcome`。
+
+结果包含 `temporalConsistency`、`outcomeStability`、`evidence` 和 `assessment`。只给支持边的端点记录会改变域内基准率。评分按真实边计时、按唯一效果 ID 计票，不写入数据。边界与复现见 [ADR 0047](../../docs/adr/0047-causal-score.md)。

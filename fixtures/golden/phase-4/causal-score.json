@@ -1,0 +1,3044 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3ecccccd",
+        "outcomeStabilityHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3df5c290",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [{ "causeId": "c", "effectId": "e00", "explicit": true }],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "support-1"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f439dd9",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "support-2"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f4ccccd",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f592a43",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true },
+          { "causeId": "c", "effectId": "e02", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e02",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "support-3"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f800000",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f7f6276",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true },
+          { "causeId": "c", "effectId": "e02", "explicit": true },
+          { "causeId": "c", "effectId": "e03", "explicit": true },
+          { "causeId": "c", "effectId": "e04", "explicit": true },
+          { "causeId": "c", "effectId": "e05", "explicit": true },
+          { "causeId": "c", "effectId": "e06", "explicit": true },
+          { "causeId": "c", "effectId": "e07", "explicit": true },
+          { "causeId": "c", "effectId": "e08", "explicit": true },
+          { "causeId": "c", "effectId": "e09", "explicit": true },
+          { "causeId": "c", "effectId": "e10", "explicit": true },
+          { "causeId": "c", "effectId": "e11", "explicit": true },
+          { "causeId": "c", "effectId": "e12", "explicit": true },
+          { "causeId": "c", "effectId": "e13", "explicit": true },
+          { "causeId": "c", "effectId": "e14", "explicit": true },
+          { "causeId": "c", "effectId": "e15", "explicit": true },
+          { "causeId": "c", "effectId": "e16", "explicit": true },
+          { "causeId": "c", "effectId": "e17", "explicit": true },
+          { "causeId": "c", "effectId": "e18", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e02",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e03",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e04",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e05",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e06",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e07",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e08",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e09",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e10",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e11",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e12",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e13",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e14",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e15",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e16",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e17",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e18",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "support-19"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f800000",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f800000",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true },
+          { "causeId": "c", "effectId": "e02", "explicit": true },
+          { "causeId": "c", "effectId": "e03", "explicit": true },
+          { "causeId": "c", "effectId": "e04", "explicit": true },
+          { "causeId": "c", "effectId": "e05", "explicit": true },
+          { "causeId": "c", "effectId": "e06", "explicit": true },
+          { "causeId": "c", "effectId": "e07", "explicit": true },
+          { "causeId": "c", "effectId": "e08", "explicit": true },
+          { "causeId": "c", "effectId": "e09", "explicit": true },
+          { "causeId": "c", "effectId": "e10", "explicit": true },
+          { "causeId": "c", "effectId": "e11", "explicit": true },
+          { "causeId": "c", "effectId": "e12", "explicit": true },
+          { "causeId": "c", "effectId": "e13", "explicit": true },
+          { "causeId": "c", "effectId": "e14", "explicit": true },
+          { "causeId": "c", "effectId": "e15", "explicit": true },
+          { "causeId": "c", "effectId": "e16", "explicit": true },
+          { "causeId": "c", "effectId": "e17", "explicit": true },
+          { "causeId": "c", "effectId": "e18", "explicit": true },
+          { "causeId": "c", "effectId": "e19", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e02",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e03",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e04",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e05",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e06",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e07",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e08",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e09",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e10",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e11",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e12",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e13",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e14",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e15",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e16",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e17",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e18",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e19",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "support-20"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f800000",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f800000",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true },
+          { "causeId": "c", "effectId": "e02", "explicit": true },
+          { "causeId": "c", "effectId": "e03", "explicit": true },
+          { "causeId": "c", "effectId": "e04", "explicit": true },
+          { "causeId": "c", "effectId": "e05", "explicit": true },
+          { "causeId": "c", "effectId": "e06", "explicit": true },
+          { "causeId": "c", "effectId": "e07", "explicit": true },
+          { "causeId": "c", "effectId": "e08", "explicit": true },
+          { "causeId": "c", "effectId": "e09", "explicit": true },
+          { "causeId": "c", "effectId": "e10", "explicit": true },
+          { "causeId": "c", "effectId": "e11", "explicit": true },
+          { "causeId": "c", "effectId": "e12", "explicit": true },
+          { "causeId": "c", "effectId": "e13", "explicit": true },
+          { "causeId": "c", "effectId": "e14", "explicit": true },
+          { "causeId": "c", "effectId": "e15", "explicit": true },
+          { "causeId": "c", "effectId": "e16", "explicit": true },
+          { "causeId": "c", "effectId": "e17", "explicit": true },
+          { "causeId": "c", "effectId": "e18", "explicit": true },
+          { "causeId": "c", "effectId": "e19", "explicit": true },
+          { "causeId": "c", "effectId": "e20", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e02",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e03",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e04",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e05",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e06",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e07",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e08",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e09",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e10",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e11",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e12",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e13",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e14",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e15",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e16",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e17",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e18",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e19",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e20",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "support-21"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f4ccccd",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f55895f",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 3200000.0,
+            "id": "extra4",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "namespace-4"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f800000",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f6774e3",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 3200000.0,
+            "id": "extra4",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 4000000.0,
+            "id": "extra5",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "namespace-5"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f800000",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f6774e3",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 3200000.0,
+            "id": "extra4",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 4000000.0,
+            "id": "extra5",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 4800000.0,
+            "id": "extra6",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "namespace-6"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f7ffffe",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f77d81e",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "a", "effectId": "e0", "explicit": true },
+          { "causeId": "a", "effectId": "e1", "explicit": true },
+          { "causeId": "b", "effectId": "e2", "explicit": true },
+          { "causeId": "b", "effectId": "e3", "explicit": true },
+          { "causeId": "c", "effectId": "e0", "explicit": false },
+          { "causeId": "c", "effectId": "e1", "explicit": false },
+          { "causeId": "c", "effectId": "e2", "explicit": false },
+          { "causeId": "c", "effectId": "e3", "explicit": false },
+          { "causeId": "c", "effectId": "e4", "explicit": false },
+          { "causeId": "c", "effectId": "e5", "explicit": false }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "a",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "b",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 800000.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 800001.0,
+            "id": "e0",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 800001.0,
+            "id": "e1",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 800001.0,
+            "id": "e2",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 800001.0,
+            "id": "e3",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 800001.0,
+            "id": "e4",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 800001.0,
+            "id": "e5",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "lift-rounding"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f2a0440",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "00000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "00000000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "zero-mean"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f2a0440",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "00000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "00000001",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "rounded-zero-mean"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f439dd9",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "00000001",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "00000003",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "subnormal-mean"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f4ccccd",
+        "outcomeStabilityHex": "3f1775fd",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f4441dc",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true },
+          { "causeId": "c", "effectId": "e02", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "1c971da0",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "1d171da0",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e02",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "1d62ac70",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "tiny-variance"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "00000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f106aa6",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "00000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "cv-one"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f4ccccd",
+        "outcomeStabilityHex": "00000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f25f710",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true },
+          { "causeId": "c", "effectId": "e02", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "00000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "00000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e02",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "cv-over-one"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f4ccccd",
+        "outcomeStabilityHex": "3f7fffff",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f592a43",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true },
+          { "causeId": "c", "effectId": "e02", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3effffff",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e02",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000001",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "adjacent-strengths"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f800000",
+        "outcomeStabilityHex": "3e8c2b0e",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f4ea4f9",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true },
+          { "causeId": "c", "effectId": "e02", "explicit": true },
+          { "causeId": "c", "effectId": "e03", "explicit": true },
+          { "causeId": "c", "effectId": "e04", "explicit": true },
+          { "causeId": "c", "effectId": "e05", "explicit": true },
+          { "causeId": "c", "effectId": "e06", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f400000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3ea8f5c3",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e02",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3d23d70a",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e03",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3e0f5c29",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e04",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f5c28f6",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e05",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3e6147ae",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e06",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f666666",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "mixed-strengths"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f4ccccd",
+        "outcomeStabilityHex": "3f022cae",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true },
+          { "causeId": "c", "effectId": "e02", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3dcccccd",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3d4ccccd",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e02",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3e3a4a4d",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "order-boundary"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f4ccccd",
+        "outcomeStabilityHex": "3f022cae",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f400000",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "𐀁", "explicit": true },
+          { "causeId": "c", "effectId": "𐀀", "explicit": true },
+          { "causeId": "c", "effectId": "", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "𐀁",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3e3a4a4d",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "𐀀",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3d4ccccd",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3dcccccd",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "utf8-order"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3ecccccd",
+        "outcomeStabilityHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3df5c290",
+        "temporalConsistencyHex": "00000000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [{ "causeId": "c", "effectId": "e00", "explicit": true }],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 0.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "single-reversed"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3ecccccd",
+        "outcomeStabilityHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3df5c290",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [{ "causeId": "c", "effectId": "e00", "explicit": false }],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 604801.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "ExplicitTrusted",
+      "name": "single-temporal-week"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f0b4bee",
+        "temporalConsistencyHex": "3f19999a"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3e800000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f400000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "explicit-simultaneous"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f0b4bee",
+        "temporalConsistencyHex": "3f19999a"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 0.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3e800000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f400000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "explicit-half-reversed"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f039dd9",
+        "temporalConsistencyHex": "3f000000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": false }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 0.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3e800000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f400000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "mixed-StrictRepeatedWindows"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f0b4bee",
+        "temporalConsistencyHex": "3f19999a"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": false }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 0.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3e800000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f400000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "ExplicitTrusted",
+      "name": "mixed-ExplicitTrusted"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f039dd9",
+        "temporalConsistencyHex": "3f000000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": false }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 0.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3e800000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f400000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "TemporalClusterRecovery",
+      "name": "mixed-TemporalClusterRecovery"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f2a0440",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": false },
+          { "causeId": "c", "effectId": "e01", "explicit": false }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3e800000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f400000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "TemporalClusterRecovery",
+      "name": "temporal-only"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f4ccccd",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f3f90a9",
+        "temporalConsistencyHex": "3f2aaaab"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true },
+          { "causeId": "c", "effectId": "e02", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 0.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e02",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "two-thirds-forward"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f000000",
+        "signals": { "negative": 0, "positive": 3 },
+        "strengthHex": "3f2a0440",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c1", "effectId": "e", "explicit": true },
+          { "causeId": "c2", "effectId": "e", "explicit": false }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c1",
+            "metadataOutcome": "negative",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c2",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e",
+            "metadataOutcome": " Positive ",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["consequence-support", "consequence-support"]
+          }
+        ]
+      },
+      "mode": "ExplicitTrusted",
+      "name": "shared-effect"
+    },
+    {
+      "expected": {
+        "effectSignatures": 2,
+        "normalizedLiftHex": "3f4ccccd",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 3, "positive": 3 },
+        "strengthHex": "3f5bfac4",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c1", "effectId": "e", "explicit": true },
+          { "causeId": "c2", "effectId": "e", "explicit": false },
+          { "causeId": "c1", "effectId": "e2", "explicit": false },
+          { "causeId": "c2", "effectId": "e2", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c1",
+            "metadataOutcome": "negative",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c2",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e",
+            "metadataOutcome": " Positive ",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["consequence-support", "consequence-support"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e2",
+            "namespace": "one",
+            "semanticType": "contradiction",
+            "strengthHex": "3f000000",
+            "tags": ["consequence-refute"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "complete-bipartite"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f439dd9",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["Z", "a", "A"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["A", "z"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "ascii-sort-dedup"
+    },
+    {
+      "expected": {
+        "effectSignatures": 2,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f439dd9",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["É"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["é"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "unicode-not-folded"
+    },
+    {
+      "expected": {
+        "effectSignatures": 2,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f439dd9",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": [" A "]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["a"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "tag-whitespace"
+    },
+    {
+      "expected": {
+        "effectSignatures": 2,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f439dd9",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": [""]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "blank-tag"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f439dd9",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "ok",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "fallback-ascii"
+    },
+    {
+      "expected": {
+        "effectSignatures": 2,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f439dd9",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "ok",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "Event",
+            "strengthHex": "3f000000",
+            "tags": []
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "fallback-semantic-case"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 4, "positive": 2 },
+        "strengthHex": "3f439dd9",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "contradiction",
+            "strengthHex": "3f000000",
+            "tags": ["consequence-support", "consequence-refute"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "metadataOutcome": "POSITIVE",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["CONSEQUENCE-SUPPORT", "consequence-refute"]
+          }
+        ]
+      },
+      "mode": "StrictRepeatedWindows",
+      "name": "mixed-signals"
+    }
+  ],
+  "observations": [
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f800000",
+        "outcomeStabilityHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f48be17",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [{ "causeId": "c", "effectId": "e00", "explicit": true }],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 800000.0,
+            "id": "f1",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 1600000.0,
+            "id": "f2",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2400000.0,
+            "id": "f3",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          }
+        ]
+      },
+      "issue": "UP-040",
+      "mode": "ExplicitTrusted",
+      "name": "trusted-single",
+      "observedState": "Stable"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f800000",
+        "outcomeStabilityHex": "3f000000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f2a05c5",
+        "temporalConsistencyHex": "3f19999a"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [{ "causeId": "c", "effectId": "e00", "explicit": true }],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["flag"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 800000.0,
+            "id": "f1",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 1600000.0,
+            "id": "f2",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2400000.0,
+            "id": "f3",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          }
+        ]
+      },
+      "issue": "UP-040",
+      "mode": "ExplicitTrusted",
+      "name": "trusted-simultaneous",
+      "observedState": "Candidate"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3ecccccd",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f1e7f21",
+        "temporalConsistencyHex": "3f400000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c0", "effectId": "e0", "explicit": true },
+          { "causeId": "c1", "effectId": "e1", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c0",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e0",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 800001.0,
+            "id": "c1",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 800002.0,
+            "id": "e1",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          }
+        ]
+      },
+      "issue": "UP-042",
+      "mode": "StrictRepeatedWindows",
+      "name": "interleaved-2",
+      "observedState": "Candidate"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3ecccccd",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f1bb99f",
+        "temporalConsistencyHex": "3f2aaaab"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c0", "effectId": "e0", "explicit": true },
+          { "causeId": "c1", "effectId": "e1", "explicit": true },
+          { "causeId": "c2", "effectId": "e2", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c0",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e0",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 800001.0,
+            "id": "c1",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 800002.0,
+            "id": "e1",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 1600001.0,
+            "id": "c2",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 1600002.0,
+            "id": "e2",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          }
+        ]
+      },
+      "issue": "UP-042",
+      "mode": "StrictRepeatedWindows",
+      "name": "interleaved-3",
+      "observedState": "Candidate"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f439dd9",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["a|b"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["a", "b"]
+          }
+        ]
+      },
+      "issue": "UP-043",
+      "mode": "StrictRepeatedWindows",
+      "name": "tag-delimiter",
+      "observedState": "Stable"
+    },
+    {
+      "expected": {
+        "effectSignatures": 1,
+        "normalizedLiftHex": "3f19999a",
+        "outcomeStabilityHex": "3f800000",
+        "signals": { "negative": 0, "positive": 0 },
+        "strengthHex": "3f439dd9",
+        "temporalConsistencyHex": "3f800000"
+      },
+      "input": {
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "edges": [
+          { "causeId": "c", "effectId": "e00", "explicit": true },
+          { "causeId": "c", "effectId": "e01", "explicit": true }
+        ],
+        "namespace": "one",
+        "records": [
+          {
+            "content": "OK",
+            "createdAt": 1.0,
+            "id": "c",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e00",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": ["event:ok"]
+          },
+          {
+            "content": "OK",
+            "createdAt": 2.0,
+            "id": "e01",
+            "namespace": "one",
+            "semanticType": "event",
+            "strengthHex": "3f000000",
+            "tags": []
+          }
+        ]
+      },
+      "issue": "UP-043",
+      "mode": "StrictRepeatedWindows",
+      "name": "tag-fallback",
+      "observedState": "Stable"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/causal.rs:L1155-L1277",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

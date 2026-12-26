@@ -153,7 +153,12 @@ export {
   type OutcomeClassifier,
 } from "./outcome.ts"
 export { assessCausalEvidence } from "./causal-evidence.ts"
+export { scoreCausalPattern } from "./causal-score.ts"
 export type {
+  CausalRecord,
+  CausalSupport,
+  CausalScoreInput,
+  CausalScore,
   CausalEvidence,
   CausalAssessment,
   CausalEdgeKind,

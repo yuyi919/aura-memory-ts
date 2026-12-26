@@ -754,6 +754,42 @@ export const CausalAssessment = Schema.Struct({
 });
 export type CausalAssessment = typeof CausalAssessment.Type;
 
+export const CausalRecord = Schema.Struct({
+  namespace: Schema.String,
+  id: Schema.String,
+  createdAt: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  strength: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+  content: Schema.String,
+  tags: Schema.Array(Schema.String),
+  semanticType: Schema.String,
+  metadataOutcome: Schema.optionalKey(Schema.String),
+});
+export type CausalRecord = typeof CausalRecord.Type;
+
+export const CausalSupport = Schema.Struct({
+  causeId: Schema.String,
+  effectId: Schema.String,
+  explicit: Schema.Boolean,
+});
+export type CausalSupport = typeof CausalSupport.Type;
+
+export const CausalScoreInput = Schema.Struct({
+  namespace: Schema.String,
+  records: Schema.Array(CausalRecord),
+  edges: Schema.Array(CausalSupport),
+  competingSupport: RelationCount,
+  competingOutcomes: RelationCount,
+});
+export type CausalScoreInput = typeof CausalScoreInput.Type;
+
+export const CausalScore = Schema.Struct({
+  evidence: CausalEvidence,
+  assessment: CausalAssessment,
+  temporalConsistency: Schema.Number,
+  outcomeStability: Schema.Number,
+});
+export type CausalScore = typeof CausalScore.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 
