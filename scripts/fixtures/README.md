@@ -2162,3 +2162,32 @@ for name in maintenance-cycle maintenance-cycle-issues; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 4 锚点缓存
+
+[常规生成器](cortex.rs) 和[容量与投影对照](cortex-issues.rs) 以 `#[path = "../src/cortex.rs"]` 直接编译上游模块。使用固定的 64 位小端 Rust 目标和默认 SDR 分区。签名是带 `0x` 前缀的 64 位小写十六进制，文档号是十进制字符串，f32、f64 为 8、16 位原始十六进制位型。常规组的 16 条文本分别检查冷启动、插入、查询、更新、移除和清空。未命中查询固定为 `absent key sentinel`。容量组按 `0000` 至 `9999` 顺序插入并各读一次，访问次序唯一。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in cortex cortex-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+CORTEX_DIAGNOSTICS=1 CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+  --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+  --example cortex-issues > "$work/repeat.json"
+cmp "$work/repeat.json" "$work/cortex-issues-1.json"
+```
+
+末条诊断另用 `[0]` 至 `[9999]` 的 u32 切片填满新实例，只读取第一个，再新增一项。64 次重建中第一次命中被淘汰的次数写到标准错误，不作为稳定期望。标准输出必须仍与上面的确定性重放一致。详见 [ADR 0073](../../docs/adr/0073-scoped-reflex-cache.md)。

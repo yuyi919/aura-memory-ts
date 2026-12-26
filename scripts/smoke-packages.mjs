@@ -217,6 +217,17 @@ try {
     assert.equal(firstCycle.report.current.metrics.totalRecords,1)
     const invalidCycle = await Effect.runPromise(Effect.flip(previewMaintenance({window:postInput,cycle:"1"},()=>[],firstCycle)))
     assert.equal(invalidCycle._tag,"InputError")
+    import {ActiveCortex,cortexSignature} from ${memory}
+    const cortex=new ActiveCortex("lab")
+    assert.equal(cortexSignature([]),0xbd60acb658c79e45n)
+    const payload={record:{id:"r",content:"Wait",namespace:"lab",pinned:true},identity:false,coords:null,intensity:0.125,docId:"18446744073709551615"}
+    const reflexQuery={namespace:"lab",text:"Wait",identity:false,at:42}
+    assert.equal(cortex.insert(payload),true)
+    const reflexHit=cortex.getReflex(reflexQuery)
+    assert.equal(Object.getPrototypeOf(reflexHit.record),null)
+    assert.deepEqual({...reflexHit,record:{...reflexHit.record}},payload)
+    assert.equal(cortex.getReflex({...reflexQuery,text:"wait"}),null)
+    assert.equal(cortex.hitRate(),0.5)
     assert.equal("consolidateMaintenance" in (await import(${memory})),false)
     const {salience: ignoredSalience,...missingSalience}=archivalRow.graph
     assert.throws(()=>previewMaintenanceArchival({...archival,records:[{...closed,row:{...archivalRow,graph:missingSalience}}]}),/explicit archival salience/)
@@ -681,6 +692,16 @@ try {
     previewMaintenance({...passInput,cycle:1},()=>[])
     // @ts-expect-error cannot resume from a public report
     previewMaintenance(passInput,()=>[],passReport)
+    import {ActiveCortex,cortexSignature,type ReflexQuery,type ReflexPayload} from ${memory}
+    const signature:bigint=cortexSignature([1,3])
+    const cortex=new ActiveCortex("lab")
+    const trigger:ReflexQuery={namespace:"lab",text:"Wait",identity:false,at:10}
+    const hitOrMiss:ReflexPayload|null=cortex.getReflex(trigger)
+    if(hitOrMiss) cortex.insert(hitOrMiss)
+    // @ts-expect-error u64 document ids are decimal strings
+    if(hitOrMiss) cortex.insert({...hitOrMiss,docId:1})
+    // @ts-expect-error the caller must supply an explicit time
+    cortex.contains({namespace:"lab",text:"Wait",identity:false})
     import {discoverCrossConnections,type ConnectionWindow,type IndirectConnection} from ${memory}
     const crossInput:ConnectionWindow={namespace:"lab",records:currentGraph.records,limit:3}
     const leads:readonly IndirectConnection[]=discoverCrossConnections(crossInput)
@@ -1244,6 +1265,10 @@ try {
       const cycleOne=await Effect.runPromise(previewMaintenance({window:initialWindow,cycle:"1"},()=>[]))
       const cycleTwo=await Effect.runPromise(previewMaintenance({window:initialWindow,cycle:"2"},()=>[],cycleOne))
       if(cycleTwo.report.history.trends.snapshotCount!==2) throw new Error("bad cycle history")
+      import {ActiveCortex,cortexSignature} from ${memory}
+      const cortex=new ActiveCortex("lab")
+      cortex.insert({record:{id:"r",content:"Wait",namespace:"lab",pinned:true},identity:false,coords:null,intensity:0.125,docId:"18446744073709551615"})
+      if(cortexSignature([])!==0xbd60acb658c79e45n||cortex.getReflex({namespace:"lab",text:"Wait",identity:false,at:1})?.docId!=="18446744073709551615")throw new Error("bad reflex cache")
       import {discoverCrossConnections} from ${memory}
       if(discoverCrossConnections({namespace:"lab",records:[]}).length)throw new Error("bad indirect connection")
       import {groupMaintenanceClaims} from ${memory}

@@ -1557,6 +1557,30 @@ export const PostDiscoveryPreview = Schema.Struct({
 });
 export type PostDiscoveryPreview = typeof PostDiscoveryPreview.Type;
 
+export const ReflexCoordinates = Schema.Struct({
+  x: Schema.Number.check(Schema.isFinite()),
+  y: Schema.Number.check(Schema.isFinite()),
+  z: Schema.Number.check(Schema.isFinite()),
+});
+export type ReflexCoordinates = typeof ReflexCoordinates.Type;
+
+export const ReflexPayload = Schema.Struct({
+  record: MemoryRecord,
+  identity: Schema.Boolean,
+  intensity: Schema.Number.check(Schema.isFinite()),
+  coords: Schema.Union([ReflexCoordinates, Schema.Null]),
+  docId: Schema.String,
+});
+export type ReflexPayload = typeof ReflexPayload.Type;
+
+export const ReflexQuery = Schema.Struct({
+  namespace: Schema.String,
+  text: Schema.String,
+  identity: Schema.Boolean,
+  at: Schema.Number.check(Schema.isFinite()),
+});
+export type ReflexQuery = typeof ReflexQuery.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

@@ -52,6 +52,12 @@ const record = Schema.Unknown.check(
   ),
 ).pipe(Schema.decodeTo(recordShape))
 export type MemoryRecord = Spec.MemoryRecord
+
+// @aura-source src/cortex.rs:L47-L69
+export const decodeReflexPayload = Schema.decodeUnknownSync(
+  Schema.Struct({ ...Spec.ReflexPayload.fields, record }),
+  { onExcessProperty: "error" },
+)
 const parseRecord = Schema.decodeUnknownSync(record, { onExcessProperty: "error" })
 export function decodeRecord(input: unknown): Effect.Effect<MemoryRecord, InputError> {
   // Capture the caller's fields before a storage layer can suspend.
