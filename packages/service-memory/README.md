@@ -1160,6 +1160,8 @@ const history = summarizeMaintenanceHistory({
 
 `consolidationEnabled`、`archivalEnabled`、`synthesisEnabled` 默认开启。安全合并只考虑明确未固定、无引用且语义和元数据相同的孤立副本。宿主无法确认其他字段可互换时，请关闭合并。任务或带缓存标签的记录若不应按年龄归档，请设置 `archiveProtected` 或调整 `rules`。`records` 是完整幸存投影，可能包含失效记录。当前 `tasks` 和 `connections` 只从有效幸存者计算。`consolidation.mergedIds`、`archivedIds` 及 `removedIds` 分别给出去重、归档和全部移除项。预演结果不能直接作为并发删除授权。详见 [ADR 0071](../../docs/adr/0071-post-discovery.md)。
 
+[ADR 0081](../../docs/adr/0081-bounded-maintenance-pairs.md) 保留完整的 `consolidation.checked`，包括最终没有合并的近似对。若不同签名过度重叠，比较量超出 `max(2²², 256 × 不同签名数)` 时，独立预览抛出 `RangeError`，全周期返回末段 `AlgorithmError`。可关闭合并重新预演。
+
 ### 单域维护全周期
 
 `previewMaintenance(request, decide, previous?)` 在创建 Effect 前复制输入，求值时只读预演完整流程。`window` 是上述 `PostDiscoveryWindow`，`cycle` 是无前导零的十进制 u64 字符串。首次可传 `"0"`，之后必须严格递增。`decide` 和四层发现的判定约束相同。宿主只应交付同一授权域的完整快照。未核实时可以明确返回 `EvidenceDebt`。

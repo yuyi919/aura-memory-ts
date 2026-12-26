@@ -51,7 +51,7 @@ createMemory() 或调用方提供的 Effect Layer
 
 [ADR 0021](adr/0021-associative-tags.md) 允许时态实例显式启用共享标签建边。标签热度按实例计数，连接仅在同域生成。默认关闭。
 
-[ADR 0022](adr/0022-minhash-pair-inspection.md) 为单域快照提供只读的 MinHash 近似配对。它与在线检索复用签名，不执行删除或合并。
+[ADR 0022](adr/0022-minhash-pair-inspection.md) 为单域快照提供只读的 MinHash 近似配对。它与在线检索复用签名，不执行删除或合并。维护预演按 [ADR 0081](adr/0081-bounded-maintenance-pairs.md) 单独统计候选并限制比较量，只合并已确认孤立且可互换的副本。
 
 [ADR 0023](adr/0023-graph-mutations.md) 约定隔离的单域图维护。宿主原子追加成功后才更新记录和派生索引，不接管在线存储。
 

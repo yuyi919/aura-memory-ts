@@ -2370,3 +2370,77 @@ done
 ```
 
 `pnpm exec vp test run recall-stack recall-admission recall-verdicts` 对照 36 组正常样本，另验证 6 组 UP-139、27 组已有 Phase 2 页面及独立反例。见 [ADR 0080](../../docs/adr/0080-cognitive-recall-admission.md)。
+
+## Phase 4 维护候选计数
+
+[maintenance-pairs.rs](maintenance-pairs.rs) 在固定上游用默认 128 项 `NGramIndex` 和原始 `CONSOLIDATION_THRESHOLD` 生成 33 组真实计数。阈值两侧的正文用 `jaccard` 搜出，判定与其他样本一样用 `find_similar_pairs`。另有 3 组 UP-140 原始对数。Rust 不指定遍历次序，计数与方向无关。只检验同域索引及计数，后续合并按 [ADR 0081](../../docs/adr/0081-bounded-maintenance-pairs.md) 单独检查。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in maintenance-pairs; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run maintenance-pairs post-discovery maintenance-cycle
+```
+
+可在同一临时目录额外运行规模对照。在仓库根执行，Node 26 沿用工作区依赖。四行结果依次为 `1024 21425`、`2048 37184`、`4096 72665`、`8192 135285`。原始输出仅取计数，压力样本不计入常规 Golden。
+
+```bash
+RAYON_NUM_THREADS=4 CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+  --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+  --example maintenance-pairs -- --stress > "$work/rust-counts"
+node --input-type=module > "$work/ts-counts" <<'JS'
+import { maintenancePairs } from "./packages/service-memory/src/maintenance-pairs.ts"
+for (const n of [1024, 2048, 4096, 8192]) {
+  const texts = Array.from({ length: n }, (_, i) => "Pilot records " + String(i).padStart(6, "0"))
+  console.log(n, maintenancePairs(texts).checked)
+}
+JS
+cmp "$work/rust-counts" "$work/ts-counts"
+```
+
+以下为额外的产品预算反例。过期记录也要计入同域 `checked`，不同签名仍可能过度重叠。先在仓库根运行 `pnpm run build:packages`，再用实际产物检查两种失败和关闭合并时的正常路径。此例需要对同批高重叠记录重复计算，独立于日常小规模门禁。
+
+```bash
+(
+  cd packages/service-memory
+  node --input-type=module <<'JS'
+import assert from "node:assert/strict"
+import { Effect } from "effect"
+import { previewPostDiscovery, previewMaintenance } from "./dist/index.mjs"
+import { maintenanceRow, withGraph, postWindow } from "./tests/post-input.ts"
+
+const input = postWindow(...Array.from({length: 4096}, (_, i) => {
+  const content = "Pilot records with a unique item code " + String(i).padStart(6, "0")
+  return withGraph(maintenanceRow(String(i), content), g => ({
+    ...g, record: {...g.record, validUntil: 12}
+  }))
+}))
+const before = JSON.stringify(input)
+assert.throws(() => previewPostDiscovery(input), {
+  name: "RangeError", message: "Too many distinct overlapping maintenance signatures"
+})
+const disabled = previewPostDiscovery({...input, consolidationEnabled: false})
+assert.equal(disabled.consolidation.checked, 0)
+assert.equal(disabled.records.length, 4096)
+const request = {window: input, cycle: "0", insightsEnabled: false}
+const failure = await Effect.runPromise(Effect.flip(previewMaintenance(request, () => [])))
+assert.equal(failure._tag, "AlgorithmError")
+assert.equal(failure.reason, "Maintenance failed during post-discovery")
+assert.equal(JSON.stringify(input), before)
+console.log("Both limits rejected the full batch, input intact")
+JS
+)
+```
