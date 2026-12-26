@@ -92,12 +92,18 @@
 (type GraphMutation {:kind GraphMutationKind :removeId String :keepId (Optional String)})
 (type GraphFrame {:namespace String :upserts (List GraphRecord) :deletes (List String)})
 (type EmbedKind (Union :document :query))
+(type ClaimCertainty (Union :asserted :hedged :speculative :hearsay))
+(type ClaimAssessment {:certainty ClaimCertainty :confidenceFactor (Float :finite true)
+                       :identityPhrase Bool})
+(error ClassificationError {:reason String})
 (error EmbeddingError {:reason String})
 (error StorageError {:reason String})
 (error AlgorithmError {:reason String})
 
 (service AuraLLM
   (: embed (-> String EmbedKind (Effect (Option (List Float)) [EmbeddingError]))))
+(service AuraClaimClassifier
+  (: classifyClaim (-> String (Effect (Option ClaimCertainty) [ClassificationError]))))
 (service AuraGraphWriter
   (: append (-> GraphFrame (Effect Unit [StorageError]))))
 (service AuraWriter
@@ -121,6 +127,9 @@
 (service AuraAlgorithm
   (: rank (-> (List MemoryRecord) RecallQuery (Effect (List Hit) [AlgorithmError])))
   (: pack (-> (List Hit) String Int (Effect Capsule [AlgorithmError]))))
+
+(: consultClaim (-> String (Effect (Option ClaimCertainty) [ClassificationError] [AuraClaimClassifier.classifyClaim])))
+(define consultClaim [text] (AuraClaimClassifier.classifyClaim text))
 
 (: appendGraphFrame (-> GraphFrame (Effect Unit [StorageError] [AuraGraphWriter.append])))
 (define appendGraphFrame [frame] (AuraGraphWriter.append frame))
@@ -168,4 +177,4 @@
   (let [hits (recall request)]
     (AuraAlgorithm.pack hits request.namespace budget)))
 
-(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity MemoryDynamicsInput MemoryLevel RouteStateClass PromotionBlock MemoryDynamics WriteStamp EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest GraphConnection GraphConnectionType GraphRecord ConsolidationFailure ConsolidationReport DecayRecord DecayPreview GraphMutationKind GraphMutation GraphFrame AuraGraphWriter appendGraphFrame SynonymPair SimilarMemoryPair MemoryFeedback AuraFeedback recordFeedback memoryFeedback)
+(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity MemoryDynamicsInput MemoryLevel RouteStateClass PromotionBlock MemoryDynamics WriteStamp EmbedKind EmbeddingError ClaimCertainty ClaimAssessment ClassificationError AuraClaimClassifier consultClaim AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest GraphConnection GraphConnectionType GraphRecord ConsolidationFailure ConsolidationReport DecayRecord DecayPreview GraphMutationKind GraphMutation GraphFrame AuraGraphWriter appendGraphFrame SynonymPair SimilarMemoryPair MemoryFeedback AuraFeedback recordFeedback memoryFeedback)

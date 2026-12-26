@@ -601,7 +601,7 @@ cmp "$work/formatted.json" "$fixture"
 
 ## Phase 3 上游问题观察
 
-[生成器](upstream-issues.rs)仅用上游公开接口和临时库。9 个确定性观察分别记录四级显式取消固定后两次重开、两个有效期边界、两种其他域标签分布、两种事实在启用或禁用合并时的维护结果。`expected` 是原版的观察值。见[问题台账](../../docs/references/upstream-issues.md)和[产品侧重开测试](../../packages/infra-storage-node/tests/fact-preservation.test.ts)。
+[生成器](upstream-issues.rs)仅用上游公开接口和临时库。14 个确定性观察分别记录四级显式取消固定后两次重开、两个有效期边界、两种其他域标签分布、两种事实在启用或禁用合并时的维护结果，以及 5 次显式规则与身份块观察。`expected` 是原版的观察值。见[问题台账](../../docs/references/upstream-issues.md)和[产品侧重开测试](../../packages/infra-storage-node/tests/fact-preservation.test.ts)。
 
 ```bash
 set -euo pipefail
@@ -722,4 +722,26 @@ rustc --edition 2021 -O scripts/fixtures/salience-float.rs -o "$work/float-check
 for mode in fusion thresholds subnormals random log; do
   "$work/float-check" "$mode" | node scripts/fixtures/salience-float.mjs "$mode"
 done
+```
+
+## Phase 3 陈述分类
+
+[生成器](certainty.rs) 从固定源码的六个数组读取输入词组和代词，实际结果全部调用 Rust 公开函数。242 条分类含 32 种来源组合，另有 16 条名称解析。`identityFact` 对照 TS 的 `identityPhrase`。上游自动晋升的 5 条诊断见[上游问题观察](#phase-3-上游问题观察)，不计入 258 条分类对照。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+cp scripts/fixtures/certainty.rs "$work/examples/"
+for threads in 1 4; do
+  RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+    --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+    --example certainty > "$work/$threads.json"
+done
+cmp "$work/1.json" "$work/4.json"
+fixture=fixtures/golden/phase-3/certainty.json
+pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+cmp "$work/formatted.json" "$fixture"
+pnpm exec vp test run certainty
 ```

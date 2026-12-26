@@ -401,6 +401,20 @@ export type GraphFrame = typeof GraphFrame.Type;
 export const EmbedKind = Schema.Literals(["document", "query"]);
 export type EmbedKind = typeof EmbedKind.Type;
 
+export const ClaimCertainty = Schema.Literals(["asserted", "hedged", "speculative", "hearsay"]);
+export type ClaimCertainty = typeof ClaimCertainty.Type;
+
+export const ClaimAssessment = Schema.Struct({
+  certainty: ClaimCertainty,
+  confidenceFactor: Schema.Number.check(Schema.isFinite()),
+  identityPhrase: Schema.Boolean,
+});
+export type ClaimAssessment = typeof ClaimAssessment.Type;
+
+export class ClassificationError extends Schema.TaggedError<ClassificationError>()("ClassificationError", {
+  reason: Schema.String,
+}) {}
+
 export class EmbeddingError extends Schema.TaggedError<EmbeddingError>()("EmbeddingError", {
   reason: Schema.String,
 }) {}
@@ -419,6 +433,13 @@ export class AuraLLM extends Context.Service<
     readonly embed: (arg0: string, arg1: EmbedKind) => Effect.Effect<Option.Option<ReadonlyArray<number>>, EmbeddingError>;
   }
 >()("AuraLLM") {}
+
+export class AuraClaimClassifier extends Context.Service<
+  AuraClaimClassifier,
+  {
+    readonly classifyClaim: (arg0: string) => Effect.Effect<Option.Option<ClaimCertainty>, ClassificationError>;
+  }
+>()("AuraClaimClassifier") {}
 
 export class AuraGraphWriter extends Context.Service<
   AuraGraphWriter,
@@ -477,6 +498,14 @@ export class AuraAlgorithm extends Context.Service<
     readonly pack: (arg0: ReadonlyArray<Hit>, arg1: string, arg2: number) => Effect.Effect<Capsule, AlgorithmError>;
   }
 >()("AuraAlgorithm") {}
+
+export const consultClaim = (
+  text: string,
+): Effect.Effect<Option.Option<ClaimCertainty>, ClassificationError, AuraClaimClassifier> =>
+  Effect.gen(function* () {
+    const auraClaimClassifier = yield* AuraClaimClassifier;
+    return yield* auraClaimClassifier.classifyClaim(text);
+  });
 
 export const appendGraphFrame = (
   frame: GraphFrame,

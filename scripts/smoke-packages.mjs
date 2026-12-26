@@ -192,6 +192,15 @@ try {
       const proof = Option.getOrThrow(yield* memoryWriteStamp("lab","worker"))
       assert.deepEqual([proof.source,proof.trustScoreText,proof.verified,proof.volatility],["user-voice","0.12",true,"stable"])
     }).pipe(Effect.provide(recorded.pipe(Layer.provide(DefaultNoopLlmLayer)))))
+    import { classifyClaim, parseClaimCertainty, makeClaimClassifierLayer, RuleClaimClassifierLayer } from ${memory}
+    const classified = (text, llm) => Effect.runPromise(classifyClaim(text).pipe(Effect.provide(llm)))
+    assert.equal((await classified("Кажуть, буде дощ.", RuleClaimClassifierLayer)).certainty, "hearsay")
+    assert.equal(parseClaimCertainty(" hEdGeD "), "hedged")
+    assert.equal((await classified("I heard a story", makeClaimClassifierLayer(() =>
+      Effect.succeed(Option.some("asserted"))))).certainty, "asserted")
+    const brokenHook = makeClaimClassifierLayer(text => Option.some(text))
+    const hidden = await Effect.runPromise(classifyClaim("synthetic").pipe(Effect.provide(brokenHook), Effect.flip))
+    assert.deepEqual([hidden._tag,hidden.reason],["ClassificationError","Claim classifier failed"])
     const model = Layer.succeed(LLM, { embed: () => Effect.succeed(Option.some([1, 0])) })
     const live = withEmbeddings("family").pipe(Layer.provide(Layer.merge(InMemoryStorage, model)))
     const enhanced = createMemory(live)
@@ -400,6 +409,14 @@ try {
     // @ts-expect-error an unscoped graph node is not valid
     makeMultiSignalAlgorithm({ nodes: [{id:"a"}] })
     const mode: FusionMode = "embedding_only"
+    import { classifyClaim, parseClaimCertainty, RuleClaimClassifierLayer, makeClaimClassifierLayer, type ClaimCertainty, type ClaimAssessment } from ${memory}
+    const name: ClaimCertainty | undefined = parseClaimCertainty("maybe")
+    const classified: ClaimAssessment = await Effect.runPromise(classifyClaim("I heard it").pipe(Effect.provide(RuleClaimClassifierLayer)))
+    await Effect.runPromise(classifyClaim("x").pipe(Effect.provide(makeClaimClassifierLayer(() => Effect.succeed(Option.some("asserted"))))))
+    // @ts-expect-error classifiers must return a known certainty label
+    makeClaimClassifierLayer(() => Effect.succeed(Option.some("undecided")))
+    // @ts-expect-error a caller must choose an LLM layer
+    Effect.runPromise(classifyClaim("x"))
     const provider = Layer.succeed(LLM, { embed: (_text, kind) =>
       Effect.succeed(kind === "document" ? Option.some([1]) : Option.none()) })
     await createMemory(withEmbeddings(mode,graph).pipe(Layer.provide(Layer.merge(InMemoryStorage, provider)))).close()
@@ -477,6 +494,8 @@ try {
         connectionCount:0,tags:[],salience:0,semanticType:"fact",conflictMass:0,volatility:0}).canAutoPromote) throw new Error("promotion")
       import { recordFeedback, memoryFeedback } from ${memory}
       import { previewMemoryDecay } from ${memory}
+      import { classifyClaim, RuleClaimClassifierLayer } from ${memory}
+      if ((await Effect.runPromise(classifyClaim("maybe\u0558").pipe(Effect.provide(RuleClaimClassifierLayer)))).certainty!=="asserted") throw new Error("Unicode boundary")
       import { SalienceScorer } from ${memory}
       if (new SalienceScorer().computeSalience("hello",[0.0957,1]).resonance!==0.30935418605804443) throw new Error("invalid resonance")
       if(previewMemoryDecay("lab",[]).archived!==0) throw new Error("unexpected archive")

@@ -157,6 +157,7 @@ const inventory = [
   "phase-3/consolidation.json",
   "phase-3/upstream-issues.json",
   "phase-3/salience.json",
+  "phase-3/certainty.json",
   "phase-3/gates.json",
   "phase-3/retention.json",
 ]

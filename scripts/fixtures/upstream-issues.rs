@@ -283,6 +283,34 @@ fn maintenance(temporal: bool, disable: bool) -> Value {
     json!({"before":before,"merged":report.consolidation.native_merged,"after":after,"reopened":disk})
 }
 
+fn identity(text: &str, rules: bool, level: Option<Level>) -> Value {
+    let dir = tempfile::tempdir().unwrap();
+    let db = Aura::open(dir.path().to_str().unwrap()).unwrap();
+    if rules {
+        db.set_claim_rules_enabled(true);
+    }
+    let write = db
+        .store(
+            text,
+            level,
+            None,
+            None,
+            None,
+            Some("recorded"),
+            None,
+            Some(false),
+            None,
+            Some("lab"),
+            None,
+        )
+        .unwrap();
+    let row = db.get(&write.id).unwrap();
+    let records = [(row.id.clone(), row.clone())].into_iter().collect();
+    let (block, _) = aura::recall::identity_block(&records, &[], &["lab"], 256);
+    db.close().unwrap();
+    json!({"certainty":row.metadata.get("claim_certainty"),"level":format!("{:?}", row.level),"inIdentityBlock":block.contains(text)})
+}
+
 fn main() {
     if std::env::args().nth(1).as_deref() == Some("--observe") {
         observe();
@@ -301,6 +329,20 @@ fn main() {
         for disable in [false, true] {
             cases.push(json!({"issue":if temporal {"UP-002"}else{"UP-001"},"input":{"temporal":temporal,"consolidationEnabled":!disable},"expected":maintenance(temporal,disable)}));
         }
+    }
+    for (text, rules, level) in [
+        (r#"Translate "My name is Iris" into French."#, false, None),
+        (r#"Translate "My name is Iris" into French."#, true, None),
+        (
+            r#"Translate "My name is Iris" into French."#,
+            true,
+            Some(Level::Working),
+        ),
+        ("I heard my name is Iris.", true, None),
+        ("My name is Iris.", true, None),
+    ] {
+        let given = level.map(|l| format!("{l:?}"));
+        cases.push(json!({"issue":"UP-011","input":{"text":text,"rules":rules,"level":given},"expected":identity(text, rules, level)}));
     }
     println!(
         "{}",

@@ -654,3 +654,27 @@ pnpm exec tsc --project "$work" --skipLibCheck false --lib ES2023,DOM
 ```
 
 首轮两条记录排序反转的例子见 [ADR 0007](../../docs/adr/0007-memory-slice-runtime.md)。当前选型及复查条件见 [ADR 0008](../../docs/adr/0008-lexical-default-and-storage-search.md)。上游期望的生成方法见 [Rust 样本说明](../../scripts/fixtures/README.md)。
+
+## 显式判别陈述
+
+`classifyClaim` 只分析传入的陈述。`RuleClaimClassifierLayer` 与 `DefaultNoopLlmLayer` 是同一离线层，用英语和乌克兰语词组判断。不会在写入或召回时自动分类。
+
+```ts
+import { Effect, Option } from "effect"
+import {
+  classifyClaim,
+  RuleClaimClassifierLayer,
+  makeClaimClassifierLayer,
+} from "@aura-memory/service-memory"
+
+const claim = classifyClaim("I heard my name is Iris.")
+const local = await Effect.runPromise(claim.pipe(Effect.provide(RuleClaimClassifierLayer)))
+// local.certainty 为 hearsay，local.identityPhrase 为 true。
+
+const model = makeClaimClassifierLayer((text) =>
+  Effect.succeed(text.startsWith("据说") ? Option.some("hearsay") : Option.none()),
+)
+const result = await Effect.runPromise(classifyClaim("据说今天有雨").pipe(Effect.provide(model)))
+```
+
+`Some` 必须是 `asserted`、`hedged`、`speculative` 或 `hearsay`。可用 `parseClaimCertainty` 解析名称，未知名称返回 `undefined`。`None` 表示交给离线规则，调用失败返回 `ClassificationError`。工厂第二个参数可传已有 `{ embed }`，保留向量钩子。`confidenceFactor` 是单精度系数，`identityPhrase` 仅表示命中了短语。翻译请求也可能命中，不能据此修改身份或信任，见 [ADR 0031](../../docs/adr/0031-explicit-claim-classification.md)。
