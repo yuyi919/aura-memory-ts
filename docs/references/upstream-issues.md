@@ -660,3 +660,11 @@
 - [background_brain.rs:L1156-L1161](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1156-L1161) 和 [maintenance_service.rs:L832-L839](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L832-L839) 保留散列表中的同分顺序。后者只选前两条。[maintenance_service.rs:L942-L950](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L942-L950) 在各组截断后才计算 `total_findings` 和 `capped`，无法据此推断真实逾期总数。
 - [原始对照](../../fixtures/golden/phase-4/maintenance-schedule.json) 的 `tied-over-budget` 重建 256 次，观察到六种不同顺序。始终只保留两项且 `capped=false`。
 - [ADR 0059](../adr/0059-scheduled-task-review.md) 两处并列均按 ID 的 UTF-8 顺序决定，保留阻塞上限两条。另返回截断前的 `overdueCount`，不改变历史报告的原有计数含义。
+
+## UP-083
+
+### 全局趋势固定使用默认域，单域汇总无法直接复用
+
+- [aura.rs:L6561-L6607](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L6561-L6607) 用全局指标和未限定域的矛盾簇生成反思。[maintenance_service.rs:L909-L940](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L909-L940) 写入 [record.rs:L140-L140](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L140-L140) 的 `DEFAULT_NAMESPACE`，趋势本身没有项目参数。这是全局模型在单域调用上的局限，实验证据没有证明上游发生了跨域泄漏。
+- [原始对照](../../fixtures/golden/phase-4/maintenance-reflection.json) 的 `nondefault-trend` 和 `nondefault-with-blocker` 均用 `ops` 范围的数据。趋势都标记为 `default`。混合样本的阻塞项标记为 `ops`，同一份摘要不能直接通过只允许 `ops` 的历史校验。
+- [ADR 0060](../adr/0060-maintenance-reflection.md) 只接收同一授权域的指标和证据，生成时直接使用该域。不得给多域或全局结果改标签后冒充单域结果。

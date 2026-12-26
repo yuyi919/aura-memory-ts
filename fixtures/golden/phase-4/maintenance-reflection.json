@@ -1,0 +1,5069 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "digest": "No significant reflection findings this cycle.",
+        "dominantPhase": "belief",
+        "findings": [],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 0,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "empty"
+    },
+    {
+      "expected": {
+        "digest": "No significant reflection findings this cycle.",
+        "dominantPhase": "belief",
+        "findings": [],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 0,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3f666666",
+            "beliefIds": ["quiet-1"],
+            "beliefKeys": ["key-quiet-1"],
+            "highVolatilityBeliefCount": 1,
+            "id": "396a6fafa9642035",
+            "maxConflictMass": "00000000",
+            "namespace": "ops",
+            "recordIds": ["record-quiet"],
+            "sharedTags": [],
+            "totalConflictMass": "00000000",
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "volatile-but-resolved"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 1 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.00, conflict mass 0.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["open-1"],
+            "score": "00000000",
+            "severity": "low",
+            "title": "Unresolved contradiction corridor with 1 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "00000000",
+            "beliefIds": ["open-1"],
+            "beliefKeys": ["key-open-1"],
+            "highVolatilityBeliefCount": 0,
+            "id": "bbaa676c020f5863",
+            "maxConflictMass": "00000000",
+            "namespace": "ops",
+            "recordIds": ["record-open"],
+            "sharedTags": [],
+            "totalConflictMass": "00000000",
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "unresolved-only"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.00, conflict mass 0.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["tiny-1", "tiny-2"],
+            "score": "00800000",
+            "severity": "low",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "00000000",
+            "beliefIds": ["tiny-1", "tiny-2"],
+            "beliefKeys": ["key-tiny-1", "key-tiny-2"],
+            "highVolatilityBeliefCount": 0,
+            "id": "afe9deb1cdfdc100",
+            "maxConflictMass": "00800000",
+            "namespace": "ops",
+            "recordIds": ["record-tiny"],
+            "sharedTags": [],
+            "totalConflictMass": "00800000",
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "positive-mass-only"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 1 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility -0.00, conflict mass -0.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["signed-1"],
+            "score": "80000000",
+            "severity": "low",
+            "title": "Unresolved contradiction corridor with 1 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "80000000",
+            "beliefIds": ["signed-1"],
+            "beliefKeys": ["key-signed-1"],
+            "highVolatilityBeliefCount": 0,
+            "id": "73819ba76298e8ad",
+            "maxConflictMass": "80000000",
+            "namespace": "ops",
+            "recordIds": ["record-signed"],
+            "sharedTags": [],
+            "totalConflictMass": "80000000",
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "negative-zero"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 3 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.12, conflict mass 0.88, shared tags: risk, 风险, , 🧪.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["🌠-1", "🌠-2", "🌠-3"],
+            "score": "3f800000",
+            "severity": "low",
+            "title": "Unresolved contradiction corridor with 3 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3e000000",
+            "beliefIds": ["🌠-1", "🌠-2", "🌠-3"],
+            "beliefKeys": ["key-🌠-1", "key-🌠-2", "key-🌠-3"],
+            "highVolatilityBeliefCount": 0,
+            "id": "219350ae58631042",
+            "maxConflictMass": "3f600000",
+            "namespace": "ops",
+            "recordIds": ["record-🌠"],
+            "sharedTags": ["risk", "风险", "", "🧪"],
+            "totalConflictMass": "3f600000",
+            "unresolvedBeliefCount": 2
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "shared-tags-round-even"
+    },
+    {
+      "expected": {
+        "digest": "2 reflection finding(s): Unresolved contradiction corridor with 2 beliefs; Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.50, conflict mass 0.50, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["z-1", "z-2"],
+            "score": "3f800000",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          },
+          {
+            "detail": "Avg volatility 0.50, conflict mass 0.50, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["x-1", "x-2"],
+            "score": "3f800000",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 2,
+          "jobsRun": 3,
+          "totalFindings": 2,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3f000000",
+            "beliefIds": ["z-1", "z-2"],
+            "beliefKeys": ["key-z-1", "key-z-2"],
+            "highVolatilityBeliefCount": 2,
+            "id": "2fa22ed68ca2bd43",
+            "maxConflictMass": "3f000000",
+            "namespace": "ops",
+            "recordIds": ["record-z"],
+            "sharedTags": [],
+            "totalConflictMass": "3f000000",
+            "unresolvedBeliefCount": 1
+          },
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3f000000",
+            "beliefIds": ["x-1", "x-2"],
+            "beliefKeys": ["key-x-1", "key-x-2"],
+            "highVolatilityBeliefCount": 2,
+            "id": "ef07ddfd5cbdc637",
+            "maxConflictMass": "3f000000",
+            "namespace": "ops",
+            "recordIds": ["record-x"],
+            "sharedTags": [],
+            "totalConflictMass": "3f000000",
+            "unresolvedBeliefCount": 1
+          },
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3f000000",
+            "beliefIds": ["b-1", "b-2"],
+            "beliefKeys": ["key-b-1", "key-b-2"],
+            "highVolatilityBeliefCount": 2,
+            "id": "2554a12df866cda1",
+            "maxConflictMass": "3f000000",
+            "namespace": "ops",
+            "recordIds": ["record-b"],
+            "sharedTags": [],
+            "totalConflictMass": "3f000000",
+            "unresolvedBeliefCount": 1
+          },
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3f000000",
+            "beliefIds": ["a-1", "a-2"],
+            "beliefKeys": ["key-a-1", "key-a-2"],
+            "highVolatilityBeliefCount": 2,
+            "id": "852310c19b23cfec",
+            "maxConflictMass": "3f000000",
+            "namespace": "ops",
+            "recordIds": ["record-a"],
+            "sharedTags": [],
+            "totalConflictMass": "3f000000",
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "stable-four-way-tie"
+    },
+    {
+      "expected": {
+        "digest": "2 reflection finding(s): Unresolved contradiction corridor with 1 beliefs; Unresolved contradiction corridor with 3 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.75, conflict mass 0.25, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["z-1"],
+            "score": "3f800000",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 1 beliefs"
+          },
+          {
+            "detail": "Avg volatility 0.50, conflict mass 0.50, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["y-1", "y-2", "y-3"],
+            "score": "3f800000",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 3 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 2,
+          "jobsRun": 3,
+          "totalFindings": 2,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3f400000",
+            "beliefIds": ["z-1"],
+            "beliefKeys": ["key-z-1"],
+            "highVolatilityBeliefCount": 1,
+            "id": "bf27b03048c33d62",
+            "maxConflictMass": "3e800000",
+            "namespace": "ops",
+            "recordIds": ["record-z"],
+            "sharedTags": [],
+            "totalConflictMass": "3e800000",
+            "unresolvedBeliefCount": 1
+          },
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3f000000",
+            "beliefIds": ["y-1", "y-2", "y-3"],
+            "beliefKeys": ["key-y-1", "key-y-2", "key-y-3"],
+            "highVolatilityBeliefCount": 3,
+            "id": "f6bee3ee5058e058",
+            "maxConflictMass": "3f000000",
+            "namespace": "ops",
+            "recordIds": ["record-y"],
+            "sharedTags": [],
+            "totalConflictMass": "3f000000",
+            "unresolvedBeliefCount": 1
+          },
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3e800000",
+            "beliefIds": ["a-1", "a-2"],
+            "beliefKeys": ["key-a-1", "key-a-2"],
+            "highVolatilityBeliefCount": 2,
+            "id": "852310c19b23cfec",
+            "maxConflictMass": "3f400000",
+            "namespace": "ops",
+            "recordIds": ["record-a"],
+            "sharedTags": [],
+            "totalConflictMass": "3f400000",
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "tied-scores-different-keys"
+    },
+    {
+      "expected": {
+        "digest": "2 reflection finding(s): Unresolved contradiction corridor with 4 beliefs; Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.25, conflict mass 2.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["first-1", "first-2", "first-3", "first-4"],
+            "score": "3fe00000",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 4 beliefs"
+          },
+          {
+            "detail": "Avg volatility 0.50, conflict mass 0.50, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["second-1", "second-2"],
+            "score": "3f800000",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 2,
+          "jobsRun": 3,
+          "totalFindings": 2,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3f800000",
+            "beliefIds": ["excluded-1", "excluded-2", "excluded-3"],
+            "beliefKeys": ["key-excluded-1", "key-excluded-2", "key-excluded-3"],
+            "highVolatilityBeliefCount": 3,
+            "id": "c3a04d49c213c2a2",
+            "maxConflictMass": "00000000",
+            "namespace": "ops",
+            "recordIds": ["record-excluded"],
+            "sharedTags": [],
+            "totalConflictMass": "00000000",
+            "unresolvedBeliefCount": 0
+          },
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3f400000",
+            "beliefIds": ["dropped-1"],
+            "beliefKeys": ["key-dropped-1"],
+            "highVolatilityBeliefCount": 1,
+            "id": "a7872e456cd7cece",
+            "maxConflictMass": "00000000",
+            "namespace": "ops",
+            "recordIds": ["record-dropped"],
+            "sharedTags": [],
+            "totalConflictMass": "00000000",
+            "unresolvedBeliefCount": 1
+          },
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3f000000",
+            "beliefIds": ["second-1", "second-2"],
+            "beliefKeys": ["key-second-1", "key-second-2"],
+            "highVolatilityBeliefCount": 2,
+            "id": "bed608f5f98addb7",
+            "maxConflictMass": "3f000000",
+            "namespace": "ops",
+            "recordIds": ["record-second"],
+            "sharedTags": [],
+            "totalConflictMass": "3f000000",
+            "unresolvedBeliefCount": 0
+          },
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3e800000",
+            "beliefIds": ["first-1", "first-2", "first-3", "first-4"],
+            "beliefKeys": ["key-first-1", "key-first-2", "key-first-3", "key-first-4"],
+            "highVolatilityBeliefCount": 4,
+            "id": "b20e60b36adfe92a",
+            "maxConflictMass": "40000000",
+            "namespace": "ops",
+            "recordIds": ["record-first"],
+            "sharedTags": [],
+            "totalConflictMass": "40000000",
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "filter-before-reranking"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.20, conflict mass 0.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["vol-1", "vol-2"],
+            "score": "3e4ccccc",
+            "severity": "low",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3e4ccccc",
+            "beliefIds": ["vol-1", "vol-2"],
+            "beliefKeys": ["key-vol-1", "key-vol-2"],
+            "highVolatilityBeliefCount": 0,
+            "id": "8abbef92fdf79025",
+            "maxConflictMass": "00000000",
+            "namespace": "ops",
+            "recordIds": ["record-vol"],
+            "sharedTags": [],
+            "totalConflictMass": "00000000",
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "volatility-medium-below"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.20, conflict mass 0.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["vol-1", "vol-2"],
+            "score": "3e4ccccd",
+            "severity": "medium",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3e4ccccd",
+            "beliefIds": ["vol-1", "vol-2"],
+            "beliefKeys": ["key-vol-1", "key-vol-2"],
+            "highVolatilityBeliefCount": 2,
+            "id": "8abbef92fdf79025",
+            "maxConflictMass": "00000000",
+            "namespace": "ops",
+            "recordIds": ["record-vol"],
+            "sharedTags": [],
+            "totalConflictMass": "00000000",
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "volatility-medium-at"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.20, conflict mass 0.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["vol-1", "vol-2"],
+            "score": "3e4cccce",
+            "severity": "medium",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3e4cccce",
+            "beliefIds": ["vol-1", "vol-2"],
+            "beliefKeys": ["key-vol-1", "key-vol-2"],
+            "highVolatilityBeliefCount": 2,
+            "id": "8abbef92fdf79025",
+            "maxConflictMass": "00000000",
+            "namespace": "ops",
+            "recordIds": ["record-vol"],
+            "sharedTags": [],
+            "totalConflictMass": "00000000",
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "volatility-medium-above"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.45, conflict mass 0.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["vol-1", "vol-2"],
+            "score": "3ee66665",
+            "severity": "medium",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3ee66665",
+            "beliefIds": ["vol-1", "vol-2"],
+            "beliefKeys": ["key-vol-1", "key-vol-2"],
+            "highVolatilityBeliefCount": 2,
+            "id": "8abbef92fdf79025",
+            "maxConflictMass": "00000000",
+            "namespace": "ops",
+            "recordIds": ["record-vol"],
+            "sharedTags": [],
+            "totalConflictMass": "00000000",
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "volatility-high-below"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.45, conflict mass 0.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["vol-1", "vol-2"],
+            "score": "3ee66666",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3ee66666",
+            "beliefIds": ["vol-1", "vol-2"],
+            "beliefKeys": ["key-vol-1", "key-vol-2"],
+            "highVolatilityBeliefCount": 2,
+            "id": "8abbef92fdf79025",
+            "maxConflictMass": "00000000",
+            "namespace": "ops",
+            "recordIds": ["record-vol"],
+            "sharedTags": [],
+            "totalConflictMass": "00000000",
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "volatility-high-at"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.45, conflict mass 0.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["vol-1", "vol-2"],
+            "score": "3ee66667",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3ee66667",
+            "beliefIds": ["vol-1", "vol-2"],
+            "beliefKeys": ["key-vol-1", "key-vol-2"],
+            "highVolatilityBeliefCount": 2,
+            "id": "8abbef92fdf79025",
+            "maxConflictMass": "00000000",
+            "namespace": "ops",
+            "recordIds": ["record-vol"],
+            "sharedTags": [],
+            "totalConflictMass": "00000000",
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "volatility-high-above"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.00, conflict mass 1.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["mass-1", "mass-2"],
+            "score": "3f7fffff",
+            "severity": "low",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "00000000",
+            "beliefIds": ["mass-1", "mass-2"],
+            "beliefKeys": ["key-mass-1", "key-mass-2"],
+            "highVolatilityBeliefCount": 0,
+            "id": "307e93a710160d9c",
+            "maxConflictMass": "3f7fffff",
+            "namespace": "ops",
+            "recordIds": ["record-mass"],
+            "sharedTags": [],
+            "totalConflictMass": "3f7fffff",
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "mass-high-below"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.00, conflict mass 1.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["mass-1", "mass-2"],
+            "score": "3f800000",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "00000000",
+            "beliefIds": ["mass-1", "mass-2"],
+            "beliefKeys": ["key-mass-1", "key-mass-2"],
+            "highVolatilityBeliefCount": 0,
+            "id": "307e93a710160d9c",
+            "maxConflictMass": "3f800000",
+            "namespace": "ops",
+            "recordIds": ["record-mass"],
+            "sharedTags": [],
+            "totalConflictMass": "3f800000",
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "mass-high-at"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.00, conflict mass 1.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["mass-1", "mass-2"],
+            "score": "3f800001",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "00000000",
+            "beliefIds": ["mass-1", "mass-2"],
+            "beliefKeys": ["key-mass-1", "key-mass-2"],
+            "highVolatilityBeliefCount": 0,
+            "id": "307e93a710160d9c",
+            "maxConflictMass": "3f800001",
+            "namespace": "ops",
+            "recordIds": ["record-mass"],
+            "sharedTags": [],
+            "totalConflictMass": "3f800001",
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "mass-high-above"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.00, conflict mass 1.50, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["mass-1", "mass-2"],
+            "score": "3fbfffff",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "00000000",
+            "beliefIds": ["mass-1", "mass-2"],
+            "beliefKeys": ["key-mass-1", "key-mass-2"],
+            "highVolatilityBeliefCount": 0,
+            "id": "307e93a710160d9c",
+            "maxConflictMass": "3fbfffff",
+            "namespace": "ops",
+            "recordIds": ["record-mass"],
+            "sharedTags": [],
+            "totalConflictMass": "3fbfffff",
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "mass-cap-below"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.00, conflict mass 1.50, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["mass-1", "mass-2"],
+            "score": "3fc00000",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "00000000",
+            "beliefIds": ["mass-1", "mass-2"],
+            "beliefKeys": ["key-mass-1", "key-mass-2"],
+            "highVolatilityBeliefCount": 0,
+            "id": "307e93a710160d9c",
+            "maxConflictMass": "3fc00000",
+            "namespace": "ops",
+            "recordIds": ["record-mass"],
+            "sharedTags": [],
+            "totalConflictMass": "3fc00000",
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "mass-cap-at"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg volatility 0.00, conflict mass 1.50, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["mass-1", "mass-2"],
+            "score": "3fc00000",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "00000000",
+            "beliefIds": ["mass-1", "mass-2"],
+            "beliefKeys": ["key-mass-1", "key-mass-2"],
+            "highVolatilityBeliefCount": 0,
+            "id": "307e93a710160d9c",
+            "maxConflictMass": "3fc00001",
+            "namespace": "ops",
+            "recordIds": ["record-mass"],
+            "sharedTags": [],
+            "totalConflictMass": "3fc00001",
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "mass-cap-above"
+    },
+    {
+      "expected": {
+        "digest": "No significant reflection findings this cycle.",
+        "dominantPhase": "belief",
+        "findings": [],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 0,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3dcccccc",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "churn-below"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is insufficient_data with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.10, policy suppression 0.00, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3dcccccd",
+            "severity": "medium",
+            "title": "Maintenance trend is insufficient_data with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3dcccccd",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "churn-at"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is insufficient_data with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.10, policy suppression 0.00, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3dccccce",
+            "severity": "medium",
+            "title": "Maintenance trend is insufficient_data with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3dccccce",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "churn-above"
+    },
+    {
+      "expected": {
+        "digest": "No significant reflection findings this cycle.",
+        "dominantPhase": "belief",
+        "findings": [],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 0,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 50331649,
+            "suppressedHints": 16777215,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "suppression-below"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is insufficient_data with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.00, policy suppression 0.25, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e800000",
+            "severity": "medium",
+            "title": "Maintenance trend is insufficient_data with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 50331648,
+            "suppressedHints": 16777216,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "suppression-at"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is insufficient_data with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.00, policy suppression 0.25, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e800001",
+            "severity": "medium",
+            "title": "Maintenance trend is insufficient_data with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 50331646,
+            "suppressedHints": 16777218,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "suppression-above"
+    },
+    {
+      "expected": {
+        "digest": "No significant reflection findings this cycle.",
+        "dominantPhase": "belief",
+        "findings": [],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 0,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3dccccca",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:58:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3dccccce",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3dcccccd",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "churn-sum-forward"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is stable with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.10, policy suppression 0.00, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3dcccccd",
+            "severity": "medium",
+            "title": "Maintenance trend is stable with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3dcccccd",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:58:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3dccccce",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3dccccca",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "churn-sum-reverse"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is stable with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.00, policy suppression 0.25, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e800000",
+            "severity": "medium",
+            "title": "Maintenance trend is stable with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 50331651,
+            "suppressedHints": 16777213,
+            "timestamp": "2026-02-28T11:58:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 50331650,
+            "suppressedHints": 16777214,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 50331646,
+            "suppressedHints": 16777218,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "suppression-sum-forward"
+    },
+    {
+      "expected": {
+        "digest": "No significant reflection findings this cycle.",
+        "dominantPhase": "belief",
+        "findings": [],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 0,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 50331646,
+            "suppressedHints": 16777218,
+            "timestamp": "2026-02-28T11:58:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 50331650,
+            "suppressedHints": 16777214,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 50331651,
+            "suppressedHints": 16777213,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "suppression-sum-reverse"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is stable with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.12, policy suppression 0.00, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e000000",
+            "severity": "medium",
+            "title": "Maintenance trend is stable with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 13421772,
+            "rejectedHints": 0,
+            "stableCauses": 120795956,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "pressure-positive-below"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is stable with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.12, policy suppression 0.00, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e000000",
+            "severity": "medium",
+            "title": "Maintenance trend is stable with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 13421772,
+            "rejectedHints": 0,
+            "stableCauses": 120795956,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "pressure-negative-below"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is stable with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.12, policy suppression 0.00, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e000000",
+            "severity": "medium",
+            "title": "Maintenance trend is stable with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 13421773,
+            "rejectedHints": 0,
+            "stableCauses": 120795955,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "pressure-positive-at"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is stable with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.12, policy suppression 0.00, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e000000",
+            "severity": "medium",
+            "title": "Maintenance trend is stable with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 13421773,
+            "rejectedHints": 0,
+            "stableCauses": 120795955,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "pressure-negative-at"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is worsening with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.12, policy suppression 0.00, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3f200000",
+            "severity": "high",
+            "title": "Maintenance trend is worsening with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 13421774,
+            "rejectedHints": 0,
+            "stableCauses": 120795954,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "pressure-positive-above"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is improving with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.12, policy suppression 0.00, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e000000",
+            "severity": "medium",
+            "title": "Maintenance trend is improving with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 13421774,
+            "rejectedHints": 0,
+            "stableCauses": 120795954,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "pressure-negative-above"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is insufficient_data with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn -0.00, policy suppression 0.25, cycle time 2ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e800000",
+            "severity": "medium",
+            "title": "Maintenance trend is insufficient_data with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "80000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 2.5,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 3,
+            "suppressedHints": 1,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "millis-half-even"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is insufficient_data with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn -0.00, policy suppression 0.25, cycle time 4ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e800000",
+            "severity": "medium",
+            "title": "Maintenance trend is insufficient_data with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "80000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 3.5,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 3,
+            "suppressedHints": 1,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "millis-half-odd"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is insufficient_data with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn -0.00, policy suppression 0.25, cycle time 99999999999999991611392ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e800000",
+            "severity": "medium",
+            "title": "Maintenance trend is insufficient_data with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "80000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 1e23,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 3,
+            "suppressedHints": 1,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "millis-exponent"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is insufficient_data with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn -0.00, policy suppression 0.25, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e800000",
+            "severity": "medium",
+            "title": "Maintenance trend is insufficient_data with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "80000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 3,
+            "suppressedHints": 1,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "millis-positive-zero"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is insufficient_data with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn -0.00, policy suppression 0.25, cycle time -0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e800000",
+            "severity": "medium",
+            "title": "Maintenance trend is insufficient_data with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "80000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": "-0",
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 3,
+            "suppressedHints": 1,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "millis-negative-zero"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is worsening with dominant phase 发现🌏",
+        "dominantPhase": "发现🌏",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.00, policy suppression 0.10, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3f19999a",
+            "severity": "high",
+            "title": "Maintenance trend is worsening with dominant phase 发现🌏"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 31,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 8,
+            "volatileRecords": 5
+          },
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 32,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "发现🌏",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 1,
+            "rejectedHints": 1,
+            "stableCauses": 4,
+            "stableHints": 3,
+            "suppressedHints": 1,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 9,
+            "volatileRecords": 2
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "pressure-four-factors"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is worsening with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.07, policy suppression 0.50, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3f88f5c2",
+            "severity": "high",
+            "title": "Maintenance trend is worsening with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3d8f5c29",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3d8f5c29",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 1,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "trend-score-rounds-before-bonus"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is stable with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.12, policy suppression 0.05, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e333333",
+            "severity": "medium",
+            "title": "Maintenance trend is stable with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 16777216,
+            "volatileRecords": 16777216
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 1,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 1,
+            "rejectedHints": 0,
+            "stableCauses": 9,
+            "stableHints": 9,
+            "suppressedHints": 1,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 16777216,
+            "volatileRecords": 16777216
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "pressure-addition-rounds-each-term"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is stable with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 5592405.50, policy suppression 0.00, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "4aaaaaab",
+            "severity": "medium",
+            "title": "Maintenance trend is stable with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "4b800000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:58:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3f800000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3f800000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "large-churn-small-addends"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is stable with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 5592406.00, policy suppression 0.00, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "4aaaaaac",
+            "severity": "medium",
+            "title": "Maintenance trend is stable with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3f800000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:58:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3f800000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "4b800000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "small-addends-large-churn"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is stable with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.12, policy suppression 0.00, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e000000",
+            "severity": "medium",
+            "title": "Maintenance trend is stable with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:58:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 12,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 2,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "correction-reset"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is worsening with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.12, policy suppression 0.00, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3f200000",
+            "severity": "high",
+            "title": "Maintenance trend is worsening with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:58:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 2,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 4,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "correction-recovery"
+    },
+    {
+      "expected": {
+        "digest": "No significant reflection findings this cycle.",
+        "dominantPhase": "belief",
+        "findings": [],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 0,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 3,
+            "volatileRecords": 2
+          },
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "improving-without-trigger"
+    },
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is stable with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.12, policy suppression 0.00, cycle time 16ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e000000",
+            "severity": "medium",
+            "title": "Maintenance trend is stable with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3f800000",
+            "cumulativeCorrections": 5,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:28:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 10
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 1.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:29:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 2.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:30:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 3.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:31:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 4.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:32:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 5.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:33:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 6.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:34:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 7.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:35:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 8.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:36:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 9.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:37:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 10.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:38:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 11.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:39:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 12.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:40:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 13.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:41:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 14.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:42:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 15.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:43:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 16.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:44:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 17.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:45:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 18.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:46:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 19.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:47:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 20.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:48:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 21.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:49:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 22.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:50:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 23.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:51:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 24.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:52:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 25.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:53:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 26.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:54:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 27.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:55:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 28.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:56:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 29.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:57:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 30.0,
+            "dominantPhase": "causal",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:58:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 31.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3e000000",
+            "cumulativeCorrections": 9,
+            "cycleTimeMs": 32.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 20,
+            "volatileRecords": 4
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "name": "window-retains-predecessor"
+    },
+    {
+      "expected": {
+        "digest": "2 reflection finding(s): Overdue task remains active: 测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测🧪...; Unresolved contradiction corridor with 3 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Task is overdue by 3 day(s), salience 0.62, strength 0.88.",
+            "kind": "repeated_blocker",
+            "namespace": "ops",
+            "relatedIds": ["preview"],
+            "score": "40700000",
+            "severity": "high",
+            "title": "Overdue task remains active: 测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测🧪..."
+          },
+          {
+            "detail": "Avg volatility 0.25, conflict mass 0.50, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "ops",
+            "relatedIds": ["ops-1", "ops-2", "ops-3"],
+            "score": "3f400000",
+            "severity": "medium",
+            "title": "Unresolved contradiction corridor with 3 beliefs"
+          }
+        ],
+        "report": {
+          "blockerFindings": 1,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 2,
+          "trendFindings": 0
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3e800000",
+            "beliefIds": ["ops-1", "ops-2", "ops-3"],
+            "beliefKeys": ["key-ops-1", "key-ops-2", "key-ops-3"],
+            "highVolatilityBeliefCount": 3,
+            "id": "9cdfa9fafb1dade5",
+            "maxConflictMass": "3f000000",
+            "namespace": "ops",
+            "recordIds": ["record-ops"],
+            "sharedTags": [],
+            "totalConflictMass": "3f000000",
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": [
+            {
+              "completed": null,
+              "content": "测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测🧪尾",
+              "description": null,
+              "dueDate": "2026-02-25T00:00:00Z",
+              "id": "preview",
+              "namespace": "ops",
+              "salience": "3f200000",
+              "status": "active",
+              "strength": "3f600000",
+              "tags": ["scheduled-task"]
+            }
+          ]
+        }
+      },
+      "name": "blocker-and-cluster"
+    },
+    {
+      "expected": {
+        "digest": "3 reflection finding(s): Overdue task remains active: Check equal; Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.25, strength 0.75.",
+            "kind": "repeated_blocker",
+            "namespace": "default",
+            "relatedIds": ["equal"],
+            "score": "3fc00000",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check equal"
+          },
+          {
+            "detail": "Avg volatility 0.50, conflict mass 1.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "default",
+            "relatedIds": ["equal-1", "equal-2"],
+            "score": "3fc00000",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          },
+          {
+            "detail": "Avg belief churn 1.00, policy suppression 0.50, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3fc00000",
+            "severity": "medium",
+            "title": "Maintenance trend is insufficient_data with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 1,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 3,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3f000000",
+            "beliefIds": ["equal-1", "equal-2"],
+            "beliefKeys": ["key-equal-1", "key-equal-2"],
+            "highVolatilityBeliefCount": 2,
+            "id": "dc9bfef80d0406cc",
+            "maxConflictMass": "3f800000",
+            "namespace": "default",
+            "recordIds": ["record-equal"],
+            "sharedTags": [],
+            "totalConflictMass": "3f800000",
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "3f800000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 1,
+            "suppressedHints": 1,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": [
+            {
+              "completed": null,
+              "content": "Check equal",
+              "description": null,
+              "dueDate": "2026-02-27T00:00:00Z",
+              "id": "equal",
+              "namespace": "default",
+              "salience": "3e800000",
+              "status": "active",
+              "strength": "3f400000",
+              "tags": ["scheduled-task"]
+            }
+          ]
+        }
+      },
+      "name": "three-source-tie"
+    },
+    {
+      "expected": {
+        "digest": "5 reflection finding(s): Overdue task remains active: Check first; Unresolved contradiction corridor with 2 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Task is overdue by 3 day(s), salience 0.75, strength 0.50.",
+            "kind": "repeated_blocker",
+            "namespace": "default",
+            "relatedIds": ["first"],
+            "score": "40880000",
+            "severity": "high",
+            "title": "Overdue task remains active: Check first"
+          },
+          {
+            "detail": "Avg volatility 0.75, conflict mass 1.75, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "default",
+            "relatedIds": ["first-1", "first-2"],
+            "score": "40100000",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 2 beliefs"
+          },
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.50, strength 1.00.",
+            "kind": "repeated_blocker",
+            "namespace": "default",
+            "relatedIds": ["second"],
+            "score": "3fc00000",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check second"
+          },
+          {
+            "detail": "Avg volatility 0.50, conflict mass 1.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "default",
+            "relatedIds": ["second-1", "second-2", "second-3"],
+            "score": "3fc00000",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 3 beliefs"
+          },
+          {
+            "detail": "Avg belief churn 0.50, policy suppression 0.50, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3fc00000",
+            "severity": "high",
+            "title": "Maintenance trend is worsening with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 2,
+          "capped": false,
+          "contradictionFindings": 2,
+          "jobsRun": 3,
+          "totalFindings": 5,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3f600000",
+            "beliefIds": ["low-1"],
+            "beliefKeys": ["key-low-1"],
+            "highVolatilityBeliefCount": 1,
+            "id": "b7c46b91d5f91cea",
+            "maxConflictMass": "00000000",
+            "namespace": "default",
+            "recordIds": ["record-low"],
+            "sharedTags": [],
+            "totalConflictMass": "00000000",
+            "unresolvedBeliefCount": 1
+          },
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3f400000",
+            "beliefIds": ["first-1", "first-2"],
+            "beliefKeys": ["key-first-1", "key-first-2"],
+            "highVolatilityBeliefCount": 2,
+            "id": "c11a27b6369648e8",
+            "maxConflictMass": "3fe00000",
+            "namespace": "default",
+            "recordIds": ["record-first"],
+            "sharedTags": [],
+            "totalConflictMass": "3fe00000",
+            "unresolvedBeliefCount": 2
+          },
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3f000000",
+            "beliefIds": ["second-1", "second-2", "second-3"],
+            "beliefKeys": ["key-second-1", "key-second-2", "key-second-3"],
+            "highVolatilityBeliefCount": 3,
+            "id": "eb4b995477581abd",
+            "maxConflictMass": "3f800000",
+            "namespace": "default",
+            "recordIds": ["record-second"],
+            "sharedTags": [],
+            "totalConflictMass": "3f800000",
+            "unresolvedBeliefCount": 1
+          },
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3f000000",
+            "beliefIds": ["last-1", "last-2"],
+            "beliefKeys": ["key-last-1", "key-last-2"],
+            "highVolatilityBeliefCount": 2,
+            "id": "8e2f464d138222f3",
+            "maxConflictMass": "3f000000",
+            "namespace": "default",
+            "recordIds": ["record-last"],
+            "sharedTags": [],
+            "totalConflictMass": "3f000000",
+            "unresolvedBeliefCount": 1
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "3f000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3f000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 1,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": [
+            {
+              "completed": null,
+              "content": "Check low",
+              "description": null,
+              "dueDate": "2026-02-27T00:00:00Z",
+              "id": "low",
+              "namespace": "default",
+              "salience": "00000000",
+              "status": "active",
+              "strength": "3f800000",
+              "tags": ["scheduled-task"]
+            },
+            {
+              "completed": null,
+              "content": "Check first",
+              "description": null,
+              "dueDate": "2026-02-25T00:00:00Z",
+              "id": "first",
+              "namespace": "default",
+              "salience": "3f400000",
+              "status": "active",
+              "strength": "3f000000",
+              "tags": ["scheduled-task"]
+            },
+            {
+              "completed": null,
+              "content": "Check second",
+              "description": null,
+              "dueDate": "2026-02-27T00:00:00Z",
+              "id": "second",
+              "namespace": "default",
+              "salience": "3f000000",
+              "status": "active",
+              "strength": "3f800000",
+              "tags": ["scheduled-task"]
+            }
+          ]
+        }
+      },
+      "name": "two-plus-two-plus-one"
+    },
+    {
+      "expected": {
+        "digest": "3 reflection finding(s): Maintenance trend is worsening with dominant phase belief; Unresolved contradiction corridor with 3 beliefs",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 1.00, policy suppression 0.50, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "40000000",
+            "severity": "high",
+            "title": "Maintenance trend is worsening with dominant phase belief"
+          },
+          {
+            "detail": "Avg volatility 0.38, conflict mass 1.00, shared tags: none.",
+            "kind": "unresolved_contradiction",
+            "namespace": "default",
+            "relatedIds": ["second-1", "second-2", "second-3"],
+            "score": "3fb00000",
+            "severity": "high",
+            "title": "Unresolved contradiction corridor with 3 beliefs"
+          },
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.00, strength 1.00.",
+            "kind": "repeated_blocker",
+            "namespace": "default",
+            "relatedIds": ["third"],
+            "score": "3f800000",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check third"
+          }
+        ],
+        "report": {
+          "blockerFindings": 1,
+          "capped": false,
+          "contradictionFindings": 1,
+          "jobsRun": 3,
+          "totalFindings": 3,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [
+          {
+            "avgStability": "3f400000",
+            "avgVolatility": "3ec00000",
+            "beliefIds": ["second-1", "second-2", "second-3"],
+            "beliefKeys": ["key-second-1", "key-second-2", "key-second-3"],
+            "highVolatilityBeliefCount": 3,
+            "id": "eb4b995477581abd",
+            "maxConflictMass": "3f800000",
+            "namespace": "default",
+            "recordIds": ["record-second"],
+            "sharedTags": [],
+            "totalConflictMass": "3f800000",
+            "unresolvedBeliefCount": 0
+          }
+        ],
+        "metrics": [
+          {
+            "beliefChurn": "3f800000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "3f800000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 1,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "default",
+          "taskTag": "scheduled-task",
+          "tasks": [
+            {
+              "completed": null,
+              "content": "Check third",
+              "description": null,
+              "dueDate": "2026-02-27T00:00:00Z",
+              "id": "third",
+              "namespace": "default",
+              "salience": "00000000",
+              "status": "active",
+              "strength": "3f800000",
+              "tags": ["scheduled-task"]
+            }
+          ]
+        }
+      },
+      "name": "trend-leads-digest"
+    }
+  ],
+  "observations": [
+    {
+      "expected": {
+        "digest": "1 reflection finding(s): Maintenance trend is insufficient_data with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Avg belief churn 0.25, policy suppression 0.00, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3e800000",
+            "severity": "medium",
+            "title": "Maintenance trend is insufficient_data with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 0,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 1,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "3e800000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": []
+        }
+      },
+      "issue": "UP-083",
+      "name": "nondefault-trend"
+    },
+    {
+      "expected": {
+        "digest": "2 reflection finding(s): Overdue task remains active: Check ops; Maintenance trend is worsening with dominant phase belief",
+        "dominantPhase": "belief",
+        "findings": [
+          {
+            "detail": "Task is overdue by 2 day(s), salience 0.50, strength 0.50.",
+            "kind": "repeated_blocker",
+            "namespace": "ops",
+            "relatedIds": ["ops"],
+            "score": "40400000",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check ops"
+          },
+          {
+            "detail": "Avg belief churn 0.00, policy suppression 0.00, cycle time 0ms.",
+            "kind": "trend_tension",
+            "namespace": "default",
+            "relatedIds": [],
+            "score": "3f000000",
+            "severity": "high",
+            "title": "Maintenance trend is worsening with dominant phase belief"
+          }
+        ],
+        "report": {
+          "blockerFindings": 1,
+          "capped": false,
+          "contradictionFindings": 0,
+          "jobsRun": 3,
+          "totalFindings": 2,
+          "trendFindings": 1
+        },
+        "timestamp": "2026-02-28T12:00:00Z"
+      },
+      "input": {
+        "clusters": [],
+        "metrics": [
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 0,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "policy",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T11:59:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          },
+          {
+            "beliefChurn": "00000000",
+            "cumulativeCorrections": 2,
+            "cycleTimeMs": 0.0,
+            "dominantPhase": "belief",
+            "feedbackBeliefsTouched": 0,
+            "feedbackNetConfidenceDelta": "00000000",
+            "feedbackNetVolatilityDelta": "00000000",
+            "insightsFound": 0,
+            "recordsArchived": 0,
+            "rejectedCauses": 0,
+            "rejectedHints": 0,
+            "stableCauses": 0,
+            "stableHints": 0,
+            "suppressedHints": 0,
+            "timestamp": "2026-02-28T12:00:00Z",
+            "totalRecords": 0,
+            "volatileRecords": 0
+          }
+        ],
+        "schedule": {
+          "at": "2026-02-28T12:00:00Z",
+          "namespace": "ops",
+          "taskTag": "scheduled-task",
+          "tasks": [
+            {
+              "completed": null,
+              "content": "Check ops",
+              "description": null,
+              "dueDate": "2026-02-26T00:00:00Z",
+              "id": "ops",
+              "namespace": "ops",
+              "salience": "3f000000",
+              "status": "active",
+              "strength": "3f000000",
+              "tags": ["scheduled-task"]
+            }
+          ]
+        }
+      },
+      "issue": "UP-083",
+      "name": "nondefault-with-blocker"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/maintenance_service.rs:L774-L981",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

@@ -1710,3 +1710,31 @@ cmp "$work/dates-1.jsonl" "$work/dates-4.jsonl"
 node scripts/fixtures/schedule-dates.mjs < "$work/dates-1.jsonl"
 pnpm exec vp test run maintenance-schedule
 ```
+
+## Phase 4 单轮反思
+
+[生成器](maintenance-reflection.rs)在临时归档中提取趋势与反思原方法，只将反思使用的墙上时钟固定为 `2026-02-28T12:00:00Z`。输入簇采用上游选择后的结构，断言顺序与四簇上限。按写入顺序构建快照和趋势，再调用完整 `build_reflection_summary`。任务仅使用上游行为无歧义的过期日，其他日历证据见前一节。
+
+f32 用 8 位十六进制位串，f64 毫秒用数值，唯独负零以字符串 `"-0"` 存放，避免 JSON 装载丢失符号。两组 `observations` 保留原版趋势写入 `default` 的结果。诊断仅验证单域适配所需的差异，不计入正常对照。提取的 `REFLECTION_SUMMARY_LIMIT` 在本示例未使用。
+
+```sh
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+mkdir -p "$work/examples/reflection"
+{ sed -n '69,74p;685,981p' "$work/src/maintenance_service.rs" | sed 's/chrono::Utc::now()/fixed_now()/g'; echo '}'; } > "$work/examples/reflection/methods.rs"
+for name in maintenance-reflection; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run maintenance-reflection
+```

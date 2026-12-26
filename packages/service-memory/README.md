@@ -1080,3 +1080,22 @@ const { trends, digest, recent } = summarizeMaintenanceHistory({
 `reviewScheduledTasks({ namespace, at, taskTag, tasks })` 接收同一授权域中的 `ScheduledTask[]`。使用显式 RFC 3339 时刻 `at` 的 UTC 日期作为今天。到期日接受 RFC 3339 或日期，保留任务原文所写的日历日。缺失的 `status`、`completed`、`dueDate` 或 `description` 传 `null`，宿主自行提供任务标签（上游默认 `scheduled-task`）。
 
 只检查带指定标签、`status` 为 `active` 且没有明确完成标记的任务。今天和明天到期会提醒，只有早于今天才可能产生阻塞项。`reminders` 保留全部命中的提醒，`blockers` 按独立分数取前两条，`overdueCount` 表示全部已逾期任务数。这个入口只返回展示数据，不安排通知或写回。见 [ADR 0059](../../docs/adr/0059-scheduled-task-review.md)。
+
+### 单轮反思
+
+`buildMaintenanceReflection({ schedule, clusters, metrics })` 生成本轮 `summary`，同时返回提醒、逾期总数和所给簇中的矛盾候选数。`schedule` 使用上面的窗口，`clusters` 传同域 `inspectBeliefs` 取前四个簇的结果。`metrics` 必须来自同一授权范围，按写入顺序提供，最后一轮时间标签必须等于 `schedule.at`。
+
+```ts
+const { clusters } = inspectBeliefs({ ...inspection, limit: 4 })
+const review = buildMaintenanceReflection({
+  schedule,
+  clusters,
+  metrics: [...previous.map((entry) => entry.metrics), current],
+})
+const history = summarizeMaintenanceHistory({
+  namespaces: [schedule.namespace],
+  cycles: [...previous, { metrics: current, reflection: review.summary }],
+})
+```
+
+`summary.report` 统计分组筛选后的条目。阻塞和矛盾各最多两项，趋势最多一项。调用方先按授权范围准备指标，入口无法从汇总数字还原来源。此处不保存历史，不修改信念。见 [ADR 0060](../../docs/adr/0060-maintenance-reflection.md)。

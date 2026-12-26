@@ -8,7 +8,8 @@ import {
   type ReflectionSummary,
 } from "./generated/memory.ts"
 import { dataFields, dataList } from "./list-input.ts"
-import { count, finiteF32, summarizeTrends, trendSnapshot } from "./maintenance-metrics.ts"
+import { appendTrend, count, finiteF32, summarizeTrends } from "./maintenance-metrics.ts"
+import { hasText } from "./model.ts"
 import { findingLimit, summarizeReflections } from "./reflection-digest.ts"
 import { textOf } from "./semantic-words.ts"
 
@@ -39,8 +40,8 @@ function readCycle(input: unknown, allowed: ReadonlySet<string>): MaintenanceCyc
   fields.reflection = summary
   const { metrics, reflection } = decodeCycle(fields)
   if (
-    identifier(metrics.timestamp) !== reflection.timestamp ||
-    identifier(metrics.dominantPhase) !== reflection.dominantPhase
+    metrics.timestamp !== reflection.timestamp ||
+    metrics.dominantPhase !== reflection.dominantPhase
   )
     throw new TypeError("Mismatched maintenance cycle")
   textOf(reflection.digest)
@@ -56,7 +57,7 @@ function readCycle(input: unknown, allowed: ReadonlySet<string>): MaintenanceCyc
   const findings = reflection.findings.map((f) => {
     if (!allowed.has(f.namespace)) throw new TypeError("Finding outside maintenance scope")
     identifier(f.kind)
-    identifier(f.title)
+    if (!hasText(f.title)) throw new TypeError("Invalid finding title")
     textOf(f.detail)
     return { ...f, score: finiteF32(f.score), relatedIds: f.relatedIds.map(identifier) }
   })
@@ -91,12 +92,9 @@ export function summarizeMaintenanceHistory(
   const kept = Math.min(16, Math.max(1, limit))
   const snapshots: MaintenanceTrendSnapshot[] = []
   const summaries: ReflectionSummary[] = []
-  let previous: number | undefined
   for (const [i, value] of cycles.entries()) {
     const { metrics, reflection } = readCycle(value, allowed)
-    const snapshot = trendSnapshot(metrics, previous)
-    previous = snapshot.cumulativeCorrections
-    if (i >= cycles.length - 32) snapshots.push(snapshot)
+    appendTrend(snapshots, metrics)
     if (i >= cycles.length - kept) summaries.push(reflection)
   }
   const digest = summarizeReflections(summaries)

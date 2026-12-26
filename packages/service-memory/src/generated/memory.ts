@@ -1202,6 +1202,21 @@ export const ScheduledTaskReview = Schema.Struct({
 });
 export type ScheduledTaskReview = typeof ScheduledTaskReview.Type;
 
+export const ReflectionInput = Schema.Struct({
+  schedule: ScheduleWindow,
+  clusters: Schema.Array(ContradictionCluster),
+  metrics: Schema.Array(MaintenanceMetrics),
+});
+export type ReflectionInput = typeof ReflectionInput.Type;
+
+export const ReflectionReview = Schema.Struct({
+  summary: ReflectionSummary,
+  reminders: Schema.Array(Schema.String),
+  overdueCount: Schema.Int,
+  contradictionCount: Schema.Int,
+});
+export type ReflectionReview = typeof ReflectionReview.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 
