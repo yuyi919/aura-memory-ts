@@ -1200,3 +1200,11 @@ function inspect(window: PostDiscoveryWindow) {
 `preview({ namespace, known })` 接收当前已批准的 `SynonymPair[]`，返回冻结的 `proposals`、十进制 `cycle`、`trackedPairs` 与是否发生信息丢失的 `limited`。预览只推进周期。即使达到阈值，反义词也可能共现。仅将审核通过的 `proposal.pair` 加入下一次的 `known`，或显式传给 `findSimilarMemoryPairs`。默认流程不自动学习或写入。
 
 `minCooccurrence` 默认为 3。`maxPairs` 默认为 10,000，允许 0 至 10,000。单次去重、过滤后的两侧词数乘积上限为 10,000，超限整次拒绝。无定义的重叠率配置会被拒绝。容量淘汰后的计数受事件顺序影响，详见 [ADR 0074](../../docs/adr/0074-semantic-learning.md)。
+
+### 显式学习词表与派生投影
+
+`new LearnedCanonicalMap({ namespace }, previous?)` 按授权域创建词表。`seed({ namespace, at, pairs })` 接收显式 Unix 秒和有方向的 `{ token, canonical }`。只接受单词，忽略小写后相同的两端。已有键优先，批内先到优先。限额 `maxLearnedPairs` 默认 50,000，失效项也占用容量。非法、回溯或超限批次整体拒绝。
+
+`lookup(namespace, token)` 使用已小写的精确键。`projection(namespace)` 返回达到 `minConfidence`（默认 0.3）的有序词对。`project(namespace, text)` 返回一次性派生文本。空表保留原样，非空表先转小写，再对完整词替换一次，保持空白和 ASCII 标点。不能把派生文本作为原始事实写回。
+
+`snapshot(namespace)` 返回不可变状态，可在同域按相同设置恢复。设置和语料授权由宿主持有，不自动写盘或激活召回。与 `WordPairLearner` 的预览之间没有自动转换。详见 [ADR 0075](../../docs/adr/0075-learned-map-projection.md)。

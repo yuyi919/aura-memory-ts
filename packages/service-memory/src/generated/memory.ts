@@ -1616,6 +1616,49 @@ export const SemanticLearningPreview = Schema.Struct({
 });
 export type SemanticLearningPreview = typeof SemanticLearningPreview.Type;
 
+export const LearnedPair = Schema.Struct({
+  token: Schema.String,
+  canonical: Schema.String,
+});
+export type LearnedPair = typeof LearnedPair.Type;
+
+export const LearnedOrigin = Schema.Literals(["seed", "temporal", "dna_layer", "time_window", "multi_source"]);
+export type LearnedOrigin = typeof LearnedOrigin.Type;
+
+export const LearnedEntry = Schema.Struct({
+  token: Schema.String,
+  canonical: Schema.String,
+  source: LearnedOrigin,
+  confidence: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+  observations: Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)).check(Schema.isLessThanOrEqualTo(4294967295)),
+  discoveredAt: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  lastConfirmed: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+});
+export type LearnedEntry = typeof LearnedEntry.Type;
+
+export const LearnedMapSnapshot = Schema.Struct({
+  namespace: Schema.String,
+  version: Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)).check(Schema.isLessThanOrEqualTo(1)),
+  entries: Schema.Array(LearnedEntry),
+  totalCycles: Schema.String,
+  lastCycle: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+});
+export type LearnedMapSnapshot = typeof LearnedMapSnapshot.Type;
+
+export const LearnedMapSettings = Schema.Struct({
+  namespace: Schema.String,
+  maxLearnedPairs: Schema.optionalKey(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(50000))),
+  minConfidence: Schema.optionalKey(Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1))),
+});
+export type LearnedMapSettings = typeof LearnedMapSettings.Type;
+
+export const LearnedSeedBatch = Schema.Struct({
+  namespace: Schema.String,
+  at: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  pairs: Schema.Array(LearnedPair),
+});
+export type LearnedSeedBatch = typeof LearnedSeedBatch.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

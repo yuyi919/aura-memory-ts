@@ -974,3 +974,35 @@
 - [semantic_learner.rs:L55-L57](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic_learner.rs#L55-L57) 先对端点排序。[semantic_learner.rs:L69-L82](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic_learner.rs#L69-L82) 遍历 `HashMap` 时仅检查左端是否已有同义词，写入 [synonym.rs:L24-L36](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/synonym.rs#L24-L36) 的双向词环后改变后续判断。
 - [左右对照](../../fixtures/golden/phase-4/semantic-learning-issues.json) 中已有 `alpha–omega` 时跳过 `alpha–zoo`，已有 `zoo–omega` 时却将同一建议加入词环。另让 `anchor–apply` 与 `anchor–approach` 分别出现 9 次和 3 次，[重放脚本](../../scripts/fixtures/semantic-learning-issues.rs) 两批各建 64 个实例，较强边分别胜出 28、16 次。随机次数只记到标准错误。
 - [ADR 0074](../adr/0074-semantic-learning.md) 按支持数与 UTF-8 排序，保护已知和本轮选中词对的两端。只返回待审核候选，未接入默认检索。
+
+## UP-122
+
+### 词表投影替换了另一个词的内部片段
+
+- [learner.rs:L404-L421](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L404-L421) 注释声称按词边界替换，实际对全文执行 `str::replace`。[learner.rs:L294-L302](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L294-L302) 的提词边界没有在投影复用。
+- [投影诊断](../../fixtures/golden/phase-4/learned-map-issues.json) 加入 `car → auto` 后，`carpet` 变成 `autopet`，`scar` 变成 `sauto`。加入 `猫 → 犬` 后，`熊猫` 变成 `熊犬`。[memory.rs:L354-L368](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/memory.rs#L354-L368) 是可选的旧入口，实验未观察到原始持久化记录被改写。
+- [ADR 0075](../adr/0075-learned-map-projection.md) 仅在派生文本内按上游提词边界匹配完整词，保留分隔符，默认检索不启用投影。
+
+## UP-123
+
+### 空的映射键会插入字符，空目标会删掉单位
+
+- [learner.rs:L458-L482](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L458-L482) 仅检查小写后是否相等，允许空键、空目标和纯空白词。[learner.rs:L412-L418](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L412-L418) 将它们传给字符串替换。
+- [空值对照](../../fixtures/golden/phase-4/learned-map-issues.json) 中 `"" → ok` 将 `abc` 投影成 `okaokbokcok`，`USD → ""` 使 `USD 10` 仅剩空格和 `10`。
+- [ADR 0075](../adr/0075-learned-map-projection.md) 只接受两端均为单个非空词的种子与恢复条目。无效项会使整批失败。
+
+## UP-124
+
+### 链式词表会随哈希顺序产生不同投影
+
+- [learner.rs:L140-L147](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L140-L147) 使用 `HashMap`。[learner.rs:L412-L420](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L412-L420) 在每轮替换中复用上次输出，目标词可能成为下一次输入。
+- [独立重放](../../scripts/fixtures/learned-map-issues.rs) 每次新建词表并加入 `foo → bar`、`bar → baz`。输入 `foo`，两批各 64 次，分别有 29、31 次得到 `bar`，其余得到 `baz`。频率仅用于诊断。
+- [ADR 0075](../adr/0075-learned-map-projection.md) 一次投影的查找只针对输入词，即使存在循环也不会扫描替换结果。调用方应始终从原始文本派生。
+
+## UP-125
+
+### 手动种子可突破词表容量且不会被容量回收
+
+- [learner.rs:L68-L69](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L68-L69) 声明上限。[learner.rs:L458-L490](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L458-L490) 没有校验种子容量，[learner.rs:L851-L869](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L851-L869) 裁剪时又排除了手动种子。
+- [容量对照](../../fixtures/golden/phase-4/learned-map-issues.json) 中容量为 0 时添加并启用了 1 对，容量为 1 时添加并启用了 2 对。
+- [ADR 0075](../adr/0075-learned-map-projection.md) 恢复时检查总量，新增时按不同有效键计算余量，超限时整批拒绝。

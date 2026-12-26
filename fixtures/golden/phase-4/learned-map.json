@@ -1,0 +1,1222 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "active": 0,
+        "added": [],
+        "cycles": "0",
+        "entries": [],
+        "lookups": [null, null],
+        "projection": [],
+        "texts": ["MiXeD Case", "ΟΣ İ", ""],
+        "total": 0,
+        "version": 1
+      },
+      "input": {
+        "batches": [],
+        "minConfidence": "3e99999a",
+        "queries": ["fast", "FAST"],
+        "texts": ["MiXeD Case", "ΟΣ İ", ""]
+      },
+      "name": "empty-map"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "added": [0, 0],
+        "cycles": "0",
+        "entries": [],
+        "lookups": [null],
+        "projection": [],
+        "texts": ["CAT!", "  "],
+        "total": 0,
+        "version": 1
+      },
+      "input": {
+        "batches": [[], []],
+        "minConfidence": "3e99999a",
+        "queries": ["cat"],
+        "texts": ["CAT!", "  "]
+      },
+      "name": "empty-batches"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "added": [0],
+        "cycles": "0",
+        "entries": [],
+        "lookups": [null, null],
+        "projection": [],
+        "texts": ["Cat FAST"],
+        "total": 0,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [
+            { "canonical": "cat", "token": "cat" },
+            { "canonical": "FAST", "token": "Fast" }
+          ]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["cat", "fast"],
+        "texts": ["Cat FAST"]
+      },
+      "name": "identities-only"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "added": [0],
+        "cycles": "0",
+        "entries": [],
+        "lookups": [null, null, null],
+        "projection": [],
+        "texts": ["İ ΟΣ K"],
+        "total": 0,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [
+            { "canonical": "i̇", "token": "İ" },
+            { "canonical": "ος", "token": "ΟΣ" },
+            { "canonical": "k", "token": "K" }
+          ]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["i̇", "ος", "k"],
+        "texts": ["İ ΟΣ K"]
+      },
+      "name": "unicode-identities"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [0, 1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": [null, "quick"],
+        "projection": [{ "canonical": "quick", "token": "fast" }],
+        "texts": ["quick"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [{ "canonical": "fast", "token": "Fast" }],
+          [{ "canonical": "Quick", "token": "FAST" }]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["Fast", "fast"],
+        "texts": ["FAST"]
+      },
+      "name": "identity-then-real"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1, 0],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": ["quick"],
+        "projection": [{ "canonical": "quick", "token": "fast" }],
+        "texts": ["quick"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [{ "canonical": "Quick", "token": "FAST" }],
+          [{ "canonical": "fast", "token": "FAST" }]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["fast"],
+        "texts": ["FAST"]
+      },
+      "name": "identity-after-real"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": ["quick", null],
+        "projection": [{ "canonical": "quick", "token": "fast" }],
+        "texts": ["quick quick"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [
+            { "canonical": "quick", "token": "fast" },
+            { "canonical": "QUICK", "token": "FAST" },
+            { "canonical": "quick", "token": "fast" }
+          ]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["fast", "quick"],
+        "texts": ["FAST fast"]
+      },
+      "name": "duplicate-in-batch"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1, 0, 0, 0],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": ["quick"],
+        "projection": [{ "canonical": "quick", "token": "fast" }],
+        "texts": ["quick"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [{ "canonical": "Quick", "token": "FAST" }],
+          [],
+          [{ "canonical": "Quick", "token": "FAST" }],
+          [{ "canonical": "Quick", "token": "FAST" }]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["fast"],
+        "texts": ["fast"]
+      },
+      "name": "duplicate-across-batches"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "swift",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": ["swift", null, null],
+        "projection": [{ "canonical": "swift", "token": "fast" }],
+        "texts": ["swift swift"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [
+            { "canonical": "Swift", "token": "FAST" },
+            { "canonical": "quick", "token": "fast" }
+          ]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["fast", "swift", "quick"],
+        "texts": ["Fast swift"]
+      },
+      "name": "first-target-in-batch"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1, 0],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": ["quick", null, null],
+        "projection": [{ "canonical": "quick", "token": "fast" }],
+        "texts": ["quick swift"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [{ "canonical": "Quick", "token": "FAST" }],
+          [{ "canonical": "Swift", "token": "FAST" }]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["fast", "swift", "quick"],
+        "texts": ["Fast swift"]
+      },
+      "name": "first-target-across-batches"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": [null, "quick", null, "quick", null, null],
+        "projection": [{ "canonical": "quick", "token": "fast" }],
+        "texts": ["quick quick quick", "unknown"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [[{ "canonical": "Quick", "token": "FAST" }]],
+        "minConfidence": "3e99999a",
+        "queries": ["Fast", "fast", "FAST", "fast", "quick", "unknown"],
+        "texts": ["Fast FAST fast", "UNKNOWN"]
+      },
+      "name": "exact-key-lookup"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": [],
+        "projection": [{ "canonical": "quick", "token": "fast" }],
+        "texts": ["", " \n\t", "!?,", "\r\n"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [[{ "canonical": "Quick", "token": "FAST" }]],
+        "minConfidence": "3e99999a",
+        "queries": [],
+        "texts": ["", " \n\t", "!?,", "\r\n"]
+      },
+      "name": "empty-text-and-separators"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": [],
+        "projection": [{ "canonical": "quick", "token": "fast" }],
+        "texts": [],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [[{ "canonical": "Quick", "token": "FAST" }]],
+        "minConfidence": "3e99999a",
+        "queries": [],
+        "texts": []
+      },
+      "name": "no-observers"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": ["quick"],
+        "projection": [{ "canonical": "quick", "token": "fast" }],
+        "texts": ["quick.quick,quick!", "'quick'-(quick)/quick", "quick_quick+quick=quick"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [[{ "canonical": "Quick", "token": "FAST" }]],
+        "minConfidence": "3e99999a",
+        "queries": ["fast"],
+        "texts": ["FAST.Fast,fast!", "'FAST'-(FAST)/fast", "FAST_FAST+FAST=FAST"]
+      },
+      "name": "adjacent-punctuation"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": ["quick"],
+        "projection": [{ "canonical": "quick", "token": "fast" }],
+        "texts": [" quick  quick\tquick\nquick\r\nquick  ", "quick quickquick　quick"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [[{ "canonical": "Quick", "token": "FAST" }]],
+        "minConfidence": "3e99999a",
+        "queries": ["fast"],
+        "texts": [" FAST  FAST\tFAST\nFast\r\nFAST  ", "Fast FastFast　Fast"]
+      },
+      "name": "whitespace-and-newlines"
+    },
+    {
+      "expected": {
+        "active": 2,
+        "added": [2],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "do",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "go"
+          },
+          {
+            "canonical": "a",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "x"
+          }
+        ],
+        "lookups": [null, "a", "do"],
+        "projection": [
+          { "canonical": "do", "token": "go" },
+          { "canonical": "a", "token": "x" }
+        ],
+        "texts": ["a do!", "do:a"],
+        "total": 2,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [
+            { "canonical": "A", "token": "X" },
+            { "canonical": "do", "token": "go" }
+          ]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["X", "x", "go"],
+        "texts": ["X Go!", "GO:X"]
+      },
+      "name": "short-words"
+    },
+    {
+      "expected": {
+        "active": 2,
+        "added": [2],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "plus",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "and"
+          },
+          {
+            "canonical": "a",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "the"
+          }
+        ],
+        "lookups": ["a", "plus"],
+        "projection": [
+          { "canonical": "plus", "token": "and" },
+          { "canonical": "a", "token": "the" }
+        ],
+        "texts": ["a sun plus moon"],
+        "total": 2,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [
+            { "canonical": "a", "token": "the" },
+            { "canonical": "plus", "token": "and" }
+          ]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["the", "and"],
+        "texts": ["THE Sun AND Moon"]
+      },
+      "name": "stopwords"
+    },
+    {
+      "expected": {
+        "active": 2,
+        "added": [2],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "missing",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "404"
+          },
+          {
+            "canonical": "current",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "v2"
+          }
+        ],
+        "lookups": ["missing", "current", null],
+        "projection": [
+          { "canonical": "missing", "token": "404" },
+          { "canonical": "current", "token": "v2" }
+        ],
+        "texts": ["current #missing"],
+        "total": 2,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [
+            { "canonical": "Missing", "token": "404" },
+            { "canonical": "Current", "token": "V2" }
+          ]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["404", "v2", "V2"],
+        "texts": ["V2 #404"]
+      },
+      "name": "digits"
+    },
+    {
+      "expected": {
+        "active": 2,
+        "added": [2],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "builder",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "constructor"
+          },
+          {
+            "canonical": "model",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "prototype"
+          }
+        ],
+        "lookups": ["builder", "model"],
+        "projection": [
+          { "canonical": "builder", "token": "constructor" },
+          { "canonical": "model", "token": "prototype" }
+        ],
+        "texts": ["builder model"],
+        "total": 2,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [
+            { "canonical": "builder", "token": "constructor" },
+            { "canonical": "model", "token": "prototype" }
+          ]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["constructor", "prototype"],
+        "texts": ["CONSTRUCTOR Prototype"]
+      },
+      "name": "literal-property-names"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1, 0],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "dot",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "i̇"
+          }
+        ],
+        "lookups": [null, null, "dot"],
+        "projection": [{ "canonical": "dot", "token": "i̇" }],
+        "texts": ["dot i dot"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [{ "canonical": "Dot", "token": "İ" }],
+          [{ "canonical": "Circle", "token": "i̇" }]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["İ", "i", "i̇"],
+        "texts": ["İ I i̇"]
+      },
+      "name": "expanded-token"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "i̇",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "dot"
+          }
+        ],
+        "lookups": ["i̇", null, null],
+        "projection": [{ "canonical": "i̇", "token": "dot" }],
+        "texts": ["i̇ i̇"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [[{ "canonical": "İ", "token": "Dot" }]],
+        "minConfidence": "3e99999a",
+        "queries": ["dot", "İ", "i̇"],
+        "texts": ["Dot DOT"]
+      },
+      "name": "expanded-canonical"
+    },
+    {
+      "expected": {
+        "active": 2,
+        "added": [2],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "unit",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "k"
+          },
+          {
+            "canonical": "letter",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "ß"
+          }
+        ],
+        "lookups": [null, "unit", "letter", null],
+        "projection": [
+          { "canonical": "unit", "token": "k" },
+          { "canonical": "letter", "token": "ß" }
+        ],
+        "texts": ["unit letter unit letter ss"],
+        "total": 2,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [
+            { "canonical": "unit", "token": "K" },
+            { "canonical": "letter", "token": "ẞ" }
+          ]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["K", "k", "ß", "ss"],
+        "texts": ["K ẞ K ß SS"]
+      },
+      "name": "shorter-utf8-after-lowercase"
+    },
+    {
+      "expected": {
+        "active": 2,
+        "added": [2],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "end",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "ος"
+          },
+          {
+            "canonical": "middle",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "οσ"
+          }
+        ],
+        "lookups": [null, "middle", "end"],
+        "projection": [
+          { "canonical": "end", "token": "ος" },
+          { "canonical": "middle", "token": "οσ" }
+        ],
+        "texts": ["end middle end", "end!"],
+        "total": 2,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [
+            { "canonical": "End", "token": "ΟΣ" },
+            { "canonical": "Middle", "token": "οσ" }
+          ]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["ΟΣ", "οσ", "ος"],
+        "texts": ["ΟΣ οσ Ος", "ΟΣ!"]
+      },
+      "name": "final-sigma"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "ος",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "end"
+          }
+        ],
+        "lookups": ["ος", null],
+        "projection": [{ "canonical": "ος", "token": "end" }],
+        "texts": ["ος ος"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [[{ "canonical": "ΟΣ", "token": "End" }]],
+        "minConfidence": "3e99999a",
+        "queries": ["end", "ος"],
+        "texts": ["END ΟΣ"]
+      },
+      "name": "canonical-final-sigma"
+    },
+    {
+      "expected": {
+        "active": 2,
+        "added": [2],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "two",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "café"
+          },
+          {
+            "canonical": "one",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "café"
+          }
+        ],
+        "lookups": ["one", "two", null],
+        "projection": [
+          { "canonical": "two", "token": "café" },
+          { "canonical": "one", "token": "café" }
+        ],
+        "texts": ["one two"],
+        "total": 2,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [
+            { "canonical": "one", "token": "CAFÉ" },
+            { "canonical": "two", "token": "CAFÉ" }
+          ]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["café", "café", "CAFÉ"],
+        "texts": ["Café CAFÉ"]
+      },
+      "name": "distinct-normalizations"
+    },
+    {
+      "expected": {
+        "active": 3,
+        "added": [3],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "cat",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "кіт"
+          },
+          {
+            "canonical": "summer",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "夏"
+          },
+          {
+            "canonical": "dog",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "犬"
+          }
+        ],
+        "lookups": ["cat", null, "dog", "summer"],
+        "projection": [
+          { "canonical": "cat", "token": "кіт" },
+          { "canonical": "summer", "token": "夏" },
+          { "canonical": "dog", "token": "犬" }
+        ],
+        "texts": ["cat dog summer"],
+        "total": 3,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [
+            { "canonical": "Cat", "token": "КІТ" },
+            { "canonical": "Dog", "token": "犬" },
+            { "canonical": "Summer", "token": "夏" }
+          ]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["кіт", "КІТ", "犬", "夏"],
+        "texts": ["КІТ 犬 夏"]
+      },
+      "name": "cross-language"
+    },
+    {
+      "expected": {
+        "active": 4,
+        "added": [4],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "last",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "zed"
+          },
+          {
+            "canonical": "private",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": ""
+          },
+          {
+            "canonical": "linear",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "𐀀"
+          },
+          {
+            "canonical": "smile",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "😀"
+          }
+        ],
+        "lookups": ["smile", "linear", "private", "last"],
+        "projection": [
+          { "canonical": "last", "token": "zed" },
+          { "canonical": "private", "token": "" },
+          { "canonical": "linear", "token": "𐀀" },
+          { "canonical": "smile", "token": "😀" }
+        ],
+        "texts": ["last linear smile private"],
+        "total": 4,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [
+            { "canonical": "smile", "token": "😀" },
+            { "canonical": "private", "token": "" },
+            { "canonical": "linear", "token": "𐀀" },
+            { "canonical": "last", "token": "Zed" }
+          ]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["😀", "𐀀", "", "zed"],
+        "texts": ["ZED 𐀀 😀 "]
+      },
+      "name": "utf8-order-vs-utf16"
+    },
+    {
+      "expected": {
+        "active": 2,
+        "added": [2],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "large",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "big"
+          },
+          {
+            "canonical": "large",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "huge"
+          }
+        ],
+        "lookups": ["large", "large", null],
+        "projection": [
+          { "canonical": "large", "token": "big" },
+          { "canonical": "large", "token": "huge" }
+        ],
+        "texts": ["large large large"],
+        "total": 2,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [
+            { "canonical": "Large", "token": "Big" },
+            { "canonical": "LARGE", "token": "Huge" }
+          ]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["big", "huge", "large"],
+        "texts": ["BIG huge Large"]
+      },
+      "name": "shared-target"
+    },
+    {
+      "expected": {
+        "active": 4,
+        "added": [2, 0, 1, 1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "large",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "big"
+          },
+          {
+            "canonical": "icy",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "cold"
+          },
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          },
+          {
+            "canonical": "tiny",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "small"
+          }
+        ],
+        "lookups": ["icy", "tiny", "large", null, "quick"],
+        "projection": [
+          { "canonical": "large", "token": "big" },
+          { "canonical": "icy", "token": "cold" },
+          { "canonical": "quick", "token": "fast" },
+          { "canonical": "tiny", "token": "small" }
+        ],
+        "texts": ["tiny icy", "quick, large!", "pale"],
+        "total": 4,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [
+            { "canonical": "icy", "token": "Cold" },
+            { "canonical": "tiny", "token": "small" }
+          ],
+          [],
+          [
+            { "canonical": "cool", "token": "Cold" },
+            { "canonical": "Pale", "token": "Pale" },
+            { "canonical": "Large", "token": "Big" }
+          ],
+          [{ "canonical": "Quick", "token": "FAST" }]
+        ],
+        "minConfidence": "3e99999a",
+        "queries": ["cold", "small", "big", "pale", "fast"],
+        "texts": ["SMALL cold", "FAST, Big!", "PALE"]
+      },
+      "name": "mixed-batches"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": ["quick", null, null],
+        "projection": [{ "canonical": "quick", "token": "fast" }],
+        "texts": ["quick", "a quick run"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [[{ "canonical": "Quick", "token": "FAST" }]],
+        "minConfidence": "00000000",
+        "queries": ["fast", "FAST", "quick"],
+        "texts": ["Fast", "A FAST Run"]
+      },
+      "name": "zero-threshold"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": ["quick", null, null],
+        "projection": [{ "canonical": "quick", "token": "fast" }],
+        "texts": ["quick", "a quick run"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [[{ "canonical": "Quick", "token": "FAST" }]],
+        "minConfidence": "3f4ccccc",
+        "queries": ["fast", "FAST", "quick"],
+        "texts": ["Fast", "A FAST Run"]
+      },
+      "name": "one-ulp-below-seed"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "added": [1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": ["quick", null, null],
+        "projection": [{ "canonical": "quick", "token": "fast" }],
+        "texts": ["quick", "a quick run"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [[{ "canonical": "Quick", "token": "FAST" }]],
+        "minConfidence": "3f4ccccd",
+        "queries": ["fast", "FAST", "quick"],
+        "texts": ["Fast", "A FAST Run"]
+      },
+      "name": "exact-seed-threshold"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "added": [1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": [null, null, null],
+        "projection": [],
+        "texts": ["fast", "a fast run"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [[{ "canonical": "Quick", "token": "FAST" }]],
+        "minConfidence": "3f4cccce",
+        "queries": ["fast", "FAST", "quick"],
+        "texts": ["Fast", "A FAST Run"]
+      },
+      "name": "one-ulp-above-seed"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "added": [1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          }
+        ],
+        "lookups": [null, null, null],
+        "projection": [],
+        "texts": ["fast", "a fast run"],
+        "total": 1,
+        "version": 1
+      },
+      "input": {
+        "batches": [[{ "canonical": "Quick", "token": "FAST" }]],
+        "minConfidence": "3f800000",
+        "queries": ["fast", "FAST", "quick"],
+        "texts": ["Fast", "A FAST Run"]
+      },
+      "name": "unit-threshold"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "added": [1, 1],
+        "cycles": "0",
+        "entries": [
+          {
+            "canonical": "quick",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "fast"
+          },
+          {
+            "canonical": "gradual",
+            "confidence": "3f4ccccd",
+            "observations": 1,
+            "source": "seed",
+            "token": "slow"
+          }
+        ],
+        "lookups": [null, null],
+        "projection": [],
+        "texts": ["fast slow", "i̇ ος"],
+        "total": 2,
+        "version": 1
+      },
+      "input": {
+        "batches": [
+          [{ "canonical": "Quick", "token": "FAST" }],
+          [
+            { "canonical": "Gradual", "token": "SLOW" },
+            { "canonical": "rapid", "token": "fast" }
+          ]
+        ],
+        "minConfidence": "3f666666",
+        "queries": ["fast", "slow"],
+        "texts": ["FAST SLOW", "İ ΟΣ"]
+      },
+      "name": "all-inactive-still-lowercase"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/learner.rs:L404-L490",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

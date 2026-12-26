@@ -1,0 +1,90 @@
+{
+  "cases": [
+    {
+      "expected": { "active": 1, "added": 1, "text": "my auto autopet sauto autogill auto-1." },
+      "input": {
+        "maxLearnedPairs": 50000,
+        "pairs": [{ "canonical": "auto", "token": "car" }],
+        "text": "My CAR carpet scar cargill car-1."
+      },
+      "issue": "UP-122",
+      "name": "embedded token"
+    },
+    {
+      "expected": { "active": 1, "added": 1, "text": "熊犬 犬 犬咪" },
+      "input": {
+        "maxLearnedPairs": 50000,
+        "pairs": [{ "canonical": "犬", "token": "猫" }],
+        "text": "熊猫 猫 猫咪"
+      },
+      "issue": "UP-122",
+      "name": "unicode partial"
+    },
+    {
+      "expected": { "active": 1, "added": 1, "text": "settled unsettled" },
+      "input": {
+        "maxLearnedPairs": 50000,
+        "pairs": [{ "canonical": "settled", "token": "paid" }],
+        "text": "paid unpaid"
+      },
+      "issue": "UP-122",
+      "name": "negative word"
+    },
+    {
+      "expected": { "active": 1, "added": 1, "text": "okaokbokcok" },
+      "input": {
+        "maxLearnedPairs": 50000,
+        "pairs": [{ "canonical": "ok", "token": "" }],
+        "text": "abc"
+      },
+      "issue": "UP-123",
+      "name": "empty key"
+    },
+    {
+      "expected": { "active": 1, "added": 1, "text": " 10" },
+      "input": {
+        "maxLearnedPairs": 50000,
+        "pairs": [{ "canonical": "", "token": "USD" }],
+        "text": "USD 10"
+      },
+      "issue": "UP-123",
+      "name": "empty target"
+    },
+    {
+      "expected": { "active": 1, "added": 1, "text": "   10" },
+      "input": {
+        "maxLearnedPairs": 50000,
+        "pairs": [{ "canonical": "  ", "token": "usd" }],
+        "text": "USD 10"
+      },
+      "issue": "UP-123",
+      "name": "blank target"
+    },
+    {
+      "expected": { "active": 1, "added": 1, "text": "hound" },
+      "input": {
+        "maxLearnedPairs": 0,
+        "pairs": [{ "canonical": "hound", "token": "dog" }],
+        "text": "dog"
+      },
+      "issue": "UP-125",
+      "name": "zero seed capacity"
+    },
+    {
+      "expected": { "active": 2, "added": 2, "text": "feline hound" },
+      "input": {
+        "maxLearnedPairs": 1,
+        "pairs": [
+          { "canonical": "hound", "token": "dog" },
+          { "canonical": "feline", "token": "cat" }
+        ],
+        "text": "cat dog"
+      },
+      "issue": "UP-125",
+      "name": "seed overflow"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/learner.rs:L404-L490",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
