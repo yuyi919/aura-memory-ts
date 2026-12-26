@@ -14,6 +14,7 @@ type Layers = {
   readonly policy: PolicyDiscovery
 }
 
+// @aura-source src/background_brain.rs:L454-L482
 // @aura-source src/maintenance_service.rs:L244-L312
 function delta(now: readonly string[], then: readonly string[] = []): LayerDelta {
   const current = new Set(now),

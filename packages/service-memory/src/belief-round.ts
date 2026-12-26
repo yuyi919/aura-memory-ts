@@ -17,6 +17,8 @@ import { discoverWinners, winningSeed, type WinnerSeed } from "./winner-concepts
 type Active = { readonly witness: string; readonly resolution: BeliefResolution }
 
 // @aura-source src/belief.rs:L233-L252
+// @aura-source src/belief.rs:L374-L391
+// @aura-source src/record.rs:L262-L264
 // @aura-source src/belief.rs:L1534-L1544
 // @aura-issue UP-105 (docs/references/upstream-issues.md#up-105)
 function prepare(claim: ClaimGroup, sources: ReadonlyMap<string, BeliefEvidenceRecord>) {

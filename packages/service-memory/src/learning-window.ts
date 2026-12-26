@@ -81,6 +81,7 @@ function index(rows: readonly Header[]) {
   return { links, layers }
 }
 
+// @aura-source src/learner.rs:L249-L264
 // @aura-source src/learner.rs:L624-L666
 // @aura-issue UP-128 (docs/references/upstream-issues.md#up-128)
 function detect(
@@ -115,6 +116,7 @@ function bySupport(a: LearningGap, b: LearningGap) {
   )
 }
 
+// @aura-source src/learner.rs:L80-L94
 // @aura-source src/learner.rs:L591-L617
 // @aura-source src/learner.rs:L658-L666
 // @aura-source src/learner.rs:L691-L693

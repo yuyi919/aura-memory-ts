@@ -7,6 +7,9 @@ import {
   type CausalEdgeKind,
 } from "./generated/memory.ts"
 
+// @aura-source src/causal.rs:L63-L78
+// @aura-source src/causal.rs:L98-L122
+// @aura-source src/causal.rs:L236-L252
 const decode = Schema.decodeUnknownSync(CausalEvidence, { onExcessProperty: "error" })
 const decodeMode = Schema.decodeUnknownSync(CausalEvidenceMode)
 const f32 = Math.fround
@@ -99,6 +102,7 @@ function checkCompetition(row: CausalEvidence, support: number, mode: CausalEvid
 
 // @aura-source src/causal.rs:L48-L50
 // @aura-source src/causal.rs:L701-L729
+// @aura-source src/causal.rs:L1325-L1327
 // @aura-source src/causal.rs:L1284-L1291
 // @aura-issue UP-040 (docs/references/upstream-issues.md#up-040)
 export function assessCausalEvidence(

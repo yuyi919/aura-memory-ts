@@ -15,6 +15,7 @@ import { textOf } from "./semantic-words.ts"
 const f32 = Math.fround
 const decode = Schema.decodeUnknownSync(PolicyEvidence, { onExcessProperty: "error" })
 
+// @aura-source src/policy.rs:L160-L167
 // @aura-source src/policy.rs:L442-L485
 function polarityOf({ positive, negative }: OutcomeSignals): PolicyPolarity {
   if (negative > positive && negative >= 2) return "Negative"
@@ -22,6 +23,7 @@ function polarityOf({ positive, negative }: OutcomeSignals): PolicyPolarity {
   return "Neutral"
 }
 
+// @aura-source src/policy.rs:L47-L79
 // @aura-source src/policy.rs:L137-L139
 // @aura-source src/policy.rs:L489-L497
 // @aura-source src/policy.rs:L546-L560
@@ -66,6 +68,7 @@ function score(row: PolicyEvidence): PolicyAssessment {
   return { actionKind, polarity, confidence, utilityScore, riskScore, policyStrength, state }
 }
 
+// @aura-source src/causal.rs:L1329-L1339
 // @aura-source src/policy.rs:L286-L347
 // @aura-source src/policy.rs:L458-L471
 // @aura-issue UP-055 (docs/references/upstream-issues.md#up-055)

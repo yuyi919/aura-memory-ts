@@ -45,7 +45,7 @@ function matches(candidate: LearningCandidate, approval: LearningCandidate) {
   )
 }
 
-// @aura-source src/learner.rs:L498-L530
+// @aura-source src/learner.rs:L498-L546
 // @aura-issue UP-130 (docs/references/upstream-issues.md#up-130)
 function approvals(discovery: CandidatePreview, review: LearningReview) {
   if (discovery.namespace !== review.namespace || discovery.at !== review.at)
@@ -196,6 +196,7 @@ export function previewLearningCycle(
     lastCycle: at,
   }).snapshot(namespace)
   const minimum = f(settings.minConfidence)
+  // @aura-source src/learner.rs:L432-L436
   const totalActive = next.entries.reduce(
     (count, row) => count + Number(row.confidence >= minimum),
     0,

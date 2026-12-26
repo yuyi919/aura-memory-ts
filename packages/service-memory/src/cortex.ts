@@ -7,6 +7,7 @@ import { decodeReflexPayload, hasText } from "./model.ts"
 import { SdrEncoder } from "./sdr.ts"
 import { textOf } from "./semantic-words.ts"
 
+// @aura-source src/cortex.rs:L40-L42
 const capacity = 10000
 const parse = Schema.decodeUnknownSync(ReflexQuery, { onExcessProperty: "error" })
 const encoder = new SdrEncoder()

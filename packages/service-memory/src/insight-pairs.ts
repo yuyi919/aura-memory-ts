@@ -48,6 +48,7 @@ function similarity(a: Node, b: Node) {
   return a.terms.size < b.terms.size ? jaccard(a.terms, b.terms) : jaccard(b.terms, a.terms)
 }
 
+// @aura-source src/insights.rs:L408-L412
 // @aura-source src/insights.rs:L417-L425
 // @aura-issue UP-073 (docs/references/upstream-issues.md#up-073)
 function relation(a: Node, b: Node) {

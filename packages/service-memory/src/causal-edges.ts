@@ -75,7 +75,7 @@ function indexLinks(
   return rows
 }
 
-// @aura-source src/causal.rs:L518-L531
+// @aura-source src/causal.rs:L514-L531
 // @aura-source src/causal.rs:L851-L864
 function scopedWeights(namespace: string, topology?: CausalTopology) {
   if (topology === undefined) return () => undefined
@@ -97,6 +97,7 @@ function scopedWeights(namespace: string, topology?: CausalTopology) {
   return (from: string, to: string) => Topology.prototype.edgeWeight.call(graph, key(from), key(to))
 }
 
+// @aura-source src/causal.rs:L386-L400
 function edge(cause: CausalRecord, effect: CausalRecord, weight?: number): CausalEdge {
   return {
     support: { causeId: cause.id, effectId: effect.id, explicit: weight !== undefined },
@@ -149,6 +150,8 @@ function explicitEdges(
 }
 
 // @aura-source src/causal.rs:L52-L57
+// @aura-source src/causal.rs:L226-L232
+// @aura-source src/causal.rs:L402-L412
 // @aura-source src/causal.rs:L884-L962
 // @aura-issue UP-045 (docs/references/upstream-issues.md#up-045)
 function extract(
