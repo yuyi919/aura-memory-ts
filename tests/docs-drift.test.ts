@@ -20,7 +20,7 @@ const CORE_DOC_FILES = [
 ]
 
 function collectDocFiles(): string[] {
-  const extra = globSync("docs/{adr,discussions,plans}/*.md", { cwd: ROOT })
+  const extra = globSync("docs/{adr,discussions,plans,references}/*.md", { cwd: ROOT })
   return [...new Set([...CORE_DOC_FILES, ...extra])]
 }
 

@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process"
 import { globSync, readFileSync } from "node:fs"
 import { dirname, relative, resolve } from "node:path"
+import { parseArgs } from "node:util"
 
 const commit = "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
 const root = resolve(import.meta.dirname, "..")
@@ -40,11 +41,15 @@ const retained = all.filter((source) => source.kind !== "DROP")
 // refs must not silently turn the local checkout into a different oracle.
 function auditUpstream(path) {
   if (!path || path.startsWith("--")) throw new Error("Expected --upstream <path>")
+  // Repository-local Git settings inherited from hooks can override -C.
+  const env = Object.fromEntries(
+    Object.entries(process.env).filter(([name]) => !/^GIT_/i.test(name)),
+  )
   const git = (...args) =>
     execFileSync("git", ["--no-replace-objects", "-C", resolve(path), ...args], {
       encoding: "utf8",
       maxBuffer: 8 * 1024 * 1024,
-      env: { ...process.env, GIT_NO_LAZY_FETCH: "1" },
+      env: { ...env, GIT_NO_LAZY_FETCH: "1", GIT_ALLOW_PROTOCOL: "" },
     })
   const files = git("ls-tree", "-r", "--name-only", commit, "--", "src/")
     .split(/\r?\n/)
@@ -80,10 +85,17 @@ function auditUpstream(path) {
   console.log("upstream", commit, files.length, "files,", checked.size, "symbol starts")
 }
 
-const upstream = process.argv.indexOf("--upstream", 2)
-if (upstream !== -1) {
+const { values } = parseArgs({
+  options: {
+    status: { type: "boolean" },
+    files: { type: "boolean" },
+    upstream: { type: "string", multiple: true },
+  },
+})
+if (values.upstream) {
   try {
-    auditUpstream(process.argv[upstream + 1])
+    if (values.upstream.length !== 1) throw new Error("Expected one --upstream <path>")
+    auditUpstream(values.upstream[0])
   } catch (error) {
     console.error("upstream audit failed:", error.message)
     process.exit(1)
@@ -242,7 +254,7 @@ function printStatus() {
   console.log(
     "\n按 doc-1 首个 Phase 归组，跨阶段文件只计一次。aligned 仅计完整对齐且有 Rust 样本的文件。",
   )
-  if (!process.argv.includes("--files")) return
+  if (!values.files) return
   for (const phase of phases) {
     console.log(`\n#### ${phase}\n`)
     for (const row of groups.get(phase)) {
@@ -254,6 +266,6 @@ function printStatus() {
   }
 }
 
-if (process.argv.includes("--status")) printStatus()
+if (values.status) printStatus()
 else
   console.log(`check-anchors: verified ${targets.length} file(s) against ${sources.size} sources`)

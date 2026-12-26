@@ -6,7 +6,7 @@
 set -euo pipefail
 commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
 work=$(mktemp -d)
-git -C ../aura-memory archive "$commit" | tar -x -C "$work"
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
 for example in memory lexical; do
   cp "scripts/fixtures/$example.rs" "$work/examples/$example.rs"
   for run in 1 2; do
@@ -107,7 +107,7 @@ JS
 [ngram.rs](ngram.rs) 直接调用 `NGramIndex::new(None, None)`。只在临时副本附加[只读探针](ngram-probe.rs)，取出私有的分词、签名和 `rand 0.8.6` 的 `StdRng` 以 `0x415552414E47524D` 为种子生成的 128 对系数。TS 读取固定系数，以 `BigInt` 按 u64 回绕并对 `2^31 − 1` 取模。换锁文件或种子需重新验证。每个签名分量占 8 位十六进制字符，保留前导零。空集合不入桶。
 
 ```bash
-git -C ../aura-memory show "$commit:src/ngram.rs" > "$work/src/ngram.rs"
+git --no-replace-objects -C ../aura-memory show "$commit:src/ngram.rs" > "$work/src/ngram.rs"
 cat scripts/fixtures/ngram-probe.rs >> "$work/src/ngram.rs"
 cp scripts/fixtures/ngram.rs "$work/examples/"
 for run in 1 2; do
@@ -122,7 +122,7 @@ fixture=fixtures/golden/phase-2/ngram.json
 pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/ngram-1.json" > "$work/formatted.json"
 cmp "$work/formatted.json" "$fixture"
 cmp "$work/coeffs-1.ts" packages/service-memory/src/generated/minhash.ts
-git -C ../aura-memory show "$commit:src/ngram.rs" > "$work/src/ngram.rs"
+git --no-replace-objects -C ../aura-memory show "$commit:src/ngram.rs" > "$work/src/ngram.rs"
 ```
 
 [回归测试](../../packages/service-memory/tests/ngram.test.ts)逐项比较 15 组字节窗口哈希、签名、投票、顺序和增删维护。上游重复添加同一 ID 可能重复计票。TS 要求在用的 ID 唯一，更新前先删除。本轮只覆盖默认 128 个单行桶和在线查询，不覆盖自定义参数或全量配对。小写表也覆盖整句 Sigma 上下文中的标点与组合符。
@@ -148,7 +148,7 @@ cmp "$work/formatted.json" "$fixture"
 [multisignal.rs](multisignal.rs) 用本页开头的固定提交，直接加载[冻结题集](../../fixtures/evaluation/lexical-quality.json)。只读取 ID、正文和查询。所有记录属于 `lab` 的 `Working`，用 `SDRInterpreter::default()` 编码到普通区，再用 `StoredHeader::from_record` 和 `AuraStorage::update_header` 填充 Rust 的临时头缓存。`InvertedIndex` 按题集顺序写入。上游 `src/recall.rs:L100-L213` 的 `collect_sdr`、`collect_bm25`、`collect_ngram` 各自产生列表，`fusion_lists` 移除空路，`rrf_fuse` 输出结果。`equal` 模式，无标签、无向量模型，强度下限为 0。此处停在 `L1705`，未进入图扩散或重排。
 
 ```bash
-git -C ../aura-memory show "$commit:src/ngram.rs" > "$work/src/ngram.rs"
+git --no-replace-objects -C ../aura-memory show "$commit:src/ngram.rs" > "$work/src/ngram.rs"
 mkdir -p "$work/examples/signals"
 cp scripts/fixtures/signals/mod.rs "$work/examples/signals/"
 cp scripts/fixtures/multisignal.rs "$work/examples/"
@@ -301,7 +301,7 @@ done
 set -euo pipefail
 commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
 clock=$(mktemp -d)
-git -C ../aura-memory archive "$commit" | tar -x -C "$clock"
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$clock"
 cp scripts/fixtures/clocks/mod.rs "$clock/src/clocks.rs"
 printf '\npub mod clocks;\n' >> "$clock/src/lib.rs"
 for file in record consequence recall; do

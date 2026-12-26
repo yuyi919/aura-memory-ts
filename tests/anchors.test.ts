@@ -189,7 +189,12 @@ test("the explicit upstream audit cannot silently fall back to the offline manif
   const cwd = resolve(import.meta.dirname, "..")
   const empty = mkdtempSync(join(tmpdir(), "aura no upstream "))
   try {
-    for (const args of [["--upstream"], ["--upstream", empty]]) {
+    for (const args of [
+      ["--upstream"],
+      ["--upstream", empty],
+      ["--upstream=" + empty],
+      ["--upstream="],
+    ]) {
       const result = check(cwd, ...args)
       expect(result.status).toBe(1)
       expect(result.stderr).toContain("upstream")
