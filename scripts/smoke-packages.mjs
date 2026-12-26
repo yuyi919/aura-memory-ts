@@ -223,6 +223,11 @@ try {
     assert.equal(discoverConcepts(conceptData).candidates[0].state,"stable")
     assert.equal(discoverConcepts({...conceptData,beliefs:[conceptData.beliefs[0],{...conceptData.beliefs[1],worldVerdict:"Refuted"}]}).candidates.length,0)
     assert.throws(()=>discoverConcepts({...conceptData,namespace:"other"}))
+    import { surfaceConcepts } from ${memory}
+    const pool=discoverConcepts(conceptData).candidates
+    assert.deepEqual(surfaceConcepts(pool,{namespace:"lab"}),[])
+    assert.deepEqual(surfaceConcepts(pool,{namespace:"lab",mode:"inspect",recordId:"a"})[0].recordIds,["a"])
+    assert.throws(()=>surfaceConcepts(pool,{namespace:null,mode:"inspect",recordId:"a"}))
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -500,6 +505,13 @@ try {
     const discovery: ConceptDiscovery=discoverConcepts(conceptInput)
     const concept: ConceptCandidate|undefined=discovery.candidates[0]
     const maturity: ConceptState|undefined=concept?.state
+    import { surfaceConcepts, type ConceptSurfaceOptions, type SurfacedConcept } from ${memory}
+    const scopeOptions: ConceptSurfaceOptions={namespace:"lab",mode:"inspect",recordId:"a"}
+    const projection:readonly SurfacedConcept[]=surfaceConcepts(discovery.candidates,scopeOptions)
+    // @ts-expect-error the namespace choice must be explicit
+    surfaceConcepts(discovery.candidates,{mode:"inspect"})
+    // @ts-expect-error omit absent options
+    surfaceConcepts(discovery.candidates,{namespace:"lab",mode:undefined})
     // @ts-expect-error require an explicit world verdict even when consensus is strong
     discoverConcepts({...conceptInput,beliefs:[{...seedInput,worldVerdict:undefined}]})
     // @ts-expect-error a single view requires an explicit time
@@ -624,6 +636,8 @@ try {
       const selection = discoverConcepts({namespace:"lab",at:1,records:[{id:"s",namespace:"lab",content:"Orchard gate"}],
         beliefs:["b","c"].map(beliefId=>({namespace:"lab",beliefId,state:"singleton",worldVerdict:"EvidenceDebt",stability:3,confidence:1,supportMass:2,recordIds:["s"],tags:["gate"],semanticType:"fact"}))})
       if(selection.candidates[0]?.unverifiedBeliefIds.length!==2) throw new Error("concept source")
+      import { surfaceConcepts } from ${memory}
+      if(surfaceConcepts(selection.candidates,{mode:"inspect",namespace:"lab",recordId:"s"})[0]?.unverifiedBeliefIds.length!==2) throw new Error("concept projection")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")

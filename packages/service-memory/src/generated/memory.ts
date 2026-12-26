@@ -653,6 +653,36 @@ export const ConceptDiscovery = Schema.Struct({
 });
 export type ConceptDiscovery = typeof ConceptDiscovery.Type;
 
+export const ConceptSurfaceMode = Schema.Literals(["off", "inspect", "limited"]);
+export type ConceptSurfaceMode = typeof ConceptSurfaceMode.Type;
+
+export const ConceptSurfaceOptions = Schema.Struct({
+  namespace: Schema.Union([Schema.String, Schema.Null]),
+  mode: Schema.optionalKey(ConceptSurfaceMode),
+  recordId: Schema.optionalKey(Schema.String),
+  limit: Schema.optionalKey(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991))),
+});
+export type ConceptSurfaceOptions = typeof ConceptSurfaceOptions.Type;
+
+export const SurfacedConcept = Schema.Struct({
+  id: Schema.String,
+  key: Schema.String,
+  namespace: Schema.String,
+  semanticType: Schema.String,
+  state: Schema.Literals(["stable", "candidate"]),
+  clusterSize: Schema.Int,
+  coreTerms: Schema.Array(Schema.String),
+  shellTerms: Schema.Array(Schema.String),
+  tags: Schema.Array(Schema.String),
+  abstractionScore: Schema.Number,
+  confidence: Schema.Number,
+  supportMass: Schema.Number,
+  beliefIds: Schema.Array(Schema.String),
+  recordIds: Schema.Array(Schema.String),
+  unverifiedBeliefIds: Schema.Array(Schema.String),
+});
+export type SurfacedConcept = typeof SurfacedConcept.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

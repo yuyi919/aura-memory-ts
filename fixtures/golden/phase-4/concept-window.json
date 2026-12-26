@@ -1,0 +1,335 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "global": ["wanted"],
+        "local": ["wanted"],
+        "matching": ["wanted"]
+      },
+      "input": {
+        "namespace": "lab",
+        "recordId": "target",
+        "rows": [
+          {
+            "id": "wanted",
+            "key": "lab:wanted:fact:wanted:12345678",
+            "namespace": "lab",
+            "recordId": "target",
+            "score": 0.800000011920929
+          }
+        ]
+      },
+      "issue": "UP-028",
+      "name": "target-only"
+    },
+    {
+      "expected": {
+        "global": ["lab-topic-0", "lab-topic-1", "lab-topic-2", "lab-topic-3", "wanted"],
+        "local": ["lab-topic-0", "lab-topic-1", "lab-topic-2", "lab-topic-3", "wanted"],
+        "matching": ["wanted"]
+      },
+      "input": {
+        "namespace": "lab",
+        "recordId": "target",
+        "rows": [
+          {
+            "id": "lab-topic-0",
+            "key": "lab:lab-topic-0:fact:lab-topic-0:12345678",
+            "namespace": "lab",
+            "recordId": "lab-r-0",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "lab-topic-1",
+            "key": "lab:lab-topic-1:fact:lab-topic-1:12345678",
+            "namespace": "lab",
+            "recordId": "lab-r-1",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "lab-topic-2",
+            "key": "lab:lab-topic-2:fact:lab-topic-2:12345678",
+            "namespace": "lab",
+            "recordId": "lab-r-2",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "lab-topic-3",
+            "key": "lab:lab-topic-3:fact:lab-topic-3:12345678",
+            "namespace": "lab",
+            "recordId": "lab-r-3",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "wanted",
+            "key": "lab:wanted:fact:wanted:12345678",
+            "namespace": "lab",
+            "recordId": "target",
+            "score": 0.800000011920929
+          }
+        ]
+      },
+      "issue": "UP-028",
+      "name": "four-ahead-in-lab"
+    },
+    {
+      "expected": {
+        "global": ["lab-topic-0", "lab-topic-1", "lab-topic-2", "lab-topic-3", "lab-topic-4"],
+        "local": ["lab-topic-0", "lab-topic-1", "lab-topic-2", "lab-topic-3", "lab-topic-4"],
+        "matching": []
+      },
+      "input": {
+        "namespace": "lab",
+        "recordId": "target",
+        "rows": [
+          {
+            "id": "lab-topic-0",
+            "key": "lab:lab-topic-0:fact:lab-topic-0:12345678",
+            "namespace": "lab",
+            "recordId": "lab-r-0",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "lab-topic-1",
+            "key": "lab:lab-topic-1:fact:lab-topic-1:12345678",
+            "namespace": "lab",
+            "recordId": "lab-r-1",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "lab-topic-2",
+            "key": "lab:lab-topic-2:fact:lab-topic-2:12345678",
+            "namespace": "lab",
+            "recordId": "lab-r-2",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "lab-topic-3",
+            "key": "lab:lab-topic-3:fact:lab-topic-3:12345678",
+            "namespace": "lab",
+            "recordId": "lab-r-3",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "lab-topic-4",
+            "key": "lab:lab-topic-4:fact:lab-topic-4:12345678",
+            "namespace": "lab",
+            "recordId": "lab-r-4",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "wanted",
+            "key": "lab:wanted:fact:wanted:12345678",
+            "namespace": "lab",
+            "recordId": "target",
+            "score": 0.800000011920929
+          }
+        ]
+      },
+      "issue": "UP-028",
+      "name": "five-ahead-in-lab"
+    },
+    {
+      "expected": {
+        "global": [
+          "east-topic-0",
+          "east-topic-1",
+          "east-topic-2",
+          "east-topic-3",
+          "east-topic-4",
+          "west-topic-0",
+          "west-topic-1",
+          "west-topic-2",
+          "west-topic-3",
+          "wanted"
+        ],
+        "local": ["wanted"],
+        "matching": ["wanted"]
+      },
+      "input": {
+        "namespace": "lab",
+        "recordId": "target",
+        "rows": [
+          {
+            "id": "east-topic-0",
+            "key": "east:east-topic-0:fact:east-topic-0:12345678",
+            "namespace": "east",
+            "recordId": "east-r-0",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "east-topic-1",
+            "key": "east:east-topic-1:fact:east-topic-1:12345678",
+            "namespace": "east",
+            "recordId": "east-r-1",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "east-topic-2",
+            "key": "east:east-topic-2:fact:east-topic-2:12345678",
+            "namespace": "east",
+            "recordId": "east-r-2",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "east-topic-3",
+            "key": "east:east-topic-3:fact:east-topic-3:12345678",
+            "namespace": "east",
+            "recordId": "east-r-3",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "east-topic-4",
+            "key": "east:east-topic-4:fact:east-topic-4:12345678",
+            "namespace": "east",
+            "recordId": "east-r-4",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "west-topic-0",
+            "key": "west:west-topic-0:fact:west-topic-0:12345678",
+            "namespace": "west",
+            "recordId": "west-r-0",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "west-topic-1",
+            "key": "west:west-topic-1:fact:west-topic-1:12345678",
+            "namespace": "west",
+            "recordId": "west-r-1",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "west-topic-2",
+            "key": "west:west-topic-2:fact:west-topic-2:12345678",
+            "namespace": "west",
+            "recordId": "west-r-2",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "west-topic-3",
+            "key": "west:west-topic-3:fact:west-topic-3:12345678",
+            "namespace": "west",
+            "recordId": "west-r-3",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "wanted",
+            "key": "lab:wanted:fact:wanted:12345678",
+            "namespace": "lab",
+            "recordId": "target",
+            "score": 0.800000011920929
+          }
+        ]
+      },
+      "issue": "UP-028",
+      "name": "nine-ahead-elsewhere"
+    },
+    {
+      "expected": {
+        "global": [
+          "east-topic-0",
+          "east-topic-1",
+          "east-topic-2",
+          "east-topic-3",
+          "east-topic-4",
+          "west-topic-0",
+          "west-topic-1",
+          "west-topic-2",
+          "west-topic-3",
+          "west-topic-4"
+        ],
+        "local": ["wanted"],
+        "matching": []
+      },
+      "input": {
+        "namespace": "lab",
+        "recordId": "target",
+        "rows": [
+          {
+            "id": "east-topic-0",
+            "key": "east:east-topic-0:fact:east-topic-0:12345678",
+            "namespace": "east",
+            "recordId": "east-r-0",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "east-topic-1",
+            "key": "east:east-topic-1:fact:east-topic-1:12345678",
+            "namespace": "east",
+            "recordId": "east-r-1",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "east-topic-2",
+            "key": "east:east-topic-2:fact:east-topic-2:12345678",
+            "namespace": "east",
+            "recordId": "east-r-2",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "east-topic-3",
+            "key": "east:east-topic-3:fact:east-topic-3:12345678",
+            "namespace": "east",
+            "recordId": "east-r-3",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "east-topic-4",
+            "key": "east:east-topic-4:fact:east-topic-4:12345678",
+            "namespace": "east",
+            "recordId": "east-r-4",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "west-topic-0",
+            "key": "west:west-topic-0:fact:west-topic-0:12345678",
+            "namespace": "west",
+            "recordId": "west-r-0",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "west-topic-1",
+            "key": "west:west-topic-1:fact:west-topic-1:12345678",
+            "namespace": "west",
+            "recordId": "west-r-1",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "west-topic-2",
+            "key": "west:west-topic-2:fact:west-topic-2:12345678",
+            "namespace": "west",
+            "recordId": "west-r-2",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "west-topic-3",
+            "key": "west:west-topic-3:fact:west-topic-3:12345678",
+            "namespace": "west",
+            "recordId": "west-r-3",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "west-topic-4",
+            "key": "west:west-topic-4:fact:west-topic-4:12345678",
+            "namespace": "west",
+            "recordId": "west-r-4",
+            "score": 0.8999999761581421
+          },
+          {
+            "id": "wanted",
+            "key": "lab:wanted:fact:wanted:12345678",
+            "namespace": "lab",
+            "recordId": "target",
+            "score": 0.800000011920929
+          }
+        ]
+      },
+      "issue": "UP-028",
+      "name": "ten-ahead-elsewhere"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/epistemic_runtime.rs:L508-L524",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

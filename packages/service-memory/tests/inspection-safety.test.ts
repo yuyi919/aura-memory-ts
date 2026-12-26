@@ -194,3 +194,35 @@ test("validate hidden inspection limits before reading an accessor", () => {
   Object.defineProperty(query, "limit", { value: 0, configurable: true })
   expect(() => inspectBeliefs(query)).toThrow()
 })
+
+test("a sibling getter cannot reassign the records behind an observed belief", () => {
+  const base = separate(2)
+  const recordIds = ["b0"]
+  const a = {
+    ...observation("b0"),
+    recordIds,
+    get stability() {
+      recordIds[0] = "b1"
+      return 1
+    },
+  }
+  expect(inspectBeliefs({ ...base, beliefs: [a, observation("b1")] })).toStrictEqual(
+    inspectBeliefs(base),
+  )
+})
+
+test("the inspection tag index uses the original labels supplied on the record", () => {
+  const base = separate(2)
+  const tags = ["b0"]
+  const a = {
+    namespace: "lab",
+    tags,
+    get id() {
+      tags[0] = "b1"
+      return "b0"
+    },
+  }
+  expect(inspectBeliefs({ ...base, records: [a, tagsFor("b1", "b1")] })).toStrictEqual(
+    inspectBeliefs(base),
+  )
+})

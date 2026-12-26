@@ -5,23 +5,20 @@ import { compareUtf8, isVisible } from "./lexical.ts"
 import { hasText } from "./model.ts"
 
 const parse = Schema.decodeUnknownSync(ConceptInput, { onExcessProperty: "error" })
-const items = (values: unknown) => captureList(values, (value) => value)
 
 // @aura-source src/record.rs:L286-L325
 // @aura-issue UP-016 (docs/references/upstream-issues.md#up-016)
 function snapshot(input: ConceptInput) {
   const copy = captureFields(input)
-  copy.records = captureList(copy.records, (item) => {
-    const row = captureFields(item, { optional: ["tags", "validFrom", "validUntil", "pinned"] })
-    if (Object.hasOwn(row, "tags")) row.tags = items(row.tags)
-    return row
-  })
-  copy.beliefs = captureList(copy.beliefs, (item) => {
-    const row = captureFields(item)
-    row.recordIds = items(row.recordIds)
-    row.tags = items(row.tags)
-    return row
-  })
+  copy.records = captureList(copy.records, (item) =>
+    captureFields(item, {
+      optional: ["tags", "validFrom", "validUntil", "pinned"],
+      lists: ["tags"],
+    }),
+  )
+  copy.beliefs = captureList(copy.beliefs, (item) =>
+    captureFields(item, { lists: ["recordIds", "tags"] }),
+  )
   return parse(copy)
 }
 

@@ -970,3 +970,27 @@ done
 for i in $(seq 1 64); do "$exe" --collision; done | sort | uniq -c
 pnpm exec vp test run concept
 ```
+
+## Phase 4 概念展示
+
+[concept-surface.rs](concept-surface.rs) 和 [concept-window.rs](concept-window.rs) 直接向固定版 `ConceptEngine` 注入构造的候选，调用公开 `EpistemicRuntime`，不依赖真实存储或聚类。前者 16 组作兼容对照，后者 5 组保留 [UP-028](../../docs/references/upstream-issues.md#up-028) 的原始结果。运行前准备好锁定的 Cargo 缓存，在仓库根目录执行。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in concept-surface concept-window; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run concept-surface concept-window
+```
