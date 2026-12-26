@@ -749,3 +749,19 @@
 - [background_brain.rs:L25-L54](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L25-L54) 允许无符号 32 位天数。[background_brain.rs:L1208-L1212](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1208-L1212) 和 [background_brain.rs:L1232-L1236](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1232-L1236) 在匹配前直接按天做日期减法，结果可能早于 Chrono 0.4.45 支持的最小日期。
 - [六组原始诊断](../../fixtures/golden/phase-4/maintenance-archival.json) 分别运行年龄与完成规则。`2026-02-28T12:00:00Z` 下 96,485,804 天可用，再多一天和 `u32::MAX` 都报 `overflowed`。闰秒 `2016-12-31T23:59:60.123456789Z` 下 96,482,459 天仍可用，再多一天也触发 panic。
 - [ADR 0063](../adr/0063-maintenance-archival.md) 在生成移除名单前检查每条规则减去偏移后的实际日期。越界时整批拒绝，保留输入。
+
+## UP-094
+
+### 二跳提示会随哈希表重建改变内容和数量
+
+- [background_brain.rs:L1055-L1075](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1055-L1075) 在随机遍历的记录中取前十个有连接的活起点，之后按两层哈希表出边迭代，达到上限就不再追加。[maintenance_service.rs:L559-L571](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L559-L571) 固定只取三条。在大图上，收集之后再排序也无法恢复已经错过的路径。
+- [原版多次重建](../../scripts/fixtures/maintenance-connections.rs) 每个输入重新构造 512 次记录表和出边表。`eleven-starts` 中仅一个起点有发现，返回过空和非空两种结果。`limited-start`、`limited-via`、`limited-target` 各捕获两种不同的首条路径。
+- [ADR 0064](../adr/0064-maintenance-connections.md) 在采样和每次扩展之前都按 ID 的 UTF-8 字节序排列，保留原始的十个起点和默认三条提示。固定窗口可能长期看不到靠后的 ID。
+
+## UP-095
+
+### 单向二跳路径的第一支箭头指向不存在的边
+
+- [record.rs:L505-L517](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L505-L517) 的两种连接方法只写当前对象。[background_brain.rs:L1062-L1087](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1062-L1087) 沿 `A → B → C` 读取，却固定打印 `A ← B → C`。仅有 `A → B` 时，文案断言的 `B → A` 没有证据。
+- [原始诊断](../../fixtures/golden/phase-4/maintenance-connections.json) 的 `typed-one-way` 和 `untyped-one-way` 分别用带类型与普通出边构造三点链。两种输入都缺少反向边，原版均输出 `A ← B → C (indirect connection)`。四节点全枚举还发现 98,304 条同类路径。
+- [ADR 0064](../adr/0064-maintenance-connections.md) 在存在反向边时保留原模板。其余路径按实际方向展示为 `A → B → C`。同时返回三个明确 ID，展示文本不用于恢复边、去重或断言因果关系。

@@ -152,6 +152,8 @@ export type {
   DecayReport,
   ReflectReport,
 } from "./generated/memory.ts"
+export { discoverCrossConnections } from "./maintenance-connections.ts"
+export type { ConnectionWindow, IndirectConnection } from "./generated/memory.ts"
 export { previewMaintenanceArchival } from "./maintenance-archival.ts"
 export type {
   ArchivalRule,

@@ -1119,3 +1119,7 @@ const history = summarizeMaintenanceHistory({
 `previewMaintenanceArchival({ namespace, at, records })` 返回已授权单域的 `removedIds`、`archived`、筛选和清边后的 `records`，以及缺少有效完成时间的 `missingCompletionIds`。`at` 是显式 RFC3339 时钟。每条 `ArchivalRecord` 提供 `row`、以 Unix 秒表示的 `createdAt`，以及可为空的 `status`、`timestamp`、`createdAtMetadata`、`completedAt`。`row.graph.salience` 必填，`row.archiveProtected` 由宿主传入。标记任务完成时应提供本次实际完成时刻。
 
 `rules` 和 `completedRules` 分别控制按年龄与按完成时间归档。省略采用默认值，传 `[]` 单独关闭。按年龄归档先执行，混有缓存标签的任务可能因此到期。仅按完成时间归档时，缺失或无效的完成时间不会导致误删。预演不写数据，调用方应先核实缺失时间和混用标签。详见 [ADR 0063](../../docs/adr/0063-maintenance-archival.md)。
+
+### 间接连接
+
+`discoverCrossConnections({ namespace, records, limit })` 在已经过授权和可见性筛选的单域图上，按 UTF-8 ID 顺序从前十个有出边的活起点查找两跳路径。默认返回至多三条。只检查起点生存状态，中间节点与终点可能是历史记录。结果的 `sourceId`、`viaId` 和 `targetId` 可用于检查原始路径。`message` 是按字节截断的提示，勿用来推断因果或创建连接。详见 [ADR 0064](../../docs/adr/0064-maintenance-connections.md)。

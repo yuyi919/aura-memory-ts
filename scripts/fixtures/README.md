@@ -1837,3 +1837,36 @@ node scripts/fixtures/archival-scan.mjs < "$work/archival-scan-1.txt"
 ```
 
 [固定样本](../../fixtures/golden/phase-4/maintenance-archival.json) 常规 50 组与原始诊断 15 组分开比较。真实更新实验依次得到 `completed=1 retained=false`、`completed=1 retained=false`、`completed=0 retained=true`。混合复测使用固定种子 1337，512 批 24,576 条，归档 6,886 条，逐条比较幸存内容。运行 `pnpm exec vp test run maintenance-archival` 验证 TS 的常规结果和[保护不变量](../../packages/service-memory/tests/maintenance-archival-safety.test.ts)。
+
+## Phase 4 间接连接
+
+固定版本的 [Rust 公共方法](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1036-L1099) 不需要时钟或可见性改动。[生成器](maintenance-connections.rs) 对每个输入重建 512 次内外层哈希表，普通场景只对完整文案排序，保留重复次数。诊断保留所有实测向量。若某次未覆盖随机结果集，生成器报错，不手填缺失样本。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in maintenance-connections; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+cp scripts/fixtures/connections-scan.rs "$work/examples/"
+for threads in 1 4; do
+  RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+    --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+    --example connections-scan > "$work/scan-$threads.txt"
+done
+cmp "$work/scan-1.txt" "$work/scan-4.txt"
+node scripts/fixtures/connections-scan.mjs < "$work/scan-1.txt"
+```
+
+运行 `pnpm exec vp test run maintenance-connections` 检查[固定对照](../../fixtures/golden/phase-4/maintenance-connections.json)与独立业务用例。[额外扫描](connections-scan.mjs) 以 16 位掩码覆盖含自环的全部四节点有向图。先按实际边校验 TS 文案，再用三端 ID 和原版模板重建同一投影，比较 196,608 条路径的顺序和完整性。没有反向边的 98,304 条路径单独计数。
