@@ -1,9 +1,11 @@
 ---
 id: TASK-5.1
 title: 4.1 实现概念抽象聚类、受限浮现与语义辅助模块
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-19T21:27:57Z'
+updated_date: '2026-12-26T10:59:36Z'
 labels:
   - phase-4
   - concept
@@ -44,3 +46,9 @@ ordinal: 23000
 <!-- DOD:BEGIN -->
 - [ ] #1 补充聚类边界与浮现配额截断单元测试
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+先以 TASK-5.6 核验拒绝证伪、默认规范词项聚类、80 分区上限与数值分级。后续逐步复核浮现配额、跨域与同名语义辅助代码，使用 Effect 时钟固定相对日期。保留原版问题证据并独立验证正确性。
+<!-- SECTION:PLAN:END -->
