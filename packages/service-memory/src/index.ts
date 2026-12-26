@@ -146,6 +146,15 @@ export type {
 } from "./generated/memory.ts"
 export { cortexSignature } from "./cortex-signature.ts"
 export { ActiveCortex } from "./cortex.ts"
+export { previewLearningCandidates } from "./learning-gaps.ts"
+export type {
+  LearningHeader,
+  LearningWindow,
+  LearningGap,
+  LearningCandidate,
+  LearningConflict,
+  CandidatePreview,
+} from "./generated/memory.ts"
 export { LearnedCanonicalMap } from "./learned-map.ts"
 export type {
   LearnedPair,

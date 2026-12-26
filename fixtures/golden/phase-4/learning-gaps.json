@@ -1,0 +1,3732 @@
+{
+  "cases": [
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 0, "gapsFound": 0 },
+      "input": {
+        "headers": [],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 2,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "empty"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 0, "gapsFound": 0 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "solo",
+            "timestamp": 0.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 2,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "singleton"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 0, "gapsFound": 0 },
+      "input": {
+        "headers": [
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "shared",
+            "timestamp": 301.0
+          },
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": null,
+            "sdrIndices": [1],
+            "text": "shared",
+            "timestamp": 0.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "different-dna-outside-window"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "shared",
+            "timestamp": 301.0
+          },
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": null,
+            "sdrIndices": [1],
+            "text": "shared",
+            "timestamp": 0.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "same-dna-only"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 0 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "shared",
+            "timestamp": 301.0
+          },
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": null,
+            "sdrIndices": [1],
+            "text": "shared",
+            "timestamp": 0.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 2,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "same-dna-one-support"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "shared",
+            "timestamp": 300.0
+          },
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": null,
+            "sdrIndices": [1],
+            "text": "shared",
+            "timestamp": 0.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 2,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "same-dna-two-supports"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 0 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "shared",
+            "timestamp": 300.0
+          },
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": null,
+            "sdrIndices": [1],
+            "text": "shared",
+            "timestamp": 0.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 3,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "two-supports-below-three"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "shared",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": null,
+            "sdrIndices": [1],
+            "text": "shared",
+            "timestamp": 0.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "equal-timestamps"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "shared",
+            "timestamp": 299.0
+          },
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": null,
+            "sdrIndices": [1],
+            "text": "shared",
+            "timestamp": 0.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "just-inside-window"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "shared",
+            "timestamp": 300.0
+          },
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": null,
+            "sdrIndices": [1],
+            "text": "shared",
+            "timestamp": 0.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "inclusive-window"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 0 },
+      "input": {
+        "headers": [
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "shared",
+            "timestamp": 300.0
+          },
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": null,
+            "sdrIndices": [1],
+            "text": "shared",
+            "timestamp": 0.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 2,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "time-only-below-two"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "shared",
+            "timestamp": 301.0
+          },
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": null,
+            "sdrIndices": [1],
+            "text": "shared",
+            "timestamp": 0.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 301.0
+      },
+      "name": "custom-window"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 0 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "beta",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 2,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "next-only-below-two"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [1],
+            "text": "shared",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "x",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "shared",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 2,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "next-and-dna"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": "a",
+            "sdrIndices": [1],
+            "text": "shared",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "shared",
+            "timestamp": 300.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 2,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "next-and-window"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [1],
+            "text": "shared",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "x",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "shared",
+            "timestamp": 100.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 3,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "all-three-signals"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 4950, "gapsFound": 0 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "r0",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "x",
+            "id": "r1",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 301.0
+          },
+          {
+            "dna": "x",
+            "id": "r2",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 602.0
+          },
+          {
+            "dna": "x",
+            "id": "r3",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 903.0
+          },
+          {
+            "dna": "x",
+            "id": "r4",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 1204.0
+          },
+          {
+            "dna": "x",
+            "id": "r5",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 1505.0
+          },
+          {
+            "dna": "x",
+            "id": "r6",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 1806.0
+          },
+          {
+            "dna": "x",
+            "id": "r7",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 2107.0
+          },
+          {
+            "dna": "x",
+            "id": "r8",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 2408.0
+          },
+          {
+            "dna": "x",
+            "id": "r9",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 2709.0
+          },
+          {
+            "dna": "x",
+            "id": "r10",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 3010.0
+          },
+          {
+            "dna": "x",
+            "id": "r11",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 3311.0
+          },
+          {
+            "dna": "x",
+            "id": "r12",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 3612.0
+          },
+          {
+            "dna": "x",
+            "id": "r13",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 3913.0
+          },
+          {
+            "dna": "x",
+            "id": "r14",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 4214.0
+          },
+          {
+            "dna": "x",
+            "id": "r15",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 4515.0
+          },
+          {
+            "dna": "x",
+            "id": "r16",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 4816.0
+          },
+          {
+            "dna": "x",
+            "id": "r17",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 5117.0
+          },
+          {
+            "dna": "x",
+            "id": "r18",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 5418.0
+          },
+          {
+            "dna": "x",
+            "id": "r19",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 5719.0
+          },
+          {
+            "dna": "x",
+            "id": "r20",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 6020.0
+          },
+          {
+            "dna": "x",
+            "id": "r21",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 6321.0
+          },
+          {
+            "dna": "x",
+            "id": "r22",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 6622.0
+          },
+          {
+            "dna": "x",
+            "id": "r23",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 6923.0
+          },
+          {
+            "dna": "x",
+            "id": "r24",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 7224.0
+          },
+          {
+            "dna": "x",
+            "id": "r25",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 7525.0
+          },
+          {
+            "dna": "x",
+            "id": "r26",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 7826.0
+          },
+          {
+            "dna": "x",
+            "id": "r27",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 8127.0
+          },
+          {
+            "dna": "x",
+            "id": "r28",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 8428.0
+          },
+          {
+            "dna": "x",
+            "id": "r29",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 8729.0
+          },
+          {
+            "dna": "x",
+            "id": "r30",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 9030.0
+          },
+          {
+            "dna": "x",
+            "id": "r31",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 9331.0
+          },
+          {
+            "dna": "x",
+            "id": "r32",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 9632.0
+          },
+          {
+            "dna": "x",
+            "id": "r33",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 9933.0
+          },
+          {
+            "dna": "x",
+            "id": "r34",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10234.0
+          },
+          {
+            "dna": "x",
+            "id": "r35",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10535.0
+          },
+          {
+            "dna": "x",
+            "id": "r36",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10836.0
+          },
+          {
+            "dna": "x",
+            "id": "r37",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 11137.0
+          },
+          {
+            "dna": "x",
+            "id": "r38",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 11438.0
+          },
+          {
+            "dna": "x",
+            "id": "r39",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 11739.0
+          },
+          {
+            "dna": "x",
+            "id": "r40",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 12040.0
+          },
+          {
+            "dna": "x",
+            "id": "r41",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 12341.0
+          },
+          {
+            "dna": "x",
+            "id": "r42",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 12642.0
+          },
+          {
+            "dna": "x",
+            "id": "r43",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 12943.0
+          },
+          {
+            "dna": "x",
+            "id": "r44",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 13244.0
+          },
+          {
+            "dna": "x",
+            "id": "r45",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 13545.0
+          },
+          {
+            "dna": "x",
+            "id": "r46",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 13846.0
+          },
+          {
+            "dna": "x",
+            "id": "r47",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 14147.0
+          },
+          {
+            "dna": "x",
+            "id": "r48",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 14448.0
+          },
+          {
+            "dna": "x",
+            "id": "r49",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 14749.0
+          },
+          {
+            "dna": "x",
+            "id": "r50",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 15050.0
+          },
+          {
+            "dna": "x",
+            "id": "r51",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 15351.0
+          },
+          {
+            "dna": "x",
+            "id": "r52",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 15652.0
+          },
+          {
+            "dna": "x",
+            "id": "r53",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 15953.0
+          },
+          {
+            "dna": "x",
+            "id": "r54",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 16254.0
+          },
+          {
+            "dna": "x",
+            "id": "r55",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 16555.0
+          },
+          {
+            "dna": "x",
+            "id": "r56",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 16856.0
+          },
+          {
+            "dna": "x",
+            "id": "r57",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 17157.0
+          },
+          {
+            "dna": "x",
+            "id": "r58",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 17458.0
+          },
+          {
+            "dna": "x",
+            "id": "r59",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 17759.0
+          },
+          {
+            "dna": "x",
+            "id": "r60",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 18060.0
+          },
+          {
+            "dna": "x",
+            "id": "r61",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 18361.0
+          },
+          {
+            "dna": "x",
+            "id": "r62",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 18662.0
+          },
+          {
+            "dna": "x",
+            "id": "r63",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 18963.0
+          },
+          {
+            "dna": "x",
+            "id": "r64",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 19264.0
+          },
+          {
+            "dna": "x",
+            "id": "r65",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 19565.0
+          },
+          {
+            "dna": "x",
+            "id": "r66",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 19866.0
+          },
+          {
+            "dna": "x",
+            "id": "r67",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 20167.0
+          },
+          {
+            "dna": "x",
+            "id": "r68",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 20468.0
+          },
+          {
+            "dna": "x",
+            "id": "r69",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 20769.0
+          },
+          {
+            "dna": "x",
+            "id": "r70",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 21070.0
+          },
+          {
+            "dna": "x",
+            "id": "r71",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 21371.0
+          },
+          {
+            "dna": "x",
+            "id": "r72",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 21672.0
+          },
+          {
+            "dna": "x",
+            "id": "r73",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 21973.0
+          },
+          {
+            "dna": "x",
+            "id": "r74",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 22274.0
+          },
+          {
+            "dna": "x",
+            "id": "r75",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 22575.0
+          },
+          {
+            "dna": "x",
+            "id": "r76",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 22876.0
+          },
+          {
+            "dna": "x",
+            "id": "r77",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 23177.0
+          },
+          {
+            "dna": "x",
+            "id": "r78",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 23478.0
+          },
+          {
+            "dna": "x",
+            "id": "r79",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 23779.0
+          },
+          {
+            "dna": "x",
+            "id": "r80",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 24080.0
+          },
+          {
+            "dna": "x",
+            "id": "r81",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 24381.0
+          },
+          {
+            "dna": "x",
+            "id": "r82",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 24682.0
+          },
+          {
+            "dna": "x",
+            "id": "r83",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 24983.0
+          },
+          {
+            "dna": "x",
+            "id": "r84",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 25284.0
+          },
+          {
+            "dna": "x",
+            "id": "r85",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 25585.0
+          },
+          {
+            "dna": "x",
+            "id": "r86",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 25886.0
+          },
+          {
+            "dna": "x",
+            "id": "r87",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 26187.0
+          },
+          {
+            "dna": "x",
+            "id": "r88",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 26488.0
+          },
+          {
+            "dna": "x",
+            "id": "r89",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 26789.0
+          },
+          {
+            "dna": "x",
+            "id": "r90",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 27090.0
+          },
+          {
+            "dna": "x",
+            "id": "r91",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 27391.0
+          },
+          {
+            "dna": "x",
+            "id": "r92",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 27692.0
+          },
+          {
+            "dna": "x",
+            "id": "r93",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 27993.0
+          },
+          {
+            "dna": "x",
+            "id": "r94",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 28294.0
+          },
+          {
+            "dna": "x",
+            "id": "r95",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 28595.0
+          },
+          {
+            "dna": "x",
+            "id": "r96",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 28896.0
+          },
+          {
+            "dna": "x",
+            "id": "r97",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 29197.0
+          },
+          {
+            "dna": "x",
+            "id": "r98",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 29498.0
+          },
+          {
+            "dna": "x",
+            "id": "r99",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 29799.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 2,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "dna-group-at-limit"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 0, "gapsFound": 0 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "r0",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "x",
+            "id": "r1",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 301.0
+          },
+          {
+            "dna": "x",
+            "id": "r2",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 602.0
+          },
+          {
+            "dna": "x",
+            "id": "r3",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 903.0
+          },
+          {
+            "dna": "x",
+            "id": "r4",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 1204.0
+          },
+          {
+            "dna": "x",
+            "id": "r5",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 1505.0
+          },
+          {
+            "dna": "x",
+            "id": "r6",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 1806.0
+          },
+          {
+            "dna": "x",
+            "id": "r7",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 2107.0
+          },
+          {
+            "dna": "x",
+            "id": "r8",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 2408.0
+          },
+          {
+            "dna": "x",
+            "id": "r9",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 2709.0
+          },
+          {
+            "dna": "x",
+            "id": "r10",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 3010.0
+          },
+          {
+            "dna": "x",
+            "id": "r11",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 3311.0
+          },
+          {
+            "dna": "x",
+            "id": "r12",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 3612.0
+          },
+          {
+            "dna": "x",
+            "id": "r13",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 3913.0
+          },
+          {
+            "dna": "x",
+            "id": "r14",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 4214.0
+          },
+          {
+            "dna": "x",
+            "id": "r15",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 4515.0
+          },
+          {
+            "dna": "x",
+            "id": "r16",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 4816.0
+          },
+          {
+            "dna": "x",
+            "id": "r17",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 5117.0
+          },
+          {
+            "dna": "x",
+            "id": "r18",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 5418.0
+          },
+          {
+            "dna": "x",
+            "id": "r19",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 5719.0
+          },
+          {
+            "dna": "x",
+            "id": "r20",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 6020.0
+          },
+          {
+            "dna": "x",
+            "id": "r21",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 6321.0
+          },
+          {
+            "dna": "x",
+            "id": "r22",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 6622.0
+          },
+          {
+            "dna": "x",
+            "id": "r23",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 6923.0
+          },
+          {
+            "dna": "x",
+            "id": "r24",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 7224.0
+          },
+          {
+            "dna": "x",
+            "id": "r25",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 7525.0
+          },
+          {
+            "dna": "x",
+            "id": "r26",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 7826.0
+          },
+          {
+            "dna": "x",
+            "id": "r27",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 8127.0
+          },
+          {
+            "dna": "x",
+            "id": "r28",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 8428.0
+          },
+          {
+            "dna": "x",
+            "id": "r29",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 8729.0
+          },
+          {
+            "dna": "x",
+            "id": "r30",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 9030.0
+          },
+          {
+            "dna": "x",
+            "id": "r31",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 9331.0
+          },
+          {
+            "dna": "x",
+            "id": "r32",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 9632.0
+          },
+          {
+            "dna": "x",
+            "id": "r33",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 9933.0
+          },
+          {
+            "dna": "x",
+            "id": "r34",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10234.0
+          },
+          {
+            "dna": "x",
+            "id": "r35",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10535.0
+          },
+          {
+            "dna": "x",
+            "id": "r36",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10836.0
+          },
+          {
+            "dna": "x",
+            "id": "r37",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 11137.0
+          },
+          {
+            "dna": "x",
+            "id": "r38",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 11438.0
+          },
+          {
+            "dna": "x",
+            "id": "r39",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 11739.0
+          },
+          {
+            "dna": "x",
+            "id": "r40",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 12040.0
+          },
+          {
+            "dna": "x",
+            "id": "r41",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 12341.0
+          },
+          {
+            "dna": "x",
+            "id": "r42",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 12642.0
+          },
+          {
+            "dna": "x",
+            "id": "r43",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 12943.0
+          },
+          {
+            "dna": "x",
+            "id": "r44",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 13244.0
+          },
+          {
+            "dna": "x",
+            "id": "r45",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 13545.0
+          },
+          {
+            "dna": "x",
+            "id": "r46",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 13846.0
+          },
+          {
+            "dna": "x",
+            "id": "r47",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 14147.0
+          },
+          {
+            "dna": "x",
+            "id": "r48",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 14448.0
+          },
+          {
+            "dna": "x",
+            "id": "r49",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 14749.0
+          },
+          {
+            "dna": "x",
+            "id": "r50",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 15050.0
+          },
+          {
+            "dna": "x",
+            "id": "r51",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 15351.0
+          },
+          {
+            "dna": "x",
+            "id": "r52",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 15652.0
+          },
+          {
+            "dna": "x",
+            "id": "r53",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 15953.0
+          },
+          {
+            "dna": "x",
+            "id": "r54",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 16254.0
+          },
+          {
+            "dna": "x",
+            "id": "r55",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 16555.0
+          },
+          {
+            "dna": "x",
+            "id": "r56",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 16856.0
+          },
+          {
+            "dna": "x",
+            "id": "r57",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 17157.0
+          },
+          {
+            "dna": "x",
+            "id": "r58",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 17458.0
+          },
+          {
+            "dna": "x",
+            "id": "r59",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 17759.0
+          },
+          {
+            "dna": "x",
+            "id": "r60",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 18060.0
+          },
+          {
+            "dna": "x",
+            "id": "r61",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 18361.0
+          },
+          {
+            "dna": "x",
+            "id": "r62",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 18662.0
+          },
+          {
+            "dna": "x",
+            "id": "r63",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 18963.0
+          },
+          {
+            "dna": "x",
+            "id": "r64",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 19264.0
+          },
+          {
+            "dna": "x",
+            "id": "r65",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 19565.0
+          },
+          {
+            "dna": "x",
+            "id": "r66",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 19866.0
+          },
+          {
+            "dna": "x",
+            "id": "r67",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 20167.0
+          },
+          {
+            "dna": "x",
+            "id": "r68",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 20468.0
+          },
+          {
+            "dna": "x",
+            "id": "r69",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 20769.0
+          },
+          {
+            "dna": "x",
+            "id": "r70",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 21070.0
+          },
+          {
+            "dna": "x",
+            "id": "r71",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 21371.0
+          },
+          {
+            "dna": "x",
+            "id": "r72",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 21672.0
+          },
+          {
+            "dna": "x",
+            "id": "r73",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 21973.0
+          },
+          {
+            "dna": "x",
+            "id": "r74",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 22274.0
+          },
+          {
+            "dna": "x",
+            "id": "r75",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 22575.0
+          },
+          {
+            "dna": "x",
+            "id": "r76",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 22876.0
+          },
+          {
+            "dna": "x",
+            "id": "r77",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 23177.0
+          },
+          {
+            "dna": "x",
+            "id": "r78",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 23478.0
+          },
+          {
+            "dna": "x",
+            "id": "r79",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 23779.0
+          },
+          {
+            "dna": "x",
+            "id": "r80",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 24080.0
+          },
+          {
+            "dna": "x",
+            "id": "r81",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 24381.0
+          },
+          {
+            "dna": "x",
+            "id": "r82",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 24682.0
+          },
+          {
+            "dna": "x",
+            "id": "r83",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 24983.0
+          },
+          {
+            "dna": "x",
+            "id": "r84",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 25284.0
+          },
+          {
+            "dna": "x",
+            "id": "r85",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 25585.0
+          },
+          {
+            "dna": "x",
+            "id": "r86",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 25886.0
+          },
+          {
+            "dna": "x",
+            "id": "r87",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 26187.0
+          },
+          {
+            "dna": "x",
+            "id": "r88",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 26488.0
+          },
+          {
+            "dna": "x",
+            "id": "r89",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 26789.0
+          },
+          {
+            "dna": "x",
+            "id": "r90",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 27090.0
+          },
+          {
+            "dna": "x",
+            "id": "r91",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 27391.0
+          },
+          {
+            "dna": "x",
+            "id": "r92",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 27692.0
+          },
+          {
+            "dna": "x",
+            "id": "r93",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 27993.0
+          },
+          {
+            "dna": "x",
+            "id": "r94",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 28294.0
+          },
+          {
+            "dna": "x",
+            "id": "r95",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 28595.0
+          },
+          {
+            "dna": "x",
+            "id": "r96",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 28896.0
+          },
+          {
+            "dna": "x",
+            "id": "r97",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 29197.0
+          },
+          {
+            "dna": "x",
+            "id": "r98",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 29498.0
+          },
+          {
+            "dna": "x",
+            "id": "r99",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 29799.0
+          },
+          {
+            "dna": "x",
+            "id": "r100",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 30100.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 2,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "dna-group-over-limit"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1275, "gapsFound": 0 },
+      "input": {
+        "headers": [
+          {
+            "dna": "d0",
+            "id": "r0",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d1",
+            "id": "r1",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d2",
+            "id": "r2",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d3",
+            "id": "r3",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d4",
+            "id": "r4",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d5",
+            "id": "r5",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d6",
+            "id": "r6",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d7",
+            "id": "r7",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d8",
+            "id": "r8",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d9",
+            "id": "r9",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d10",
+            "id": "r10",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d11",
+            "id": "r11",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d12",
+            "id": "r12",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d13",
+            "id": "r13",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d14",
+            "id": "r14",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d15",
+            "id": "r15",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d16",
+            "id": "r16",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d17",
+            "id": "r17",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d18",
+            "id": "r18",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d19",
+            "id": "r19",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d20",
+            "id": "r20",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d21",
+            "id": "r21",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d22",
+            "id": "r22",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d23",
+            "id": "r23",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d24",
+            "id": "r24",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d25",
+            "id": "r25",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d26",
+            "id": "r26",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d27",
+            "id": "r27",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d28",
+            "id": "r28",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d29",
+            "id": "r29",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d30",
+            "id": "r30",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d31",
+            "id": "r31",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d32",
+            "id": "r32",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d33",
+            "id": "r33",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d34",
+            "id": "r34",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d35",
+            "id": "r35",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d36",
+            "id": "r36",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d37",
+            "id": "r37",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d38",
+            "id": "r38",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d39",
+            "id": "r39",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d40",
+            "id": "r40",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d41",
+            "id": "r41",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d42",
+            "id": "r42",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d43",
+            "id": "r43",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d44",
+            "id": "r44",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d45",
+            "id": "r45",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d46",
+            "id": "r46",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d47",
+            "id": "r47",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d48",
+            "id": "r48",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d49",
+            "id": "r49",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          },
+          {
+            "dna": "d50",
+            "id": "r50",
+            "nextId": null,
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 10.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 2,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "fifty-later-neighbors"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 0 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+            "text": "beta",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e199999",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "threshold-ulp-below-three-twentieths"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 0 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+            "text": "beta",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "threshold-exact-three-twentieths"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "beta" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+            "text": "beta",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999b",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "threshold-ulp-above-three-twentieths"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 0 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [1],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "beta",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "00000000",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "disjoint-at-zero"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 0 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0, 3],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [0, 3],
+            "text": "beta",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3f800000",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "identical-at-one"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "beta" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [1, 3, 7, 10],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [0, 5, 7, 9, 11],
+            "text": "beta",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "interleaved-sparse-indices"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 0 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [1, 3, 7],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [0, 3, 9],
+            "text": "beta",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "overlap-above-threshold"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "beta" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "beta",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "single-next"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "ALPHA beta",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "beta Alpha",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "identical-after-folding"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "shared",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "shared beta",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "subset-left"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "shared alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "shared",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "subset-right"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "beta" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "shared alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "beta SHARED",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "shared-and-distinct"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "beta" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha ALPHA",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "beta BETA beta",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "repeated-tokens"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "beta" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "THE and for are but not you all can had her was one our out has have been were they this that with from will what when make like just into than them then also some these beta",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "english-stopwords"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "кіт" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "його яка які або для при між але також інші цей вона ВОНИ кіт",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "ukrainian-stopwords"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "ant" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "bat" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "cat" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "dog" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "fox" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "owl" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "ALPHA",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "fox,dog_cat!owlant　bat",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "ascii-punctuation-and-spaces"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "source": "temporal",
+            "token": "cat—dog"
+          },
+          {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "source": "temporal",
+            "token": "猫，犬"
+          }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "cat—dog 猫，犬",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "non-ascii-punctuation"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "i̇" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "xyz" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "犬" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "ab é 犬 xyz İ",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "minimum-utf8-bytes"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "zed" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "𐀀" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "😀" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "😀  𐀀 ZED",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "utf8-token-order"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "source": "temporal",
+            "token": "amber"
+          },
+          {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "source": "temporal",
+            "token": "birch"
+          },
+          {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "source": "temporal",
+            "token": "cedar"
+          },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "dune" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "elm" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "fern" },
+          {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "source": "temporal",
+            "token": "grove"
+          },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "hill" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "iris" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "jade" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "amber birch cedar dune elm fern grove hill iris jade",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "ten-unmatched"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "amber birch cedar dune elm fern grove hill iris jade kiln",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "eleven-unmatched-right"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "amber birch cedar dune elm fern grove hill iris jade kiln",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "alpha",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "eleven-unmatched-left"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "source": "temporal",
+            "token": "amber"
+          },
+          {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "source": "temporal",
+            "token": "birch"
+          },
+          {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "source": "temporal",
+            "token": "cedar"
+          },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "dune" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "elm" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "fern" },
+          {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "source": "temporal",
+            "token": "grove"
+          },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "hill" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "iris" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "jade" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "shared alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "shared amber birch cedar dune elm fern grove hill iris jade",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "ten-plus-shared"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "beta", "confidence": "3dcccccd", "source": "temporal", "token": "alpha" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "😀",
+            "nextId": "",
+            "sdrIndices": [1],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "beta",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "utf8-record-order"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "café" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "😀" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "dog 犬 café 😀",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 4,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "custom-minimum-bytes"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "beta" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "beta BETA gamma",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 2,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "limit-before-deduplication"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "beta" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "the ab beta gamma",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 1,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "limit-after-filtering"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "source": "temporal",
+            "token": "amber"
+          },
+          {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "source": "temporal",
+            "token": "birch"
+          },
+          {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "source": "temporal",
+            "token": "cedar"
+          },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "dune" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "elm" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "fern" },
+          {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "source": "temporal",
+            "token": "grove"
+          },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "hill" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "iris" },
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "jade" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "amber birch cedar dune elm fern grove hill iris jade kiln",
+            "timestamp": 500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 10,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "truncate-eleven-to-ten"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "beta" }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "beta",
+            "timestamp": 500.0
+          },
+          {
+            "dna": "z",
+            "id": "c",
+            "nextId": null,
+            "sdrIndices": [3],
+            "text": "alpha beta",
+            "timestamp": 1000.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "equal-frequencies-in-two-records"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "beta",
+            "timestamp": 500.0
+          },
+          {
+            "dna": "z",
+            "id": "c",
+            "nextId": null,
+            "sdrIndices": [3],
+            "text": "alpha",
+            "timestamp": 1000.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "unequal-frequencies-below-confidence"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1, "gapsFound": 1 },
+      "input": {
+        "headers": [
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [0],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [65535],
+            "text": "beta",
+            "timestamp": 500.0
+          },
+          {
+            "dna": "z",
+            "id": "c",
+            "nextId": null,
+            "sdrIndices": [3],
+            "text": "beta",
+            "timestamp": 1000.0
+          },
+          {
+            "dna": "w",
+            "id": "d",
+            "nextId": null,
+            "sdrIndices": [4],
+            "text": "beta",
+            "timestamp": 1500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "unequal-frequencies-below-idf-ratio"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          { "canonical": "alpha", "confidence": "3dcccccd", "source": "temporal", "token": "beta" },
+          {
+            "canonical": "delta",
+            "confidence": "3dcccccd",
+            "source": "temporal",
+            "token": "epsilon"
+          }
+        ],
+        "cooccurrencePairs": 2,
+        "gapsFound": 2
+      },
+      "input": {
+        "headers": [
+          {
+            "dna": "y",
+            "id": "b",
+            "nextId": null,
+            "sdrIndices": [2],
+            "text": "beta",
+            "timestamp": 500.0
+          },
+          {
+            "dna": "z",
+            "id": "c",
+            "nextId": "d",
+            "sdrIndices": [3],
+            "text": "delta",
+            "timestamp": 1000.0
+          },
+          {
+            "dna": "x",
+            "id": "a",
+            "nextId": "b",
+            "sdrIndices": [1],
+            "text": "alpha",
+            "timestamp": 0.0
+          },
+          {
+            "dna": "w",
+            "id": "d",
+            "nextId": null,
+            "sdrIndices": [4],
+            "text": "epsilon",
+            "timestamp": 1500.0
+          }
+        ],
+        "maxSdrTanimotoForGap": "3e19999a",
+        "maxTokensPerRecord": 500,
+        "minCooccurrence": 1,
+        "minTokenLength": 3,
+        "temporalWindowSecs": 300.0
+      },
+      "name": "independent-next-pairs"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/learner.rs:L498-L540",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
