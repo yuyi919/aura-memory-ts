@@ -994,3 +994,46 @@ for name in concept-surface concept-window; do
 done
 pnpm exec vp test run concept-surface concept-window
 ```
+
+## Phase 4 语义日期与权重
+
+[日期脚本](semantic-temporal.rs)通过线程内参照日控制时钟，[权重脚本](semantic-recency.rs)固定在 2024-02-29。以下步骤仅在临时副本替换 4 处读取（含原版测试中的一处），不改变方法体的其他部分。需要预热锁定的 Cargo 缓存，在仓库根目录执行。57 组解析与 51 组权重用作对照。另存 14 个问题观察，见 [ADR 0039](../../docs/adr/0039-semantic-calendar.md)。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+mkdir -p "$work/examples/fixed"
+source_file="$work/src/semantic/temporal.rs"
+test "$(grep -Fc 'Local::now().date_naive()' "$source_file")" = 4
+sed 's/Local::now()\.date_naive()/super::today()/g' "$source_file" > "$work/examples/fixed/semantic-temporal.rs"
+for name in semantic-temporal semantic-recency; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+for i in {1..128}; do
+  "${CARGO_TARGET_DIR:-$work/target}/debug/examples/semantic-recency" --range
+done | sort | uniq -c
+pnpm exec vp test run semantic-t hypothesis
+```
+
+[UP-031](../../docs/references/upstream-issues.md#up-031) 一次实测为 `59 2024-02-22..2024-02-28` 和 `69 2024-03-01..2024-03-07`，两种区间出现次数会变。可另设 `TZ=Pacific/Kiritimati`、`TZ=America/Los_Angeles` 复测，TS 使用显式偏移和注入日。
+
+[底层指数扫描](recency-float.rs)固定 Rust `powf` 基数，通过管道逐对发送输入与结果。依次覆盖 498,733 个日差和半衰期组合、1,500,000 个固定种子点和 906,379 个边界输入。[逐位检查](recency-float.mjs)同时报告宿主直接求幂的差异数，第二次运行使用 Node 26.15 的 V8 选项。信念指数复测另见[信念假设](#phase-3-信念假设)。
+
+```bash
+set -euo pipefail
+work=$(mktemp -d)
+rustc --edition 2021 -O scripts/fixtures/recency-float.rs -o "$work/probe"
+"$work/probe" | node scripts/fixtures/recency-float.mjs
+"$work/probe" | node --no-use-std-math-pow scripts/fixtures/recency-float.mjs
+```

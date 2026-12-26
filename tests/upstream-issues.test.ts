@@ -4,6 +4,7 @@ import { expect, test } from "vite-plus/test"
 import salience from "../fixtures/golden/phase-3/salience.json" with { type: "json" }
 import conceptIssues from "../fixtures/golden/phase-4/concept-issues.json" with { type: "json" }
 import conceptWindow from "../fixtures/golden/phase-4/concept-window.json" with { type: "json" }
+import recency from "../fixtures/golden/phase-4/semantic-recency.json" with { type: "json" }
 import observations from "../fixtures/golden/phase-3/upstream-issues.json" with { type: "json" }
 
 const root = resolve(import.meta.dirname, "..")
@@ -13,13 +14,14 @@ const ids = Array.from(ledger.matchAll(/^## (UP-\d{3})$/gm), (match) => match[1]
 const path = "docs/references/upstream-issues.md#"
 
 test("upstream observations and one-line source references point to unique, stable headings", () => {
-  expect(ids.length).toBeGreaterThanOrEqual(28)
+  expect(ids.length).toBeGreaterThanOrEqual(32)
   expect(new Set(ids).size).toBe(ids.length)
   for (const { issue } of [
     ...observations.cases,
     ...salience.observations,
     ...conceptIssues.cases,
     ...conceptWindow.cases,
+    ...recency.observations,
   ])
     expect(ids).toContain(issue)
   const counts = new Map<string, number>()
@@ -65,6 +67,10 @@ test("upstream observations and one-line source references point to unique, stab
     "UP-026",
     "UP-027",
     "UP-028",
+    "UP-029",
+    "UP-030",
+    "UP-031",
+    "UP-032",
   ])
     expect(counts.has(id), id).toBe(true)
 })

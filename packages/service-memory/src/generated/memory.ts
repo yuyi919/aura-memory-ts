@@ -683,6 +683,14 @@ export const SurfacedConcept = Schema.Struct({
 });
 export type SurfacedConcept = typeof SurfacedConcept.Type;
 
+export const TemporalResolution = Schema.Struct({
+  today: Schema.String,
+  resolved: Schema.String,
+  dates: Schema.Array(Schema.String),
+  date: Schema.Union([Schema.String, Schema.Null]),
+});
+export type TemporalResolution = typeof TemporalResolution.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 
