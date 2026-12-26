@@ -68,7 +68,13 @@ export function routeStrength(
 
 // @aura-source src/record.rs:L161-L194
 // @aura-source src/record.rs:L461-L488
-function epistemicBlock(row: MemoryDynamicsInput, target: number | null): PromotionBlock | null {
+export function epistemicBlock(
+  row: Pick<
+    MemoryDynamicsInput,
+    "activationCount" | "strength" | "semanticType" | "volatility" | "conflictMass"
+  >,
+  target: number | null,
+): PromotionBlock | null {
   if (target === null) return "already_identity"
   if (target >= 3) {
     if (row.semanticType === "contradiction") return "contradiction_record"

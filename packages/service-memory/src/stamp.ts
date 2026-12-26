@@ -1,5 +1,6 @@
 // @aura-source src/trust.rs:L18-L103
 import type { RecallProvenance } from "./expansion.ts"
+import { ownField } from "./list-input.ts"
 import type { WriteStamp } from "./generated/memory.ts"
 import { isFutureTimestamp } from "./trust.ts"
 import { formatTrustScore, parseTrustScore } from "./trust-decimal.ts"
@@ -39,21 +40,21 @@ function tagSet(values: ReadonlySet<string> | undefined, defaults: string[]) {
 
 export function makeTaxonomy(settings: Partial<TagTaxonomy> = {}): TagTaxonomy {
   return {
-    identityTags: tagSet(settings.identityTags, ["user-profile", "identity"]),
-    stableTags: tagSet(settings.stableTags, [
+    identityTags: tagSet(ownField(settings, "identityTags"), ["user-profile", "identity"]),
+    stableTags: tagSet(ownField(settings, "stableTags"), [
       "identity",
       "contact",
       "credential",
       "financial",
       "person",
     ]),
-    volatileTags: tagSet(settings.volatileTags, [
+    volatileTags: tagSet(ownField(settings, "volatileTags"), [
       "cache",
       "scheduled-task",
       "todo-item",
       "web-search-cache",
     ]),
-    nonIdentityTags: tagSet(settings.nonIdentityTags, [
+    nonIdentityTags: tagSet(ownField(settings, "nonIdentityTags"), [
       "session-summary",
       "cache",
       "outcome",
@@ -70,7 +71,7 @@ export function makeTaxonomy(settings: Partial<TagTaxonomy> = {}): TagTaxonomy {
       "autonomous-outcome",
       "autonomous-goal",
     ]),
-    consolidationSkipTags: tagSet(settings.consolidationSkipTags, [
+    consolidationSkipTags: tagSet(ownField(settings, "consolidationSkipTags"), [
       "identity",
       "contact",
       "credential",
@@ -83,7 +84,7 @@ export function makeTaxonomy(settings: Partial<TagTaxonomy> = {}): TagTaxonomy {
       "extracted-fact",
       "todo-item",
     ]),
-    archiveProtectedTags: tagSet(settings.archiveProtectedTags, [
+    archiveProtectedTags: tagSet(ownField(settings, "archiveProtectedTags"), [
       "identity",
       "contact",
       "person",
@@ -91,7 +92,11 @@ export function makeTaxonomy(settings: Partial<TagTaxonomy> = {}): TagTaxonomy {
       "extracted-fact",
       "relationship",
     ]),
-    sensitiveTags: tagSet(settings.sensitiveTags, ["financial", "credential", "wallet"]),
+    sensitiveTags: tagSet(ownField(settings, "sensitiveTags"), [
+      "financial",
+      "credential",
+      "wallet",
+    ]),
   }
 }
 

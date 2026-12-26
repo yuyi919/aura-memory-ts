@@ -1772,3 +1772,30 @@ cmp "$work/signals-1.jsonl" "$work/signals-4.jsonl"
 node scripts/fixtures/epistemic-scan.mjs < "$work/signals-1.jsonl"
 pnpm exec vp test run epistemic
 ```
+
+## Phase 4 初始维护
+
+[生成器](maintenance-lifecycle.rs) 调用原版 `run_initial_phases`。在上游临时归档末尾增加[可见性桥接](lifecycle/replay.rs)，不改方法体。每组独立使用 `CognitiveStore`，每步重新加载并断言存储、内存和投影相同。关闭洞察以隔离时钟。原入口丢弃修级计数，触发修级时另外把原函数用于步骤开始前的副本。
+
+默认仅按 ID 对投影排序，u64 周期与间隔为十进制文本，f32 为位串。诊断 `zero-interval` 在 `src/maintenance_service.rs:92:12` 的 panic 由示例捕获，标准错误会显示 `attempt to calculate the remainder with a divisor of zero`。这条原始输出保存在 `observations`。上游 `memory.rs:825` 的弃用警告不影响结果。
+
+```sh
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+cat scripts/fixtures/lifecycle/replay.rs >> "$work/src/lib.rs"
+for name in maintenance-lifecycle; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run maintenance-lifecycle
+```

@@ -144,6 +144,14 @@ export type {
   EpistemicPhaseReport,
   EpistemicReview,
 } from "./generated/memory.ts"
+export { previewMaintenanceLifecycle } from "./maintenance-lifecycle.ts"
+export type {
+  LifecycleWindow,
+  LifecyclePreview,
+  LevelFixReport,
+  DecayReport,
+  ReflectReport,
+} from "./generated/memory.ts"
 export { previewMemoryDecay } from "./decay.ts"
 export { detectHealthInsights } from "./insights.ts"
 export { detectRelationshipInsights } from "./insight-relationships.ts"

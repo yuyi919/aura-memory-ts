@@ -1,5 +1,6 @@
 import { Effect, Schema } from "effect"
 import * as Spec from "./generated/memory.ts"
+import { ownField } from "./list-input.ts"
 
 // @aura-source src/record.rs:L35-L91
 // Reject lone surrogates. Rust strings only contain Unicode scalar values.
@@ -18,22 +19,25 @@ function decoder<S extends Schema.Constraint>(schema: S, reason: string) {
 
 // @aura-source src/record.rs:L305-L325
 const recordShape = Spec.MemoryRecord.check(
-  Schema.makeFilter(
-    ({ tags }) =>
-      !tags || tags.every((tag) => !/[\ud800-\udfff]/u.test(tag)) || "Malformed Unicode tag",
-  ),
+  Schema.makeFilter((input) => {
+    const tags = ownField(input, "tags")
+    return !tags || tags.every((tag) => !/[\ud800-\udfff]/u.test(tag)) || "Malformed Unicode tag"
+  }),
   Schema.makeFilter(
     ({ id, namespace, content }) =>
       (hasText(id) && hasText(namespace) && hasText(content)) ||
       "Expected nonblank id, namespace and content",
   ),
-  Schema.makeFilter(
-    ({ validFrom, validUntil }) =>
+  Schema.makeFilter((input) => {
+    const validFrom = ownField(input, "validFrom")
+    const validUntil = ownField(input, "validUntil")
+    return (
       validFrom === undefined ||
       validUntil === undefined ||
       validFrom < validUntil ||
-      "validFrom must precede validUntil",
-  ),
+      "validFrom must precede validUntil"
+    )
+  }),
 )
 // @aura-source src/record.rs:L40-L45
 // @aura-issue UP-004 (docs/references/upstream-issues.md#up-004)
