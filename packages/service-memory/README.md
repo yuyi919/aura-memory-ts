@@ -880,3 +880,19 @@ const text = vocabulary.expandText("Car", 4) // Car auto automobile vehicle coac
 ```
 
 `words()` 按 UTF-8 顺序返回词头，`getSynonyms(word)` 保留直接邻居的登记顺序。`areSynonyms(a, b)` 也接受小写后相同的词。文本按空白拆分，保留标点和原词重复，不自动改写已有召回。具体取舍见 [ADR 0040](../../docs/adr/0040-semantic-synonyms.md)。
+
+## 查询语义上下位关系
+
+`ConceptHierarchy` 使用内置概念链。传入 `[]` 从空图开始，也可传入自定义的子到父链。
+
+```ts
+import { ConceptHierarchy } from "@aura-memory/service-memory"
+
+const hierarchy = new ConceptHierarchy()
+hierarchy.addChain(["courier", "driver", "person"])
+const matches = hierarchy.isA("car", "object", 3) // true
+const related = hierarchy.getDescendants("object", 3) // 包含 car
+const expanded = hierarchy.expandUpward("courier", 2) // courier driver person
+```
+
+直接父子用 `getParents` 和 `getChildren`，多跳用 `getAncestors` 和 `getDescendants`。上行和下行均需显式深度，零跳保留原词。按首次发现顺序去重，有更短路径时补齐界内遗漏。该词表与信念聚类独立。见 [ADR 0041](../../docs/adr/0041-bounded-concept-hierarchy.md)。

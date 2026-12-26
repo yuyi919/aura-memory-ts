@@ -2,18 +2,7 @@
 import { compareUtf8, lowercase } from "./lexical.ts"
 import { dataList } from "./list-input.ts"
 import { defaultSynonymGroups } from "./semantic-lexicon.ts"
-
-function textOf(value: unknown) {
-  if (typeof value !== "string" || /[\ud800-\udfff]/u.test(value))
-    throw new TypeError("Expected Unicode text")
-  return value
-}
-
-function member(value: unknown) {
-  const word = textOf(value)
-  if (!/\P{White_Space}/u.test(word)) throw new TypeError("Expected a nonblank synonym")
-  return lowercase(word)
-}
+import { expandWords, member, textOf } from "./semantic-words.ts"
 
 export class SemanticSynonyms {
   readonly #memberships = new Map<string, string[][]>()
@@ -48,13 +37,14 @@ export class SemanticSynonyms {
   }
 
   // @aura-source src/semantic/synonym.rs:L182-L189
-  *#neighbors(key: string) {
+  *#neighbors(key: string, limit = Infinity) {
     const seen = new Set([key])
     for (const group of this.#memberships.get(key) ?? []) {
       for (const peer of group) {
         if (seen.has(peer)) continue
         seen.add(peer)
         yield peer
+        if (seen.size - 1 === limit) return
       }
     }
   }
@@ -67,20 +57,8 @@ export class SemanticSynonyms {
   expandText(text: string, maxPerWord: number) {
     if (!Number.isSafeInteger(maxPerWord) || maxPerWord < 0)
       throw new RangeError("Invalid per-word synonym limit")
-    const out: string[] = []
-    for (const word of textOf(text).match(/\P{White_Space}+/gu) ?? []) {
-      out.push(word)
-      if (maxPerWord === 0) continue
-      let remaining = maxPerWord
-      for (const peer of this.#neighbors(lowercase(word))) {
-        out.push(peer)
-        if (--remaining === 0) break
-      }
-    }
-    const result = out.join(" ")
-    let end = result.length
-    while (end && /\p{White_Space}/u.test(result.charAt(end - 1))) end--
-    return result.slice(0, end)
+    if (maxPerWord === 0) return expandWords(text)
+    return expandWords(text, (key) => this.#neighbors(key, maxPerWord))
   }
 
   // @aura-source src/semantic/synonym.rs:L215-L228

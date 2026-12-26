@@ -154,7 +154,7 @@ DEALINGS IN THE SOFTWARE.
 
 ## Aura Memory
 
-The default English synonym groups in `src/semantic-lexicon.ts` come from [Aura Memory](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/synonym.rs#L42-L154). The following notice also covers other portions adapted from that upstream project.
+The default English synonym groups in `src/semantic-lexicon.ts` come from [Aura Memory](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/synonym.rs#L42-L154). `src/semantic-chains.ts` uses [the default IS-A chains](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/concepts.rs#L46-L137) from the same version. The following notice also covers other portions adapted from that upstream project.
 
 ```text
 MIT License

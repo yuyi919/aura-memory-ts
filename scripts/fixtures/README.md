@@ -1064,3 +1064,34 @@ for name in semantic-synonym semantic-duplicates; do
 done
 pnpm exec vp test run synonym
 ```
+
+## Phase 4 语义概念层级
+
+从原版 [74 条链](../../packages/service-memory/src/semantic-chains.ts)重新生成数据，与当前文件比对。[标准生成器](semantic-hierarchy.rs)记录直接邻接和 13 组无歧义查询，[多路径生成器](semantic-paths.rs)保留 7 个问题样本。两者只使用固定提交的公开查询接口。需要锁定的 Cargo 缓存。
+
+```bash
+set -euo pipefail
+chains=packages/service-memory/src/semantic-chains.ts
+node scripts/fixtures/semantic-lexicon.mjs ../aura-memory concepts | pnpm exec vp fmt --stdin-filepath="$chains" | cmp - "$chains"
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in semantic-hierarchy semantic-paths; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm run build:packages
+"${CARGO_TARGET_DIR:-$work/target}/debug/examples/semantic-paths" --scan | node scripts/fixtures/semantic-paths.mjs
+pnpm exec vp test run semantic-hierarchy semantic-paths synonym
+```
+
+`--scan` 为全部 120 个起点、两个方向、深度 0 到 6 分别输出原始序列。[检查脚本](semantic-paths.mjs)独立用直接边迭代得到可达集合，并核对 TS 的范围、顺序和数量。1,648 项与原版逐项一致，32 项有意改变，见 [UP-034](../../docs/references/upstream-issues.md#up-034) 和 [UP-035](../../docs/references/upstream-issues.md#up-035)。
