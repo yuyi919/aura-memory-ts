@@ -181,6 +181,12 @@ export type {
 } from "./generated/memory.ts"
 export { discoverCrossConnections } from "./maintenance-connections.ts"
 export type { ConnectionWindow, IndirectConnection } from "./generated/memory.ts"
+export { previewMaintenance, type MaintenanceRun } from "./maintenance-cycle.ts"
+export type {
+  MaintenanceRequest,
+  MaintenanceReport,
+  MaintenanceDiscovery,
+} from "./generated/memory.ts"
 export { previewPostDiscovery } from "./post-discovery.ts"
 export type {
   MaintenanceRecord,

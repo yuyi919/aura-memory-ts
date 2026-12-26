@@ -157,20 +157,12 @@ function connections(nodes: InsightNodes) {
 // @aura-issue UP-071 (docs/references/upstream-issues.md#up-071)
 function chains(nodes: InsightNodes) {
   const firstChild = new Map<string, string>()
-  for (const {
-    id,
-    row: {
-      graph: { causedById },
-    },
-  } of nodes) {
-    if (causedById !== undefined && !firstChild.has(causedById)) firstChild.set(causedById, id)
+  for (const { id, parent } of nodes) {
+    if (parent !== undefined && !firstChild.has(parent)) firstChild.set(parent, id)
   }
   const results: Insight[] = []
-  for (const {
-    id,
-    row: { graph },
-  } of nodes) {
-    if (graph.causedById !== undefined || !firstChild.has(id)) continue
+  for (const { id, parent: source } of nodes) {
+    if (source !== undefined || !firstChild.has(id)) continue
     const path = [id]
     let parent = id
     for (let i = 0; i < 10; i++) {

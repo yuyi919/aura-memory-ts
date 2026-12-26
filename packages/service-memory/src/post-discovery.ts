@@ -10,11 +10,16 @@ import { ownField } from "./list-input.ts"
 import { previewMaintenanceArchival } from "./maintenance-archival.ts"
 import { discoverCrossConnections } from "./maintenance-connections.ts"
 import { maintenanceTime, readMaintenanceWindow, withDecayRow } from "./maintenance-input.ts"
+import { pruneRemovedEdges } from "./maintenance-lifecycle.ts"
 import { reviewDecodedSchedule } from "./maintenance-schedule.ts"
 import { consolidateMaintenance } from "./post-consolidation.ts"
 
 // @aura-source src/maintenance_service.rs:L574-L604
-function archive(input: PostDiscoveryWindow, entries: ReadonlyMap<string, MaintenanceRecord>) {
+function archive(
+  input: PostDiscoveryWindow,
+  entries: ReadonlyMap<string, MaintenanceRecord>,
+  instant: number,
+) {
   const records = [...entries.values()]
   if (ownField(input, "archivalEnabled") === false)
     return { records, archivedIds: [], missingCompletionIds: [] }
@@ -27,34 +32,38 @@ function archive(input: PostDiscoveryWindow, entries: ReadonlyMap<string, Mainte
     ...(rules === undefined ? {} : { rules }),
     ...(completedRules === undefined ? {} : { completedRules }),
     ...(identityTags === undefined ? {} : { identityTags }),
-    records: records.map(
-      ({
-        evidence: {
-          record: { row },
+    // @aura-issue UP-113 (docs/references/upstream-issues.md#up-113)
+    records: records
+      .filter((item) => visibleEvidence(item.evidence, instant))
+      .map(
+        ({
+          evidence: {
+            record: { row },
+            createdAt,
+          },
+          status,
+          timestamp,
+          createdAtMetadata,
+          completedAt,
+        }) => ({
+          row,
           createdAt,
-        },
-        status,
-        timestamp,
-        createdAtMetadata,
-        completedAt,
-      }) => ({
-        row,
-        createdAt,
-        status,
-        timestamp,
-        createdAtMetadata,
-        completedAt,
-      }),
-    ),
+          status,
+          timestamp,
+          createdAtMetadata,
+          completedAt,
+        }),
+      ),
   })
+  const removed = new Set(result.removedIds)
   return {
     archivedIds: result.removedIds,
     missingCompletionIds: result.missingCompletionIds,
-    records: result.records.map(({ row }) => {
-      const item = entries.get(row.graph.record.id)
-      if (!item) throw new Error("Missing archival provenance")
-      return withDecayRow(item, row)
-    }),
+    records: removed.size
+      ? records
+          .filter((item) => !removed.has(item.evidence.record.row.graph.record.id))
+          .map((item) => withDecayRow(item, pruneRemovedEdges(item.evidence.record.row, removed)))
+      : records,
   }
 }
 
@@ -104,7 +113,7 @@ export function previewPostDiscovery(input: PostDiscoveryWindow): PostDiscoveryP
   const instant = maintenanceTime(at)
   const taskTag = ownField(current, "taskTag") ?? "scheduled-task"
   const { entries, consolidation } = consolidateMaintenance(current, instant, taskTag)
-  const { records, archivedIds, missingCompletionIds } = archive(current, entries)
+  const { records, archivedIds, missingCompletionIds } = archive(current, entries, instant)
   // @aura-issue UP-112 (docs/references/upstream-issues.md#up-112)
   const visible = records.filter((item) => visibleEvidence(item.evidence, instant))
   const tasks = reviewDecodedSchedule(maintenanceSchedule(namespace, at, taskTag, visible))

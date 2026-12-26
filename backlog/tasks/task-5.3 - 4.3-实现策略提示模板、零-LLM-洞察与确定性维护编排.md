@@ -1,11 +1,11 @@
 ---
 id: TASK-5.3
 title: 4.3 实现策略提示模板、零 LLM 洞察与确定性维护编排
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:58Z'
-updated_date: '2026-12-26T16:00:36Z'
+updated_date: '2026-12-26T19:54:19Z'
 labels:
   - phase-4
   - policy
@@ -28,6 +28,7 @@ documentation:
     Aura-Memory-Pure-TS-Rewrite-Roadmap-and-Source-Position-Manifest.md
   - docs/adr/0052-policy-hints.md
   - docs/adr/0057-cross-domain-insights.md
+  - docs/adr/0072-maintenance-cycle.md
 parent_task_id: TASK-5
 priority: medium
 ordinal: 25000
@@ -43,12 +44,12 @@ ordinal: 25000
 <!-- AC:BEGIN -->
 - [x] #1 PolicyHint 仅从 causal_strength>=0.65 && support>=2 生成，文案 100% 由确定性模板输出且只读
 - [x] #2 insights.rs 完整覆盖衰减风险、晋升候选、冲突、图枢纽、因果链与低标签高连接 serendipity
-- [ ] #3 MaintenanceService 通过 Effect.gen 编排单次确定性维护并产出 ReflectionDigest
+- [x] #3 MaintenanceService 通过 Effect.gen 编排单次确定性维护并产出 ReflectionDigest
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 补充完整维护周期集成测试与浮现配额校验（总 10 / 单域 3）
+- [x] #1 补充完整维护周期集成测试与浮现配额校验（总 10 / 单域 3）
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -63,4 +64,12 @@ ordinal: 25000
 TASK-5.21、TASK-5.22 已完成策略证据与提示模板。准入要求 f32 强度至少 0.65 且支持数至少两条，来源、撤销与文案由同一授权快照只读重算。浮现配额、洞察与维护仍开放。
 
 TASK-5.25 至 TASK-5.27 覆盖 14 个检测器和三阶段汇总。保留原始诊断与独立产品不变量。下一步验证维护趋势、反思摘要以及单轮编排与配额。
+
+TASK-5.28 至 5.42 验证 32 轮趋势、8 轮反思、生命周期、四层发现、反馈、当前提示及完整维护 Effect.gen。15 条合格建议只取 10 条，单域最多 3 条，跨端与独立 High 复审通过。doc-1 中可选的 cortex、learner 和 semantic_learner 保持 SELECTIVE，按 Phase 4 另单跟进。
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+策略、三阶段零 LLM 洞察、只读维护全周期与浮现配额按 3 条 AC 交付。外部提交、学习与重排仍单独跟进。
+<!-- SECTION:FINAL_SUMMARY:END -->

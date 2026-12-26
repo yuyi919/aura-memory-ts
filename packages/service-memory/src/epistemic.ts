@@ -6,6 +6,7 @@ import { countNeighbors, type Neighbor } from "./epistemic-neighbors.ts"
 import {
   EpistemicRecord,
   EpistemicWindow,
+  type ContradictionEdge,
   type DecayRecord,
   type EpistemicReview,
   type EpistemicSignal,
@@ -61,8 +62,11 @@ export function decodeEpistemicRows(
 }
 
 // @aura-source src/background_brain.rs:L744-L800
-function liveNeighbors(rows: readonly EpistemicRecord[]) {
-  const live = new Map<string, Neighbor>()
+function liveNeighbors(
+  rows: readonly EpistemicRecord[],
+  contradictions: readonly ContradictionEdge[],
+) {
+  const live = new Map<string, Neighbor & { links: Set<string>; types: Map<string, string> }>()
   for (const {
     row: { graph },
     semanticType,
@@ -81,6 +85,15 @@ function liveNeighbors(rows: readonly EpistemicRecord[]) {
         types: new Map(connectionTypes.map((c) => [c.id, c.kind])),
       })
     }
+  }
+  for (const { left, right } of contradictions) {
+    const a = live.get(left),
+      b = live.get(right)
+    if (!a || !b) continue
+    a.links.add(right)
+    b.links.add(left)
+    a.types.set(right, "contradiction")
+    b.types.set(left, "contradiction")
   }
   return live
 }
@@ -116,8 +129,11 @@ export function reviewEpistemicSignals(input: EpistemicWindow): EpistemicReview 
   return reviewEpistemicRows(readEpistemicRows(input))
 }
 
-export function reviewEpistemicRows(all: readonly EpistemicRecord[]): EpistemicReview {
-  const counts = countNeighbors(liveNeighbors(all))
+export function reviewEpistemicRows(
+  all: readonly EpistemicRecord[],
+  contradictions: readonly ContradictionEdge[] = [],
+): EpistemicReview {
+  const counts = countNeighbors(liveNeighbors(all, contradictions))
   const report = {
     updatedRecords: 0,
     volatileRecords: 0,

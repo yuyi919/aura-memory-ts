@@ -15,7 +15,7 @@ import { layerStability } from "./layer-stability.ts"
 import { ownField } from "./list-input.ts"
 import { readVerdicts } from "./winner-verdicts.ts"
 
-function freezeProjection<T>(value: T): T {
+export function freezeProjection<T>(value: T): T {
   if (value !== null && typeof value === "object" && !Object.isFrozen(value)) {
     for (const child of Object.values(value)) freezeProjection(child)
     Object.freeze(value)

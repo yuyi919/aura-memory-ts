@@ -211,6 +211,12 @@ try {
     const postInput={namespace:"lab",at:archival.at,records:[postRecord],contradictions:[]}
     assert.deepEqual(previewPostDiscovery(postInput).missingCompletionIds,["p"])
     assert.throws(()=>previewPostDiscovery({...postInput,at:"invalid"}))
+    import {previewMaintenance} from ${memory}
+    const firstCycle = await Effect.runPromise(previewMaintenance({window:postInput,cycle:"1"},()=>[]))
+    assert.deepEqual(firstCycle.report.post.missingCompletionIds,["p"])
+    assert.equal(firstCycle.report.current.metrics.totalRecords,1)
+    const invalidCycle = await Effect.runPromise(Effect.flip(previewMaintenance({window:postInput,cycle:"1"},()=>[],firstCycle)))
+    assert.equal(invalidCycle._tag,"InputError")
     assert.equal("consolidateMaintenance" in (await import(${memory})),false)
     const {salience: ignoredSalience,...missingSalience}=archivalRow.graph
     assert.throws(()=>previewMaintenanceArchival({...archival,records:[{...closed,row:{...archivalRow,graph:missingSalience}}]}),/explicit archival salience/)
@@ -666,6 +672,15 @@ try {
     previewPostDiscovery({namespace:"lab",at:archivalInput.at,records:postRows})
     // @ts-expect-error an archival row alone cannot authorize a safe merge
     previewPostDiscovery({...postInput,records:archivalRows})
+    import {previewMaintenance,type MaintenanceReport,type MaintenanceRequest,type MaintenanceRun} from ${memory}
+    const passInput:MaintenanceRequest={window:postInput,cycle:"1"}
+    const passResult:MaintenanceRun=await Effect.runPromise(previewMaintenance(passInput,()=>[]))
+    const passReport:MaintenanceReport=passResult.report
+    void passReport.history.digest
+    // @ts-expect-error cycle is a canonical decimal string
+    previewMaintenance({...passInput,cycle:1},()=>[])
+    // @ts-expect-error cannot resume from a public report
+    previewMaintenance(passInput,()=>[],passReport)
     import {discoverCrossConnections,type ConnectionWindow,type IndirectConnection} from ${memory}
     const crossInput:ConnectionWindow={namespace:"lab",records:currentGraph.records,limit:3}
     const leads:readonly IndirectConnection[]=discoverCrossConnections(crossInput)
@@ -1224,6 +1239,11 @@ try {
       if(previewMaintenanceArchival({namespace:"lab",at:"2026-01-01T00:00:00Z",records:[]}).archived!==0)throw new Error("bad archival window")
       import {previewPostDiscovery} from ${memory}
       if(previewPostDiscovery({namespace:"lab",at:"2026-02-28T12:00:00Z",records:[],contradictions:[]}).removedIds.length)throw new Error("bad post-discovery window")
+      import {previewMaintenance} from ${memory}
+      const initialWindow={namespace:"lab",at:"2026-02-28T12:00:00Z",records:[],contradictions:[]}
+      const cycleOne=await Effect.runPromise(previewMaintenance({window:initialWindow,cycle:"1"},()=>[]))
+      const cycleTwo=await Effect.runPromise(previewMaintenance({window:initialWindow,cycle:"2"},()=>[],cycleOne))
+      if(cycleTwo.report.history.trends.snapshotCount!==2) throw new Error("bad cycle history")
       import {discoverCrossConnections} from ${memory}
       if(discoverCrossConnections({namespace:"lab",records:[]}).length)throw new Error("bad indirect connection")
       import {groupMaintenanceClaims} from ${memory}
