@@ -1375,6 +1375,53 @@ export const ClaimGroup = Schema.Struct({
 });
 export type ClaimGroup = typeof ClaimGroup.Type;
 
+export const FeedbackVolatility = Schema.Struct({
+  namespace: Schema.String,
+  beliefId: Schema.String,
+  volatility: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+});
+export type FeedbackVolatility = typeof FeedbackVolatility.Type;
+
+export const FeedbackBelief = Schema.Struct({
+  beliefId: Schema.String,
+  confidence: Schema.Number,
+  score: Schema.Number,
+  volatility: Schema.Number,
+  stability: Schema.Number,
+});
+export type FeedbackBelief = typeof FeedbackBelief.Type;
+
+export const FeedbackEntry = Schema.Struct({
+  beliefId: Schema.String,
+  sourceKind: Schema.Literals(["policy", "causal"]),
+  sourceId: Schema.String,
+  reason: Schema.String,
+  deltaRequested: Schema.Number,
+  deltaApplied: Schema.Number,
+  confidenceBefore: Schema.Number,
+  confidenceAfter: Schema.Number,
+  volatilityBefore: Schema.Number,
+  volatilityAfter: Schema.Number,
+  volatilityDeltaApplied: Schema.Number,
+  stabilityBefore: Schema.Number,
+  stabilityAfter: Schema.Number,
+  stabilityDeltaApplied: Schema.Number,
+});
+export type FeedbackEntry = typeof FeedbackEntry.Type;
+
+export const FeedbackReview = Schema.Struct({
+  namespace: Schema.String,
+  at: Schema.Number,
+  beliefs: Schema.Array(FeedbackBelief),
+  beliefsTouched: Schema.Int,
+  beliefsBoosted: Schema.Int,
+  beliefsDampened: Schema.Int,
+  netConfidenceDelta: Schema.Number,
+  netVolatilityDelta: Schema.Number,
+  entries: Schema.Array(FeedbackEntry),
+});
+export type FeedbackReview = typeof FeedbackReview.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

@@ -15,11 +15,15 @@ import {
   type CausalInvalidation,
   type CausalPattern,
   type CausalWindow,
+  type FeedbackVolatility,
+  type FeedbackReview,
   type PolicyDiscovery,
   type PolicyInput,
   type SurfacedPolicyHint,
 } from "./generated/memory.ts"
 import { compareUtf8 } from "./lexical.ts"
+import { feedbackTargets, feedbackPattern } from "./feedback-input.ts"
+import { applyLayerFeedback } from "./layer-feedback.ts"
 import { readPolicyInput } from "./policy-input.ts"
 import { buildPolicyHints } from "./policy-hints.ts"
 import { selectPolicyHints, policyLimit } from "./policy-surface.ts"
@@ -127,11 +131,7 @@ export class CausalHistory {
 
   // @aura-source src/policy.rs:L270-L348
   // @aura-issue UP-053 (docs/references/upstream-issues.md#up-053)
-  #policies(
-    input: PolicyInput,
-    topology: CausalTopology | undefined,
-    view: "audit" | "surface",
-  ): PolicyDiscovery {
+  #policies(input: PolicyInput, topology: CausalTopology | undefined, view: "audit" | "surface") {
     const snapshot = readPolicyInput(input, this.#mode, topology)
     this.#checkScope(snapshot.namespace)
     if (snapshot.patterns.length !== this.#current.size)
@@ -148,16 +148,35 @@ export class CausalHistory {
       return !this.#corrections.get(p.id)?.audit
     })
     // @aura-issue UP-065 (docs/references/upstream-issues.md#up-065)
-    return buildPolicyHints(snapshot, active, view, (hint) => {
+    const policy = buildPolicyHints(snapshot, active, view, (hint) => {
       const withdrawn = this.#corrections.get(causalIdOf(hint))?.withdrawn.get(hint.actionKind)
       if (withdrawn && (withdrawn.key !== hint.key || withdrawn.id !== hint.id))
         throw new TypeError("Inconsistent policy identity")
       return !withdrawn
     })
+    return { snapshot, active, policy }
+  }
+
+  // @aura-source src/maintenance_service.rs:L474-L506
+  previewLayerFeedback(
+    input: PolicyInput,
+    previous: readonly FeedbackVolatility[],
+    topology?: CausalTopology,
+  ): FeedbackReview {
+    return this.#update(() => {
+      const { snapshot, active, policy } = this.#policies(input, topology, "audit")
+      const { namespace, at } = snapshot
+      const targets = feedbackTargets(snapshot, previous)
+      return {
+        namespace,
+        at,
+        ...applyLayerFeedback(targets, policy.hints, active.map(feedbackPattern)),
+      }
+    })
   }
 
   policyHints(input: PolicyInput, topology?: CausalTopology): PolicyDiscovery {
-    return this.#update(() => this.#policies(input, topology, "audit"))
+    return this.#update(() => this.#policies(input, topology, "audit").policy)
   }
 
   // @aura-source src/epistemic_runtime.rs:L811-L817
@@ -169,7 +188,7 @@ export class CausalHistory {
   ): readonly SurfacedPolicyHint[] {
     if (!Number.isSafeInteger(limit) || limit < 0) throw new RangeError("Invalid policy limit")
     return this.#update(() => {
-      const { hints } = this.#policies(input, topology, "surface")
+      const { hints } = this.#policies(input, topology, "surface").policy
       return selectPolicyHints(hints, this.#namespace, limit)
     })
   }
@@ -187,7 +206,7 @@ export class CausalHistory {
       const { namespace, id, key, lastUpdated } = decodeTarget(captureFields(target))
       this.#checkScope(namespace)
       if (!validId(textOf(reason))) throw new TypeError("Invalid policy correction")
-      const { hints } = this.#policies(input, topology, "audit")
+      const { hints } = this.#policies(input, topology, "audit").policy
       const hint = hints.find((h) => h.id === id && h.key === key && h.lastUpdated === lastUpdated)
       if (!hint) return false
       const causalId = causalIdOf(hint)

@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "expected": ["3db95810", "bd0d4fe0"],
+      "input": {
+        "confidence": "3e000000",
+        "order": ["h0", "h1", "h2", "h3", "h4"],
+        "strengths": ["3f333333", "3ee66666", "3ea3d70a", "3ef5c28f", "3f19999a"]
+      },
+      "name": "ordered-mixed"
+    }
+  ],
+  "observations": [
+    {
+      "expected": {
+        "orders": 120,
+        "results": [
+          ["3db95810", "bd0d4fe0"],
+          ["3db95811", "bd0d4fde"]
+        ]
+      },
+      "input": { "steps": 8192 },
+      "issue": "UP-102",
+      "name": "permutations"
+    },
+    {
+      "expected": { "confidence": "3d4ccccd", "score": "7f800000" },
+      "input": { "confidence": "00000001", "score": "00000001" },
+      "issue": "UP-103",
+      "name": "subnormal"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/belief.rs:L1884-L2038",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

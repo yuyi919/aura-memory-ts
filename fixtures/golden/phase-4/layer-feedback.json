@@ -1,0 +1,4355 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3eef1aa0",
+            "score": "3f87dac4",
+            "stability": "40400000",
+            "volatility": "3ed10cb3"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3eef1aa0",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bda9fbe8",
+            "deltaRequested": "bda9fbe7",
+            "reason": "stable:avoid",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ed10cb3",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3c07fcc0"
+          }
+        ],
+        "netConfidenceDelta": "bda9fbe8",
+        "netVolatilityDelta": "3c07fcc0"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-stable-avoid"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f000d1c",
+            "score": "3f918342",
+            "stability": "40400000",
+            "volatility": "3ed10cb3"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f000d1c",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bd4bfb10",
+            "deltaRequested": "bd4bfb15",
+            "reason": "stable:verifyfirst",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ed10cb3",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3c07fcc0"
+          }
+        ],
+        "netConfidenceDelta": "bd4bfb10",
+        "netVolatilityDelta": "3c07fcc0"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "VerifyFirst",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-stable-verifyfirst"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f066cf4",
+            "score": "3f98c1a1",
+            "stability": "40400000",
+            "volatility": "3ed10cb3"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f066cf4",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bccbfb20",
+            "deltaRequested": "bccbfb15",
+            "reason": "stable:warn",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ed10cb3",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3c07fcc0"
+          }
+        ],
+        "netConfidenceDelta": "bccbfb20",
+        "netVolatilityDelta": "3c07fcc0"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Warn",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-stable-warn"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f176c8b",
+            "score": "3fac129e",
+            "stability": "40400000",
+            "volatility": "3ecaacda"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f176c8b",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3d29fbe0",
+            "deltaRequested": "3d29fbe7",
+            "reason": "stable:prefer",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ecaacda",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bb87fcc0"
+          }
+        ],
+        "netConfidenceDelta": "3d29fbe0",
+        "netVolatilityDelta": "bb87fcc0"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-stable-prefer"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f132ca6",
+            "score": "3fa73e5f",
+            "stability": "40400000",
+            "volatility": "3ecaacda"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f132ca6",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3ccbfb20",
+            "deltaRequested": "3ccbfb15",
+            "reason": "stable:recommend",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ecaacda",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bb87fcc0"
+          }
+        ],
+        "netConfidenceDelta": "3ccbfb20",
+        "netVolatilityDelta": "bb87fcc0"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Recommend",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-stable-recommend"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f000d1c",
+            "score": "3f918342",
+            "stability": "40400000",
+            "volatility": "3ed10cb3"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f000d1c",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bd4bfb10",
+            "deltaRequested": "bd4bfb16",
+            "reason": "candidate:avoid",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ed10cb3",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3c07fcc0"
+          }
+        ],
+        "netConfidenceDelta": "bd4bfb10",
+        "netVolatilityDelta": "3c07fcc0"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Candidate",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-candidate-avoid"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f052696",
+            "score": "3f974ec2",
+            "stability": "40400000",
+            "volatility": "3ed10cb3"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f052696",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bcf4c6e0",
+            "deltaRequested": "bcf4c6e7",
+            "reason": "candidate:verifyfirst",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ed10cb3",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3c07fcc0"
+          }
+        ],
+        "netConfidenceDelta": "bcf4c6e0",
+        "netVolatilityDelta": "3c07fcc0"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "VerifyFirst",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Candidate",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-candidate-verifyfirst"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f08f9b1",
+            "score": "3f9ba760",
+            "stability": "40400000",
+            "volatility": "3ed10cb3"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f08f9b1",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bc74c700",
+            "deltaRequested": "bc74c6e7",
+            "reason": "candidate:warn",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ed10cb3",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3c07fcc0"
+          }
+        ],
+        "netConfidenceDelta": "bc74c700",
+        "netVolatilityDelta": "3c07fcc0"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Warn",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Candidate",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-candidate-warn"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f132ca6",
+            "score": "3fa73e5f",
+            "stability": "40400000",
+            "volatility": "3ecaacda"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f132ca6",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3ccbfb20",
+            "deltaRequested": "3ccbfb16",
+            "reason": "candidate:prefer",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ecaacda",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bb87fcc0"
+          }
+        ],
+        "netConfidenceDelta": "3ccbfb20",
+        "netVolatilityDelta": "bb87fcc0"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Candidate",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-candidate-prefer"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f109fe9",
+            "score": "3fa4589f",
+            "stability": "40400000",
+            "volatility": "3ecaacda"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f109fe9",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3c74c700",
+            "deltaRequested": "3c74c6e7",
+            "reason": "candidate:recommend",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ecaacda",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bb87fcc0"
+          }
+        ],
+        "netConfidenceDelta": "3c74c700",
+        "netVolatilityDelta": "bb87fcc0"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Recommend",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Candidate",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-candidate-recommend"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Suppressed",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-suppressed-avoid"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "VerifyFirst",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Suppressed",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-suppressed-verifyfirst"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Warn",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Suppressed",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-suppressed-warn"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Suppressed",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-suppressed-prefer"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Recommend",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Suppressed",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-suppressed-recommend"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Rejected",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-rejected-avoid"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "VerifyFirst",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Rejected",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-rejected-verifyfirst"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Warn",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Rejected",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-rejected-warn"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Rejected",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-rejected-prefer"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Recommend",
+            "id": "h",
+            "policyStrength": "3f547ae1",
+            "state": "Rejected",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "policy-rejected-recommend"
+    },
+    {
+      "expected": {
+        "beliefs": [],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": { "beliefs": [], "hints": [], "patterns": [] },
+      "name": "empty"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": []
+      },
+      "name": "no-sources"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "id": "h",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": []
+          }
+        ],
+        "patterns": [
+          {
+            "causeBeliefId": null,
+            "counterevidence": 0,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Stable",
+            "strength": "3f800000",
+            "support": 4
+          }
+        ]
+      },
+      "name": "no-targets"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "h",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["missing"]
+          }
+        ],
+        "patterns": [
+          {
+            "causeBeliefId": "missing",
+            "counterevidence": 4,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Rejected",
+            "strength": "3dcccccd",
+            "support": 2
+          }
+        ]
+      },
+      "name": "unknown-targets"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "id": "h",
+            "policyStrength": "00000000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "zero-strength"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f076c8b",
+            "score": "3f99e412",
+            "stability": "40400000",
+            "volatility": "3ed0624e"
+          },
+          {
+            "beliefId": "b",
+            "confidence": "3e75c28f",
+            "score": "3f333333",
+            "stability": "3f800000",
+            "volatility": "3df5c28f"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f076c8b",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bcac0840",
+            "deltaRequested": "bcac0831",
+            "reason": "stable:warn",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ed0624e",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3be56040"
+          }
+        ],
+        "netConfidenceDelta": "bcac0840",
+        "netVolatilityDelta": "3be56040"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          },
+          {
+            "beliefId": "b",
+            "confidence": "3e75c28f",
+            "score": "3f333333",
+            "stability": "3f800000",
+            "volatility": "3df5c28f"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Warn",
+            "id": "h",
+            "policyStrength": "3f333333",
+            "state": "Stable",
+            "triggerBeliefIds": ["a", "missing"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "one-known-target"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f13f141",
+            "score": "3fa81dca",
+            "stability": "40400000",
+            "volatility": "3ec346dd"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f13f141",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3ce48e80",
+            "deltaRequested": "3ce48e8a",
+            "reason": "stable_pattern",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ec346dd",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bc985f00"
+          }
+        ],
+        "netConfidenceDelta": "3ce48e80",
+        "netVolatilityDelta": "bc985f00"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 1,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Stable",
+            "strength": "3f6e147b",
+            "support": 3
+          }
+        ]
+      },
+      "name": "causal-stable"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ed5d0",
+            "score": "3fa25010",
+            "stability": "40400000",
+            "volatility": "3eca161f"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f0ed5d0",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3c0240c0",
+            "deltaRequested": "3c0240b7",
+            "reason": "candidate_pattern",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3eca161f",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bbadab80"
+          }
+        ],
+        "netConfidenceDelta": "3c0240c0",
+        "netVolatilityDelta": "bbadab80"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Candidate",
+            "strength": "3f07ae14",
+            "support": 2
+          }
+        ]
+      },
+      "name": "causal-candidate"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Invalidated",
+            "strength": "3f800000",
+            "support": 4
+          }
+        ]
+      },
+      "name": "causal-invalidated"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Stable",
+            "strength": "00000000",
+            "support": 2
+          }
+        ]
+      },
+      "name": "causal-zero-strength"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f07ae15",
+            "score": "3f9a2e8c",
+            "stability": "40400000",
+            "volatility": "3edc28f6"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f07ae15",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bca3d700",
+            "deltaRequested": "bca3d70a",
+            "reason": "rejected_pattern:counterevidence=0",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3edc28f6",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3cf5c290"
+          }
+        ],
+        "netConfidenceDelta": "bca3d700",
+        "netVolatilityDelta": "3cf5c290"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Rejected",
+            "strength": "00000000",
+            "support": 0
+          }
+        ]
+      },
+      "name": "causal-rejected-no-evidence"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f07ae15",
+            "score": "3f9a2e8c",
+            "stability": "40400000",
+            "volatility": "3edc28f6"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f07ae15",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bca3d700",
+            "deltaRequested": "bca3d70a",
+            "reason": "rejected_pattern:counterevidence=0",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3edc28f6",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3cf5c290"
+          }
+        ],
+        "netConfidenceDelta": "bca3d700",
+        "netVolatilityDelta": "3cf5c290"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Rejected",
+            "strength": "3dcccccd",
+            "support": 1
+          }
+        ]
+      },
+      "name": "causal-rejected-no-counter"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f044444",
+            "score": "3f964d93",
+            "stability": "40400000",
+            "volatility": "3ef0a3d7"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f044444",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bd088890",
+            "deltaRequested": "bd088888",
+            "reason": "rejected_pattern:counterevidence=1",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ef0a3d7",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3d8f5c28"
+          }
+        ],
+        "netConfidenceDelta": "bd088890",
+        "netVolatilityDelta": "3d8f5c28"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 1,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Rejected",
+            "strength": "3e800000",
+            "support": 2
+          }
+        ]
+      },
+      "name": "causal-rejected-one-third"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f028f5c",
+            "score": "3f945d17",
+            "stability": "40400000",
+            "volatility": "3efae148"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f028f5c",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bd23d710",
+            "deltaRequested": "bd23d70a",
+            "reason": "rejected_pattern:counterevidence=2",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3efae148",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3db851ec"
+          }
+        ],
+        "netConfidenceDelta": "bd23d710",
+        "netVolatilityDelta": "3db851ec"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 2,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Rejected",
+            "strength": "00000000",
+            "support": 2
+          }
+        ]
+      },
+      "name": "causal-rejected-half"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3efae254",
+            "score": "3f8e8c3b",
+            "stability": "40400000",
+            "volatility": "3f0ccb3a"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3efae254",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bd75ba30",
+            "deltaRequested": "bd75ba2c",
+            "reason": "rejected_pattern:counterevidence=4999",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3f0ccb3a",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3e19934e"
+          }
+        ],
+        "netConfidenceDelta": "bd75ba30",
+        "netVolatilityDelta": "3e19934e"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 4999,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Rejected",
+            "strength": "00000000",
+            "support": 1
+          }
+        ]
+      },
+      "name": "causal-rejected-high"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3efae148",
+            "score": "3f8e8ba3",
+            "stability": "40400000",
+            "volatility": "3f0ccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3efae148",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bd75c290",
+            "deltaRequested": "bd75c28f",
+            "reason": "rejected_pattern:counterevidence=4",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3f0ccccd",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3e19999a"
+          }
+        ],
+        "netConfidenceDelta": "bd75c290",
+        "netVolatilityDelta": "3e19999a"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 4,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Rejected",
+            "strength": "00000000",
+            "support": 0
+          }
+        ]
+      },
+      "name": "causal-rejected-only-counter"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f147ae1",
+            "score": "3fa8ba2e",
+            "stability": "40400000",
+            "volatility": "3ec28f5c"
+          },
+          {
+            "beliefId": "b",
+            "confidence": "3e4ccccd",
+            "score": "3f333333",
+            "stability": "41200000",
+            "volatility": "3da3d70a"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f147ae1",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3cf5c280",
+            "deltaRequested": "3cf5c28f",
+            "reason": "stable_pattern",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ec28f5c",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bca3d710"
+          }
+        ],
+        "netConfidenceDelta": "3cf5c280",
+        "netVolatilityDelta": "bca3d710"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          },
+          {
+            "beliefId": "b",
+            "confidence": "3e4ccccd",
+            "score": "3f333333",
+            "stability": "41200000",
+            "volatility": "3da3d70a"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": null,
+            "counterevidence": 0,
+            "effectBeliefId": "a",
+            "id": "c",
+            "state": "Stable",
+            "strength": "3f800000",
+            "support": 3
+          }
+        ]
+      },
+      "name": "effect-only"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f147ae1",
+            "score": "3fa8ba2e",
+            "stability": "40400000",
+            "volatility": "3ec28f5c"
+          },
+          {
+            "beliefId": "b",
+            "confidence": "3e4ccccd",
+            "score": "3f333333",
+            "stability": "41200000",
+            "volatility": "3da3d70a"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f147ae1",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3cf5c280",
+            "deltaRequested": "3cf5c28f",
+            "reason": "stable_pattern",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ec28f5c",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bca3d710"
+          }
+        ],
+        "netConfidenceDelta": "3cf5c280",
+        "netVolatilityDelta": "bca3d710"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          },
+          {
+            "beliefId": "b",
+            "confidence": "3e4ccccd",
+            "score": "3f333333",
+            "stability": "41200000",
+            "volatility": "3da3d70a"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": "a",
+            "id": "c",
+            "state": "Stable",
+            "strength": "3f800000",
+            "support": 3
+          }
+        ]
+      },
+      "name": "same-target"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f147ae1",
+            "score": "3fa8ba2e",
+            "stability": "40400000",
+            "volatility": "3ec28f5c"
+          },
+          {
+            "beliefId": "b",
+            "confidence": "3e6b851f",
+            "score": "3f4e147a",
+            "stability": "41200000",
+            "volatility": "3d75c28f"
+          }
+        ],
+        "beliefsBoosted": 2,
+        "beliefsDampened": 0,
+        "beliefsTouched": 2,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f147ae1",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3cf5c280",
+            "deltaRequested": "3cf5c28f",
+            "reason": "stable_pattern",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ec28f5c",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bca3d710"
+          },
+          {
+            "beliefId": "b",
+            "confidenceAfter": "3e6b851f",
+            "confidenceBefore": "3e4ccccd",
+            "deltaApplied": "3cf5c290",
+            "deltaRequested": "3cf5c28f",
+            "reason": "stable_pattern",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "41200000",
+            "stabilityBefore": "41200000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3d75c28f",
+            "volatilityBefore": "3da3d70a",
+            "volatilityDeltaApplied": "bca3d70a"
+          }
+        ],
+        "netConfidenceDelta": "3d75c288",
+        "netVolatilityDelta": "bd23d70d"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          },
+          {
+            "beliefId": "b",
+            "confidence": "3e4ccccd",
+            "score": "3f333333",
+            "stability": "41200000",
+            "volatility": "3da3d70a"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": "b",
+            "id": "c",
+            "state": "Stable",
+            "strength": "3f800000",
+            "support": 3
+          }
+        ]
+      },
+      "name": "two-targets"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          },
+          {
+            "beliefId": "b",
+            "confidence": "3e6b851f",
+            "score": "3f4e147a",
+            "stability": "41200000",
+            "volatility": "3d75c28f"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "b",
+            "confidenceAfter": "3e6b851f",
+            "confidenceBefore": "3e4ccccd",
+            "deltaApplied": "3cf5c290",
+            "deltaRequested": "3cf5c28f",
+            "reason": "stable_pattern",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "41200000",
+            "stabilityBefore": "41200000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3d75c28f",
+            "volatilityBefore": "3da3d70a",
+            "volatilityDeltaApplied": "bca3d70a"
+          }
+        ],
+        "netConfidenceDelta": "3cf5c290",
+        "netVolatilityDelta": "bca3d70a"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          },
+          {
+            "beliefId": "b",
+            "confidence": "3e4ccccd",
+            "score": "3f333333",
+            "stability": "41200000",
+            "volatility": "3da3d70a"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "missing",
+            "counterevidence": 0,
+            "effectBeliefId": "b",
+            "id": "c",
+            "state": "Stable",
+            "strength": "3f800000",
+            "support": 3
+          }
+        ]
+      },
+      "name": "missing-cause"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f800000",
+            "score": "3ecede62",
+            "stability": "00000000",
+            "volatility": "3efd70a4"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f800000",
+            "confidenceBefore": "3f7d70a4",
+            "deltaApplied": "3c23d700",
+            "deltaRequested": "3d4ccccd",
+            "reason": "stable:prefer",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "00000000",
+            "stabilityBefore": "00000000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3efd70a4",
+            "volatilityBefore": "3f000000",
+            "volatilityDeltaApplied": "bba3d700"
+          }
+        ],
+        "netConfidenceDelta": "3c23d700",
+        "netVolatilityDelta": "bba3d700"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f7d70a4",
+            "score": "3ecccccd",
+            "stability": "00000000",
+            "volatility": "3f000000"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "h",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "confidence-ceiling"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3d4ccccd",
+            "score": "3f800001",
+            "stability": "00000000",
+            "volatility": "3de147ae"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3d4ccccd",
+            "confidenceBefore": "3d75c28f",
+            "deltaApplied": "bc23d708",
+            "deltaRequested": "bdcccccd",
+            "reason": "stable:avoid",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "00000000",
+            "stabilityBefore": "00000000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3de147ae",
+            "volatilityBefore": "3dcccccd",
+            "volatilityDeltaApplied": "3c23d708"
+          }
+        ],
+        "netConfidenceDelta": "bc23d708",
+        "netVolatilityDelta": "3c23d708"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3d75c28f",
+            "score": "3f99999a",
+            "stability": "00000000",
+            "volatility": "3dcccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "id": "h",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "confidence-floor"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f333333",
+            "score": "3f766667",
+            "stability": "00000000",
+            "volatility": "3f800000"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f333333",
+            "confidenceBefore": "3f4ccccd",
+            "deltaApplied": "bdccccd0",
+            "deltaRequested": "bdcccccd",
+            "reason": "stable:avoid",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "00000000",
+            "stabilityBefore": "00000000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3f800000",
+            "volatilityBefore": "3f7fbe77",
+            "volatilityDeltaApplied": "3a831200"
+          }
+        ],
+        "netConfidenceDelta": "bdccccd0",
+        "netVolatilityDelta": "3a831200"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f4ccccd",
+            "score": "3f8ccccd",
+            "stability": "00000000",
+            "volatility": "3f7fbe77"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "id": "h",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "volatility-ceiling"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f400000",
+            "score": "3fb24924",
+            "stability": "00000000",
+            "volatility": "00000000"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f400000",
+            "confidenceBefore": "3f333333",
+            "deltaApplied": "3d4cccd0",
+            "deltaRequested": "3d4ccccd",
+            "reason": "stable:prefer",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "00000000",
+            "stabilityBefore": "00000000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "00000000",
+            "volatilityBefore": "3a83126f",
+            "volatilityDeltaApplied": "ba83126f"
+          }
+        ],
+        "netConfidenceDelta": "3d4cccd0",
+        "netVolatilityDelta": "ba83126f"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f333333",
+            "score": "3fa66666",
+            "stability": "00000000",
+            "volatility": "3a83126f"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "h",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "volatility-floor"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f800000",
+            "score": "3f19999a",
+            "stability": "00000000",
+            "volatility": "00000000"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f800000",
+            "score": "3f19999a",
+            "stability": "00000000",
+            "volatility": "00000000"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "h",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "both-high-confidence-low-volatility"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3d4ccccd",
+            "score": "3fb33333",
+            "stability": "00000000",
+            "volatility": "3f800000"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3d4ccccd",
+            "score": "3fb33333",
+            "stability": "00000000",
+            "volatility": "3f800000"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "id": "h",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "both-low-confidence-high-volatility"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3d4ccccd",
+            "score": "3d4ccccd",
+            "stability": "00000000",
+            "volatility": "00000000"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3d4ccccd",
+            "confidenceBefore": "00000000",
+            "deltaApplied": "3d4ccccd",
+            "deltaRequested": "3d4ccccd",
+            "reason": "stable:prefer",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "00000000",
+            "stabilityBefore": "00000000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "00000000",
+            "volatilityBefore": "00000000",
+            "volatilityDeltaApplied": "00000000"
+          }
+        ],
+        "netConfidenceDelta": "3d4ccccd",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "00000000",
+            "score": "3f3ae148",
+            "stability": "00000000",
+            "volatility": "00000000"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "h",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "zero-confidence"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3edc28f6",
+            "score": "00000000",
+            "stability": "00000000",
+            "volatility": "3e47ae15"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3edc28f6",
+            "confidenceBefore": "3ecccccd",
+            "deltaApplied": "3cf5c290",
+            "deltaRequested": "3cf5c28f",
+            "reason": "stable:recommend",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "00000000",
+            "stabilityBefore": "00000000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3e47ae15",
+            "volatilityBefore": "3e4ccccd",
+            "volatilityDeltaApplied": "bba3d700"
+          }
+        ],
+        "netConfidenceDelta": "3cf5c290",
+        "netVolatilityDelta": "bba3d700"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3ecccccd",
+            "score": "00000000",
+            "stability": "00000000",
+            "volatility": "3e4ccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Recommend",
+            "id": "h",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "zero-score"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f000000",
+            "score": "3fa00000",
+            "stability": "40000000",
+            "volatility": "00000000"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f000000",
+            "score": "3fa00000",
+            "stability": "40000000",
+            "volatility": "00000000"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "h",
+            "policyStrength": "35a00000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "confidence-epsilon-below"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f000002",
+            "score": "3fa00002",
+            "stability": "40000000",
+            "volatility": "00000000"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f000002",
+            "confidenceBefore": "3f000000",
+            "deltaApplied": "00000000",
+            "deltaRequested": "34000000",
+            "reason": "stable:prefer",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40000000",
+            "stabilityBefore": "40000000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "00000000",
+            "volatilityBefore": "00000000",
+            "volatilityDeltaApplied": "00000000"
+          }
+        ],
+        "netConfidenceDelta": "34000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f000000",
+            "score": "3fa00000",
+            "stability": "40000000",
+            "volatility": "00000000"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "h",
+            "policyStrength": "36200000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "confidence-epsilon-at"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f000003",
+            "score": "3fa00004",
+            "stability": "40000000",
+            "volatility": "00000000"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f000003",
+            "confidenceBefore": "3f000000",
+            "deltaApplied": "34400000",
+            "deltaRequested": "34400000",
+            "reason": "stable:prefer",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40000000",
+            "stabilityBefore": "40000000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "00000000",
+            "volatilityBefore": "00000000",
+            "volatilityDeltaApplied": "00000000"
+          }
+        ],
+        "netConfidenceDelta": "34400000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f000000",
+            "score": "3fa00000",
+            "stability": "40000000",
+            "volatility": "00000000"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "h",
+            "policyStrength": "36700000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "confidence-epsilon-above"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccf",
+            "score": "3fa00002",
+            "stability": "40400000",
+            "volatility": "3eccccca"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f0ccccf",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "34000000",
+            "deltaRequested": "34199999",
+            "reason": "stable_pattern",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3eccccca",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "00000000"
+          }
+        ],
+        "netConfidenceDelta": "34000000",
+        "netVolatilityDelta": "b3c00000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Stable",
+            "strength": "36a00000",
+            "support": 4
+          }
+        ]
+      },
+      "name": "volatility-epsilon-below"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0cccd0",
+            "score": "3fa00004",
+            "stability": "40400000",
+            "volatility": "3eccccc9"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f0cccd0",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "34400000",
+            "deltaRequested": "34400000",
+            "reason": "stable_pattern",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3eccccc9",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "00000000"
+          }
+        ],
+        "netConfidenceDelta": "34400000",
+        "netVolatilityDelta": "b4000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Stable",
+            "strength": "36c80000",
+            "support": 4
+          }
+        ]
+      },
+      "name": "volatility-epsilon-at"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0cccd1",
+            "score": "3fa00005",
+            "stability": "40400000",
+            "volatility": "3eccccc8"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f0cccd1",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "34800000",
+            "deltaRequested": "34666666",
+            "reason": "stable_pattern",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3eccccc8",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "b4200000"
+          }
+        ],
+        "netConfidenceDelta": "34800000",
+        "netVolatilityDelta": "b4200000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Stable",
+            "strength": "36f00000",
+            "support": 4
+          }
+        ]
+      },
+      "name": "volatility-epsilon-above"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f2147ae",
+            "score": "3fb745d1",
+            "stability": "40400000",
+            "volatility": "3ec80347"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f2147ae",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3d2f3adb",
+            "deltaRequested": "3d4ccccd",
+            "reason": "stable:prefer",
+            "sourceId": "a",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ec80347",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bba3d70c"
+          },
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f2147ae",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3d187335",
+            "deltaRequested": "3d322d0f",
+            "reason": "stable:prefer",
+            "sourceId": "z",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ec80347",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bb8e8a74"
+          }
+        ],
+        "netConfidenceDelta": "3da3d708",
+        "netVolatilityDelta": "bc1930c0"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "a",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          },
+          {
+            "actionKind": "Prefer",
+            "id": "z",
+            "policyStrength": "3f5eb852",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "boost-limit"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3ebd70a4",
+            "score": "3f5745d2",
+            "stability": "40400000",
+            "volatility": "3ed6ae7e"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3ebd70a4",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bdbf0154",
+            "deltaRequested": "bdcccccd",
+            "reason": "stable:avoid",
+            "sourceId": "a",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ed6ae7e",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3c23d712"
+          },
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3ebd70a4",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bdb1a284",
+            "deltaRequested": "bdbe76c9",
+            "reason": "stable:avoid",
+            "sourceId": "z",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ed6ae7e",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3c185f0f"
+          }
+        ],
+        "netConfidenceDelta": "be3851ec",
+        "netVolatilityDelta": "3c9e1b10"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "id": "a",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          },
+          {
+            "actionKind": "Avoid",
+            "id": "z",
+            "policyStrength": "3f6e147b",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "damping-limit"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f2147ae",
+            "score": "3fb745d1",
+            "stability": "40400000",
+            "volatility": "3eae147b"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f2147ae",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3ca3d708",
+            "deltaRequested": "3ce978d4",
+            "reason": "stable_pattern",
+            "sourceId": "c0",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3eae147b",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bc75c290"
+          },
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f2147ae",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3ca3d708",
+            "deltaRequested": "3ce978d4",
+            "reason": "stable_pattern",
+            "sourceId": "c1",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3eae147b",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bc75c290"
+          },
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f2147ae",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3ca3d708",
+            "deltaRequested": "3ce978d4",
+            "reason": "stable_pattern",
+            "sourceId": "c2",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3eae147b",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bc75c290"
+          },
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f2147ae",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3ca3d708",
+            "deltaRequested": "3ce978d4",
+            "reason": "stable_pattern",
+            "sourceId": "c3",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3eae147b",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bc75c290"
+          }
+        ],
+        "netConfidenceDelta": "3da3d708",
+        "netVolatilityDelta": "bd75c290"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": null,
+            "id": "c0",
+            "state": "Stable",
+            "strength": "3f733333",
+            "support": 3
+          },
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": null,
+            "id": "c1",
+            "state": "Stable",
+            "strength": "3f733333",
+            "support": 3
+          },
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": null,
+            "id": "c2",
+            "state": "Stable",
+            "strength": "3f733333",
+            "support": 3
+          },
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": null,
+            "id": "c3",
+            "state": "Stable",
+            "strength": "3f733333",
+            "support": 3
+          }
+        ]
+      },
+      "name": "volatility-relief-limit"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3ee0418a",
+            "score": "3f7ed61c",
+            "stability": "40400000",
+            "volatility": "3f19999a"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3ee0418a",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bd656040",
+            "deltaRequested": "bd656041",
+            "reason": "rejected_pattern:counterevidence=9",
+            "sourceId": "c0",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3f19999a",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3dccccce"
+          },
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3ee0418a",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bd656040",
+            "deltaRequested": "bd656041",
+            "reason": "rejected_pattern:counterevidence=9",
+            "sourceId": "c1",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3f19999a",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3dccccce"
+          }
+        ],
+        "netConfidenceDelta": "bde56040",
+        "netVolatilityDelta": "3e4cccce"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 9,
+            "effectBeliefId": null,
+            "id": "c0",
+            "state": "Rejected",
+            "strength": "00000000",
+            "support": 1
+          },
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 9,
+            "effectBeliefId": null,
+            "id": "c1",
+            "state": "Rejected",
+            "strength": "00000000",
+            "support": 1
+          }
+        ]
+      },
+      "name": "volatility-increase-limit"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 0,
+        "beliefsTouched": 0,
+        "entries": [],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "a",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          },
+          {
+            "actionKind": "Avoid",
+            "id": "z",
+            "policyStrength": "3f000000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "exact-cancellation"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f04a8c2",
+            "score": "3f96bfc5",
+            "stability": "40400000",
+            "volatility": "3ece978e"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f04a8c2",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3c84b5d4",
+            "deltaRequested": "3c84b5dd",
+            "reason": "candidate:recommend",
+            "sourceId": "a",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ece978e",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bb9374e3"
+          },
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f04a8c2",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bd449b9a",
+            "deltaRequested": "bd449ba6",
+            "reason": "stable:verifyfirst",
+            "sourceId": "z",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ece978e",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3c031291"
+          }
+        ],
+        "netConfidenceDelta": "bd0240b0",
+        "netVolatilityDelta": "3b656080"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Recommend",
+            "id": "a",
+            "policyStrength": "3f666666",
+            "state": "Candidate",
+            "triggerBeliefIds": ["a"]
+          },
+          {
+            "actionKind": "VerifyFirst",
+            "id": "z",
+            "policyStrength": "3f4ccccd",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": []
+      },
+      "name": "partial-cancellation"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3eee147b",
+            "score": "3f8745d1",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3eee147b",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bdcccccf",
+            "deltaRequested": "bdcccccd",
+            "reason": "stable:avoid",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ecccccd",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "00000000"
+          },
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3eee147b",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3c75c290",
+            "deltaRequested": "3c75c28f",
+            "reason": "stable_pattern",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3ecccccd",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "00000000"
+          }
+        ],
+        "netConfidenceDelta": "bdae147c",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "id": "h",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Stable",
+            "strength": "3f000000",
+            "support": 3
+          }
+        ]
+      },
+      "name": "volatility-cancellation"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0a5e36",
+            "score": "3f9d3c83",
+            "stability": "40400000",
+            "volatility": "3f07cb92"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f0a5e36",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3d3a5e0f",
+            "deltaRequested": "3d3a5e36",
+            "reason": "stable:prefer",
+            "sourceId": "s",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3f07cb92",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bb95182a"
+          },
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f0a5e36",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bd61477f",
+            "deltaRequested": "bd6147ae",
+            "reason": "rejected_pattern:counterevidence=7",
+            "sourceId": "s",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3f07cb92",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3e0a3d6f"
+          }
+        ],
+        "netConfidenceDelta": "bc1ba5c0",
+        "netVolatilityDelta": "3e0594ae"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "s",
+            "policyStrength": "3f68f5c3",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": [
+          {
+            "causeBeliefId": null,
+            "counterevidence": 7,
+            "effectBeliefId": "a",
+            "id": "s",
+            "state": "Rejected",
+            "strength": "3dcccccd",
+            "support": 1
+          }
+        ]
+      },
+      "name": "shared-source-id"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f2147ae",
+            "score": "3fb745d1",
+            "stability": "40400000",
+            "volatility": "3eb73190"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f2147ae",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3d1adbb2",
+            "deltaRequested": "3d4ccccd",
+            "reason": "stable:prefer",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3eb73190",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bba3d70a"
+          },
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f2147ae",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3cacd25c",
+            "deltaRequested": "3ce48e8a",
+            "reason": "stable_pattern",
+            "sourceId": "a",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3eb73190",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bc985f07"
+          },
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f2147ae",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3cacd25c",
+            "deltaRequested": "3ce48e8a",
+            "reason": "stable_pattern",
+            "sourceId": "b",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3eb73190",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bc985f07"
+          }
+        ],
+        "netConfidenceDelta": "3da3d708",
+        "netVolatilityDelta": "bd2cd9e8"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "h",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["a"]
+          }
+        ],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 0,
+            "effectBeliefId": null,
+            "id": "a",
+            "state": "Stable",
+            "strength": "3f6e147b",
+            "support": 3
+          },
+          {
+            "causeBeliefId": null,
+            "counterevidence": 0,
+            "effectBeliefId": "a",
+            "id": "b",
+            "state": "Stable",
+            "strength": "3f6e147b",
+            "support": 3
+          }
+        ]
+      },
+      "name": "mixed-clipped"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f03d16c",
+            "score": "3f95cb12",
+            "stability": "40400000",
+            "volatility": "3f07979c"
+          },
+          {
+            "beliefId": "b",
+            "confidence": "3f6631f9",
+            "score": "3ea22ed8",
+            "stability": "41100000",
+            "volatility": "3def34d6"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 1,
+        "beliefsTouched": 2,
+        "entries": [
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f03d16c",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "3c9d4959",
+            "deltaRequested": "3c9d4952",
+            "reason": "candidate:prefer",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3f07979c",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "bb51b714"
+          },
+          {
+            "beliefId": "a",
+            "confidenceAfter": "3f03d16c",
+            "confidenceBefore": "3f0ccccd",
+            "deltaApplied": "bd5e5abd",
+            "deltaRequested": "bd5e5ab2",
+            "reason": "rejected_pattern:counterevidence=6",
+            "sourceId": "c",
+            "sourceKind": "causal",
+            "stabilityAfter": "40400000",
+            "stabilityBefore": "40400000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3f07979c",
+            "volatilityBefore": "3ecccccd",
+            "volatilityDeltaApplied": "3e080bb1"
+          },
+          {
+            "beliefId": "b",
+            "confidenceAfter": "3f6631f9",
+            "confidenceBefore": "3f6147ae",
+            "deltaApplied": "3c9d4960",
+            "deltaRequested": "3c9d4952",
+            "reason": "candidate:prefer",
+            "sourceId": "h",
+            "sourceKind": "policy",
+            "stabilityAfter": "41100000",
+            "stabilityBefore": "41100000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3def34d6",
+            "volatilityBefore": "3df5c28f",
+            "volatilityDeltaApplied": "bb51b720"
+          }
+        ],
+        "netConfidenceDelta": "bc8222c0",
+        "netVolatilityDelta": "3e017dfa"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": "3f0ccccd",
+            "score": "3fa00000",
+            "stability": "40400000",
+            "volatility": "3ecccccd"
+          },
+          {
+            "beliefId": "b",
+            "confidence": "3f6147ae",
+            "score": "3e9eb852",
+            "stability": "41100000",
+            "volatility": "3df5c28f"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "h",
+            "policyStrength": "3f23d70a",
+            "state": "Candidate",
+            "triggerBeliefIds": ["a", "b"]
+          }
+        ],
+        "patterns": [
+          {
+            "causeBeliefId": "a",
+            "counterevidence": 6,
+            "effectBeliefId": null,
+            "id": "c",
+            "state": "Rejected",
+            "strength": "00000000",
+            "support": 1
+          }
+        ]
+      },
+      "name": "opposite-targets"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "",
+            "confidence": "3e9eb852",
+            "score": "3f41396f",
+            "stability": "40e00000",
+            "volatility": "3f108313"
+          },
+          {
+            "beliefId": "𐀀",
+            "confidence": "3f47ae14",
+            "score": "3f6f9db2",
+            "stability": "40a00000",
+            "volatility": "3d6ecbfc"
+          }
+        ],
+        "beliefsBoosted": 2,
+        "beliefsDampened": 0,
+        "beliefsTouched": 2,
+        "entries": [
+          {
+            "beliefId": "",
+            "confidenceAfter": "3e9eb852",
+            "confidenceBefore": "3e6b851f",
+            "deltaApplied": "bc299d8d",
+            "deltaRequested": "bc36d86f",
+            "reason": "candidate:warn",
+            "sourceId": "",
+            "sourceKind": "policy",
+            "stabilityAfter": "40e00000",
+            "stabilityBefore": "40e00000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3f108313",
+            "volatilityBefore": "3f19999a",
+            "volatilityDeltaApplied": "3bcb295c"
+          },
+          {
+            "beliefId": "",
+            "confidenceAfter": "3e9eb852",
+            "confidenceBefore": "3e6b851f",
+            "deltaApplied": "3d1bc8e7",
+            "deltaRequested": "3d27ef9e",
+            "reason": "stable:prefer",
+            "sourceId": "𐀀",
+            "sourceKind": "policy",
+            "stabilityAfter": "40e00000",
+            "stabilityBefore": "40e00000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3f108313",
+            "volatilityBefore": "3f19999a",
+            "volatilityDeltaApplied": "bb865949"
+          },
+          {
+            "beliefId": "",
+            "confidenceAfter": "3e9eb852",
+            "confidenceBefore": "3e6b851f",
+            "deltaApplied": "3cd64c8f",
+            "deltaRequested": "3ce703af",
+            "reason": "stable_pattern",
+            "sourceId": "",
+            "sourceKind": "causal",
+            "stabilityAfter": "40e00000",
+            "stabilityBefore": "40e00000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3f108313",
+            "volatilityBefore": "3f19999a",
+            "volatilityDeltaApplied": "bc9a0273"
+          },
+          {
+            "beliefId": "",
+            "confidenceAfter": "3e9eb852",
+            "confidenceBefore": "3e6b851f",
+            "deltaApplied": "3cd64c8f",
+            "deltaRequested": "3ce703af",
+            "reason": "stable_pattern",
+            "sourceId": "𐀀",
+            "sourceKind": "causal",
+            "stabilityAfter": "40e00000",
+            "stabilityBefore": "40e00000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3f108313",
+            "volatilityBefore": "3f19999a",
+            "volatilityDeltaApplied": "bc9a0273"
+          },
+          {
+            "beliefId": "𐀀",
+            "confidenceAfter": "3f47ae14",
+            "confidenceBefore": "3f333333",
+            "deltaApplied": "3d09ef62",
+            "deltaRequested": "3d27ef9e",
+            "reason": "stable:prefer",
+            "sourceId": "𐀀",
+            "sourceKind": "policy",
+            "stabilityAfter": "40a00000",
+            "stabilityBefore": "40a00000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3d6ecbfc",
+            "volatilityBefore": "3dcccccd",
+            "volatilityDeltaApplied": "bb86594b"
+          },
+          {
+            "beliefId": "𐀀",
+            "confidenceAfter": "3f47ae14",
+            "confidenceBefore": "3f333333",
+            "deltaApplied": "3cbdbeae",
+            "deltaRequested": "3ce703af",
+            "reason": "stable_pattern",
+            "sourceId": "",
+            "sourceKind": "causal",
+            "stabilityAfter": "40a00000",
+            "stabilityBefore": "40a00000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3d6ecbfc",
+            "volatilityBefore": "3dcccccd",
+            "volatilityDeltaApplied": "bc9a0275"
+          },
+          {
+            "beliefId": "𐀀",
+            "confidenceAfter": "3f47ae14",
+            "confidenceBefore": "3f333333",
+            "deltaApplied": "3cbdbeae",
+            "deltaRequested": "3ce703af",
+            "reason": "stable_pattern",
+            "sourceId": "𐀀",
+            "sourceKind": "causal",
+            "stabilityAfter": "40a00000",
+            "stabilityBefore": "40a00000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3d6ecbfc",
+            "volatilityBefore": "3dcccccd",
+            "volatilityDeltaApplied": "bc9a0275"
+          }
+        ],
+        "netConfidenceDelta": "3e23d709",
+        "netVolatilityDelta": "bd9e1b07"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "",
+            "confidence": "3e6b851f",
+            "score": "3f0f5c29",
+            "stability": "40e00000",
+            "volatility": "3f19999a"
+          },
+          {
+            "beliefId": "𐀀",
+            "confidence": "3f333333",
+            "score": "3f570a3d",
+            "stability": "40a00000",
+            "volatility": "3dcccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Warn",
+            "id": "",
+            "policyStrength": "3f1eb852",
+            "state": "Candidate",
+            "triggerBeliefIds": [""]
+          },
+          {
+            "actionKind": "Prefer",
+            "id": "𐀀",
+            "policyStrength": "3f51eb85",
+            "state": "Stable",
+            "triggerBeliefIds": ["", "𐀀"]
+          }
+        ],
+        "patterns": [
+          {
+            "causeBeliefId": "",
+            "counterevidence": 0,
+            "effectBeliefId": "𐀀",
+            "id": "",
+            "state": "Stable",
+            "strength": "3f70a3d7",
+            "support": 4
+          },
+          {
+            "causeBeliefId": "𐀀",
+            "counterevidence": 0,
+            "effectBeliefId": "",
+            "id": "𐀀",
+            "state": "Stable",
+            "strength": "3f70a3d7",
+            "support": 4
+          }
+        ]
+      },
+      "name": "utf8-multi-source"
+    }
+  ],
+  "observations": [
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "b",
+            "confidence": "3d4ccccd",
+            "score": "3d4ccccd",
+            "stability": "00000000",
+            "volatility": "3c23d70a"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "b",
+            "confidenceAfter": "3d4ccccd",
+            "confidenceBefore": "00000000",
+            "deltaApplied": "3d4ccccd",
+            "deltaRequested": "bdcccccd",
+            "reason": "stable:avoid",
+            "sourceId": "p",
+            "sourceKind": "policy",
+            "stabilityAfter": "00000000",
+            "stabilityBefore": "00000000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3c23d70a",
+            "volatilityBefore": "00000000",
+            "volatilityDeltaApplied": "3c23d70a"
+          }
+        ],
+        "netConfidenceDelta": "3d4ccccd",
+        "netVolatilityDelta": "3c23d70a"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "b",
+            "confidence": "00000000",
+            "score": "00000000",
+            "stability": "00000000",
+            "volatility": "00000000"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "id": "p",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["b"]
+          }
+        ],
+        "patterns": []
+      },
+      "issue": "UP-100",
+      "name": "floor-from-zero"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "b",
+            "confidence": "3d4ccccd",
+            "score": "3d4ccccc",
+            "stability": "00000000",
+            "volatility": "3f028f5c"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "b",
+            "confidenceAfter": "3d4ccccd",
+            "confidenceBefore": "3c23d70a",
+            "deltaApplied": "3d23d70a",
+            "deltaRequested": "bdcccccd",
+            "reason": "stable:avoid",
+            "sourceId": "p",
+            "sourceKind": "policy",
+            "stabilityAfter": "00000000",
+            "stabilityBefore": "00000000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3f028f5c",
+            "volatilityBefore": "3f000000",
+            "volatilityDeltaApplied": "3c23d700"
+          }
+        ],
+        "netConfidenceDelta": "3d23d70a",
+        "netVolatilityDelta": "3c23d700"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "b",
+            "confidence": "3c23d70a",
+            "score": "3c23d70a",
+            "stability": "00000000",
+            "volatility": "3f000000"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "id": "p",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["b"]
+          }
+        ],
+        "patterns": []
+      },
+      "issue": "UP-100",
+      "name": "floor-from-low"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "b",
+            "confidence": "3d4ccccd",
+            "score": "3d4ccccd",
+            "stability": "00000000",
+            "volatility": "00000000"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "b",
+            "confidenceAfter": "3d4ccccd",
+            "confidenceBefore": "00000000",
+            "deltaApplied": "00000000",
+            "deltaRequested": "80000000",
+            "reason": "stable:avoid",
+            "sourceId": "p",
+            "sourceKind": "policy",
+            "stabilityAfter": "00000000",
+            "stabilityBefore": "00000000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "00000000",
+            "volatilityBefore": "00000000",
+            "volatilityDeltaApplied": "00000000"
+          }
+        ],
+        "netConfidenceDelta": "3d4ccccd",
+        "netVolatilityDelta": "00000000"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "b",
+            "confidence": "00000000",
+            "score": "00000000",
+            "stability": "00000000",
+            "volatility": "00000000"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "id": "p",
+            "policyStrength": "00000000",
+            "state": "Stable",
+            "triggerBeliefIds": ["b"]
+          }
+        ],
+        "patterns": []
+      },
+      "issue": "UP-100",
+      "name": "floor-without-pressure"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "b",
+            "confidence": "3d4ccccd",
+            "score": "3d4ccccc",
+            "stability": "00000000",
+            "volatility": "3e995811"
+          }
+        ],
+        "beliefsBoosted": 1,
+        "beliefsDampened": 0,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "b",
+            "confidenceAfter": "3d4ccccd",
+            "confidenceBefore": "3c23d70a",
+            "deltaApplied": "3d23d70a",
+            "deltaRequested": "3ba3d70b",
+            "reason": "stable:prefer",
+            "sourceId": "p",
+            "sourceKind": "policy",
+            "stabilityAfter": "00000000",
+            "stabilityBefore": "00000000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3e995811",
+            "volatilityBefore": "3e99999a",
+            "volatilityDeltaApplied": "ba031200"
+          }
+        ],
+        "netConfidenceDelta": "3d23d70a",
+        "netVolatilityDelta": "ba031200"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "b",
+            "confidence": "3c23d70a",
+            "score": "3c23d70a",
+            "stability": "00000000",
+            "volatility": "3e99999a"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "p",
+            "policyStrength": "3dcccccd",
+            "state": "Stable",
+            "triggerBeliefIds": ["b"]
+          }
+        ],
+        "patterns": []
+      },
+      "issue": "UP-100",
+      "name": "floor-exceeds-boost"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "b",
+            "confidence": "3f800000",
+            "score": "3f800000",
+            "stability": "00000000",
+            "volatility": "3e47ae15"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "b",
+            "confidenceAfter": "3f800000",
+            "confidenceBefore": "3f800000",
+            "deltaApplied": "00000000",
+            "deltaRequested": "3d4ccccd",
+            "reason": "stable:prefer",
+            "sourceId": "p",
+            "sourceKind": "policy",
+            "stabilityAfter": "00000000",
+            "stabilityBefore": "00000000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3e47ae15",
+            "volatilityBefore": "3e4ccccd",
+            "volatilityDeltaApplied": "bba3d700"
+          }
+        ],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "bba3d700"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "b",
+            "confidence": "3f800000",
+            "score": "3f800000",
+            "stability": "00000000",
+            "volatility": "3e4ccccd"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "id": "p",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["b"]
+          }
+        ],
+        "patterns": []
+      },
+      "issue": "UP-101",
+      "name": "relief-at-ceiling"
+    },
+    {
+      "expected": {
+        "beliefs": [
+          {
+            "beliefId": "b",
+            "confidence": "3d4ccccd",
+            "score": "3d4ccccd",
+            "stability": "00000000",
+            "volatility": "3f028f5c"
+          }
+        ],
+        "beliefsBoosted": 0,
+        "beliefsDampened": 1,
+        "beliefsTouched": 1,
+        "entries": [
+          {
+            "beliefId": "b",
+            "confidenceAfter": "3d4ccccd",
+            "confidenceBefore": "3d4ccccd",
+            "deltaApplied": "00000000",
+            "deltaRequested": "bdcccccd",
+            "reason": "stable:avoid",
+            "sourceId": "p",
+            "sourceKind": "policy",
+            "stabilityAfter": "00000000",
+            "stabilityBefore": "00000000",
+            "stabilityDeltaApplied": "00000000",
+            "volatilityAfter": "3f028f5c",
+            "volatilityBefore": "3f000000",
+            "volatilityDeltaApplied": "3c23d700"
+          }
+        ],
+        "netConfidenceDelta": "00000000",
+        "netVolatilityDelta": "3c23d700"
+      },
+      "input": {
+        "beliefs": [
+          {
+            "beliefId": "b",
+            "confidence": "3d4ccccd",
+            "score": "3d4ccccd",
+            "stability": "00000000",
+            "volatility": "3f000000"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "id": "p",
+            "policyStrength": "3f800000",
+            "state": "Stable",
+            "triggerBeliefIds": ["b"]
+          }
+        ],
+        "patterns": []
+      },
+      "issue": "UP-101",
+      "name": "increase-at-floor"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/belief.rs:L1868-L2045",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

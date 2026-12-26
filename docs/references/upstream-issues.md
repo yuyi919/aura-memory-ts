@@ -798,3 +798,43 @@
 - [belief.rs:L1354-L1360](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1354-L1360) 写的是 0.60。实际默认模式为 [belief.rs:L147-L151](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L147-L151) 的 Standard，[belief.rs:L1437-L1454](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1437-L1454) 调用 [belief.rs:L620-L623](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L620-L623)，读取 [belief.rs:L52-L63](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L52-L63) 的 0.15。
 - [原始阈值对照](../../fixtures/golden/phase-4/claim-diagnostics.json) 在并集 10,000 位时，共享 1,499 位不成组，共享 1,500 位成组。`threshold-comment` 的实际文本仅为 `3e92e88a`（约 0.287），也成组。[真实文字边界](../../fixtures/golden/phase-4/claim-groups.json) 进一步覆盖 0.15 两侧与等值。
 - [ADR 0065](../adr/0065-maintenance-claim-groups.md) 保留运行时默认值和 f32 的大于等于比较。标签相同且相似度越过门槛只意味着可能相关，不能证明是同一事实。
+
+## UP-100
+
+### 置信度下限能把负向反馈变成增强
+
+- [belief.rs:L77-L81](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L77-L81) 与 [belief.rs:L1975-L1977](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1975-L1977) 对调整结果无条件套用 0.05 下限。[belief.rs:L3261-L3306](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L3261-L3306) 的负向测试只从 0.82 开始。
+- [原始反馈](../../fixtures/golden/phase-4/layer-feedback.json) 中 `floor-from-zero`、`floor-from-low` 用 Avoid 要求降低 0.10，初始 0、0.01 都升到 0.05。`floor-without-pressure` 强度为零也升到 0.05。`floor-exceeds-boost` 从 0.01 仅请求约 +0.005，却升到 0.05。
+- [ADR 0066](../adr/0066-layer-feedback.md) 以原置信度和 0.05 的较小值为本轮下限。低于下限时不再降低，正向只按实际请求限幅增加。
+
+## UP-101
+
+### 只有波动变化也会被报告成削弱
+
+- [belief.rs:L1986-L1988](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1986-L1988) 允许只有波动变化的条目入账，[belief.rs:L2005-L2012](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L2005-L2012) 把置信度未升高的所有变更计作降低。
+- [原始反馈](../../fixtures/golden/phase-4/layer-feedback.json) 的 `relief-at-ceiling` 中，Prefer 使波动由约 0.2 降为 0.195，置信度保持 1，削弱计数却为 1。`increase-at-floor` 的负向信号也只改变波动。
+- [ADR 0066](../adr/0066-layer-feedback.md) 保留触及次数与波动明细。只有置信度严格升降才计对应方向。触及减去升降之和得到仅波动变化的数量。
+
+## UP-102
+
+### 同一组反馈的最终置信度随哈希表顺序改变
+
+- [belief.rs:L1883-L1899](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1883-L1899) 和 [belief.rs:L1918-L1928](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1918-L1928) 遍历两个哈希表，[belief.rs:L1963-L1970](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1963-L1970) 按遍历顺序累加 f32，[belief.rs:L2005-L2007](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L2005-L2007) 再按目标哈希表顺序汇总。逐项舍入使结果依赖顺序。
+- [五个策略来源](../../scripts/fixtures/feedback-order.rs) 重建 8,192 次，实际收集到全部 120 种排列。[原始位型](../../fixtures/golden/phase-4/feedback-order.json) 的最终置信度为 `3db95810` 或 `3db95811`，净变化分别为 `bd0d4fe0` 和 `bd0d4fde`。只保存去重结果，未把出现频率作为契约。
+- [ADR 0066](../adr/0066-layer-feedback.md) 先策略后因果，各按来源 ID 的 UTF-8 字节顺序，同样按目标 ID 顺序汇总。测试枚举 120 种输入排列，逐位对照 Rust 排序分支。
+
+## UP-103
+
+### 置信度接近零时有限分数会被更新成无穷大
+
+- [belief.rs:L1990-L1995](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1990-L1995) 先将新旧置信度相除，再乘旧分数。f32 比值可在乘法之前溢出。
+- [次正规数实验](../../fixtures/golden/phase-4/feedback-order.json) 从 `score = confidence = 0x00000001` 的 f32 位型出发，强度 1 的 Prefer 得到 `confidence = 0x3d4ccccd`，分数却为正无穷 `0x7f800000`。这里直接构造引擎状态，未测真实业务频率。
+- [ADR 0066](../adr/0066-layer-feedback.md) 保留可表示的 f32 运算。仅当中间比值溢出时用较宽的比值完成乘法，结果仍舍入到 f32。最终仍不有限则拒绝本次预览。
+
+## UP-104
+
+### 极小变化的净值不能从来源分摊相加还原
+
+- [belief.rs:L1986-L1988](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1986-L1988) 在两项变化都严格小于 f32 的 EPSILON 时才跳过。[belief.rs:L2014-L2024](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L2014-L2024) 只在请求总量的绝对值严格大于 EPSILON 时计算比例，避免在接近相消时除以极小的数。
+- [边界实测](../../fixtures/golden/phase-4/layer-feedback.json) 中 `confidence-epsilon-at` 单来源净变化为 `34000000`，来源分摊为 0。`volatility-epsilon-at` 的波动变化为 `b4000000`，来源分摊也为 0。
+- [ADR 0066](../adr/0066-layer-feedback.md) 将此项作为数值边界保留，兼容性检查覆盖阈值两侧。报告按目标的前后值和净变化核账，来源分摊仅供解释。
