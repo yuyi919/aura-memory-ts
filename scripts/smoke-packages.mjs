@@ -155,6 +155,10 @@ try {
       Reflect.deleteProperty(Object.prototype,"limit")
     }
     assert.equal(inheritedLimitReads, 0)
+    import { reviewScheduledTasks } from ${memory}
+    const dayWindow={namespace:"lab",at:"2026-02-28T10:00:00Z",taskTag:"t",tasks:[{id:"a",namespace:"lab",content:"todo",tags:["t"],status:"active",completed:null,description:null,dueDate:"2026-02-28T22:00:00Z",salience:1,strength:1}]}
+    assert.deepEqual(reviewScheduledTasks(dayWindow),{reminders:["Due today: todo"],blockers:[],overdueCount:0})
+    assert.throws(()=>reviewScheduledTasks({...dayWindow,namespace:"other"}))
     for(const k of ["indexLiveNodes","serendipity","knowledgeGaps","decisionConflicts","healthRows","relationshipInsights","truncateScalars"]) assert.equal(k in (await import(${memory})),false)
 
     assert.equal("readInsightWindow" in (await import(${memory})),false)
@@ -553,6 +557,14 @@ try {
     const trendHistory:MaintenanceTrendSummary=historyReport.trends
     const reflectionDigest:ReflectionDigest=historyReport.digest
     const recentSummaries:readonly ReflectionSummary[]=historyReport.recent
+    import { reviewScheduledTasks,type ScheduledTask,type ScheduleWindow,type ScheduledTaskReview } from ${memory}
+    const scheduled:readonly ScheduledTask[]=[]
+    const schedule:ScheduleWindow={namespace:"lab",at:"2026-02-28T10:00:00Z",taskTag:"t",tasks:scheduled}
+    const taskReview:ScheduledTaskReview=reviewScheduledTasks(schedule)
+    // @ts-expect-error the reference clock is explicit
+    reviewScheduledTasks({namespace:"lab",taskTag:"t",tasks:scheduled})
+    // @ts-expect-error a finding alone cannot be interpreted as a task
+    reviewScheduledTasks({...schedule,tasks:taskReview.blockers})
     // @ts-expect-error reading a history requires an explicit scope
     summarizeMaintenanceHistory({cycles:maintenanceCycles})
     // @ts-expect-error a digest is not a history of measurements
@@ -996,6 +1008,9 @@ try {
       import {summarizeMaintenanceHistory} from ${memory}
       const emptyHistory=summarizeMaintenanceHistory({namespaces:["lab"],cycles:[]})
       if(emptyHistory.digest.totalFindings||emptyHistory.trends.snapshotCount) throw new Error("unexpected maintenance history")
+      import {reviewScheduledTasks} from ${memory}
+      const scheduled=reviewScheduledTasks({namespace:"lab",at:"2026-02-28T12:00:00Z",taskTag:"t",tasks:[]})
+      if(scheduled.reminders.length||scheduled.overdueCount)throw new Error("unexpected scheduled task")
 
 
 

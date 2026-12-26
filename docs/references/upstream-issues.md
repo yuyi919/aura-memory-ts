@@ -620,3 +620,43 @@
 - [maintenance_service.rs:L1001-L1053](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L1001-L1053) 从无序映射收集类别，以高严重性数量、出现次数、平均分为序，三个值都相同时没有稳定的最终顺序，随后只保留 12 类。
 - [原始观测](../../fixtures/golden/phase-4/maintenance-history.json) 的 `observations` 各重建 256 次。`equal-kind-order` 同时出现 `a,z` 和 `z,a`。`equal-kind-cutoff` 在前十一类分数严格不同时，第十二名可能是 `a` 或 `z`。这会影响报告包含的类别。
 - [ADR 0058](../adr/0058-maintenance-history.md) 只在三项统计相同时按类别名 UTF-8 升序破同分，在截断前确定顺序。保留原有分类、f32 累加和分数，发现列表的稳定同分顺序不变。
+
+## UP-078
+
+### 今天尚未到时的任务被报告为高危逾期
+
+- [maintenance_service.rs:L786-L838](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L786-L838) 排除未来日期却包括当日。[background_brain.rs:L1133-L1152](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1133-L1152) 和 [aura.rs:L9268-L9281](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L9268-L9281) 只有早于今天才算逾期。
+- [原始对照](../../fixtures/golden/phase-4/maintenance-schedule.json) 在 2026-02-28 12:00 UTC 重放 `today-future-high`。19:00 才到期，提醒为今天到期，时间线列为即将到期，反思却以高严重性报告逾期 0 天。午夜样本也报告零天。
+- [ADR 0059](../adr/0059-scheduled-task-review.md) 按原版提醒与时间线一致的严格日界判断。同日可提醒，不能成为逾期阻塞项。
+
+## UP-079
+
+### 只有日历日期的过期任务在反思中消失
+
+- [maintenance_service.rs:L798-L805](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L798-L805) 只尝试 RFC 3339。[background_brain.rs:L1117-L1133](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1117-L1133) 和 [aura.rs:L8171-L8180](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L8171-L8180) 还接受 Chrono 的 `%Y-%m-%d`。
+- [原始对照](../../fixtures/golden/phase-4/maintenance-schedule.json) 的 `past-date`、`past-short-date`、`past-negative-year` 在提醒和时间线均已逾期，阻塞列表却为空。
+- [ADR 0059](../adr/0059-scheduled-task-review.md) 两种输入复用同一日历日和有效性检查。无效日期仍跳过，不自动顺延。
+
+## UP-080
+
+### 跨午夜的偏移量改变阻塞项日期
+
+- [maintenance_service.rs:L799-L806](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L799-L806) 换成 UTC 后取日期，[background_brain.rs:L1122-L1149](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1122-L1149) 与 [aura.rs:L9268-L9281](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L9268-L9281) 直接取原始偏移下的日历日期。
+- [原始对照](../../fixtures/golden/phase-4/maintenance-schedule.json) 在 2 月 28 日中午 UTC，`tomorrow-in-offset` 的 `2026-03-01T01:00:00+05:00` 同时收到明天到期和逾期零天。`different-overdue-days` 的 2 月 26 日晚 23 时（−04:00）被少计一天。
+- [ADR 0059](../adr/0059-scheduled-task-review.md) 以明确参考时刻的 UTC 日为今天，任务保留原始日历日期。仅适用于日级任务，不改写时间戳或其他精确时间排序。
+
+## UP-081
+
+### 已有完成标记的任务仍被提醒和报告阻塞
+
+- [aura.rs:L8159-L8169](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L8159-L8169) 与 [aura.rs:L9268-L9281](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L9268-L9281) 会识别独立完成标志。[background_brain.rs:L1107-L1116](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1107-L1116) 和 [maintenance_service.rs:L788-L798](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L788-L798) 只检查 `status`。
+- [原始对照](../../fixtures/golden/phase-4/maintenance-schedule.json) 的三组 `active-completed-*` 同时提供 `active` 与 `completed` 的 `true`、`1` 或 `yes`。项目时间线均不计逾期，另两条路径仍然报警。
+- [ADR 0059](../adr/0059-scheduled-task-review.md) 保留原始字符串，按上游精确匹配。明确的完成信号优先，两个输出同时跳过该任务。
+
+## UP-082
+
+### 三条同分任务的阻塞名单与提醒顺序随重建改变
+
+- [background_brain.rs:L1156-L1161](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1156-L1161) 和 [maintenance_service.rs:L832-L839](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L832-L839) 保留散列表中的同分顺序。后者只选前两条。[maintenance_service.rs:L942-L950](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L942-L950) 在各组截断后才计算 `total_findings` 和 `capped`，无法据此推断真实逾期总数。
+- [原始对照](../../fixtures/golden/phase-4/maintenance-schedule.json) 的 `tied-over-budget` 重建 256 次，观察到六种不同顺序。始终只保留两项且 `capped=false`。
+- [ADR 0059](../adr/0059-scheduled-task-review.md) 两处并列均按 ID 的 UTF-8 顺序决定，保留阻塞上限两条。另返回截断前的 `overdueCount`，不改变历史报告的原有计数含义。

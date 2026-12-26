@@ -1669,3 +1669,44 @@ for name in maintenance-history; do
 done
 pnpm exec vp test run maintenance-history
 ```
+
+## Phase 4 计划任务
+
+[固定时钟生成器](maintenance-schedule.rs)在临时目录提取完整任务提醒、反思摘要和项目时间线里的日期判定。以 `2026-02-28T12:00:00Z` 代替三个路径中的 `Utc::now()`。时间线只对已选中的单条任务调用完成标记与日期逻辑，不构造项目图。反思传入空矛盾与默认趋势，所以仅产生阻塞项。所有输入和输出里的 f32 用 8 位十六进制位串。
+
+每个样本以独立哈希映射运行 256 次。正常样本只接受唯一结果。`observations` 保留所有不同的视图，各视图内的顺序原样保留。三条同分任务要求实测出六种变体。[日期扫描](schedule-dates.rs)另输出 19,695 组不重复的输入、真实提醒与项目时间线的逾期标志，[TS 比对脚本](schedule-dates.mjs)校验提示全文和是否逾期。扫描不计入 Golden 数量。
+
+```sh
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+mkdir -p "$work/examples/schedule"
+{ sed -n '69,71p;74p;774,981p' "$work/src/maintenance_service.rs" | sed 's/chrono::Utc::now()/fixed_now()/g'; echo '}'; } > "$work/examples/schedule/reflection.rs"
+sed -n '1101,1162p' "$work/src/background_brain.rs" | sed 's/chrono::Utc::now()/fixed_now()/g' > "$work/examples/schedule/reminders.rs"
+{ echo 'impl MaintenanceService {'; sed -n '8159,8180p' "$work/src/aura.rs"; echo 'fn timeline(rec: &Record) -> (bool,bool) {'
+  sed -n '9235,9236p;9268,9281p' "$work/src/aura.rs" | sed 's/chrono::Utc::now()/fixed_now()/g'
+  echo '(overdue, upcoming) } }'
+} > "$work/examples/schedule/timeline.rs"
+for name in maintenance-schedule; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+cp scripts/fixtures/schedule-dates.rs "$work/examples/"
+for threads in 1 4; do
+  RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+    --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+    --example schedule-dates > "$work/dates-$threads.jsonl"
+done
+cmp "$work/dates-1.jsonl" "$work/dates-4.jsonl"
+node scripts/fixtures/schedule-dates.mjs < "$work/dates-1.jsonl"
+pnpm exec vp test run maintenance-schedule
+```

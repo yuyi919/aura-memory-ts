@@ -1074,3 +1074,9 @@ const { trends, digest, recent } = summarizeMaintenanceHistory({
 ```
 
 按写入顺序传入，从旧到新。`trends.recent` 留最后 32 轮。为恢复窗口首轮准确的纠正增量，若有前一轮应一起传入。反思最多保留 16 轮，默认读取最近 8 轮。`recent` 从新到旧返回，`digest` 按原始写入顺序累计同一窗口。这个函数不会保存历史。见 [ADR 0058](../../docs/adr/0058-maintenance-history.md)。
+
+### 计划任务提醒和逾期阻塞项
+
+`reviewScheduledTasks({ namespace, at, taskTag, tasks })` 接收同一授权域中的 `ScheduledTask[]`。使用显式 RFC 3339 时刻 `at` 的 UTC 日期作为今天。到期日接受 RFC 3339 或日期，保留任务原文所写的日历日。缺失的 `status`、`completed`、`dueDate` 或 `description` 传 `null`，宿主自行提供任务标签（上游默认 `scheduled-task`）。
+
+只检查带指定标签、`status` 为 `active` 且没有明确完成标记的任务。今天和明天到期会提醒，只有早于今天才可能产生阻塞项。`reminders` 保留全部命中的提醒，`blockers` 按独立分数取前两条，`overdueCount` 表示全部已逾期任务数。这个入口只返回展示数据，不安排通知或写回。见 [ADR 0059](../../docs/adr/0059-scheduled-task-review.md)。

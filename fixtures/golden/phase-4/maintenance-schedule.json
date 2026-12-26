@@ -1,0 +1,2262 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": []
+      },
+      "name": "empty"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.80, strength 0.40.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["custom"],
+            "score": "4019999a",
+            "severity": "high",
+            "title": "Overdue task remains active: Check custom"
+          }
+        ],
+        "reminders": ["Overdue: Check custom (was due 2026-02-27)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "follow-up",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check standard",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "standard",
+            "namespace": "lab",
+            "salience": "3f666666",
+            "status": "active",
+            "strength": "3dcccccd",
+            "tags": ["scheduled-task"]
+          },
+          {
+            "completed": null,
+            "content": "Check custom",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "custom",
+            "namespace": "lab",
+            "salience": "3f4ccccd",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["work", "follow-up"]
+          }
+        ]
+      },
+      "name": "custom-tag"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check untagged",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "untagged",
+            "namespace": "lab",
+            "salience": "3f4ccccd",
+            "status": "active",
+            "strength": "3f000000",
+            "tags": []
+          }
+        ]
+      },
+      "name": "untagged"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check wrong-tag",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "wrong-tag",
+            "namespace": "lab",
+            "salience": "3f4ccccd",
+            "status": "active",
+            "strength": "3f000000",
+            "tags": ["Scheduled-task"]
+          }
+        ]
+      },
+      "name": "wrong-tag"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check no-status",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "no-status",
+            "namespace": "lab",
+            "salience": "3f4ccccd",
+            "status": null,
+            "strength": "3f000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "no-status"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check no-date",
+            "description": null,
+            "dueDate": null,
+            "id": "no-date",
+            "namespace": "lab",
+            "salience": "3f4ccccd",
+            "status": "active",
+            "strength": "3f000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "no-date"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check state",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "state",
+            "namespace": "lab",
+            "salience": "3f4ccccd",
+            "status": "pending",
+            "strength": "3f000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "status-pending"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check state",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "state",
+            "namespace": "lab",
+            "salience": "3f4ccccd",
+            "status": "Active",
+            "strength": "3f000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "status-Active"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check state",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "state",
+            "namespace": "lab",
+            "salience": "3f4ccccd",
+            "status": "done",
+            "strength": "3f000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "status-done"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check state",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "state",
+            "namespace": "lab",
+            "salience": "3f4ccccd",
+            "status": "closed",
+            "strength": "3f000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "status-closed"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check state",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "state",
+            "namespace": "lab",
+            "salience": "3f4ccccd",
+            "status": "completed",
+            "strength": "3f000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "status-completed"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check non-date",
+            "description": null,
+            "dueDate": "next Friday",
+            "id": "non-date",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "non-date"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check invalid-day",
+            "description": null,
+            "dueDate": "2026-02-29",
+            "id": "invalid-day",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "invalid-day"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check invalid-leap-year",
+            "description": null,
+            "dueDate": "1900-02-29T12:00:00Z",
+            "id": "invalid-leap-year",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "invalid-leap-year"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 730 day(s), salience 0.35, strength 0.40.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["leap-year"],
+            "score": "4436bccc",
+            "severity": "high",
+            "title": "Overdue task remains active: Check leap-year"
+          }
+        ],
+        "reminders": ["Overdue: Check leap-year (was due 2024-02-29)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check leap-year",
+            "description": null,
+            "dueDate": "2024-02-29T12:00:00Z",
+            "id": "leap-year",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "leap-year"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check invalid-hour",
+            "description": null,
+            "dueDate": "2026-02-27T24:00:00Z",
+            "id": "invalid-hour",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "invalid-hour"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check missing-zone",
+            "description": null,
+            "dueDate": "2026-02-27T12:00:00",
+            "id": "missing-zone",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "missing-zone"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": ["Due tomorrow: Check tomorrow-start"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check tomorrow-start",
+            "description": null,
+            "dueDate": "2026-03-01T00:00:00Z",
+            "id": "tomorrow-start",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "tomorrow-start"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": ["Due tomorrow: Check tomorrow-end"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check tomorrow-end",
+            "description": null,
+            "dueDate": "2026-03-01T23:59:59.999999999Z",
+            "id": "tomorrow-end",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "tomorrow-end"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check day-after-tomorrow",
+            "description": null,
+            "dueDate": "2026-03-02T00:00:00Z",
+            "id": "day-after-tomorrow",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "day-after-tomorrow"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": ["Due today: Check date-today"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check date-today",
+            "description": null,
+            "dueDate": "2026-02-28",
+            "id": "date-today",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "date-today"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": ["Due tomorrow: Check date-tomorrow"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check date-tomorrow",
+            "description": null,
+            "dueDate": "2026-03-01",
+            "id": "date-tomorrow",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "date-tomorrow"
+    },
+    {
+      "expected": {
+        "blockers": [],
+        "reminders": []
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check date-after-tomorrow",
+            "description": null,
+            "dueDate": "2026-03-02",
+            "id": "date-after-tomorrow",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "date-after-tomorrow"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.35, strength 0.40.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["offset-same-day"],
+            "score": "3ff9999a",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check offset-same-day"
+          }
+        ],
+        "reminders": ["Overdue: Check offset-same-day (was due 2026-02-27)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check offset-same-day",
+            "description": null,
+            "dueDate": "2026-02-27T11:45:00+05:30",
+            "id": "offset-same-day",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "offset-same-day"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.35, strength 0.40.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["unicode-minus"],
+            "score": "3ff9999a",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check unicode-minus"
+          }
+        ],
+        "reminders": ["Overdue: Check unicode-minus (was due 2026-02-27)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check unicode-minus",
+            "description": null,
+            "dueDate": "2026-02-27T11:45:00−04:00",
+            "id": "unicode-minus",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "unicode-minus"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.35, strength 0.40.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["lowercase"],
+            "score": "3ff9999a",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check lowercase"
+          }
+        ],
+        "reminders": ["Overdue: Check lowercase (was due 2026-02-27)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check lowercase",
+            "description": null,
+            "dueDate": "2026-02-27t10:00:00.1234567891z",
+            "id": "lowercase",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "lowercase"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.35, strength 0.40.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["space-and-leap-second"],
+            "score": "3ff9999a",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check space-and-leap-second"
+          }
+        ],
+        "reminders": ["Overdue: Check space-and-leap-second (was due 2026-02-27)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check space-and-leap-second",
+            "description": null,
+            "dueDate": "2026-02-27 23:59:60Z",
+            "id": "space-and-leap-second",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "space-and-leap-second"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.35, strength 0.40.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["one-day"],
+            "score": "3ff9999a",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check one-day"
+          }
+        ],
+        "reminders": ["Overdue: Check one-day (was due 2026-02-27)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check one-day",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "one-day",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "one-day"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 2 day(s), salience 0.35, strength 0.40.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["two-days"],
+            "score": "403ccccc",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check two-days"
+          }
+        ],
+        "reminders": ["Overdue: Check two-days (was due 2026-02-26)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check two-days",
+            "description": null,
+            "dueDate": "2026-02-26T00:00:00Z",
+            "id": "two-days",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "two-days"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 3 day(s), salience 0.35, strength 0.40.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["three-days"],
+            "score": "407ccccc",
+            "severity": "high",
+            "title": "Overdue task remains active: Check three-days"
+          }
+        ],
+        "reminders": ["Overdue: Check three-days (was due 2026-02-25)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check three-days",
+            "description": null,
+            "dueDate": "2026-02-25T23:59:59Z",
+            "id": "three-days",
+            "namespace": "lab",
+            "salience": "3eb33333",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "three-days"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.70, strength 0.55.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["below-high"],
+            "score": "40099999",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check below-high"
+          }
+        ],
+        "reminders": ["Overdue: Check below-high (was due 2026-02-27)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check below-high",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "below-high",
+            "namespace": "lab",
+            "salience": "3f333332",
+            "status": "active",
+            "strength": "3f0ccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "below-high"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.70, strength 0.55.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["at-high"],
+            "score": "4009999a",
+            "severity": "high",
+            "title": "Overdue task remains active: Check at-high"
+          }
+        ],
+        "reminders": ["Overdue: Check at-high (was due 2026-02-27)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check at-high",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "at-high",
+            "namespace": "lab",
+            "salience": "3f333333",
+            "status": "active",
+            "strength": "3f0ccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "at-high"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.70, strength 0.55.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["above-high"],
+            "score": "4009999a",
+            "severity": "high",
+            "title": "Overdue task remains active: Check above-high"
+          }
+        ],
+        "reminders": ["Overdue: Check above-high (was due 2026-02-27)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check above-high",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "above-high",
+            "namespace": "lab",
+            "salience": "3f333334",
+            "status": "active",
+            "strength": "3f0ccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "above-high"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.62, strength 0.88.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["round-to-even"],
+            "score": "3fe00000",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check round-to-even"
+          }
+        ],
+        "reminders": ["Overdue: Check round-to-even (was due 2026-02-27)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check round-to-even",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "round-to-even",
+            "namespace": "lab",
+            "salience": "3f200000",
+            "status": "active",
+            "strength": "3f600000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "round-to-even"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.00, strength 0.00.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["zero-strength"],
+            "score": "40000000",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check zero-strength"
+          }
+        ],
+        "reminders": ["Overdue: Check zero-strength (was due 2026-02-27)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check zero-strength",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "zero-strength",
+            "namespace": "lab",
+            "salience": "00000000",
+            "status": "active",
+            "strength": "00000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "zero-strength"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 1.00, strength 1.00.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["full-strength"],
+            "score": "40000000",
+            "severity": "high",
+            "title": "Overdue task remains active: Check full-strength"
+          }
+        ],
+        "reminders": ["Overdue: Check full-strength (was due 2026-02-27)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check full-strength",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "full-strength",
+            "namespace": "lab",
+            "salience": "3f800000",
+            "status": "active",
+            "strength": "3f800000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "full-strength"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.61, strength 0.20.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["preview-56"],
+            "score": "401a3d71",
+            "severity": "medium",
+            "title": "Overdue task remains active: 测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测🧪"
+          }
+        ],
+        "reminders": [
+          "Overdue: 测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测🧪 (was due 2026-02-27)"
+        ]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测🧪",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "preview-56",
+            "namespace": "lab",
+            "salience": "3f1c28f6",
+            "status": "active",
+            "strength": "3e4ccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "preview-56"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.61, strength 0.20.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["preview-57"],
+            "score": "401a3d71",
+            "severity": "medium",
+            "title": "Overdue task remains active: 测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测🧪..."
+          }
+        ],
+        "reminders": [
+          "Overdue: 测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测🧪尾 (was due 2026-02-27)"
+        ]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测测🧪尾",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "preview-57",
+            "namespace": "lab",
+            "salience": "3f1c28f6",
+            "status": "active",
+            "strength": "3e4ccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "preview-57"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.61, strength 0.20.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["description"],
+            "score": "401a3d71",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check description"
+          }
+        ],
+        "reminders": ["Overdue: Review notes (was due 2026-02-27)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check description",
+            "description": "Review notes",
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "description",
+            "namespace": "lab",
+            "salience": "3f1c28f6",
+            "status": "active",
+            "strength": "3e4ccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "description"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.61, strength 0.20.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["empty-description"],
+            "score": "401a3d71",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check empty-description"
+          }
+        ],
+        "reminders": ["Overdue:  (was due 2026-02-27)"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check empty-description",
+            "description": "",
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "empty-description",
+            "namespace": "lab",
+            "salience": "3f1c28f6",
+            "status": "active",
+            "strength": "3e4ccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "empty-description"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 4 day(s), salience 0.10, strength 0.75.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["oldest"],
+            "score": "408b3333",
+            "severity": "high",
+            "title": "Overdue task remains active: Check oldest"
+          },
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.65, strength 0.00.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["weak"],
+            "score": "4029999a",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check weak"
+          }
+        ],
+        "reminders": [
+          "Overdue: Check weak (was due 2026-02-27)",
+          "Overdue: Check recent (was due 2026-02-27)",
+          "Overdue: Check strong (was due 2026-02-26)",
+          "Overdue: Check oldest (was due 2026-02-24)"
+        ]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check recent",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "recent",
+            "namespace": "lab",
+            "salience": "3f000000",
+            "status": "active",
+            "strength": "3f400000",
+            "tags": ["scheduled-task"]
+          },
+          {
+            "completed": null,
+            "content": "Check oldest",
+            "description": null,
+            "dueDate": "2026-02-24T18:00:00Z",
+            "id": "oldest",
+            "namespace": "lab",
+            "salience": "3dcccccd",
+            "status": "active",
+            "strength": "3f400000",
+            "tags": ["scheduled-task"]
+          },
+          {
+            "completed": null,
+            "content": "Check weak",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "weak",
+            "namespace": "lab",
+            "salience": "3f266666",
+            "status": "active",
+            "strength": "00000000",
+            "tags": ["scheduled-task"]
+          },
+          {
+            "completed": null,
+            "content": "Check strong",
+            "description": null,
+            "dueDate": "2026-02-26T14:00:00Z",
+            "id": "strong",
+            "namespace": "lab",
+            "salience": "3ecccccd",
+            "status": "active",
+            "strength": "3f800000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "distinct-scores-over-budget"
+    },
+    {
+      "expected": {
+        "blockers": [
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.10, strength 0.30.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["low"],
+            "score": "3fe66666",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check low"
+          },
+          {
+            "detail": "Task is overdue by 1 day(s), salience 0.50, strength 0.90.",
+            "kind": "repeated_blocker",
+            "namespace": "lab",
+            "relatedIds": ["boosted"],
+            "score": "3fcccccd",
+            "severity": "medium",
+            "title": "Overdue task remains active: Check boosted"
+          }
+        ],
+        "reminders": [
+          "Overdue: Check boosted (was due 2026-02-27)",
+          "Due today: Check today",
+          "Overdue: Check low (was due 2026-02-27)",
+          "Due tomorrow: Check later",
+          "Due tomorrow: Check another"
+        ]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check later",
+            "description": null,
+            "dueDate": "2026-03-01T00:00:00Z",
+            "id": "later",
+            "namespace": "lab",
+            "salience": "3f800000",
+            "status": "active",
+            "strength": "3dcccccd",
+            "tags": ["scheduled-task"]
+          },
+          {
+            "completed": null,
+            "content": "Check low",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "low",
+            "namespace": "lab",
+            "salience": "3dcccccd",
+            "status": "active",
+            "strength": "3e99999a",
+            "tags": ["scheduled-task"]
+          },
+          {
+            "completed": null,
+            "content": "Check today",
+            "description": null,
+            "dueDate": "2026-02-28",
+            "id": "today",
+            "namespace": "lab",
+            "salience": "3f19999a",
+            "status": "active",
+            "strength": "3ecccccd",
+            "tags": ["scheduled-task"]
+          },
+          {
+            "completed": null,
+            "content": "Check outside",
+            "description": null,
+            "dueDate": "2026-03-02",
+            "id": "outside",
+            "namespace": "lab",
+            "salience": "3f59999a",
+            "status": "active",
+            "strength": "00000000",
+            "tags": ["scheduled-task"]
+          },
+          {
+            "completed": null,
+            "content": "Check boosted",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "boosted",
+            "namespace": "lab",
+            "salience": "3f000000",
+            "status": "active",
+            "strength": "3f666666",
+            "tags": ["scheduled-task"]
+          },
+          {
+            "completed": null,
+            "content": "Check another",
+            "description": null,
+            "dueDate": "2026-03-01",
+            "id": "another",
+            "namespace": "lab",
+            "salience": "3f333333",
+            "status": "active",
+            "strength": "3f4ccccd",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "name": "mixed-priorities"
+    }
+  ],
+  "observations": [
+    {
+      "expected": [
+        {
+          "blockers": [
+            {
+              "detail": "Task is overdue by 0 day(s), salience 0.25, strength 0.50.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["today-midnight"],
+              "score": "3f400000",
+              "severity": "low",
+              "title": "Overdue task remains active: Check today-midnight"
+            }
+          ],
+          "capped": false,
+          "reminders": ["Due today: Check today-midnight"],
+          "timeline": [
+            {
+              "id": "today-midnight",
+              "overdue": false,
+              "upcoming": true
+            }
+          ],
+          "totalFindings": 1
+        }
+      ],
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check today-midnight",
+            "description": null,
+            "dueDate": "2026-02-28T00:00:00Z",
+            "id": "today-midnight",
+            "namespace": "lab",
+            "salience": "3e800000",
+            "status": "active",
+            "strength": "3f000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "issue": "UP-078",
+      "name": "today-midnight"
+    },
+    {
+      "expected": [
+        {
+          "blockers": [
+            {
+              "detail": "Task is overdue by 0 day(s), salience 0.85, strength 0.50.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["today-future-high"],
+              "score": "3faccccd",
+              "severity": "high",
+              "title": "Overdue task remains active: Check today-future-high"
+            }
+          ],
+          "capped": false,
+          "reminders": ["Due today: Check today-future-high"],
+          "timeline": [
+            {
+              "id": "today-future-high",
+              "overdue": false,
+              "upcoming": true
+            }
+          ],
+          "totalFindings": 1
+        }
+      ],
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check today-future-high",
+            "description": null,
+            "dueDate": "2026-02-28T19:00:00Z",
+            "id": "today-future-high",
+            "namespace": "lab",
+            "salience": "3f59999a",
+            "status": "active",
+            "strength": "3f000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "issue": "UP-078",
+      "name": "today-future-high"
+    },
+    {
+      "expected": [
+        {
+          "blockers": [],
+          "capped": false,
+          "reminders": ["Overdue: Check past-date (was due 2026-02-27)"],
+          "timeline": [
+            {
+              "id": "past-date",
+              "overdue": true,
+              "upcoming": false
+            }
+          ],
+          "totalFindings": 0
+        }
+      ],
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check past-date",
+            "description": null,
+            "dueDate": "2026-02-27",
+            "id": "past-date",
+            "namespace": "lab",
+            "salience": "3f000000",
+            "status": "active",
+            "strength": "3f000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "issue": "UP-079",
+      "name": "past-date"
+    },
+    {
+      "expected": [
+        {
+          "blockers": [],
+          "capped": false,
+          "reminders": ["Overdue: Check past-short-date (was due 2026-02-07)"],
+          "timeline": [
+            {
+              "id": "past-short-date",
+              "overdue": true,
+              "upcoming": false
+            }
+          ],
+          "totalFindings": 0
+        }
+      ],
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check past-short-date",
+            "description": null,
+            "dueDate": " 2026-2-7",
+            "id": "past-short-date",
+            "namespace": "lab",
+            "salience": "3f000000",
+            "status": "active",
+            "strength": "3f000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "issue": "UP-079",
+      "name": "past-short-date"
+    },
+    {
+      "expected": [
+        {
+          "blockers": [],
+          "capped": false,
+          "reminders": ["Overdue: Check past-negative-year (was due -0001-01-01)"],
+          "timeline": [
+            {
+              "id": "past-negative-year",
+              "overdue": true,
+              "upcoming": false
+            }
+          ],
+          "totalFindings": 0
+        }
+      ],
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check past-negative-year",
+            "description": null,
+            "dueDate": "-0001-01-01",
+            "id": "past-negative-year",
+            "namespace": "lab",
+            "salience": "3f000000",
+            "status": "active",
+            "strength": "3f000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "issue": "UP-079",
+      "name": "past-negative-year"
+    },
+    {
+      "expected": [
+        {
+          "blockers": [
+            {
+              "detail": "Task is overdue by 0 day(s), salience 0.50, strength 0.50.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["tomorrow-in-offset"],
+              "score": "3f800000",
+              "severity": "low",
+              "title": "Overdue task remains active: Check tomorrow-in-offset"
+            }
+          ],
+          "capped": false,
+          "reminders": ["Due tomorrow: Check tomorrow-in-offset"],
+          "timeline": [
+            {
+              "id": "tomorrow-in-offset",
+              "overdue": false,
+              "upcoming": true
+            }
+          ],
+          "totalFindings": 1
+        }
+      ],
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check tomorrow-in-offset",
+            "description": null,
+            "dueDate": "2026-03-01T01:00:00+05:00",
+            "id": "tomorrow-in-offset",
+            "namespace": "lab",
+            "salience": "3f000000",
+            "status": "active",
+            "strength": "3f000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "issue": "UP-080",
+      "name": "tomorrow-in-offset"
+    },
+    {
+      "expected": [
+        {
+          "blockers": [
+            {
+              "detail": "Task is overdue by 0 day(s), salience 0.50, strength 0.50.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["yesterday-in-offset"],
+              "score": "3f800000",
+              "severity": "low",
+              "title": "Overdue task remains active: Check yesterday-in-offset"
+            }
+          ],
+          "capped": false,
+          "reminders": ["Overdue: Check yesterday-in-offset (was due 2026-02-27)"],
+          "timeline": [
+            {
+              "id": "yesterday-in-offset",
+              "overdue": true,
+              "upcoming": false
+            }
+          ],
+          "totalFindings": 1
+        }
+      ],
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check yesterday-in-offset",
+            "description": null,
+            "dueDate": "2026-02-27T23:00:00-04:00",
+            "id": "yesterday-in-offset",
+            "namespace": "lab",
+            "salience": "3f000000",
+            "status": "active",
+            "strength": "3f000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "issue": "UP-080",
+      "name": "yesterday-in-offset"
+    },
+    {
+      "expected": [
+        {
+          "blockers": [
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.50, strength 0.50.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["different-overdue-days"],
+              "score": "40000000",
+              "severity": "medium",
+              "title": "Overdue task remains active: Check different-overdue-days"
+            }
+          ],
+          "capped": false,
+          "reminders": ["Overdue: Check different-overdue-days (was due 2026-02-26)"],
+          "timeline": [
+            {
+              "id": "different-overdue-days",
+              "overdue": true,
+              "upcoming": false
+            }
+          ],
+          "totalFindings": 1
+        }
+      ],
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Check different-overdue-days",
+            "description": null,
+            "dueDate": "2026-02-26T23:00:00-04:00",
+            "id": "different-overdue-days",
+            "namespace": "lab",
+            "salience": "3f000000",
+            "status": "active",
+            "strength": "3f000000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "issue": "UP-080",
+      "name": "different-overdue-days"
+    },
+    {
+      "expected": [
+        {
+          "blockers": [
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.80, strength 0.25.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["finished"],
+              "score": "40233333",
+              "severity": "high",
+              "title": "Overdue task remains active: Check finished"
+            }
+          ],
+          "capped": false,
+          "reminders": ["Overdue: Check finished (was due 2026-02-27)"],
+          "timeline": [
+            {
+              "id": "finished",
+              "overdue": false,
+              "upcoming": false
+            }
+          ],
+          "totalFindings": 1
+        }
+      ],
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": "true",
+            "content": "Check finished",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "finished",
+            "namespace": "lab",
+            "salience": "3f4ccccd",
+            "status": "active",
+            "strength": "3e800000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "issue": "UP-081",
+      "name": "active-completed-true"
+    },
+    {
+      "expected": [
+        {
+          "blockers": [
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.80, strength 0.25.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["finished"],
+              "score": "40233333",
+              "severity": "high",
+              "title": "Overdue task remains active: Check finished"
+            }
+          ],
+          "capped": false,
+          "reminders": ["Overdue: Check finished (was due 2026-02-27)"],
+          "timeline": [
+            {
+              "id": "finished",
+              "overdue": false,
+              "upcoming": false
+            }
+          ],
+          "totalFindings": 1
+        }
+      ],
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": "1",
+            "content": "Check finished",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "finished",
+            "namespace": "lab",
+            "salience": "3f4ccccd",
+            "status": "active",
+            "strength": "3e800000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "issue": "UP-081",
+      "name": "active-completed-1"
+    },
+    {
+      "expected": [
+        {
+          "blockers": [
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.80, strength 0.25.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["finished"],
+              "score": "40233333",
+              "severity": "high",
+              "title": "Overdue task remains active: Check finished"
+            }
+          ],
+          "capped": false,
+          "reminders": ["Overdue: Check finished (was due 2026-02-27)"],
+          "timeline": [
+            {
+              "id": "finished",
+              "overdue": false,
+              "upcoming": false
+            }
+          ],
+          "totalFindings": 1
+        }
+      ],
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": "yes",
+            "content": "Check finished",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "finished",
+            "namespace": "lab",
+            "salience": "3f4ccccd",
+            "status": "active",
+            "strength": "3e800000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "issue": "UP-081",
+      "name": "active-completed-yes"
+    },
+    {
+      "expected": [
+        {
+          "blockers": [
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.50, strength 0.25.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["z"],
+              "score": "40100000",
+              "severity": "medium",
+              "title": "Overdue task remains active: Latin"
+            },
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.50, strength 0.25.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": [""],
+              "score": "40100000",
+              "severity": "medium",
+              "title": "Overdue task remains active: Private use"
+            }
+          ],
+          "capped": false,
+          "reminders": [
+            "Overdue: Latin (was due 2026-02-27)",
+            "Overdue: Private use (was due 2026-02-27)",
+            "Overdue: Supplementary (was due 2026-02-27)"
+          ],
+          "timeline": [
+            {
+              "id": "z",
+              "overdue": true,
+              "upcoming": false
+            },
+            {
+              "id": "",
+              "overdue": true,
+              "upcoming": false
+            },
+            {
+              "id": "𐀀",
+              "overdue": true,
+              "upcoming": false
+            }
+          ],
+          "totalFindings": 2
+        },
+        {
+          "blockers": [
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.50, strength 0.25.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["z"],
+              "score": "40100000",
+              "severity": "medium",
+              "title": "Overdue task remains active: Latin"
+            },
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.50, strength 0.25.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["𐀀"],
+              "score": "40100000",
+              "severity": "medium",
+              "title": "Overdue task remains active: Supplementary"
+            }
+          ],
+          "capped": false,
+          "reminders": [
+            "Overdue: Latin (was due 2026-02-27)",
+            "Overdue: Supplementary (was due 2026-02-27)",
+            "Overdue: Private use (was due 2026-02-27)"
+          ],
+          "timeline": [
+            {
+              "id": "z",
+              "overdue": true,
+              "upcoming": false
+            },
+            {
+              "id": "",
+              "overdue": true,
+              "upcoming": false
+            },
+            {
+              "id": "𐀀",
+              "overdue": true,
+              "upcoming": false
+            }
+          ],
+          "totalFindings": 2
+        },
+        {
+          "blockers": [
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.50, strength 0.25.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": [""],
+              "score": "40100000",
+              "severity": "medium",
+              "title": "Overdue task remains active: Private use"
+            },
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.50, strength 0.25.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["z"],
+              "score": "40100000",
+              "severity": "medium",
+              "title": "Overdue task remains active: Latin"
+            }
+          ],
+          "capped": false,
+          "reminders": [
+            "Overdue: Private use (was due 2026-02-27)",
+            "Overdue: Latin (was due 2026-02-27)",
+            "Overdue: Supplementary (was due 2026-02-27)"
+          ],
+          "timeline": [
+            {
+              "id": "z",
+              "overdue": true,
+              "upcoming": false
+            },
+            {
+              "id": "",
+              "overdue": true,
+              "upcoming": false
+            },
+            {
+              "id": "𐀀",
+              "overdue": true,
+              "upcoming": false
+            }
+          ],
+          "totalFindings": 2
+        },
+        {
+          "blockers": [
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.50, strength 0.25.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": [""],
+              "score": "40100000",
+              "severity": "medium",
+              "title": "Overdue task remains active: Private use"
+            },
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.50, strength 0.25.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["𐀀"],
+              "score": "40100000",
+              "severity": "medium",
+              "title": "Overdue task remains active: Supplementary"
+            }
+          ],
+          "capped": false,
+          "reminders": [
+            "Overdue: Private use (was due 2026-02-27)",
+            "Overdue: Supplementary (was due 2026-02-27)",
+            "Overdue: Latin (was due 2026-02-27)"
+          ],
+          "timeline": [
+            {
+              "id": "z",
+              "overdue": true,
+              "upcoming": false
+            },
+            {
+              "id": "",
+              "overdue": true,
+              "upcoming": false
+            },
+            {
+              "id": "𐀀",
+              "overdue": true,
+              "upcoming": false
+            }
+          ],
+          "totalFindings": 2
+        },
+        {
+          "blockers": [
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.50, strength 0.25.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["𐀀"],
+              "score": "40100000",
+              "severity": "medium",
+              "title": "Overdue task remains active: Supplementary"
+            },
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.50, strength 0.25.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["z"],
+              "score": "40100000",
+              "severity": "medium",
+              "title": "Overdue task remains active: Latin"
+            }
+          ],
+          "capped": false,
+          "reminders": [
+            "Overdue: Supplementary (was due 2026-02-27)",
+            "Overdue: Latin (was due 2026-02-27)",
+            "Overdue: Private use (was due 2026-02-27)"
+          ],
+          "timeline": [
+            {
+              "id": "z",
+              "overdue": true,
+              "upcoming": false
+            },
+            {
+              "id": "",
+              "overdue": true,
+              "upcoming": false
+            },
+            {
+              "id": "𐀀",
+              "overdue": true,
+              "upcoming": false
+            }
+          ],
+          "totalFindings": 2
+        },
+        {
+          "blockers": [
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.50, strength 0.25.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": ["𐀀"],
+              "score": "40100000",
+              "severity": "medium",
+              "title": "Overdue task remains active: Supplementary"
+            },
+            {
+              "detail": "Task is overdue by 1 day(s), salience 0.50, strength 0.25.",
+              "kind": "repeated_blocker",
+              "namespace": "lab",
+              "relatedIds": [""],
+              "score": "40100000",
+              "severity": "medium",
+              "title": "Overdue task remains active: Private use"
+            }
+          ],
+          "capped": false,
+          "reminders": [
+            "Overdue: Supplementary (was due 2026-02-27)",
+            "Overdue: Private use (was due 2026-02-27)",
+            "Overdue: Latin (was due 2026-02-27)"
+          ],
+          "timeline": [
+            {
+              "id": "z",
+              "overdue": true,
+              "upcoming": false
+            },
+            {
+              "id": "",
+              "overdue": true,
+              "upcoming": false
+            },
+            {
+              "id": "𐀀",
+              "overdue": true,
+              "upcoming": false
+            }
+          ],
+          "totalFindings": 2
+        }
+      ],
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "namespace": "lab",
+        "taskTag": "scheduled-task",
+        "tasks": [
+          {
+            "completed": null,
+            "content": "Supplementary",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "𐀀",
+            "namespace": "lab",
+            "salience": "3f000000",
+            "status": "active",
+            "strength": "3e800000",
+            "tags": ["scheduled-task"]
+          },
+          {
+            "completed": null,
+            "content": "Latin",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "z",
+            "namespace": "lab",
+            "salience": "3f000000",
+            "status": "active",
+            "strength": "3e800000",
+            "tags": ["scheduled-task"]
+          },
+          {
+            "completed": null,
+            "content": "Private use",
+            "description": null,
+            "dueDate": "2026-02-27T23:59:59Z",
+            "id": "",
+            "namespace": "lab",
+            "salience": "3f000000",
+            "status": "active",
+            "strength": "3e800000",
+            "tags": ["scheduled-task"]
+          }
+        ]
+      },
+      "issue": "UP-082",
+      "name": "tied-over-budget"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/maintenance_service.rs:L774-L839",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

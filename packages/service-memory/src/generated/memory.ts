@@ -1173,6 +1173,35 @@ export const MaintenanceHistoryReport = Schema.Struct({
 });
 export type MaintenanceHistoryReport = typeof MaintenanceHistoryReport.Type;
 
+export const ScheduledTask = Schema.Struct({
+  id: Schema.String,
+  namespace: Schema.String,
+  content: Schema.String,
+  tags: Schema.Array(Schema.String),
+  status: Schema.Union([Schema.String, Schema.Null]),
+  dueDate: Schema.Union([Schema.String, Schema.Null]),
+  completed: Schema.Union([Schema.String, Schema.Null]),
+  description: Schema.Union([Schema.String, Schema.Null]),
+  salience: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+  strength: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+});
+export type ScheduledTask = typeof ScheduledTask.Type;
+
+export const ScheduleWindow = Schema.Struct({
+  namespace: Schema.String,
+  at: Schema.String,
+  taskTag: Schema.String,
+  tasks: Schema.Array(ScheduledTask),
+});
+export type ScheduleWindow = typeof ScheduleWindow.Type;
+
+export const ScheduledTaskReview = Schema.Struct({
+  reminders: Schema.Array(Schema.String),
+  blockers: Schema.Array(ReflectionFinding),
+  overdueCount: Schema.Int,
+});
+export type ScheduledTaskReview = typeof ScheduledTaskReview.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 
