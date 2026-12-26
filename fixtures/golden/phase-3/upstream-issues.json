@@ -335,6 +335,44 @@
         ]
       },
       "issue": "UP-018"
+    },
+    {
+      "expected": { "hypotheses": 2, "state": "Unresolved" },
+      "input": { "relation": "contradicts" },
+      "issue": "UP-019"
+    },
+    {
+      "expected": { "hypotheses": 2, "state": "Unresolved" },
+      "input": { "relation": "non_conflicting" },
+      "issue": "UP-019"
+    },
+    {
+      "expected": { "hypotheses": 2, "state": "Unresolved" },
+      "input": { "relation": "not_contradictory" },
+      "issue": "UP-019"
+    },
+    {
+      "expected": { "hypotheses": 1, "state": "Singleton" },
+      "input": { "relation": "supports" },
+      "issue": "UP-019"
+    },
+    {
+      "expected": { "hypotheses": 1, "state": "Singleton" },
+      "input": { "relation": "CONTRADICTS" },
+      "issue": "UP-019"
+    },
+    {
+      "expected": {
+        "confidence": 0.75,
+        "conflictMass": 1.0,
+        "score": 0.0,
+        "stability": 2.0,
+        "state": "Empty",
+        "supportMass": 2.0,
+        "winnerId": null
+      },
+      "input": { "confidence": 0.75, "conflictMass": 1, "cycles": 2, "supportMass": 2 },
+      "issue": "UP-020"
     }
   ],
   "schemaVersion": 1,

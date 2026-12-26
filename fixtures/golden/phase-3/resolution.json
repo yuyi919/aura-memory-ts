@@ -1,0 +1,2551 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.0,
+        "conflictMass": 0.0,
+        "hypotheses": [],
+        "namespace": "lab",
+        "score": 0.0,
+        "stability": 0.0,
+        "state": "empty",
+        "supportMass": 0.0,
+        "winnerId": null
+      },
+      "input": {
+        "contradictions": [],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "empty"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.4000000059604645,
+        "conflictMass": 9.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.4000000059604645,
+            "conflictMass": 9.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.0,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.0,
+        "stability": 1.0,
+        "state": "singleton",
+        "supportMass": 0.0,
+        "winnerId": "f843ef29a4c636c5"
+      },
+      "input": {
+        "contradictions": [],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.4000000059604645,
+              "conflictMass": 9,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "single-zero-score"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.6499999761581421,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.6499999761581421,
+            "conflictMass": 0.0,
+            "consistency": 0.8888888955116272,
+            "id": "33952a915a809653",
+            "prototypeRecordIds": ["a", "b"],
+            "recency": 1.0,
+            "score": 0.5777777433395386,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.5777777433395386,
+        "stability": 8.0,
+        "state": "singleton",
+        "supportMass": 0.0,
+        "winnerId": "33952a915a809653"
+      },
+      "input": {
+        "contradictions": [],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.4000000059604645,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": {
+          "beliefId": "claim",
+          "namespace": "lab",
+          "stability": 7.0,
+          "winnerId": "33952a915a809653"
+        }
+      },
+      "name": "singleton-stays"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.6499999761581421,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.6499999761581421,
+            "conflictMass": 0.0,
+            "consistency": 0.8888888955116272,
+            "id": "33952a915a809653",
+            "prototypeRecordIds": ["a", "b"],
+            "recency": 1.0,
+            "score": 0.5777777433395386,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.5777777433395386,
+        "stability": 1.0,
+        "state": "singleton",
+        "supportMass": 0.0,
+        "winnerId": "33952a915a809653"
+      },
+      "input": {
+        "contradictions": [],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.4000000059604645,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": {
+          "beliefId": "claim",
+          "namespace": "lab",
+          "stability": 7.0,
+          "winnerId": "f843ef29a4c636c5"
+        }
+      },
+      "name": "singleton-changed-set"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.6000000238418579,
+        "conflictMass": 5.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.6000000238418579,
+            "conflictMass": 5.0,
+            "consistency": 0.9259259104728699,
+            "id": "33952a915a809653",
+            "prototypeRecordIds": ["a", "b"],
+            "recency": 1.0,
+            "score": 0.9238616824150085,
+            "supportMass": 5.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.9238616824150085,
+        "stability": 1.0,
+        "state": "singleton",
+        "supportMass": 5.0,
+        "winnerId": "33952a915a809653"
+      },
+      "input": {
+        "contradictions": [],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.800000011920929,
+              "conflictMass": 2,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 2
+            },
+            {
+              "confidence": 0.4000000059604645,
+              "conflictMass": 3,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 3
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "equal-masses-merge"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.8999999761581421,
+        "conflictMass": 2.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.20000000298023224,
+            "conflictMass": 2.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.0,
+            "supportMass": 1.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.10000000149011612,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.10000000149011612,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.8999999761581421,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "cbe1a09d6eb38d11",
+            "prototypeRecordIds": ["c"],
+            "recency": 1.0,
+            "score": 3.6400699615478516,
+            "supportMass": 20.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 3.6400699615478516,
+        "stability": 0.0,
+        "state": "unresolved",
+        "supportMass": 21.0,
+        "winnerId": null
+      },
+      "input": {
+        "contradictions": [],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "c",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 20
+            },
+            {
+              "confidence": 0.10000000149011612,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.20000000298023224,
+              "conflictMass": 2,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 1
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": {
+          "beliefId": "claim",
+          "namespace": "lab",
+          "stability": 3.0,
+          "winnerId": "cbe1a09d6eb38d11"
+        }
+      },
+      "name": "mass-without-direction"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 1.0,
+        "conflictMass": 16777216.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.0,
+            "conflictMass": 16777216.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.0,
+            "supportMass": 16777216.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 1.0,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 1.0,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 1.0,
+        "stability": 0.0,
+        "state": "unresolved",
+        "supportMass": 16777216.0,
+        "winnerId": null
+      },
+      "input": {
+        "contradictions": [],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.0,
+              "conflictMass": 16777217,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 16777216
+            },
+            {
+              "confidence": 1.0,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "u32-mass-before-rounding"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.800000011920929,
+        "conflictMass": 7.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.20000000298023224,
+            "conflictMass": 7.0,
+            "consistency": 0.9803921580314636,
+            "id": "2667cecdb82848c4",
+            "prototypeRecordIds": ["a", "c"],
+            "recency": 1.0,
+            "score": 0.0,
+            "supportMass": 1.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.800000011920929,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.800000011920929,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.800000011920929,
+        "stability": 1.0,
+        "state": "resolved",
+        "supportMass": 1.0,
+        "winnerId": "bb6d446452b237a5"
+      },
+      "input": {
+        "contradictions": [],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.30000001192092896,
+              "conflictMass": 7,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 1
+            },
+            {
+              "confidence": 0.10000000149011612,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "c",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.800000011920929,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": ["b"],
+        "previous": null
+      },
+      "name": "semantic-before-mass"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.5,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.5,
+            "conflictMass": 0.0,
+            "consistency": 0.8474575877189636,
+            "id": "33952a915a809653",
+            "prototypeRecordIds": ["a", "b"],
+            "recency": 1.0,
+            "score": 0.4237287938594818,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.4237287938594818,
+        "stability": 1.0,
+        "state": "singleton",
+        "supportMass": 0.0,
+        "winnerId": "33952a915a809653"
+      },
+      "input": {
+        "contradictions": [],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.800000011920929,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.20000000298023224,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": ["b", "a"],
+        "previous": null
+      },
+      "name": "all-semantic-opponents"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.8999999761581421,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.20000000298023224,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.20000000298023224,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.8999999761581421,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.8999999761581421,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.8999999761581421,
+        "stability": 1.0,
+        "state": "resolved",
+        "supportMass": 0.0,
+        "winnerId": "bb6d446452b237a5"
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.20000000298023224,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "one-way"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.8999999761581421,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.20000000298023224,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.20000000298023224,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.8999999761581421,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.8999999761581421,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.8999999761581421,
+        "stability": 1.0,
+        "state": "resolved",
+        "supportMass": 0.0,
+        "winnerId": "bb6d446452b237a5"
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "b",
+            "right": "a"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.20000000298023224,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "reverse-edge"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.8999999761581421,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.20000000298023224,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.20000000298023224,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.8999999761581421,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.8999999761581421,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.8999999761581421,
+        "stability": 1.0,
+        "state": "resolved",
+        "supportMass": 0.0,
+        "winnerId": "bb6d446452b237a5"
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "b",
+            "right": "a"
+          },
+          {
+            "left": "a",
+            "right": "b"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.20000000298023224,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "both-directions"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.4000000059604645,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 1.0,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 0.1353352814912796,
+            "score": 0.1353352814912796,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.4000000059604645,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.4000000059604645,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.4000000059604645,
+        "stability": 1.0,
+        "state": "resolved",
+        "supportMass": 0.0,
+        "winnerId": "bb6d446452b237a5"
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 1.0,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0,
+              "validFrom": 0.0
+            },
+            {
+              "confidence": 0.4000000059604645,
+              "conflictMass": 0,
+              "createdAt": 0.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0,
+              "validFrom": 2419200.0,
+              "validUntil": 2419200.0000000005
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "effective-time-wins"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.8999999761581421,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.20000000298023224,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.20000000298023224,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.8999999761581421,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.8999999761581421,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.8999999761581421,
+        "stability": 9.0,
+        "state": "resolved",
+        "supportMass": 0.0,
+        "winnerId": "bb6d446452b237a5"
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.20000000298023224,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": {
+          "beliefId": "claim",
+          "namespace": "lab",
+          "stability": 8.0,
+          "winnerId": "bb6d446452b237a5"
+        }
+      },
+      "name": "winner-stays"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.8999999761581421,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.20000000298023224,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.20000000298023224,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.8999999761581421,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.8999999761581421,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.8999999761581421,
+        "stability": 16777216.0,
+        "state": "resolved",
+        "supportMass": 0.0,
+        "winnerId": "bb6d446452b237a5"
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.20000000298023224,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": {
+          "beliefId": "claim",
+          "namespace": "lab",
+          "stability": 16777216.0,
+          "winnerId": "bb6d446452b237a5"
+        }
+      },
+      "name": "stability-f32-limit"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.8999999761581421,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.20000000298023224,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.20000000298023224,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.8999999761581421,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.8999999761581421,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.8999999761581421,
+        "stability": 1.0,
+        "state": "resolved",
+        "supportMass": 0.0,
+        "winnerId": "bb6d446452b237a5"
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.20000000298023224,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": {
+          "beliefId": "claim",
+          "namespace": "lab",
+          "stability": 8.0,
+          "winnerId": "f843ef29a4c636c5"
+        }
+      },
+      "name": "winner-changes"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.8100000023841858,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.8100000023841858,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.8100000023841858,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.800000011920929,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.800000011920929,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.8100000023841858,
+        "stability": 0.0,
+        "state": "unresolved",
+        "supportMass": 0.0,
+        "winnerId": null
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.8100000023841858,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.800000011920929,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": {
+          "beliefId": "claim",
+          "namespace": "lab",
+          "stability": 9.0,
+          "winnerId": "f843ef29a4c636c5"
+        }
+      },
+      "name": "near-tie-clears-winner"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.30000001192092896,
+        "conflictMass": 106.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.30000001192092896,
+            "conflictMass": 7.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.0,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.8999999761581421,
+            "conflictMass": 99.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.0,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.0,
+        "stability": 0.0,
+        "state": "unresolved",
+        "supportMass": 0.0,
+        "winnerId": null
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 99,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.30000001192092896,
+              "conflictMass": 7,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": ["a"],
+        "previous": null
+      },
+      "name": "zero-tie-first-confidence"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.5175010561943054,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.5175010561943054,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.5175010561943054,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.44999998807907104,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.44999998807907104,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.5175010561943054,
+        "stability": 0.0,
+        "state": "unresolved",
+        "supportMass": 0.0,
+        "winnerId": null
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.5175010561943054,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.44999998807907104,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "ratio-below"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.5175011157989502,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.5175011157989502,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.5175011157989502,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.44999998807907104,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.44999998807907104,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.5175011157989502,
+        "stability": 1.0,
+        "state": "resolved",
+        "supportMass": 0.0,
+        "winnerId": "f843ef29a4c636c5"
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.5175011157989502,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.44999998807907104,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "ratio-equal"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.517501175403595,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.517501175403595,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.517501175403595,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.44999998807907104,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.44999998807907104,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.517501175403595,
+        "stability": 1.0,
+        "state": "resolved",
+        "supportMass": 0.0,
+        "winnerId": "f843ef29a4c636c5"
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.517501175403595,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.44999998807907104,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "ratio-above"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.7999999523162842,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.7999999523162842,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.7999999523162842,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.699999988079071,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.699999988079071,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.7999999523162842,
+        "stability": 0.0,
+        "state": "unresolved",
+        "supportMass": 0.0,
+        "winnerId": null
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.7999999523162842,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.699999988079071,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "gap-below"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.800000011920929,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.800000011920929,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.800000011920929,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.699999988079071,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.699999988079071,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.800000011920929,
+        "stability": 1.0,
+        "state": "resolved",
+        "supportMass": 0.0,
+        "winnerId": "f843ef29a4c636c5"
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.800000011920929,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.699999988079071,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "gap-above"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.10000000149011612,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.10000000149011612,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.10000000149011612,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.0,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.0,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.10000000149011612,
+        "stability": 1.0,
+        "state": "resolved",
+        "supportMass": 0.0,
+        "winnerId": "f843ef29a4c636c5"
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.10000000149011612,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.0,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "gap-equal-high-ratio"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.75,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.75,
+            "conflictMass": 0.0,
+            "consistency": 0.956937849521637,
+            "id": "2667cecdb82848c4",
+            "prototypeRecordIds": ["a", "c"],
+            "recency": 1.0,
+            "score": 0.7177034020423889,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.10000000149011612,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.10000000149011612,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.7177034020423889,
+        "stability": 1.0,
+        "state": "resolved",
+        "supportMass": 0.0,
+        "winnerId": "2667cecdb82848c4"
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          },
+          {
+            "left": "b",
+            "right": "c"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.6000000238418579,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "c",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.10000000149011612,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "chain"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.75,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.10000000149011612,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.10000000149011612,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.75,
+            "conflictMass": 0.0,
+            "consistency": 0.956937849521637,
+            "id": "2667cecdb82848c4",
+            "prototypeRecordIds": ["a", "c"],
+            "recency": 1.0,
+            "score": 0.7177034020423889,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.7177034020423889,
+        "stability": 4.0,
+        "state": "resolved",
+        "supportMass": 0.0,
+        "winnerId": "2667cecdb82848c4"
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          },
+          {
+            "left": "b",
+            "right": "c"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.6000000238418579,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "c",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.10000000149011612,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": ["a", "b"],
+        "previous": {
+          "beliefId": "claim",
+          "namespace": "lab",
+          "stability": 3.0,
+          "winnerId": "2667cecdb82848c4"
+        }
+      },
+      "name": "chain-seed-flips-sides"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.6000000238418579,
+        "conflictMass": 2.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.44999998807907104,
+            "conflictMass": 0.0,
+            "consistency": 0.9950248599052429,
+            "id": "2667cecdb82848c4",
+            "prototypeRecordIds": ["a", "c"],
+            "recency": 1.0,
+            "score": 0.4477611780166626,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.6000000238418579,
+            "conflictMass": 2.0,
+            "consistency": 0.8474576473236084,
+            "id": "f342e1efd36f001f",
+            "prototypeRecordIds": ["b", "d"],
+            "recency": 1.0,
+            "score": 0.4764080345630646,
+            "supportMass": 1.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.4764080345630646,
+        "stability": 0.0,
+        "state": "unresolved",
+        "supportMass": 1.0,
+        "winnerId": null
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "d"
+          },
+          {
+            "left": "c",
+            "right": "b"
+          },
+          {
+            "left": "a",
+            "right": "b"
+          },
+          {
+            "left": "d",
+            "right": "c"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.30000001192092896,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "d",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 2,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 1
+            },
+            {
+              "confidence": 0.4000000059604645,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.5,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "c",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": ["c"],
+        "previous": null
+      },
+      "name": "even-cycle"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.5,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.5,
+            "conflictMass": 0.0,
+            "consistency": 0.8474575877189636,
+            "id": "25f20834816c5176",
+            "prototypeRecordIds": ["Ａ", "🌱"],
+            "recency": 1.0,
+            "score": 0.4237287938594818,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.10000000149011612,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "9f6047837b4e44ea",
+            "prototypeRecordIds": ["𐀀"],
+            "recency": 1.0,
+            "score": 0.10000000149011612,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.4237287938594818,
+        "stability": 1.0,
+        "state": "resolved",
+        "supportMass": 0.0,
+        "winnerId": "25f20834816c5176"
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "𐀀",
+            "right": "Ａ"
+          },
+          {
+            "left": "🌱",
+            "right": "𐀀"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.10000000149011612,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "𐀀",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.20000000298023224,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "Ａ",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.800000011920929,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "🌱",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": null
+      },
+      "name": "utf8-seed"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.8999999761581421,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.8999999761581421,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 3.136415958404541,
+            "supportMass": 11.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.05000000074505806,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.05000000074505806,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.30000001192092896,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "cbe1a09d6eb38d11",
+            "prototypeRecordIds": ["c"],
+            "recency": 1.0,
+            "score": 0.30000001192092896,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 3.136415958404541,
+        "stability": 0.0,
+        "state": "unresolved",
+        "supportMass": 11.0,
+        "winnerId": null
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          },
+          {
+            "left": "b",
+            "right": "c"
+          },
+          {
+            "left": "c",
+            "right": "a"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.05000000074505806,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 11
+            },
+            {
+              "confidence": 0.30000001192092896,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "c",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": [],
+        "previous": {
+          "beliefId": "claim",
+          "namespace": "lab",
+          "stability": 6.0,
+          "winnerId": "f843ef29a4c636c5"
+        }
+      },
+      "name": "odd-cycle-clears-winner"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.8999999761581421,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.20000000298023224,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.20000000298023224,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.20000000298023224,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.20000000298023224,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.30000001192092896,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "cbe1a09d6eb38d11",
+            "prototypeRecordIds": ["c"],
+            "recency": 1.0,
+            "score": 0.30000001192092896,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.8999999761581421,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "69bc50a7f23d6cb2",
+            "prototypeRecordIds": ["d"],
+            "recency": 1.0,
+            "score": 0.8999999761581421,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.8999999761581421,
+        "stability": 0.0,
+        "state": "unresolved",
+        "supportMass": 0.0,
+        "winnerId": null
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "a",
+            "right": "b"
+          },
+          {
+            "left": "b",
+            "right": "c"
+          },
+          {
+            "left": "c",
+            "right": "a"
+          },
+          {
+            "left": "c",
+            "right": "d"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "d",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.30000001192092896,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "c",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.20000000298023224,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.20000000298023224,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": ["b"],
+        "previous": null
+      },
+      "name": "odd-cycle-with-tail"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.8999999761581421,
+        "conflictMass": 0.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.15000000596046448,
+            "conflictMass": 0.0,
+            "consistency": 0.9950248599052429,
+            "id": "e2f6218b285ef90",
+            "prototypeRecordIds": ["a", "d"],
+            "recency": 1.0,
+            "score": 0.1492537409067154,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.10000000149011612,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "cbe1a09d6eb38d11",
+            "prototypeRecordIds": ["c"],
+            "recency": 1.0,
+            "score": 0.10000000149011612,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.10000000149011612,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "5146368f51854729",
+            "prototypeRecordIds": ["e"],
+            "recency": 1.0,
+            "score": 0.10000000149011612,
+            "supportMass": 0.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.8999999761581421,
+            "conflictMass": 0.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.8999999761581421,
+            "supportMass": 0.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 0.8999999761581421,
+        "stability": 0.0,
+        "state": "unresolved",
+        "supportMass": 0.0,
+        "winnerId": null
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "e",
+            "right": "b"
+          },
+          {
+            "left": "a",
+            "right": "c"
+          },
+          {
+            "left": "c",
+            "right": "d"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.10000000149011612,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "e",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.10000000149011612,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "c",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.10000000149011612,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.8999999761581421,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            },
+            {
+              "confidence": 0.20000000298023224,
+              "conflictMass": 0,
+              "createdAt": 2419200.0,
+              "id": "d",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 0
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": ["b"],
+        "previous": null
+      },
+      "name": "separate-components"
+    },
+    {
+      "expected": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "confidence": 0.800000011920929,
+        "conflictMass": 16777216.0,
+        "hypotheses": [
+          {
+            "beliefId": "claim",
+            "confidence": 0.10000000149011612,
+            "conflictMass": 16777216.0,
+            "consistency": 1.0,
+            "id": "bb6d446452b237a5",
+            "prototypeRecordIds": ["b"],
+            "recency": 1.0,
+            "score": 0.0,
+            "supportMass": 16777216.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.4000000059604645,
+            "conflictMass": 1.0,
+            "consistency": 1.0,
+            "id": "cbe1a09d6eb38d11",
+            "prototypeRecordIds": ["c"],
+            "recency": 1.0,
+            "score": 0.43465739488601685,
+            "supportMass": 1.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.30000001192092896,
+            "conflictMass": 1.0,
+            "consistency": 1.0,
+            "id": "f843ef29a4c636c5",
+            "prototypeRecordIds": ["a"],
+            "recency": 1.0,
+            "score": 0.265342652797699,
+            "supportMass": 1.0
+          },
+          {
+            "beliefId": "claim",
+            "confidence": 0.800000011920929,
+            "conflictMass": 1.0,
+            "consistency": 1.0,
+            "id": "69bc50a7f23d6cb2",
+            "prototypeRecordIds": ["d"],
+            "recency": 1.0,
+            "score": 1.1119163036346436,
+            "supportMass": 1.0
+          }
+        ],
+        "namespace": "lab",
+        "score": 1.1119163036346436,
+        "stability": 0.0,
+        "state": "unresolved",
+        "supportMass": 16777216.0,
+        "winnerId": null
+      },
+      "input": {
+        "contradictions": [
+          {
+            "left": "c",
+            "right": "b"
+          }
+        ],
+        "group": {
+          "at": 2419200.0,
+          "beliefId": "claim",
+          "evidence": [
+            {
+              "confidence": 0.800000011920929,
+              "conflictMass": 1,
+              "createdAt": 2419200.0,
+              "id": "d",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 1
+            },
+            {
+              "confidence": 0.10000000149011612,
+              "conflictMass": 16777216,
+              "createdAt": 2419200.0,
+              "id": "b",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 16777216
+            },
+            {
+              "confidence": 0.30000001192092896,
+              "conflictMass": 1,
+              "createdAt": 2419200.0,
+              "id": "a",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 1
+            },
+            {
+              "confidence": 0.4000000059604645,
+              "conflictMass": 1,
+              "createdAt": 2419200.0,
+              "id": "c",
+              "lastActivated": 2419200.0,
+              "namespace": "lab",
+              "supportMass": 1
+            }
+          ],
+          "namespace": "lab"
+        },
+        "opposingIds": ["d"],
+        "previous": null
+      },
+      "name": "isolates-after-component"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/belief.rs:L1641-L1817",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

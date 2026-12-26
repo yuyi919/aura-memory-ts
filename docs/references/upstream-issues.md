@@ -145,3 +145,19 @@
 - [belief.rs:L238-L249](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L238-L249) 用零字节连接信念和排序后的记录 ID，没有编码长度或转义分隔符。
 - [构造输入](../../fixtures/golden/phase-3/upstream-issues.json)中，`orchard` 下的 `["a","b","c"]`、`["a\0b","c"]`、`["a","b\0c"]` 在散列前字节完全相同，均输出 `fad988ea90556b68`。仅证实调用方可构造歧义，未发现自动生成的记录 ID 含 NUL。
 - [ADR 0033](../adr/0033-hypothesis-scoring.md) 在假设入口拒绝含 NUL 的信念和记录 ID。保留合法输入的原编码，身份仅在相应命名空间内使用。
+
+## UP-019
+
+**关系误判 · 否定词也能触发冲突边**
+
+- [aura.rs:L5305-L5341](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L5305-L5341) 和 [record.rs:L511-L516](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L511-L516) 接受调用方给出的关系文字，[belief.rs:L1641-L1664](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1641-L1664) 只查找区分大小写的子串 `conflict` 或 `contradict`。
+- [公开更新对照](../../fixtures/golden/phase-3/upstream-issues.json)中，两条同标签记录的关系写作 `non_conflicting` 或 `not_contradictory`，都和 `contradicts` 一样变成两个假设。`supports` 与 `CONTRADICTS` 各得到一个假设。证据均从纪元起算，双假设时分数都已衰减到零，所以未决。这里只检验关系识别，不据此判断两句自然语言是否冲突。
+- [ADR 0034](../adr/0034-belief-resolution.md) 接受显式端点对。只有调用方确认为矛盾的边才参与二染色，不扫描自由文本关系名。
+
+## UP-020
+
+**状态残留 · 清空假设后仍有置信度和连续胜出次数**
+
+- [belief.rs:L456-L481](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L456-L481) 的空数组路径只重置状态、胜者和分数便提前返回。[epistemic_runtime.rs:L251-L274](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/epistemic_runtime.rs#L251-L274) 的统计仍读取稳定性。
+- [直接调用 `Belief::resolve`](../../scripts/fixtures/upstream-issues.rs)，用同一假设连续胜出两次后传空数组。结果为 `Empty`、无胜者、分数 0，置信度仍是 0.75，支持量与冲突量仍为 2 和 1，稳定性仍为 2。未断言常规维护也会走此分支。
+- [ADR 0034](../adr/0034-belief-resolution.md) 根据当次证据生成结果。空组的所有统计归零，即便传入前一赢家也不延续历史。

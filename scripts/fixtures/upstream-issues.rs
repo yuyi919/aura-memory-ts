@@ -528,6 +528,34 @@ fn hypothesis_ids() -> Value {
     json!({"issue":"UP-018","input":{"beliefId":"orchard","groups":groups},"expected":ids})
 }
 
+fn relation_probe(name: &str) -> Value {
+    let mut a = witness("a", 0.9);
+    let b = witness("b", 0.3);
+    a.add_typed_connection(&b.id, 1., name);
+    let records = [a, b].map(|r| (r.id.clone(), r)).into_iter().collect();
+    let mut engine = aura::belief::BeliefEngine::new();
+    engine.update(&records);
+    let belief = engine.belief_for_record("a").unwrap();
+    let state = format!("{:?}", belief.state);
+    let n = belief.hypothesis_ids.len();
+    json!({"issue":"UP-019","input":{"relation":name},"expected":{"state":state,"hypotheses":n}})
+}
+
+fn stale_stats() -> Value {
+    let mut belief = aura::belief::Belief::new("orchard".to_string());
+    let mut old = witness("a", 0.75);
+    old.support_mass = 2;
+    old.conflict_mass = 1;
+    let h = aura::belief::Hypothesis::from_records(&belief.id, &[&old]);
+    belief.resolve(&[&h]);
+    belief.resolve(&[&h]);
+    belief.resolve(&[]);
+    let expected = json!({"state":format!("{:?}",belief.state), "winnerId":belief.winner_id,
+        "score":belief.score, "confidence":belief.confidence, "supportMass":belief.support_mass,
+        "conflictMass":belief.conflict_mass, "stability":belief.stability});
+    json!({"issue":"UP-020","input":{"cycles":2,"confidence":0.75,"supportMass":2,"conflictMass":1},"expected":expected})
+}
+
 fn main() {
     if std::env::args().nth(1).as_deref() == Some("--observe-belief") {
         observe_belief_order();
@@ -576,6 +604,16 @@ fn main() {
     cases.push(reduction_order(0));
     cases.push(reduction_order(1));
     cases.push(hypothesis_ids());
+    for name in [
+        "contradicts",
+        "non_conflicting",
+        "not_contradictory",
+        "supports",
+        "CONTRADICTS",
+    ] {
+        cases.push(relation_probe(name));
+    }
+    cases.push(stale_stats());
     println!(
         "{}",
         json!({"schemaVersion":1,"upstreamCommit":"739081e6d9c5ed3b1411f97ac27ea663be36e29f","sourceAnchor":"src/aura.rs:L870-L884","cases":cases})

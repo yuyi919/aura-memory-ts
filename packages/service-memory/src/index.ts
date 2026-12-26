@@ -16,6 +16,11 @@ export {
   type HypothesisEvidence,
   type HypothesisInput,
   type BeliefHypothesis,
+  type ContradictionEdge,
+  type PreviousWinner,
+  type BeliefInput,
+  type BeliefState,
+  type BeliefResolution,
   type EmbedKind,
   StorageError,
   type MemoryDynamicsInput,
@@ -72,6 +77,7 @@ export {
 } from "./layers.ts"
 export { createMemory } from "./client.ts"
 export { classifyClaim, makeClaimClassifierLayer } from "./claim-layer.ts"
+export { resolveBelief } from "./belief-resolution.ts"
 export { scoreHypothesis } from "./hypothesis.ts"
 export { parseClaimCertainty } from "./certainty.ts"
 export {
