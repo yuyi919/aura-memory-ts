@@ -147,7 +147,12 @@ export type {
 export { cortexSignature } from "./cortex-signature.ts"
 export { ActiveCortex } from "./cortex.ts"
 export { previewCognitiveRerank } from "./cognitive-rerank.ts"
-export type { RerankEvidence, RerankReport, RerankPreview } from "./generated/memory.ts"
+export type {
+  RerankCausality,
+  RerankEvidence,
+  RerankReport,
+  RerankPreview,
+} from "./generated/memory.ts"
 export { previewLearningCycle } from "./learning-cycle.ts"
 export type {
   LearningReview,

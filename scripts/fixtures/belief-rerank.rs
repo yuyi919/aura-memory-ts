@@ -44,11 +44,12 @@ fn bind(engine: &mut BeliefEngine, hit: &Record, role: Role) {
     belief.id = format!("belief-{}", hit.id);
     let mut hypotheses = vec![Hypothesis::from_records(&belief.id, &[hit])];
     if role != Singleton {
-        let competitor = record(
+        let mut competitor = record(
             &format!("other-{}", hit.id),
             "Competing observation",
             if role == Winner { 0.2 } else { 0.9 },
         );
+        competitor.namespace.clone_from(&hit.namespace);
         hypotheses.push(Hypothesis::from_records(&belief.id, &[&competitor]));
     }
     belief.resolve(&hypotheses.iter().collect::<Vec<_>>());

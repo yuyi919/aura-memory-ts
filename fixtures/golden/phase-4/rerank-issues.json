@@ -1,0 +1,784 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "coverage": "00000000",
+        "hits": [
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f800000"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f666666"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f4ccccd"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f333333"
+          },
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f19999a"
+          }
+        ],
+        "reason": "no causal coverage"
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f800000"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f666666"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f4ccccd"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f333333"
+          },
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f19999a"
+          }
+        ],
+        "strength": "3f266666"
+      },
+      "issue": "UP-136",
+      "name": "candidate-3f266666"
+    },
+    {
+      "expected": {
+        "coverage": "00000000",
+        "hits": [
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f800000"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f666666"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f4ccccd"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f333333"
+          },
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f19999a"
+          }
+        ],
+        "reason": "no causal coverage"
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f800000"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f666666"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f4ccccd"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f333333"
+          },
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f19999a"
+          }
+        ],
+        "strength": "3f333333"
+      },
+      "issue": "UP-136",
+      "name": "candidate-3f333333"
+    },
+    {
+      "expected": {
+        "coverage": "00000000",
+        "hits": [
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f800000"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f666666"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f4ccccd"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f333333"
+          },
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f19999a"
+          }
+        ],
+        "reason": "no causal coverage"
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f800000"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f666666"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f4ccccd"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f333333"
+          },
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f19999a"
+          }
+        ],
+        "strength": "3f3fffff"
+      },
+      "issue": "UP-136",
+      "name": "candidate-3f3fffff"
+    }
+  ],
+  "overlap": [
+    {
+      "expected": [
+        {
+          "average": "3f800000",
+          "coverage": "3f19999a",
+          "hits": [
+            {
+              "content": "entry 0",
+              "id": "r0",
+              "score": "3f7d70a4"
+            },
+            {
+              "content": "entry 1",
+              "id": "r1",
+              "score": "3f666666"
+            },
+            {
+              "content": "entry 2",
+              "id": "r2",
+              "score": "3f50e560"
+            },
+            {
+              "content": "entry 3",
+              "id": "r3",
+              "score": "3f316873"
+            },
+            {
+              "content": "entry 4",
+              "id": "r4",
+              "score": "3f19999a"
+            }
+          ]
+        },
+        {
+          "average": "3f80c49b",
+          "coverage": "3f19999a",
+          "hits": [
+            {
+              "content": "entry 0",
+              "id": "r0",
+              "score": "3f828f5c"
+            },
+            {
+              "content": "entry 1",
+              "id": "r1",
+              "score": "3f666666"
+            },
+            {
+              "content": "entry 2",
+              "id": "r2",
+              "score": "3f50e560"
+            },
+            {
+              "content": "entry 3",
+              "id": "r3",
+              "score": "3f316873"
+            },
+            {
+              "content": "entry 4",
+              "id": "r4",
+              "score": "3f19999a"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "hits": [
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f800000"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f666666"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f4ccccd"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f333333"
+          },
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f19999a"
+          }
+        ],
+        "strength": "3f51eb85"
+      },
+      "issue": "UP-137",
+      "name": "distinct causes with shared support"
+    }
+  ],
+  "refuted": [
+    {
+      "expected": {
+        "coverage": "3f4ccccd",
+        "hits": [
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f83d70a"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f68b439"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f4ed917"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f389374"
+          },
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f19999a"
+          }
+        ],
+        "state": "Refuted"
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f800000"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f666666"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f4ccccd"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f333333"
+          },
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f19999a"
+          }
+        ],
+        "id": "r0",
+        "tags": ["consequence-support", "consequence-refute"]
+      },
+      "issue": "UP-138",
+      "name": "refuted-r0"
+    },
+    {
+      "expected": {
+        "coverage": "3f4ccccd",
+        "hits": [
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f83d70a"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f68b439"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f4ed917"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f389374"
+          },
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f19999a"
+          }
+        ],
+        "state": "Refuted"
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f800000"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f666666"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f4ccccd"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f333333"
+          },
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f19999a"
+          }
+        ],
+        "id": "r1",
+        "tags": ["consequence-support", "consequence-refute"]
+      },
+      "issue": "UP-138",
+      "name": "refuted-r1"
+    }
+  ],
+  "schemaVersion": 1,
+  "shifts": [
+    {
+      "expected": {
+        "down": 4,
+        "hits": [
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f849667"
+          },
+          {
+            "content": "entry 5",
+            "id": "r5",
+            "score": "3f847453"
+          },
+          {
+            "content": "entry 6",
+            "id": "r6",
+            "score": "3f84523f"
+          },
+          {
+            "content": "entry 7",
+            "id": "r7",
+            "score": "3f84302b"
+          },
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f800000"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f7f3b64"
+          }
+        ],
+        "up": 4
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f800000"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "entry 5",
+            "id": "r5",
+            "score": "3f7eb852"
+          },
+          {
+            "content": "entry 6",
+            "id": "r6",
+            "score": "3f7e76c9"
+          },
+          {
+            "content": "entry 7",
+            "id": "r7",
+            "score": "3f7e353f"
+          }
+        ]
+      },
+      "issue": "UP-135",
+      "name": "concept"
+    },
+    {
+      "expected": {
+        "down": 4,
+        "hits": [
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f835009"
+          },
+          {
+            "content": "entry 5",
+            "id": "r5",
+            "score": "3f832e49"
+          },
+          {
+            "content": "entry 6",
+            "id": "r6",
+            "score": "3f830c89"
+          },
+          {
+            "content": "entry 7",
+            "id": "r7",
+            "score": "3f82eac8"
+          },
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f8147ae"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f812696"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f81057d"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f80e464"
+          }
+        ],
+        "up": 4
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f800000"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "entry 5",
+            "id": "r5",
+            "score": "3f7eb852"
+          },
+          {
+            "content": "entry 6",
+            "id": "r6",
+            "score": "3f7e76c9"
+          },
+          {
+            "content": "entry 7",
+            "id": "r7",
+            "score": "3f7e353f"
+          }
+        ]
+      },
+      "issue": "UP-135",
+      "name": "causal"
+    },
+    {
+      "expected": {
+        "down": 4,
+        "hits": [
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f8209aa"
+          },
+          {
+            "content": "entry 5",
+            "id": "r5",
+            "score": "3f81e83e"
+          },
+          {
+            "content": "entry 6",
+            "id": "r6",
+            "score": "3f81c6d2"
+          },
+          {
+            "content": "entry 7",
+            "id": "r7",
+            "score": "3f81a565"
+          },
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f7d70a4"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f7d2fc3"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f7ceee2"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f7cadff"
+          }
+        ],
+        "up": 4
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f800000"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "entry 5",
+            "id": "r5",
+            "score": "3f7eb852"
+          },
+          {
+            "content": "entry 6",
+            "id": "r6",
+            "score": "3f7e76c9"
+          },
+          {
+            "content": "entry 7",
+            "id": "r7",
+            "score": "3f7e353f"
+          }
+        ]
+      },
+      "issue": "UP-135",
+      "name": "policy"
+    },
+    {
+      "expected": {
+        "down": 2,
+        "hits": [
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f7d70a4"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f7d2fc3"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f7ceee2"
+          }
+        ],
+        "up": 4
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "entry 0",
+            "id": "r0",
+            "score": "3f800000"
+          },
+          {
+            "content": "entry 1",
+            "id": "r1",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "entry 2",
+            "id": "r2",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "entry 3",
+            "id": "r3",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "entry 4",
+            "id": "r4",
+            "score": "3f7ef9db"
+          }
+        ]
+      },
+      "issue": "UP-135",
+      "name": "two-avoids"
+    }
+  ],
+  "sourceAnchor": "src/recall.rs:L2392-L3055",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

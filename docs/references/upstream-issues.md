@@ -1086,3 +1086,29 @@
 - [recall.rs:L1954-L1957](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L1954-L1957) 明确要求最多两位。[recall.rs:L2027-L2055](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L2027-L2055) 找到第一个越界项后，只向原位置交换一步并重新扫描，最多 n 次。若交换到首位的下一条也来自远处，下一步会立刻换回。相同结构见 [recall.rs:L2477-L2502](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L2477-L2502)、[recall.rs:L2730-L2755](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L2730-L2755)、[recall.rs:L2974-L2999](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L2974-L2999)。
 - [真实信念重排](../../fixtures/golden/phase-4/belief-rerank.json) 从 1 开始每次减 0.001，前半页为失利假设，后半页为赢家。六条时新次序以原位置 3、4、5 开始，位置 3 与 4 在前两位反复交换，最后各有三条上移或下移三位。6、7、8、10、20、40 条的最大位移分别为 3、4、4、5、10、20。另用[所有短页排列](../../fixtures/golden/phase-4/bounded-order.json) 核验，46,224 种目标中 32,764 种越界。这里的输入是刻意构造的排列，不能推断线上发生率。
 - [ADR 0078](../adr/0078-bounded-belief-rerank.md) 保留原版 f32 分数和所有合规次序。仅在原有轮数仍不足时，按最迟落位位置和分数优先级完成有界排列，基于结果重算实际位移和重叠率。
+
+- [后三层复核](../../fixtures/golden/phase-4/rerank-issues.json) 各以八条做概念、因果和策略重排，三次均有四条上移四位、四条下移四位。另给五条记录中的前两条和第二至第三条分别施加稳定的 `Avoid`，末位从第五升到第一。按 [ADR 0079](../adr/0079-cognitive-rerank-signals.md) 共用同一位移保护。
+
+## UP-136
+
+### 强因果候选算出了结果侧乘数，却从未写入
+
+- [recall.rs:L2560-L2567](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L2560-L2567) 的概述把稳定和强候选放在一起。更具体的 [recall.rs:L2581-L2588](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L2581-L2588) 单列强度至少 0.65 时的结果侧乘数 1.015。[recall.rs:L2632-L2667](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L2632-L2667) 算出该值后又判断原因侧，遇到非稳定状态直接跳过整个模式，连结果侧也没有写入。
+- [候选实验](../../scripts/fixtures/rerank-issues.rs) 分别取 f32 的 0.65、0.70 和 0.75 的前一值，5 条中有 2 个原因、2 个结果。三次均报告 `no causal coverage`，覆盖率为 0，分数未动。
+- [ADR 0079](../adr/0079-cognitive-rerank-signals.md) 采用专属常量和匹配条件。通过 [causal.rs:L701-L730](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L701-L730) 的候选在 0.65 起仅给结果侧 1.015，覆盖率为 2/5。稳定模式的结果和原因分别保持 1.03 和 1.01。
+
+## UP-137
+
+### 共享支持记录的策略让同一条记录随机加分或降分
+
+- [policy.rs:L729-L793](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L729-L793) 只在同一命名空间和领域内检查原因记录的交集。不同原因可以有相同的支持记录。[recall.rs:L2884-L2914](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L2884-L2914) 遍历无序表，正向乘数会盖过先前的降权，负向又能盖过正向，结果取决于最后一项。
+- [实测](../../fixtures/golden/phase-4/rerank-issues.json) 用稳定 `Prefer` 与 `Avoid`，原因分别为 r2、r3，均支持 r0。以 1 和 4 线程各新建引擎 64 次，r0 分数从 1 变为 0.99（`3f7d70a4`）的次数分别为 33、35，其余为 1.02（`3f828f5c`）。保留两种输出，频数不作验收。
+- [ADR 0079](../adr/0079-cognitive-rerank-signals.md) 对同一支持记录优先采纳稳定 `Avoid`。其余取最强有效正向信号。反序输入、重复覆盖均不改变方向或叠乘。
+
+## UP-138
+
+### 原因或结果已标为证伪，因果重排仍给两端加分
+
+- [record.rs:L382-L406](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L382-L406) 对同时支持和反驳的记录判为 `Refuted`。[recall.rs:L2632-L2667](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L2632-L2667) 仅根据模式级状态、强度和成员 ID 建表，[recall.rs:L2692-L2720](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/recall.rs#L2692-L2720) 将表中正向权重施加到候选，没有读端点的证伪标记。
+- [原始对照](../../fixtures/golden/phase-4/rerank-issues.json) 在一条稳定模式中分别给结果 r0 或原因 r1 加上相同的支持和反驳标签，原始方法两次均返回 `Refuted`。两次打分仍覆盖 4/5 条，r0 从 1 到 `3f83d70a`，r1 从 f32 的 0.9 到 `3f68b439`。实验固定已有模式，未测量引擎重新发现概率。
+- [ADR 0079](../adr/0079-cognitive-rerank-signals.md) 延续 [ADR 0069](../adr/0069-policy-verdicts.md) 的证据保护。直接端点已证伪时，该模式保留供审计，整条模式不提供重排乘数。保留原记录、其他独立模式和负向提示。另对引用带此标记成员的概念和正向提示拒绝输入，见 [UP-108](#up-108) 和 [UP-110](#up-110)。

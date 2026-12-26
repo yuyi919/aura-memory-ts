@@ -1,6 +1,7 @@
 import { validId } from "./belief-input.ts"
 import { beliefSignal } from "./belief-signal.ts"
 import type { Hit, MemoryRecord, RerankEvidence, RerankPreview } from "./generated/memory.ts"
+import { captureSignals, appendSignals } from "./rerank-signals.ts"
 import { isVisible } from "./lexical.ts"
 import { applyRerank, type RankSignal } from "./limited-rerank.ts"
 import { dataFields, dataList, ownField } from "./list-input.ts"
@@ -32,6 +33,7 @@ function prepare(input: RerankEvidence) {
   const copy = dataFields(input)
   copy.records = dataList(copy.records).map(readRecord)
   if (Object.hasOwn(copy, "beliefs")) copy.beliefs = dataList(copy.beliefs).map(readBelief)
+  captureSignals(copy)
   const snapshot = decodeRerankEvidence(copy)
   const { namespace, at } = snapshot
   if (!validId(namespace)) throw new TypeError("Invalid rerank namespace")
@@ -46,6 +48,7 @@ function prepare(input: RerankEvidence) {
   const signals: RankSignal[] = []
   const beliefs = ownField(snapshot, "beliefs")
   if (beliefs !== undefined) signals.push(beliefSignal(namespace, at, records, beliefs))
+  appendSignals(signals, snapshot, records)
   return { records, signals }
 }
 
