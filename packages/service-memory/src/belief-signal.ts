@@ -1,7 +1,13 @@
 import { validId } from "./belief-input.ts"
 import { rankHypotheses } from "./belief-resolution.ts"
-import type { BeliefHypothesis, BeliefResolution, MemoryRecord } from "./generated/memory.ts"
+import type {
+  BeliefHypothesis,
+  BeliefResolution,
+  MemoryRecord,
+  WinnerVerdict,
+} from "./generated/memory.ts"
 import { hypothesisId } from "./hypothesis.ts"
+import { currentVerdict, readVerdicts } from "./winner-verdicts.ts"
 import { compareUtf8 } from "./lexical.ts"
 import type { RankSignal } from "./limited-rerank.ts"
 
@@ -73,9 +79,20 @@ export function beliefSignal(
   at: number,
   records: ReadonlyMap<string, MemoryRecord>,
   beliefs: readonly BeliefResolution[],
-): RankSignal {
+  scars: ReadonlySet<string>,
+  input: readonly WinnerVerdict[] | undefined,
+): RankSignal & {
+  readonly excluded: ReadonlySet<string>
+  readonly rejectedBeliefs: ReadonlySet<string>
+  readonly rejectedMembers: ReadonlySet<string>
+} {
+  const verdicts = input === undefined ? undefined : readVerdicts(input)
+  const rejectedBeliefs = new Set<string>()
+  const rejectedMembers = new Set<string>()
+  let winners = 0
   const groups = new Set<string>()
   const factors = new Map<string, number>()
+  const excluded = new Set<string>()
   for (const belief of beliefs) {
     if (
       belief.namespace !== namespace ||
@@ -87,13 +104,28 @@ export function beliefSignal(
     groups.add(belief.beliefId)
     checkResolution(belief)
     for (const h of belief.hypotheses) {
-      const value = factor(belief, h)
+      const winner = h.id === belief.winnerId
+      let value = factor(belief, h)
+      // @aura-source src/belief.rs:L168-L206
+      // @aura-issue UP-139 (docs/references/upstream-issues.md#up-139)
+      if (winner) {
+        winners++
+        const verdict = verdicts ? currentVerdict(verdicts, belief, h.id).worldVerdict : undefined
+        if (verdict === "Refuted" || h.prototypeRecordIds.some((id) => scars.has(id))) {
+          value = 1
+          rejectedBeliefs.add(belief.beliefId)
+          for (const id of h.prototypeRecordIds) rejectedMembers.add(id)
+        }
+      }
       for (const id of h.prototypeRecordIds) {
         if (!records.has(id) || factors.has(id))
           throw new TypeError("Missing or ambiguous rerank member")
         factors.set(id, value)
+        // @aura-source src/recall.rs:L2115-L2139
+        if ((belief.state === "resolved" && !winner) || rejectedMembers.has(id)) excluded.add(id)
       }
     }
   }
-  return { layer: "belief", cap: 0.05, factors }
+  if (verdicts && verdicts.size !== winners) throw new TypeError("Unexpected rerank verdict")
+  return { layer: "belief", cap: 0.05, factors, excluded, rejectedBeliefs, rejectedMembers }
 }

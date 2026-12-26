@@ -3,6 +3,7 @@
 import { Clock, Context, Effect, Layer, Option, Scheduler } from "effect"
 import { activateAndStrengthen, type Activation } from "./activation.ts"
 import { TagAssociations, type GraphEdges } from "./association.ts"
+import { compileRerank } from "./cognitive-rerank.ts"
 import { attachEmbeddings } from "./embedding-layer.ts"
 import {
   configureRecall,
@@ -24,7 +25,7 @@ import {
   type WriteStamp,
 } from "./generated/memory.ts"
 import { makeWriteStamper, validateWriteEvidence, type WriteSettings } from "./stamp.ts"
-import { rankByProvenance, structuredLimit } from "./provenance.ts"
+import { rankByProvenance } from "./provenance.ts"
 import { InMemoryStorage, tryRank } from "./layers.ts"
 import { SessionTracker } from "./session.ts"
 import { unixSeconds } from "./time.ts"
@@ -86,6 +87,7 @@ export function makeTemporalMemory(
     associateByTags = false,
   } = options
   if (typeof associateByTags !== "boolean") throw new RangeError("invalid tag association setting")
+  const rerank = compileRerank(options)
   const stamp = write === undefined ? undefined : makeWriteStamper(write)
   const config = configureRecall(
     { minStrength, expandConnections, trust, nodes },
@@ -148,7 +150,7 @@ export function makeTemporalMemory(
             }),
           ).pipe(Effect.uninterruptible, commit),
       })
-      const { storage, algorithm, rank } = attachEmbeddings(timed, llm, mode, plan, true)
+      const { storage, algorithm, rank } = attachEmbeddings(timed, llm, mode, plan, rerank, true)
       // @aura-source src/aura.rs:L11081-L11153
       const feedback = AuraFeedback.of({
         submit: (namespace, id, useful) =>
@@ -178,24 +180,22 @@ export function makeTemporalMemory(
       const timeline = AuraTimeline.of({
         // @aura-source src/aura.rs:L3471-L3535
         // @aura-source src/aura.rs:L3725-L3789
-        // This is the bounded candidate window with the cognitive engines off.
         searchStructured: ({ namespace, query, limit }) =>
           Effect.gen(function* () {
             const rows = yield* read(namespace)
             const at = yield* systemTime
-            const candidates = yield* rank(rows, {
-              namespace,
-              query,
-              at,
-              limit: structuredLimit(limit),
-            })
-            return candidates.slice(0, limit)
+            return yield* rank(rows, { namespace, query, at, limit }, "structured")
           }),
         searchAsOf: (request) =>
-          Effect.flatMap(read(request.namespace), (rows) => rank(rows, request)),
+          Effect.flatMap(read(request.namespace), (rows) => rank(rows, request, "historical")),
         searchAt: (request) =>
           Effect.flatMap(read(request.namespace), (rows) =>
-            rank(rows, request, (record) => (lookup(record)?.createdAt ?? Infinity) <= request.at),
+            rank(
+              rows,
+              request,
+              "historical",
+              (record) => (lookup(record)?.createdAt ?? Infinity) <= request.at,
+            ),
           ),
         writeStamp: (namespace, id) =>
           Effect.sync(() =>

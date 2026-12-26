@@ -2341,3 +2341,32 @@ done
 ```
 
 `pnpm exec vp test run rerank-signals rerank-discovery` 检查 81 组正常输入、10 组诊断，以及真实发现输出驱动全部可选层。UP-137 运行 64 次，stderr 的次数会变，JSON 按位型保留两种不同结果。见 [ADR 0079](../../docs/adr/0079-cognitive-rerank-signals.md)。
+
+## Phase 4 召回准入与激活
+
+[召回栈生成器](recall-stack.rs) 复用 `signals::index`、合成信念和投影。调用真实 `recall_pipeline` 与已启用的逐层重排、排除失利者后截断。显式用原版 `TrustConfig` 将时效加分置零，来源为 `agent-interactive` 且信任值为 1。时钟仅用于给同一批假设设置相近的创建时间，角色由原版裁决校验。普通全关沿用 Phase 2 请求预算，结构化或开启任意层时使用加倍且封顶 100 的预算。组合顺序见 `aura.rs:L3733-L3784` 和 `recall_service.rs:L179-L199`。私有编排由脚本按源码顺序调用公开函数。
+
+[证伪诊断](admission-verdicts.rs) 给定初始候选页，单独执行 Rust 的裁决、外部判定、重排、过滤和激活。只输出激活次数差值，保留不利结果。使用同级固定检出和已填充的 Cargo 缓存。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+cp scripts/fixtures/{belief-rerank,layer-feedback}.rs "$work/examples/"
+cp -R scripts/fixtures/signals "$work/examples/"
+for name in recall-stack admission-verdicts; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```
+
+`pnpm exec vp test run recall-stack recall-admission recall-verdicts` 对照 36 组正常样本，另验证 6 组 UP-139、27 组已有 Phase 2 页面及独立反例。见 [ADR 0080](../../docs/adr/0080-cognitive-recall-admission.md)。

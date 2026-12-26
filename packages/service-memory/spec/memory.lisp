@@ -478,6 +478,7 @@
 (type RerankCausality {:mode CausalEvidenceMode :patterns (List CausalPattern)})
 (type RerankEvidence {:namespace String :at (Float :finite true :min 0.0)
                        :records (List MemoryRecord) :beliefs (Optional (List BeliefResolution))
+                       :verdicts (Optional (List WinnerVerdict))
                        :concepts (Optional (List ConceptCandidate))
                        :causal (Optional RerankCausality) :hints (Optional (List PolicyHint))})
 (type RerankReport {:layer (Union :belief :concept :causal :policy) :wasApplied Bool :skipReason String

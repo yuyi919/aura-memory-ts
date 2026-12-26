@@ -529,6 +529,19 @@ try {
     const allRanks=previewCognitiveRerank({...rankEvidence,concepts:[rankConcept],causal:{mode:"StrictRepeatedWindows",patterns:[]},hints:[]},rerankPage,3)
     assert.deepEqual(allRanks.reports.map(r=>r.layer),["belief","concept","causal","policy"])
     assert.equal(allRanks.hits[0].score,Math.fround(rankedPage.hits[0].score*Math.fround(1.04)))
+    const refusal={namespace:"lab",beliefId:"age",winnerId:rankEvidence.beliefs[0].winnerId,worldVerdict:"Refuted"}
+    const checkedRank=makeMultiSignalAlgorithm({rerank:{...rankEvidence,verdicts:[refusal]}})
+    const stackClient=createMemory(Layer.merge(InMemoryStorage,checkedRank))
+    try{
+      for(const r of rerankRecords)await stackClient.remember(r)
+      const activeQuery={namespace:"lab",query:"row epoch",at:atMidpoint.at,limit:4}
+      const stackHits=await stackClient.recall(activeQuery)
+      assert.ok(stackHits.length>0)
+      assert.ok(stackHits.every(h=>h.record.id!=="epoch"))
+      assert.ok((await stackClient.contextCapsule(activeQuery,128)).entries.every(h=>h.id!=="epoch"))
+    } finally {await stackClient.close()}
+    assert.throws(()=>makeMultiSignalAlgorithm({rerank:{...rankEvidence,verdicts:[]}}))
+    for (const name of ["compileRerank","captureRerankRead","selectRecallPage"])assert.equal(name in (await import(${memory})),false)
     assert.throws(()=>previewCognitiveRerank({...rankEvidence,concepts:[{...rankConcept,recordIds:["missing"]}]},rerankPage,3))
     for(const name of ["captureSignals","appendSignals"]) assert.equal(name in (await import(${memory})),false)
     assert.throws(()=>previewCognitiveRerank({...rankEvidence,namespace:"else"},rerankPage,2))
@@ -981,6 +994,12 @@ try {
     import {type RerankCausality} from ${memory}
     const rankCausal:RerankCausality={mode:"StrictRepeatedWindows",patterns:[]}
     previewCognitiveRerank({...rankData,causal:rankCausal,concepts:[],hints:[]},[],2)
+    const stackOptions:MultiSignalOptions={rerank:{...rankData,verdicts:externalVotes}}
+    withEmbeddings("equal",stackOptions)
+    makeTemporalMemory(stackOptions)
+    makeMultiSignalAlgorithm(stackOptions)
+    // @ts-expect-error a verdict binds the winner as well as the belief
+    makeMultiSignalAlgorithm({rerank:{...rankData,verdicts:[{namespace:"lab",beliefId:"b",worldVerdict:"Refuted"}]}})
     // @ts-expect-error causal replay always needs its mode
     previewCognitiveRerank({...rankData,causal:{patterns:[]}},[],2)
     const consensus: BeliefState = decision.state
@@ -1278,6 +1297,12 @@ try {
       const rankConcept={namespace:"lab",id:"lab-fact",key:"lab:fact:example",semanticType:"fact",beliefIds:["a","b"],recordIds:["epoch"],unverifiedBeliefIds:[],tags:[],coreTerms:["example"],shellTerms:[],supportMass:1,confidence:.85,stability:2,cohesion:.9,abstractionScore:.8,state:"stable"}
       const rankByConcept=previewCognitiveRerank({namespace:"lab",at:0,records:rerankRecords,concepts:[rankConcept],causal:{mode:"StrictRepeatedWindows",patterns:[]},hints:[]},rerankPage.hits,4)
       if(rankByConcept.reports.length!==3||rankByConcept.hits[0].score!==Math.fround(Math.fround(0.97)*Math.fround(1.04)))throw new Error("layer order")
+      import {makeMultiSignalAlgorithm} from ${memory}
+      const stackClient=createMemory(Layer.merge(InMemoryStorage,makeMultiSignalAlgorithm({rerank:{namespace:"lab",at:0,records:rerankRecords,beliefs:[ruling],verdicts:[],concepts:[rankConcept]}})))
+      try {
+        for(const record of rerankRecords)await stackClient.remember(record)
+        if(!(await stackClient.recall({namespace:"lab",query:"epoch",limit:1,at:0})).length)throw new Error("missing ranked page")
+      }finally{await stackClient.close()}
       import { inspectBeliefs } from ${memory}
       const groupReport=inspectBeliefs({namespace:"lab",records:[{namespace:"lab",id:"epoch",tags:["fruit"]}],
         beliefs:[{namespace:"lab",beliefId:"age",key:"lab:fruit:fact",state:"singleton",recordIds:["epoch"],volatility:0.2,stability:2,conflictMass:0}]})

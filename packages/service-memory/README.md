@@ -524,7 +524,7 @@ console.log(stamp.source, stamp.trustScoreText, stamp.volatility) // user-voice 
 
 ## 按证据来源重排
 
-`recallProvenanceRanked` 以当前时间取原始前 K 条，激活其中前十条，再按证据类型调整分数。同分保留原次序。示例中的草稿更接近查询原文，记录报告经调整后排在首位。
+`recallProvenanceRanked` 以当前时间取准入后的前 K 条，激活其中前十条，再按证据类型调整分数。同分保留原次序。示例中的草稿更接近查询原文，记录报告经调整后排在首位。
 
 ```ts
 import { Effect, Layer } from "effect"
@@ -988,7 +988,7 @@ const removed = topology.weakenEdge(right, shared, 0.5, 0.1) // 2 条有向边
 
 `discoverCausalPatterns(window, beliefs = [], mode = "StrictRepeatedWindows", topology?)` 读取同域的 `CausalWindow` 和 `resolveBelief` 的结果。调用方须提供授权快照与当时有效的分组，不能将不同阶段的成员混入同一轮。仅胜出假设共用信念端点。未归组、未决或落败的记录保留独立身份。
 
-`patterns` 包含被拒绝的模式，每项都有来源、`score.evidence` 和 `score.assessment`。`stable` 是稳定数，`extraction` 保留原始抽边与超额信息。模式键用于区分身份，不应通过拆分字符串解析端点。每次调用按当前快照重算，未接入推荐或召回。详见 [ADR 0049](../../docs/adr/0049-causal-discovery.md)。
+`patterns` 包含被拒绝的模式，每项都有来源、`score.evidence` 和 `score.assessment`。`stable` 是稳定数，`extraction` 保留原始抽边与超额信息。模式键用于区分身份，不应通过拆分字符串解析端点。每次调用按当前快照重算，可显式提供给策略与召回层。详见 [ADR 0049](../../docs/adr/0049-causal-discovery.md)。
 
 ## 人工撤销和来源删除
 
@@ -1232,3 +1232,11 @@ function inspect(window: PostDiscoveryWindow) {
 同一个 `previewCognitiveRerank` 可选传入 `concepts`、`causal`、`hints`。分别使用同一次 `DiscoveryRound` 的 `concept.discovery.candidates`、`{ mode: causal.mode, patterns: causal.patterns }` 和 `policy.hints`。与 `beliefs` 一起按信念、概念、因果、策略顺序执行。每层相对其输入最多移动两位，累计可以更多。仅传入可信、当前的证据，`records` 覆盖所有参与记录，包含页外成员。缺少成员、跨域、过期提示和与模式不一致的因果评估会失败。
 
 强因果候选只提升结果侧。概念和正向提示拒绝带有证伪标记的成员。任一直接因果端点已证伪时保留记录和原始模式，跳过该模式的加分。不同策略共享支持记录时稳定的 `Avoid` 优先，正向取最大值。关闭某层可省略对应字段。见 [ADR 0079](../../docs/adr/0079-cognitive-rerank-signals.md)。
+
+### 把可选重排接入当前召回
+
+`makeMultiSignalAlgorithm({ rerank })`、`withEmbeddings("equal", { rerank })` 和 `makeTemporalMemory({ rerank })` 接受同一个 `RerankEvidence`。配置在创建 Layer 时复制。默认所有层关闭。省略单个可选层不会运行它，传入空列表仍会启用该层的候选预算。普通 `recall` 和 `contextCapsule` 在任一层开启时取至多 `min(100, 2 * limit)` 条，用原始 `limit` 执行重排和准入，再截断。`recallProvenanceRanked` 本来就取两倍候选，仅扩大一次，激活准入结果后再按来源调分。
+
+`records` 在此必须完整覆盖目标域当前可见集合，包含所有页外证据和未参与评分的可见记录。请求时点不得早于证据时点。记录增减、正文、标签顺序、有效区间或置顶状态改变会返回 `AlgorithmError`。更新真实证据、授权或判定后重新装配 Layer。其他域和历史接口 `recallAsOf`、`recallAt` 保持原有路径，后者仍会激活历史命中。带 `Storage.search` 的适配器自行负责完整结果和准入，核心不会改写下推页。需要这里的保护时请装配按域读取的存储。
+
+启用 `beliefs` 后，已决失利记录不进入当前页。掌握外部判定时还须在 `verdicts` 里为每个单项和已决赢家提供一个当前的 `WinnerVerdict`。已证伪的赢家也不能进入当前页，不能靠同组其他来源绕过。即使只命中两条或 `limit > 20` 跳过打分也执行准入。若候选不足，允许少于请求数。不删除原记录。完整预览仍可用于解释。见 [ADR 0080](../../docs/adr/0080-cognitive-recall-admission.md)。

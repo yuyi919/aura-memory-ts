@@ -1,6 +1,5 @@
 import { validId } from "./belief-input.ts"
 import { assessCausalEvidence } from "./causal-evidence.ts"
-import { routeStateOf } from "./dynamics.ts"
 import { readCandidate } from "./concept-surface.ts"
 import type {
   CausalPattern,
@@ -20,6 +19,7 @@ const f = Math.fround
 type Records = {
   readonly active: ReadonlyMap<string, MemoryRecord>
   readonly isRefuted: (id: string) => boolean
+  readonly blockedBelief: (id: string | null) => boolean
 }
 
 function withLists(value: unknown, keys: readonly string[]) {
@@ -106,7 +106,8 @@ function conceptSignal(rows: readonly ConceptCandidate[], records: Records): Ran
   for (const row of rows) {
     members(row.recordIds, records)
     // @aura-issue UP-108 (docs/references/upstream-issues.md#up-108)
-    if (row.recordIds.some(records.isRefuted)) throw new TypeError("Refuted concept member")
+    if (row.recordIds.some(records.isRefuted) || row.beliefIds.some(records.blockedBelief))
+      throw new TypeError("Refuted concept member")
     const expected =
       row.abstractionScore >= 0.75
         ? "stable"
@@ -152,13 +153,24 @@ function checkPattern(p: CausalPattern, records: Records, mode: RerankCausality[
 // @aura-source src/recall.rs:L2570-L2588
 // @aura-source src/recall.rs:L2632-L2667
 // @aura-issue UP-136 (docs/references/upstream-issues.md#up-136)
-function causalSignal({ mode, patterns }: RerankCausality, records: Records): RankSignal {
+function causalSignal(
+  { mode, patterns }: RerankCausality,
+  records: Records,
+  blockedCausalIds: Set<string>,
+): RankSignal {
   const factors = new Map<string, number>()
   for (const p of patterns) {
     checkPattern(p, records, mode)
     // @aura-issue UP-138 (docs/references/upstream-issues.md#up-138)
-    if (p.causeRecordIds.some(records.isRefuted) || p.effectRecordIds.some(records.isRefuted))
+    if (
+      p.causeRecordIds.some(records.isRefuted) ||
+      p.effectRecordIds.some(records.isRefuted) ||
+      records.blockedBelief(p.causeBeliefId) ||
+      records.blockedBelief(p.effectBeliefId)
+    ) {
+      blockedCausalIds.add(p.id)
       continue
+    }
     const { state } = p.score.assessment
     if (state === "Stable") {
       boost(factors, p.effectRecordIds, 1.03)
@@ -206,7 +218,12 @@ function checkHint(row: PolicyHint, records: Records, at: number) {
 // @aura-source src/recall.rs:L2813-L2842
 // @aura-source src/recall.rs:L2884-L2914
 // @aura-issue UP-137 (docs/references/upstream-issues.md#up-137)
-function policySignal(rows: readonly PolicyHint[], records: Records, at: number): RankSignal {
+function policySignal(
+  rows: readonly PolicyHint[],
+  records: Records,
+  at: number,
+  blockedCausalIds: ReadonlySet<string>,
+): RankSignal {
   const factors = new Map<string, number>(),
     avoided = new Set<string>()
   for (const h of rows) {
@@ -215,7 +232,11 @@ function policySignal(rows: readonly PolicyHint[], records: Records, at: number)
       for (const id of h.supportingRecordIds) avoided.add(id)
     } else if (h.actionKind === "Prefer" || h.actionKind === "Recommend") {
       // @aura-issue UP-110 (docs/references/upstream-issues.md#up-110)
-      if (h.supportingRecordIds.some(records.isRefuted))
+      if (
+        h.supportingRecordIds.some(records.isRefuted) ||
+        h.triggerBeliefIds.some(records.blockedBelief) ||
+        h.triggerCausalIds.some((id) => blockedCausalIds.has(id))
+      )
         throw new TypeError("Refuted positive policy member")
       if (h.state === "Stable") boost(factors, h.supportingRecordIds, 1.02)
       else if (h.state === "Candidate" && strength >= f(0.7))
@@ -227,30 +248,22 @@ function policySignal(rows: readonly PolicyHint[], records: Records, at: number)
 }
 
 // @aura-source src/recall_service.rs:L179-L199
-// @aura-source src/record.rs:L382-L406
-export function appendSignals(
-  signals: RankSignal[],
-  snapshot: RerankEvidence,
-  active: ReadonlyMap<string, MemoryRecord>,
-) {
+// @aura-issue UP-139 (docs/references/upstream-issues.md#up-139)
+export function appendSignals(signals: RankSignal[], snapshot: RerankEvidence, records: Records) {
   const concepts = ownField(snapshot, "concepts"),
     causal = ownField(snapshot, "causal"),
     hints = ownField(snapshot, "hints")
-  if (concepts === undefined && causal === undefined && hints === undefined) return
-  const scars = new Set<string>()
-  for (const [id, row] of active)
-    if (routeStateOf(ownField(row, "tags") ?? []) === "Refuted") scars.add(id)
-  const records = { active, isRefuted: (id: string) => scars.has(id) }
   if (concepts !== undefined) {
     checkScope(snapshot.namespace, concepts)
     signals.push(conceptSignal(concepts, records))
   }
+  const blockedCausalIds = new Set<string>()
   if (causal !== undefined) {
     checkScope(snapshot.namespace, causal.patterns)
-    signals.push(causalSignal(causal, records))
+    signals.push(causalSignal(causal, records, blockedCausalIds))
   }
   if (hints !== undefined) {
     checkScope(snapshot.namespace, hints)
-    signals.push(policySignal(hints, records, snapshot.at))
+    signals.push(policySignal(hints, records, snapshot.at, blockedCausalIds))
   }
 }

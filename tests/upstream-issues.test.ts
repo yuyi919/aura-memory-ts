@@ -19,6 +19,7 @@ import winnerIssues from "../fixtures/golden/phase-4/winner-issues.json" with { 
 import policyVerdictIssues from "../fixtures/golden/phase-4/policy-verdict-issues.json" with { type: "json" }
 import rankOracle from "../fixtures/golden/phase-4/belief-rerank.json" with { type: "json" }
 import cycleSeedEvidence from "../fixtures/golden/phase-4/learning-cycle.json" with { type: "json" }
+import admissionIssues from "../fixtures/golden/phase-4/admission-verdicts.json" with { type: "json" }
 import rerankProblems from "../fixtures/golden/phase-4/rerank-issues.json" with { type: "json" }
 import learningCycleIssues from "../fixtures/golden/phase-4/learning-cycle-issues.json" with { type: "json" }
 import gapIdfDiagnostics from "../fixtures/golden/phase-4/learning-gap-idf.json" with { type: "json" }
@@ -59,7 +60,7 @@ const ids = Array.from(ledger.matchAll(/^## (UP-\d{3})$/gm), (match) => match[1]
 const path = "docs/references/upstream-issues.md#"
 
 test("upstream observations and one-line source references point to unique, stable headings", () => {
-  expect(ids.length).toBeGreaterThanOrEqual(138)
+  expect(ids.length).toBeGreaterThanOrEqual(139)
   expect(new Set(ids).size).toBe(ids.length)
   for (const { issue } of [
     ...observations.cases,
@@ -97,6 +98,7 @@ test("upstream observations and one-line source references point to unique, stab
     ...gapIdfDiagnostics.cases,
     ...learningCycleIssues.cases,
     ...rerankProblems.cases,
+    ...admissionIssues.cases,
     ...rerankProblems.overlap,
     ...rerankProblems.refuted,
     ...rerankProblems.shifts,
@@ -271,6 +273,7 @@ test("upstream observations and one-line source references point to unique, stab
     "UP-136",
     "UP-137",
     "UP-138",
+    "UP-139",
   ])
     expect(counts.has(id), id).toBe(true)
 })

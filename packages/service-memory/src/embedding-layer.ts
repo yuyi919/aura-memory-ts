@@ -1,5 +1,7 @@
 // @aura-source src/embedding.rs:L15-L27
 import { Cause, Context, Effect, Exit, Layer, Option } from "effect"
+import { compileRerank } from "./cognitive-rerank.ts"
+import { selectRecallPage, type RecallPath } from "./recall-page.ts"
 import { EmbeddingIndex } from "./embedding.ts"
 import { prepareRecall, type MultiSignalOptions } from "./expansion.ts"
 import type { FusionMode } from "./fusion.ts"
@@ -54,6 +56,7 @@ export function attachEmbeddings(
   llm: typeof AuraLLM.Service,
   mode: FusionMode,
   plan: ReturnType<typeof prepareRecall>,
+  rerank: ReturnType<typeof compileRerank>,
   historical = false,
 ) {
   const index = new EmbeddingIndex()
@@ -75,18 +78,21 @@ export function attachEmbeddings(
           }),
       })
   function rank(
-    records: readonly MemoryRecord[],
-    request: RecallQuery,
+    source: readonly MemoryRecord[],
+    query: RecallQuery,
+    path: RecallPath = "ordinary",
     known?: (record: MemoryRecord) => boolean,
   ) {
     return Effect.gen(function* () {
+      const { records, request, finish } = yield* tryRank(() =>
+        selectRecallPage(source, query, rerank, path),
+      )
       const active = yield* tryRank(() =>
         index.hasVisible(records.filter((r) => isVisible(r, request) && (!known || known(r)))),
       )
       const vector = active ? yield* embed(llm, request.query, "query") : undefined
-      return yield* rankAtClock(
-        plan,
-        (now) =>
+      return yield* rankAtClock(plan, (now) =>
+        finish(
           search(
             records,
             request,
@@ -95,20 +101,22 @@ export function attachEmbeddings(
             now,
             known,
           ).ranked,
+        ),
       )
     })
   }
-  return { storage, rank, algorithm: rankingService(rank) }
+  return { storage, rank, algorithm: rankingService((rows, request) => rank(rows, request)) }
 }
 
 /** Supply Storage and LLM once. No embeddings are read from disk or backfilled. */
 export function withEmbeddings(mode: FusionMode = "equal", options?: MultiSignalOptions) {
   const plan = prepareRecall(options)
+  const rerank = compileRerank(options)
   return Layer.effectContext(
     Effect.gen(function* () {
       const base = yield* Storage
       const llm = yield* AuraLLM
-      const { storage, algorithm } = attachEmbeddings(base, llm, mode, plan)
+      const { storage, algorithm } = attachEmbeddings(base, llm, mode, plan, rerank)
       return Context.make(Storage, storage).pipe(Context.add(AuraAlgorithm, algorithm))
     }),
   )

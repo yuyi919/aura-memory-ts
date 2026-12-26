@@ -6,6 +6,8 @@ import { pack } from "./algorithm.ts"
 import { createBm25Ranker } from "./bm25.ts"
 import { rankMiniSearch } from "./minisearch.ts"
 import { prepareRecall, type MultiSignalOptions } from "./expansion.ts"
+import { compileRerank } from "./cognitive-rerank.ts"
+import { selectRecallPage } from "./recall-page.ts"
 import { createMultiSignalSearch } from "./multisignal.ts"
 import {
   AlgorithmError,
@@ -100,10 +102,14 @@ export function rankAtClock(
 // @aura-source src/recall.rs:L1661-L1716
 export function makeMultiSignalAlgorithm(options?: MultiSignalOptions) {
   const plan = prepareRecall(options)
+  const rerank = compileRerank(options)
   return Layer.sync(AuraAlgorithm, () => {
     const search = createMultiSignalSearch(plan)
     return rankingService((records, request) =>
-      rankAtClock(plan, (now) => search(records, request, "equal", undefined, now).ranked),
+      rankAtClock(plan, (now) => {
+        const page = selectRecallPage(records, request, rerank)
+        return page.finish(search(page.records, page.request, "equal", undefined, now).ranked)
+      }),
     )
   })
 }
