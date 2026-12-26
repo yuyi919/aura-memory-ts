@@ -53,7 +53,10 @@ export function queryTerms(text: string): string[] {
 
 // @aura-source src/lexical.rs:L143-L150
 // @aura-source src/record.rs:L286-L303
-export function isVisible(record: MemoryRecord, request: RecallQuery): boolean {
+export function isVisible(
+  record: Pick<MemoryRecord, "namespace" | "validFrom" | "validUntil">,
+  request: Pick<RecallQuery, "namespace" | "at">,
+): boolean {
   const { validFrom, validUntil } = record
   const { at, namespace } = request
   return (

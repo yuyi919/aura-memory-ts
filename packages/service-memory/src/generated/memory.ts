@@ -411,6 +411,40 @@ export const ClaimAssessment = Schema.Struct({
 });
 export type ClaimAssessment = typeof ClaimAssessment.Type;
 
+export const HypothesisEvidence = Schema.Struct({
+  namespace: Schema.String,
+  id: Schema.String,
+  createdAt: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  lastActivated: Schema.optionalKey(Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0))),
+  validFrom: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+  validUntil: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+  confidence: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+  supportMass: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(4294967295)),
+  conflictMass: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(4294967295)),
+});
+export type HypothesisEvidence = typeof HypothesisEvidence.Type;
+
+export const HypothesisInput = Schema.Struct({
+  namespace: Schema.String,
+  beliefId: Schema.String,
+  at: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  evidence: Schema.Array(HypothesisEvidence),
+});
+export type HypothesisInput = typeof HypothesisInput.Type;
+
+export const BeliefHypothesis = Schema.Struct({
+  id: Schema.String,
+  beliefId: Schema.String,
+  prototypeRecordIds: Schema.Array(Schema.String),
+  score: Schema.Number,
+  confidence: Schema.Number,
+  supportMass: Schema.Number,
+  conflictMass: Schema.Number,
+  recency: Schema.Number,
+  consistency: Schema.Number,
+});
+export type BeliefHypothesis = typeof BeliefHypothesis.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

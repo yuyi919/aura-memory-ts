@@ -4,6 +4,8 @@
 // math/log2f.c, log2f_data.c, exp2f_data.c  Copyright (c) 2017-2018, Arm Limited.
 // math/powf.c, powf_log2_data.c             Copyright (c) 2017-2019, Arm Limited.
 
+import { fused } from "./fused.ts"
+
 // Both log2 polynomials use the same pairs of 1/c and log2(c). Decimal
 // constants round-trip to the original binary64 values with POWF_SCALE = 1.
 const centers: readonly (readonly [number, number])[] = [
@@ -70,34 +72,10 @@ export function log2f(x: number): number {
   return Math.fround(high * square + (1.4426950186867042 * r + base))
 }
 
-const implicitBit = 1n << 52n
-
-// Only normal binary64 operands occur in these polynomials, even for subnormal f32 inputs.
-function decompose(x: number) {
-  bits.setFloat64(0, x)
-  const magnitude = implicitBit | (bits.getBigUint64(0) & (implicitBit - 1n))
-  return {
-    coefficient: x < 0 ? -magnitude : magnitude,
-    exponent: ((bits.getUint32(0) >>> 20) & 0x7ff) - 1075,
-  }
-}
-
-// @aura-issue UP-010 (docs/references/upstream-issues.md#up-010)
-function fused(x: number, y: number, addend: number) {
-  if (x === 0 || y === 0 || addend === 0) return x * y + addend
-  const a = decompose(x)
-  const b = decompose(y)
-  const c = decompose(addend)
-  const productExponent = a.exponent + b.exponent
-  const common = Math.min(productExponent, c.exponent)
-  const product = (a.coefficient * b.coefficient) << BigInt(productExponent - common)
-  const offset = c.coefficient << BigInt(c.exponent - common)
-  return Number(product + offset) * 2 ** common
-}
-
 // Positive product and reciprocal count only. Keep the fifth-order log2
 // in binary64 until the exp2 result is ready to round to f32.
 // @aura-source src/salience.rs:L258-L263
+// @aura-issue UP-010 (docs/references/upstream-issues.md#up-010)
 export function powf(x: number, exponent: number): number {
   if (x > 1 || !(exponent > 0 && exponent <= 1)) {
     throw new RangeError("Salience power requires a product and exponent in (0, 1]")

@@ -1,0 +1,1395 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "beliefId": "policy",
+        "confidence": 0.800000011920929,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "ad6f0106e1e852d8",
+        "prototypeRecordIds": ["rule"],
+        "recency": 0.1353352814912796,
+        "score": 0.2583598792552948,
+        "supportMass": 3.0
+      },
+      "input": {
+        "at": 2419200.0,
+        "beliefId": "policy",
+        "evidence": [
+          {
+            "confidence": 0.800000011920929,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "rule",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 3
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "stale"
+    },
+    {
+      "expected": {
+        "beliefId": "policy",
+        "confidence": 0.800000011920929,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "ad6f0106e1e852d8",
+        "prototypeRecordIds": ["rule"],
+        "recency": 0.1353352814912796,
+        "score": 0.2583598792552948,
+        "supportMass": 3.0
+      },
+      "input": {
+        "at": 2419200.0,
+        "beliefId": "policy",
+        "evidence": [
+          {
+            "confidence": 0.800000011920929,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "rule",
+            "lastActivated": 2419200.0,
+            "namespace": "lab",
+            "supportMass": 3
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "stale-recalled-again"
+    },
+    {
+      "expected": {
+        "beliefId": "policy",
+        "confidence": 0.800000011920929,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "ad6f0106e1e852d8",
+        "prototypeRecordIds": ["rule"],
+        "recency": 1.0,
+        "score": 1.909035563468933,
+        "supportMass": 3.0
+      },
+      "input": {
+        "at": 2419200.0,
+        "beliefId": "policy",
+        "evidence": [
+          {
+            "confidence": 0.800000011920929,
+            "conflictMass": 0,
+            "createdAt": 2419200.0,
+            "id": "rule",
+            "lastActivated": 2419200.0,
+            "namespace": "lab",
+            "supportMass": 3
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "fresh"
+    },
+    {
+      "expected": {
+        "beliefId": "policy",
+        "confidence": 0.800000011920929,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "ad6f0106e1e852d8",
+        "prototypeRecordIds": ["rule"],
+        "recency": 0.1353352814912796,
+        "score": 0.2583598792552948,
+        "supportMass": 3.0
+      },
+      "input": {
+        "at": 2419200.0,
+        "beliefId": "policy",
+        "evidence": [
+          {
+            "confidence": 0.800000011920929,
+            "conflictMass": 0,
+            "createdAt": 2419200.0,
+            "id": "rule",
+            "lastActivated": 2419200.0,
+            "namespace": "lab",
+            "supportMass": 3,
+            "validFrom": 0.0,
+            "validUntil": 2419200.0000000005
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "valid-from-zero"
+    },
+    {
+      "expected": {
+        "beliefId": "policy",
+        "confidence": 0.800000011920929,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "ad6f0106e1e852d8",
+        "prototypeRecordIds": ["rule"],
+        "recency": 1.0,
+        "score": 1.909035563468933,
+        "supportMass": 3.0
+      },
+      "input": {
+        "at": 2419200.0,
+        "beliefId": "policy",
+        "evidence": [
+          {
+            "confidence": 0.800000011920929,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "rule",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 3,
+            "validFrom": 2419200.0
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "effective-now"
+    },
+    {
+      "expected": {
+        "beliefId": "policy",
+        "confidence": 0.6666666865348816,
+        "conflictMass": 2.0,
+        "consistency": 0.8804107904434204,
+        "id": "98965ee107c8e9d7",
+        "prototypeRecordIds": ["a", "b", "c"],
+        "recency": 0.3678794801235199,
+        "score": 0.4012432396411896,
+        "supportMass": 13.0
+      },
+      "input": {
+        "at": 2419200.0,
+        "beliefId": "policy",
+        "evidence": [
+          {
+            "confidence": 0.25,
+            "conflictMass": 2,
+            "createdAt": 12.5,
+            "id": "a",
+            "lastActivated": 12.5,
+            "namespace": "lab",
+            "supportMass": 1
+          },
+          {
+            "confidence": 0.800000011920929,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "b",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 9,
+            "validFrom": 1209600.125
+          },
+          {
+            "confidence": 0.949999988079071,
+            "conflictMass": 0,
+            "createdAt": 2419200.0,
+            "id": "c",
+            "lastActivated": 2419200.0,
+            "namespace": "lab",
+            "supportMass": 3,
+            "validFrom": 120.0
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "newest-evidence-in-middle"
+    },
+    {
+      "expected": {
+        "beliefId": "claim",
+        "confidence": 0.75,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "f843ef29a4c636c5",
+        "prototypeRecordIds": ["a"],
+        "recency": 1.0,
+        "score": 0.75,
+        "supportMass": 0.0
+      },
+      "input": {
+        "at": 0.0,
+        "beliefId": "claim",
+        "evidence": [
+          {
+            "confidence": 0.75,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "a",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "zero-support-base"
+    },
+    {
+      "expected": {
+        "beliefId": "claim",
+        "confidence": 1.401298464324817e-45,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "f843ef29a4c636c5",
+        "prototypeRecordIds": ["a"],
+        "recency": 1.0,
+        "score": 1.401298464324817e-45,
+        "supportMass": 0.0
+      },
+      "input": {
+        "at": 0.0,
+        "beliefId": "claim",
+        "evidence": [
+          {
+            "confidence": 1.401298464324817e-45,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "a",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "minimum-positive-confidence"
+    },
+    {
+      "expected": {
+        "beliefId": "claim",
+        "confidence": 0.5,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "33952a915a809653",
+        "prototypeRecordIds": ["a", "b"],
+        "recency": 1.0,
+        "score": 0.5,
+        "supportMass": 0.0
+      },
+      "input": {
+        "at": 0.0,
+        "beliefId": "claim",
+        "evidence": [
+          {
+            "confidence": 0.5,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "a",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          },
+          {
+            "confidence": 0.5,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "b",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "equal-confidence"
+    },
+    {
+      "expected": {
+        "beliefId": "claim",
+        "confidence": 0.5,
+        "conflictMass": 0.0,
+        "consistency": 0.6666666865348816,
+        "id": "33952a915a809653",
+        "prototypeRecordIds": ["a", "b"],
+        "recency": 1.0,
+        "score": 0.3333333432674408,
+        "supportMass": 0.0
+      },
+      "input": {
+        "at": 0.0,
+        "beliefId": "claim",
+        "evidence": [
+          {
+            "confidence": 0.0,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "a",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          },
+          {
+            "confidence": 1.0,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "b",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "sample-variance"
+    },
+    {
+      "expected": {
+        "beliefId": "claim",
+        "confidence": 0.7333333492279053,
+        "conflictMass": 0.0,
+        "consistency": 0.923076868057251,
+        "id": "5a3bf2e818f7f3c6",
+        "prototypeRecordIds": ["a", "b", "c"],
+        "recency": 1.0,
+        "score": 0.6769230365753174,
+        "supportMass": 0.0
+      },
+      "input": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "evidence": [
+          {
+            "confidence": 0.8999999761581421,
+            "conflictMass": 0,
+            "createdAt": 2419200.0,
+            "id": "a",
+            "lastActivated": 2419200.0,
+            "namespace": "lab",
+            "supportMass": 0
+          },
+          {
+            "confidence": 0.8999999761581421,
+            "conflictMass": 0,
+            "createdAt": 2419200.0,
+            "id": "b",
+            "lastActivated": 2419200.0,
+            "namespace": "lab",
+            "supportMass": 0
+          },
+          {
+            "confidence": 0.4000000059604645,
+            "conflictMass": 0,
+            "createdAt": 2419200.0,
+            "id": "c",
+            "lastActivated": 2419200.0,
+            "namespace": "lab",
+            "supportMass": 0
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "confidence-addition-order"
+    },
+    {
+      "expected": {
+        "beliefId": "claim",
+        "confidence": 1.0,
+        "conflictMass": 4294967296.0,
+        "consistency": 1.0,
+        "id": "f843ef29a4c636c5",
+        "prototypeRecordIds": ["a"],
+        "recency": 1.0,
+        "score": 0.0,
+        "supportMass": 3.0
+      },
+      "input": {
+        "at": 0.0,
+        "beliefId": "claim",
+        "evidence": [
+          {
+            "confidence": 1.0,
+            "conflictMass": 4294967295,
+            "createdAt": 0.0,
+            "id": "a",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 3
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "conflict-floor"
+    },
+    {
+      "expected": {
+        "beliefId": "claim",
+        "confidence": 0.800000011920929,
+        "conflictMass": 7.0,
+        "consistency": 1.0,
+        "id": "f843ef29a4c636c5",
+        "prototypeRecordIds": ["a"],
+        "recency": 1.0,
+        "score": 1.1812310218811035,
+        "supportMass": 3.0
+      },
+      "input": {
+        "at": 0.0,
+        "beliefId": "claim",
+        "evidence": [
+          {
+            "confidence": 0.800000011920929,
+            "conflictMass": 7,
+            "createdAt": 0.0,
+            "id": "a",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 3
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "conflict-weight"
+    },
+    {
+      "expected": {
+        "beliefId": "claim",
+        "confidence": 1.0,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "f843ef29a4c636c5",
+        "prototypeRecordIds": ["a"],
+        "recency": 1.0,
+        "score": 8.364546775817871,
+        "supportMass": 1578.0
+      },
+      "input": {
+        "at": 0.0,
+        "beliefId": "claim",
+        "evidence": [
+          {
+            "confidence": 1.0,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "a",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 1578
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "support-logf-rounding"
+    },
+    {
+      "expected": {
+        "beliefId": "claim",
+        "confidence": 1.0,
+        "conflictMass": 3099.0,
+        "consistency": 1.0,
+        "id": "f843ef29a4c636c5",
+        "prototypeRecordIds": ["a"],
+        "recency": 1.0,
+        "score": 0.5841901302337646,
+        "supportMass": 10.0
+      },
+      "input": {
+        "at": 0.0,
+        "beliefId": "claim",
+        "evidence": [
+          {
+            "confidence": 1.0,
+            "conflictMass": 3099,
+            "createdAt": 0.0,
+            "id": "a",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 10
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "conflict-logf-rounding"
+    },
+    {
+      "expected": {
+        "beliefId": "claim",
+        "confidence": 0.45000001788139343,
+        "conflictMass": 16777216.0,
+        "consistency": 0.8113590478897095,
+        "id": "5a3bf2e818f7f3c6",
+        "prototypeRecordIds": ["a", "b", "c"],
+        "recency": 1.0,
+        "score": 2.6411094665527344,
+        "supportMass": 4294967296.0
+      },
+      "input": {
+        "at": 0.0,
+        "beliefId": "claim",
+        "evidence": [
+          {
+            "confidence": 1.0,
+            "conflictMass": 16777216,
+            "createdAt": 0.0,
+            "id": "a",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 4294967295
+          },
+          {
+            "confidence": 0.10000000149011612,
+            "conflictMass": 1,
+            "createdAt": 0.0,
+            "id": "b",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 200
+          },
+          {
+            "confidence": 0.25,
+            "conflictMass": 1,
+            "createdAt": 0.0,
+            "id": "c",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 200
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "u32-masses-rounded-per-add"
+    },
+    {
+      "expected": {
+        "beliefId": "观点🌱",
+        "confidence": 0.5,
+        "conflictMass": 0.0,
+        "consistency": 0.9374999403953552,
+        "id": "ea037f0cf318b784",
+        "prototypeRecordIds": ["é", "é", "Ａ", "𐀀"],
+        "recency": 1.0,
+        "score": 0.4687499701976776,
+        "supportMass": 0.0
+      },
+      "input": {
+        "at": 0.0,
+        "beliefId": "观点🌱",
+        "evidence": [
+          {
+            "confidence": 0.800000011920929,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "é",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          },
+          {
+            "confidence": 0.6000000238418579,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "é",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          },
+          {
+            "confidence": 0.4000000059604645,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "Ａ",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          },
+          {
+            "confidence": 0.20000000298023224,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "𐀀",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "utf8-order"
+    },
+    {
+      "expected": {
+        "beliefId": "claim",
+        "confidence": 1.0,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "d6771baf73887841",
+        "prototypeRecordIds": [
+          "🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐"
+        ],
+        "recency": 1.0,
+        "score": 1.6931471824645996,
+        "supportMass": 1.0
+      },
+      "input": {
+        "at": 0.0,
+        "beliefId": "claim",
+        "evidence": [
+          {
+            "confidence": 1.0,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐🪐",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 1
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "long-id"
+    },
+    {
+      "expected": {
+        "beliefId": "claim",
+        "confidence": 1.0,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "01132cae9524",
+        "prototypeRecordIds": ["r801003"],
+        "recency": 1.0,
+        "score": 1.6931471824645996,
+        "supportMass": 1.0
+      },
+      "input": {
+        "at": 0.0,
+        "beliefId": "claim",
+        "evidence": [
+          {
+            "confidence": 1.0,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "r801003",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 1
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "minimum-hex-width"
+    },
+    {
+      "expected": {
+        "beliefId": "claim",
+        "confidence": 0.4725490212440491,
+        "conflictMass": 51.0,
+        "consistency": 0.9103891849517822,
+        "id": "7cf218a5c565789e",
+        "prototypeRecordIds": [
+          "id-00",
+          "id-01",
+          "id-02",
+          "id-03",
+          "id-04",
+          "id-05",
+          "id-06",
+          "id-07",
+          "id-08",
+          "id-09",
+          "id-10",
+          "id-11",
+          "id-12",
+          "id-13",
+          "id-14",
+          "id-15",
+          "id-16",
+          "id-17",
+          "id-18",
+          "id-19",
+          "id-20",
+          "id-21",
+          "id-22",
+          "id-23",
+          "id-24",
+          "id-25",
+          "id-26",
+          "id-27",
+          "id-28",
+          "id-29",
+          "id-30",
+          "id-31",
+          "id-32",
+          "id-33",
+          "id-34",
+          "id-35",
+          "id-36",
+          "id-37",
+          "id-38",
+          "id-39",
+          "id-40",
+          "id-41",
+          "id-42",
+          "id-43",
+          "id-44",
+          "id-45",
+          "id-46",
+          "id-47",
+          "id-48",
+          "id-49",
+          "id-50"
+        ],
+        "recency": 1.0,
+        "score": 2.1238622665405273,
+        "supportMass": 1275.0
+      },
+      "input": {
+        "at": 2419200.0,
+        "beliefId": "claim",
+        "evidence": [
+          {
+            "confidence": 0.0,
+            "conflictMass": 0,
+            "createdAt": 2419200.0,
+            "id": "id-00",
+            "lastActivated": 2419200.0,
+            "namespace": "lab",
+            "supportMass": 0
+          },
+          {
+            "confidence": 0.10000000149011612,
+            "conflictMass": 1,
+            "createdAt": 2415600.0,
+            "id": "id-01",
+            "lastActivated": 2415600.0,
+            "namespace": "lab",
+            "supportMass": 1
+          },
+          {
+            "confidence": 0.20000000298023224,
+            "conflictMass": 2,
+            "createdAt": 2412000.0,
+            "id": "id-02",
+            "lastActivated": 2412000.0,
+            "namespace": "lab",
+            "supportMass": 2
+          },
+          {
+            "confidence": 0.30000001192092896,
+            "conflictMass": 0,
+            "createdAt": 2408400.0,
+            "id": "id-03",
+            "lastActivated": 2408400.0,
+            "namespace": "lab",
+            "supportMass": 3
+          },
+          {
+            "confidence": 0.4000000059604645,
+            "conflictMass": 1,
+            "createdAt": 2404800.0,
+            "id": "id-04",
+            "lastActivated": 2404800.0,
+            "namespace": "lab",
+            "supportMass": 4
+          },
+          {
+            "confidence": 0.5,
+            "conflictMass": 2,
+            "createdAt": 2401200.0,
+            "id": "id-05",
+            "lastActivated": 2401200.0,
+            "namespace": "lab",
+            "supportMass": 5
+          },
+          {
+            "confidence": 0.6000000238418579,
+            "conflictMass": 0,
+            "createdAt": 2397600.0,
+            "id": "id-06",
+            "lastActivated": 2397600.0,
+            "namespace": "lab",
+            "supportMass": 6
+          },
+          {
+            "confidence": 0.699999988079071,
+            "conflictMass": 1,
+            "createdAt": 2394000.0,
+            "id": "id-07",
+            "lastActivated": 2394000.0,
+            "namespace": "lab",
+            "supportMass": 7
+          },
+          {
+            "confidence": 0.800000011920929,
+            "conflictMass": 2,
+            "createdAt": 2390400.0,
+            "id": "id-08",
+            "lastActivated": 2390400.0,
+            "namespace": "lab",
+            "supportMass": 8
+          },
+          {
+            "confidence": 0.8999999761581421,
+            "conflictMass": 0,
+            "createdAt": 2386800.0,
+            "id": "id-09",
+            "lastActivated": 2386800.0,
+            "namespace": "lab",
+            "supportMass": 9
+          },
+          {
+            "confidence": 1.0,
+            "conflictMass": 1,
+            "createdAt": 2383200.0,
+            "id": "id-10",
+            "lastActivated": 2383200.0,
+            "namespace": "lab",
+            "supportMass": 10
+          },
+          {
+            "confidence": 0.0,
+            "conflictMass": 2,
+            "createdAt": 2379600.0,
+            "id": "id-11",
+            "lastActivated": 2379600.0,
+            "namespace": "lab",
+            "supportMass": 11
+          },
+          {
+            "confidence": 0.10000000149011612,
+            "conflictMass": 0,
+            "createdAt": 2376000.0,
+            "id": "id-12",
+            "lastActivated": 2376000.0,
+            "namespace": "lab",
+            "supportMass": 12
+          },
+          {
+            "confidence": 0.20000000298023224,
+            "conflictMass": 1,
+            "createdAt": 2372400.0,
+            "id": "id-13",
+            "lastActivated": 2372400.0,
+            "namespace": "lab",
+            "supportMass": 13
+          },
+          {
+            "confidence": 0.30000001192092896,
+            "conflictMass": 2,
+            "createdAt": 2368800.0,
+            "id": "id-14",
+            "lastActivated": 2368800.0,
+            "namespace": "lab",
+            "supportMass": 14
+          },
+          {
+            "confidence": 0.4000000059604645,
+            "conflictMass": 0,
+            "createdAt": 2365200.0,
+            "id": "id-15",
+            "lastActivated": 2365200.0,
+            "namespace": "lab",
+            "supportMass": 15
+          },
+          {
+            "confidence": 0.5,
+            "conflictMass": 1,
+            "createdAt": 2361600.0,
+            "id": "id-16",
+            "lastActivated": 2361600.0,
+            "namespace": "lab",
+            "supportMass": 16
+          },
+          {
+            "confidence": 0.6000000238418579,
+            "conflictMass": 2,
+            "createdAt": 2358000.0,
+            "id": "id-17",
+            "lastActivated": 2358000.0,
+            "namespace": "lab",
+            "supportMass": 17
+          },
+          {
+            "confidence": 0.699999988079071,
+            "conflictMass": 0,
+            "createdAt": 2354400.0,
+            "id": "id-18",
+            "lastActivated": 2354400.0,
+            "namespace": "lab",
+            "supportMass": 18
+          },
+          {
+            "confidence": 0.800000011920929,
+            "conflictMass": 1,
+            "createdAt": 2350800.0,
+            "id": "id-19",
+            "lastActivated": 2350800.0,
+            "namespace": "lab",
+            "supportMass": 19
+          },
+          {
+            "confidence": 0.8999999761581421,
+            "conflictMass": 2,
+            "createdAt": 2347200.0,
+            "id": "id-20",
+            "lastActivated": 2347200.0,
+            "namespace": "lab",
+            "supportMass": 20
+          },
+          {
+            "confidence": 1.0,
+            "conflictMass": 0,
+            "createdAt": 2343600.0,
+            "id": "id-21",
+            "lastActivated": 2343600.0,
+            "namespace": "lab",
+            "supportMass": 21
+          },
+          {
+            "confidence": 0.0,
+            "conflictMass": 1,
+            "createdAt": 2340000.0,
+            "id": "id-22",
+            "lastActivated": 2340000.0,
+            "namespace": "lab",
+            "supportMass": 22
+          },
+          {
+            "confidence": 0.10000000149011612,
+            "conflictMass": 2,
+            "createdAt": 2336400.0,
+            "id": "id-23",
+            "lastActivated": 2336400.0,
+            "namespace": "lab",
+            "supportMass": 23
+          },
+          {
+            "confidence": 0.20000000298023224,
+            "conflictMass": 0,
+            "createdAt": 2332800.0,
+            "id": "id-24",
+            "lastActivated": 2332800.0,
+            "namespace": "lab",
+            "supportMass": 24
+          },
+          {
+            "confidence": 0.30000001192092896,
+            "conflictMass": 1,
+            "createdAt": 2329200.0,
+            "id": "id-25",
+            "lastActivated": 2329200.0,
+            "namespace": "lab",
+            "supportMass": 25
+          },
+          {
+            "confidence": 0.4000000059604645,
+            "conflictMass": 2,
+            "createdAt": 2325600.0,
+            "id": "id-26",
+            "lastActivated": 2325600.0,
+            "namespace": "lab",
+            "supportMass": 26
+          },
+          {
+            "confidence": 0.5,
+            "conflictMass": 0,
+            "createdAt": 2322000.0,
+            "id": "id-27",
+            "lastActivated": 2322000.0,
+            "namespace": "lab",
+            "supportMass": 27
+          },
+          {
+            "confidence": 0.6000000238418579,
+            "conflictMass": 1,
+            "createdAt": 2318400.0,
+            "id": "id-28",
+            "lastActivated": 2318400.0,
+            "namespace": "lab",
+            "supportMass": 28
+          },
+          {
+            "confidence": 0.699999988079071,
+            "conflictMass": 2,
+            "createdAt": 2314800.0,
+            "id": "id-29",
+            "lastActivated": 2314800.0,
+            "namespace": "lab",
+            "supportMass": 29
+          },
+          {
+            "confidence": 0.800000011920929,
+            "conflictMass": 0,
+            "createdAt": 2311200.0,
+            "id": "id-30",
+            "lastActivated": 2311200.0,
+            "namespace": "lab",
+            "supportMass": 30
+          },
+          {
+            "confidence": 0.8999999761581421,
+            "conflictMass": 1,
+            "createdAt": 2307600.0,
+            "id": "id-31",
+            "lastActivated": 2307600.0,
+            "namespace": "lab",
+            "supportMass": 31
+          },
+          {
+            "confidence": 1.0,
+            "conflictMass": 2,
+            "createdAt": 2304000.0,
+            "id": "id-32",
+            "lastActivated": 2304000.0,
+            "namespace": "lab",
+            "supportMass": 32
+          },
+          {
+            "confidence": 0.0,
+            "conflictMass": 0,
+            "createdAt": 2300400.0,
+            "id": "id-33",
+            "lastActivated": 2300400.0,
+            "namespace": "lab",
+            "supportMass": 33
+          },
+          {
+            "confidence": 0.10000000149011612,
+            "conflictMass": 1,
+            "createdAt": 2296800.0,
+            "id": "id-34",
+            "lastActivated": 2296800.0,
+            "namespace": "lab",
+            "supportMass": 34
+          },
+          {
+            "confidence": 0.20000000298023224,
+            "conflictMass": 2,
+            "createdAt": 2293200.0,
+            "id": "id-35",
+            "lastActivated": 2293200.0,
+            "namespace": "lab",
+            "supportMass": 35
+          },
+          {
+            "confidence": 0.30000001192092896,
+            "conflictMass": 0,
+            "createdAt": 2289600.0,
+            "id": "id-36",
+            "lastActivated": 2289600.0,
+            "namespace": "lab",
+            "supportMass": 36
+          },
+          {
+            "confidence": 0.4000000059604645,
+            "conflictMass": 1,
+            "createdAt": 2286000.0,
+            "id": "id-37",
+            "lastActivated": 2286000.0,
+            "namespace": "lab",
+            "supportMass": 37
+          },
+          {
+            "confidence": 0.5,
+            "conflictMass": 2,
+            "createdAt": 2282400.0,
+            "id": "id-38",
+            "lastActivated": 2282400.0,
+            "namespace": "lab",
+            "supportMass": 38
+          },
+          {
+            "confidence": 0.6000000238418579,
+            "conflictMass": 0,
+            "createdAt": 2278800.0,
+            "id": "id-39",
+            "lastActivated": 2278800.0,
+            "namespace": "lab",
+            "supportMass": 39
+          },
+          {
+            "confidence": 0.699999988079071,
+            "conflictMass": 1,
+            "createdAt": 2275200.0,
+            "id": "id-40",
+            "lastActivated": 2275200.0,
+            "namespace": "lab",
+            "supportMass": 40
+          },
+          {
+            "confidence": 0.800000011920929,
+            "conflictMass": 2,
+            "createdAt": 2271600.0,
+            "id": "id-41",
+            "lastActivated": 2271600.0,
+            "namespace": "lab",
+            "supportMass": 41
+          },
+          {
+            "confidence": 0.8999999761581421,
+            "conflictMass": 0,
+            "createdAt": 2268000.0,
+            "id": "id-42",
+            "lastActivated": 2268000.0,
+            "namespace": "lab",
+            "supportMass": 42
+          },
+          {
+            "confidence": 1.0,
+            "conflictMass": 1,
+            "createdAt": 2264400.0,
+            "id": "id-43",
+            "lastActivated": 2264400.0,
+            "namespace": "lab",
+            "supportMass": 43
+          },
+          {
+            "confidence": 0.0,
+            "conflictMass": 2,
+            "createdAt": 2260800.0,
+            "id": "id-44",
+            "lastActivated": 2260800.0,
+            "namespace": "lab",
+            "supportMass": 44
+          },
+          {
+            "confidence": 0.10000000149011612,
+            "conflictMass": 0,
+            "createdAt": 2257200.0,
+            "id": "id-45",
+            "lastActivated": 2257200.0,
+            "namespace": "lab",
+            "supportMass": 45
+          },
+          {
+            "confidence": 0.20000000298023224,
+            "conflictMass": 1,
+            "createdAt": 2253600.0,
+            "id": "id-46",
+            "lastActivated": 2253600.0,
+            "namespace": "lab",
+            "supportMass": 46
+          },
+          {
+            "confidence": 0.30000001192092896,
+            "conflictMass": 2,
+            "createdAt": 2250000.0,
+            "id": "id-47",
+            "lastActivated": 2250000.0,
+            "namespace": "lab",
+            "supportMass": 47
+          },
+          {
+            "confidence": 0.4000000059604645,
+            "conflictMass": 0,
+            "createdAt": 2246400.0,
+            "id": "id-48",
+            "lastActivated": 2246400.0,
+            "namespace": "lab",
+            "supportMass": 48
+          },
+          {
+            "confidence": 0.5,
+            "conflictMass": 1,
+            "createdAt": 2242800.0,
+            "id": "id-49",
+            "lastActivated": 2242800.0,
+            "namespace": "lab",
+            "supportMass": 49
+          },
+          {
+            "confidence": 0.6000000238418579,
+            "conflictMass": 2,
+            "createdAt": 2239200.0,
+            "id": "id-50",
+            "lastActivated": 2239200.0,
+            "namespace": "lab",
+            "supportMass": 50
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "all-51-records"
+    },
+    {
+      "expected": {
+        "beliefId": "age",
+        "confidence": 1.0,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "4165b44d81bfe878",
+        "prototypeRecordIds": ["epoch"],
+        "recency": 0.5065252184867859,
+        "score": 0.5065252184867859,
+        "supportMass": 0.0
+      },
+      "input": {
+        "at": 822747.2105611059,
+        "beliefId": "age",
+        "evidence": [
+          {
+            "confidence": 1.0,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "epoch",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "exp-midpoint-1"
+    },
+    {
+      "expected": {
+        "beliefId": "age",
+        "confidence": 1.0,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "4165b44d81bfe878",
+        "prototypeRecordIds": ["epoch"],
+        "recency": 0.507304847240448,
+        "score": 0.507304847240448,
+        "supportMass": 0.0
+      },
+      "input": {
+        "at": 820886.7188356743,
+        "beliefId": "age",
+        "evidence": [
+          {
+            "confidence": 1.0,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "epoch",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "exp-midpoint-2"
+    },
+    {
+      "expected": {
+        "beliefId": "age",
+        "confidence": 1.0,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "4165b44d81bfe878",
+        "prototypeRecordIds": ["epoch"],
+        "recency": 0.5074033141136169,
+        "score": 0.5074033141136169,
+        "supportMass": 0.0
+      },
+      "input": {
+        "at": 820652.1027422722,
+        "beliefId": "age",
+        "evidence": [
+          {
+            "confidence": 1.0,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "epoch",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "exp-midpoint-3"
+    },
+    {
+      "expected": {
+        "beliefId": "age",
+        "confidence": 1.0,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "4165b44d81bfe878",
+        "prototypeRecordIds": ["epoch"],
+        "recency": 1.401298464324817e-45,
+        "score": 1.401298464324817e-45,
+        "supportMass": 0.0
+      },
+      "input": {
+        "at": 124588800.0,
+        "beliefId": "age",
+        "evidence": [
+          {
+            "confidence": 1.0,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "epoch",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "subnormal-recency"
+    },
+    {
+      "expected": {
+        "beliefId": "age",
+        "confidence": 1.0,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "4165b44d81bfe878",
+        "prototypeRecordIds": ["epoch"],
+        "recency": 0.0,
+        "score": 0.0,
+        "supportMass": 0.0
+      },
+      "input": {
+        "at": 125798400.0,
+        "beliefId": "age",
+        "evidence": [
+          {
+            "confidence": 1.0,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "epoch",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "f32-underflow"
+    },
+    {
+      "expected": {
+        "beliefId": "age",
+        "confidence": 1.0,
+        "conflictMass": 0.0,
+        "consistency": 1.0,
+        "id": "4165b44d81bfe878",
+        "prototypeRecordIds": ["epoch"],
+        "recency": 0.0,
+        "score": 0.0,
+        "supportMass": 0.0
+      },
+      "input": {
+        "at": 902361600.0,
+        "beliefId": "age",
+        "evidence": [
+          {
+            "confidence": 1.0,
+            "conflictMass": 0,
+            "createdAt": 0.0,
+            "id": "epoch",
+            "lastActivated": 0.0,
+            "namespace": "lab",
+            "supportMass": 0
+          }
+        ],
+        "namespace": "lab"
+      },
+      "name": "f64-underflow"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/belief.rs:L209-L329",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

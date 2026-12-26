@@ -701,3 +701,30 @@ const checks = inspectGeneratedClaim({
 此处 `overlap.band` 为 `high`。发车时间变了，调用方单独提供矛盾判断，`checks.passesContradictionGuard` 为假。数值预览将层级限制到 3，置信度限制到 `Math.fround(0.7)`。未传置信度时，使用对应陈述的基准。`describeExperienceSource` 返回来源基准和标签，`ExperienceThresholds` 给出原始常量。
 
 只传已授权、当下可见的参照。域不一致会在读取参照正文前拒绝。两项计算都不写入记忆，也不批准自动确认。见 [ADR 0032](../../docs/adr/0032-experience-confidence-and-overlap.md)。
+
+## 按证据时间评估单个假设
+
+`scoreHypothesis` 只读一组由调用方授权和归类的证据。时间均为 Unix 秒。`at` 固定观察时点，每条证据必须已创建、同域、ID 唯一且当时有效。只传示例中的字段，可选 `validFrom`、`validUntil` 和 `lastActivated`。
+
+```ts
+import { scoreHypothesis } from "@aura-memory/service-memory"
+
+const rule = scoreHypothesis({
+  namespace: "lab",
+  beliefId: "policy",
+  at: 28 * 86400,
+  evidence: [
+    {
+      id: "rule",
+      namespace: "lab",
+      createdAt: 0,
+      lastActivated: 28 * 86400,
+      confidence: 0.8,
+      supportMass: 3,
+      conflictMass: 0,
+    },
+  ],
+})
+```
+
+这里刚召回的规则仍有 28 天证据年龄，`rule.recency` 为 `0.1353352814912796`。`validFrom` 出现时取代创建时间，含 0。空组、重复 ID、信念或记录 ID 含 NUL、越界时点等会同步抛错。假设 ID 需要和域一起使用。本函数不写回、不推断分组、不选胜者。详见 [ADR 0033](../../docs/adr/0033-hypothesis-scoring.md)。
