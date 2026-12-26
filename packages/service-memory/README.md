@@ -1016,3 +1016,9 @@ function inspectHints(history: CausalHistory, input: PolicyInput) {
 ```
 
 使用历史实例上的人工撤销记录。内容、标签或连边有任何变化都先重新发现。仅凭相同记录 ID 无法识别这些变化。概念来自同次可信 `discoverConcepts`，调用方须保证世界判定、内聚度和簇签名真实。授权、数据完整性、时间和可见性由宿主负责。提示含原文、实际原因、参与打分的支持来源、最低信任度及关联的因果、信念、稳定概念 ID。`Suppressed` 与 `Rejected` 也出现在审计结果中。请勿把整个列表直接交给用户或模型。见 [ADR 0052](../../docs/adr/0052-policy-hints.md)。
+
+## 只展示通过筛选的策略
+
+在同一授权窗口发现后调用 `history.surfacePolicyHints(input, limit, topology)`。`input` 与上节相同。可省略 `limit` 和 `topology`。默认最多 10 条，每个主题域最多 3 条，`limit` 只能是非负安全整数。默认排序先看策略分、置信度与风险分，再看状态和完整键。
+
+返回值仅含稳定或达到双阈值的候选提示。展示使用 `prefer`、`recommend`、`verify`、`avoid` 和 `warn` 五种短名。低可信证据带 `untrustedEvidence` 标记。请直接读取 `domain` 和 `actionKind`，长域名在 `recommendation` 中可能省略中段。所有字段都应作为数据处理，不自动执行建议。人工撤销后重新获取列表，先前返回的结果不会自行更新。见 [ADR 0053](../../docs/adr/0053-policy-surface.md)。

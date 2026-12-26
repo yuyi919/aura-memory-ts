@@ -958,6 +958,25 @@ export const PolicyDiscovery = Schema.Struct({
 });
 export type PolicyDiscovery = typeof PolicyDiscovery.Type;
 
+export const SurfacedPolicyHint = Schema.Struct({
+  id: Schema.String,
+  namespace: Schema.String,
+  domain: Schema.String,
+  state: Schema.Literals(["stable", "candidate"]),
+  actionKind: Schema.Literals(["prefer", "recommend", "warn", "avoid", "verify"]),
+  recommendation: Schema.String,
+  policyStrength: Schema.Number,
+  confidence: Schema.Number,
+  riskScore: Schema.Number,
+  triggerCausalIds: Schema.Array(Schema.String),
+  triggerBeliefIds: Schema.Array(Schema.String),
+  triggerConceptIds: Schema.Array(Schema.String),
+  supportingRecordIds: Schema.Array(Schema.String),
+  evidenceSourceFloor: Schema.String,
+  untrustedEvidence: Schema.Boolean,
+});
+export type SurfacedPolicyHint = typeof SurfacedPolicyHint.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

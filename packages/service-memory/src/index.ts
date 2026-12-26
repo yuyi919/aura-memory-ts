@@ -167,6 +167,7 @@ export type {
   PolicyOrigin,
   PolicyDiscovery,
   PolicyHint,
+  SurfacedPolicyHint,
 } from "./generated/memory.ts"
 export type {
   CausalReference,

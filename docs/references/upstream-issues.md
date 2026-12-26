@@ -483,3 +483,35 @@
 - [belief.rs:L252-L278](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L252-L278) 汇总假设成员置信度，[policy.rs:L659-L682](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L659-L682) 再使用信念均值。[policy.rs:L528-L560](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L528-L560) 只对因果边两端的记录计算来源下限，遗漏同一胜出假设中未参与边的记录。
 - [公开引擎重放](../../scripts/fixtures/policy-ambiguity.rs) 的 `member` 中，直接原因置信度 0.25，额外 `generated` 记录置信度 1，同属信念 C。原因信念升至 0.625，与效果信念平均得 0.8125。原版只列 `c`、`p0` 和 `p1`，仍标 `recorded` 并给出 `Prefer`。
 - [ADR 0052](../adr/0052-policy-hints.md) 将胜出假设全部成员计入支持记录和最低信任度。这组仍为 0.8125，行动降至 `VerifyFirst`。冲突判断继续使用实际原因记录，额外成员不能凭空制造重叠。
+
+## UP-061
+
+### 单域配额测试只有一条真正参与计数
+
+- [policy.rs:L1980-L2011](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L1980-L2011) 的测试工厂只用域名生成文案。[policy.rs:L2244-L2269](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L2244-L2269) 用同一个 `deploy` 域构造六条输入，只断言结果不超过三条。[policy.rs:L1035-L1046](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L1035-L1046) 先按文案去重，余下一条，无法检出删除配额检查的回归。
+- [公开接口对照](../../fixtures/golden/phase-4/policy-surface.json) 的 `same-domain-duplicate` 重放该形状得到 `h0`。仅让六份文案各不相同，`same-domain-distinct` 恰好保留 `h0`、`h1`、`h2`。这是测试缺口，原版上限自身有效。
+- [ADR 0053](../adr/0053-policy-surface.md) 同时保留两类原始对照，另由真实记录生成六个提示，检查前三条与跨域补位。
+
+## UP-062
+
+### 长域名遮住核验理由，截断后重复展示
+
+- [policy.rs:L685-L725](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L685-L725) 只限制原因摘要。[policy.rs:L1035-L1058](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L1035-L1058) 对完整文案去重，然后把输出裁至 200 个 Unicode 标量并追加三个点。长域名位于核验原因之前，可以使两条不同的提示变成完全相同的可见文字。
+- [公开因果、策略与展示接口](../../scripts/fixtures/policy-presentation.rs) 的 `long-domains` 使用两个域，均有 220 个相同的非 BMP 字符，末尾数字不同。两条 `verify` 文案最终各为 203 个标量，正文相同，都看不到负向结果所需的核验提示。
+- [ADR 0053](../adr/0053-policy-surface.md) 对实际生成的建议保留完整行动、摘要与核验理由，优先省略域名中段。完整域名另在 `domain` 与审计结果中保留。按最终可见文字去重，折叠后的重名可能只显示优先级较高的那条。
+
+## UP-063
+
+### 已超配额的提示仍会占用其他域的文案
+
+- [policy.rs:L1025-L1046](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L1025-L1046) 在检查当前域的配额之前登记去重键和文案。实际不会展示的第四条也能拦住另一个域的合法提示。
+- [原始对照](../../fixtures/golden/phase-4/policy-presentation.json) 的 `over-cap-text` 用五组真实记录生成四种文案。两个域的摘要和标签恰好包含模板分隔文字，第四和第五条拼成同一字符串。第四条超出其域配额，第五条在另一域却因重复被过滤。原版只显示三条。
+- [ADR 0053](../adr/0053-policy-surface.md) 只为实际接纳的提示占用配额、键和文案。该输入显示四条，保留第五条的完整来源。调用方应使用结构化字段识别域与行动。
+
+## UP-064
+
+### 核验行动的注释和实际输出拼写不同
+
+- [policy.rs:L903-L910](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L903-L910) 和 [policy.rs:L935-L939](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L935-L939) 把核验标记写作 `verify_first`。[policy.rs:L816-L824](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L816-L824) 与 [policy.rs:L1050-L1067](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L1050-L1067) 实际转换为 `verify`。
+- [原始对照](../../fixtures/golden/phase-4/policy-surface.json) 的 `action-names` 与 `source-floors` 均返回 `verify`。来源标志由最低可信等级决定，行动降级发生在策略发现阶段。
+- [ADR 0053](../adr/0053-policy-surface.md) 对外只输出 `verify`，与内部 `VerifyFirst` 的键编码相同。

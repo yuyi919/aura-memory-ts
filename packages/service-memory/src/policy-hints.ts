@@ -14,13 +14,15 @@ import type { PolicySnapshot } from "./policy-input.ts"
 import { tieKey } from "./tie-key.ts"
 
 const f32 = Math.fround
-const wires: Record<PolicyActionKind, string> = {
+// @aura-source src/policy.rs:L816-L824
+// @aura-issue UP-064 (docs/references/upstream-issues.md#up-064)
+export const policyActions = {
   Prefer: "prefer",
   Recommend: "recommend",
   Warn: "warn",
   Avoid: "avoid",
   VerifyFirst: "verify",
-}
+} as const satisfies Record<PolicyActionKind, string>
 
 // @aura-source src/policy.rs:L636-L657
 // @aura-issue UP-058 (docs/references/upstream-issues.md#up-058)
@@ -48,8 +50,7 @@ export function truncatePolicy(text: string, max: number) {
 
 // @aura-source src/policy.rs:L685-L725
 // @aura-issue UP-057 (docs/references/upstream-issues.md#up-057)
-function recommend({ actionKind, polarity }: PolicyAssessment, domain: string, content: string) {
-  const subject = "'" + truncatePolicy(content, 80) + "' in domain [" + domain + "]"
+function template({ actionKind, polarity }: PolicyAssessment, subject: string) {
   switch (actionKind) {
     case "Avoid":
       return "Avoid: " + subject + " has been associated with negative outcomes."
@@ -68,6 +69,32 @@ function recommend({ actionKind, polarity }: PolicyAssessment, domain: string, c
     case "Warn":
       return "Warning: " + subject + " has a strong causal pattern but unclear polarity."
   }
+}
+
+// @aura-source src/policy.rs:L1052-L1068
+// @aura-issue UP-062 (docs/references/upstream-issues.md#up-062)
+export const policyTextLimit = 200
+
+function recommend(
+  assessment: PolicyAssessment,
+  domain: string,
+  content: string,
+  view: "audit" | "surface",
+) {
+  const prefix = "'" + truncatePolicy(content, 80) + "' in domain ["
+  const render = (tag: string) => template(assessment, prefix + tag + "]")
+  if (view === "surface") {
+    const budget = policyTextLimit - Array.from(render("")).length
+    if (domain.length > budget) {
+      const tokens = Array.from(domain)
+      if (tokens.length > budget) {
+        const trailing = Math.floor((budget - 3) / 2)
+        const leading = budget - 3 - trailing
+        return render(tokens.slice(0, leading).join("") + "..." + tokens.slice(-trailing).join(""))
+      }
+    }
+  }
+  return render(domain)
 }
 
 // @aura-source src/policy.rs:L501-L605
@@ -127,13 +154,17 @@ function projection(snapshot: PolicySnapshot, p: CausalPattern) {
 
 // @aura-source src/policy.rs:L611-L633
 // @aura-source src/policy.rs:L809-L824
-function makeHint(snapshot: PolicySnapshot, p: CausalPattern): PolicyHint | null {
+function makeHint(
+  snapshot: PolicySnapshot,
+  p: CausalPattern,
+  view: "audit" | "surface",
+): PolicyHint | null {
   if (p.score.assessment.state === "Rejected") return null
   const { assessment, ...refs } = projection(snapshot, p)
   if (!assessment) return null
   const { namespace, at: lastUpdated } = snapshot
   const { actionKind, confidence, utilityScore, riskScore, policyStrength, state } = assessment
-  const key = namespace + ":" + wires[actionKind] + ":" + p.key
+  const key = namespace + ":" + policyActions[actionKind] + ":" + p.key
   const id = "p-" + tieKey(key).toString(16).padStart(12, "0")
   const causeRecordIds = p.causeRecordIds.toSorted(compareUtf8)
   const causes = causeRecordIds.map((rid) => {
@@ -142,7 +173,7 @@ function makeHint(snapshot: PolicySnapshot, p: CausalPattern): PolicyHint | null
     return row
   })
   const domain = domainOf(causes)
-  const recommendation = recommend(assessment, domain, causes[0]?.content ?? "this action")
+  const recommendation = recommend(assessment, domain, causes[0]?.content ?? "this action", view)
   return {
     id,
     key,
@@ -198,11 +229,12 @@ function suppress(hints: PolicyHint[]) {
 export function buildPolicyHints(
   snapshot: PolicySnapshot,
   patterns: readonly CausalPattern[],
+  view: "audit" | "surface",
 ): PolicyDiscovery {
   const raw: PolicyHint[] = []
   const seen = new Set<string>()
   for (const p of patterns) {
-    const hint = makeHint(snapshot, p)
+    const hint = makeHint(snapshot, p, view)
     if (!hint) continue
     if (seen.has(hint.id)) throw new TypeError("Colliding policy identity")
     seen.add(hint.id)

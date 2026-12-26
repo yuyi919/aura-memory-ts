@@ -316,6 +316,10 @@ try {
     const policySnapshot={at:2,window:causalHistory,beliefs:[],concepts:[],origins:causalHistory.records.map(({id,namespace})=>({namespace,id,confidence:1,sourceType:"recorded"}))}
     assert.deepEqual(ledger.policyHints(policySnapshot).hints,[])
     assert.throws(()=>ledger.policyHints({...policySnapshot,origins:[]}))
+    assert.deepEqual(ledger.surfacePolicyHints(policySnapshot,3),[])
+    assert.throws(()=>ledger.surfacePolicyHints(policySnapshot,-1))
+    assert.equal("selectPolicyHints" in (await import(${memory})),false)
+
     for(const internal of ["buildPolicyHints","readPolicyInput","readCausalSnapshot","readCandidate","matchesConcept"]) assert.equal(internal in (await import(${memory})),false)
 
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
@@ -710,6 +714,14 @@ try {
     ledger.policyHints({window:causalHistory,at:2,beliefs:[],concepts:[]})
     // @ts-expect-error hints cannot change the evidence list
     if(firstHint) firstHint.supportingRecordIds.push("extra")
+    import { type SurfacedPolicyHint } from ${memory}
+    const surfacedPolicies:readonly SurfacedPolicyHint[]=ledger.surfacePolicyHints(policySnapshot,3,scopedTopology)
+    const advisory:"prefer"|"recommend"|"verify"|"avoid"|"warn"|undefined=surfacedPolicies[0]?.actionKind
+    // @ts-expect-error no caller-supplied policy report
+    ledger.surfacePolicyHints(policyReport)
+    // @ts-expect-error display cannot expose the internal key
+    if(surfacedPolicies[0]) surfacedPolicies[0].key
+
 
     // @ts-expect-error edge snapshots are read-only
     if(links[0]) links[0].weight=1
@@ -880,6 +892,8 @@ try {
       if(assessPolicyEvidence(policyBasis)?.actionKind!=="Warn")throw new Error("policy scoring")
       const policySnapshot={at:1,window:{namespace:"work",records:edgeRows,links:[]},origins:edgeRows.map(({id,namespace})=>({id,namespace,confidence:1,sourceType:"recorded"})),beliefs:[],concepts:[]}
       if(ledger.policyHints(policySnapshot).hints.length) throw new Error("revoked policy evidence")
+      if(ledger.surfacePolicyHints(policySnapshot).length) throw new Error("revoked policy surfaced")
+
 
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
