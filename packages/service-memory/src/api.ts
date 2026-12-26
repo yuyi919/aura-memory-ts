@@ -1,6 +1,8 @@
 import { Effect, Option } from "effect"
+import { projectDynamics } from "./dynamics.ts"
 import * as program from "./generated/memory.ts"
 import {
+  decodeDynamics,
   decodeBudget,
   decodeQuery,
   decodeRememberInput,
@@ -14,6 +16,12 @@ import {
 import { lexical, Storage } from "./storage.ts"
 
 const withSearch = Effect.provideServiceEffect(program.AuraLexical, lexical)
+
+// @aura-source src/record.rs:L364-L493
+/** Read-only, trusted host snapshot. Eligibility uses the current strength. */
+export function inspectMemoryDynamics(input: program.MemoryDynamicsInput) {
+  return projectDynamics(decodeDynamics(input))
+}
 
 // @aura-source src/api_groups.rs:L67-L124
 // The first projection accepts caller IDs and scopes each request to a single namespace.

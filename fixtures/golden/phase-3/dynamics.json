@@ -1,0 +1,1293 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "alive": false,
+        "autoPromotionBlock": "insufficient_activation",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": null,
+        "importance": 0.0625,
+        "legacy": [0.0, 0.0, 0.0],
+        "route": [0.0, 0.0, 0.0],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 0,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 1,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.0,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "zero"
+    },
+    {
+      "expected": {
+        "alive": false,
+        "autoPromotionBlock": "insufficient_activation",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": null,
+        "importance": 0.08249999582767487,
+        "legacy": [0.03999999910593033, 0.03200000151991844, 0.025600001215934753],
+        "route": [0.03999999910593033, 0.03200000151991844, 0.025600001215934753],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 0,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 1,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.04999999701976776,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "below-alive"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "insufficient_activation",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": null,
+        "importance": 0.08250000327825546,
+        "legacy": [0.04000000283122063, 0.03200000151991844, 0.025600001215934753],
+        "route": [0.04000000283122063, 0.03200000151991844, 0.025600001215934753],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 0,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 1,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.05000000074505806,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "at-alive"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "insufficient_activation",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": null,
+        "importance": 0.4350000023841858,
+        "legacy": [0.6577199697494507, 0.6179936528205872, 0.5806668400764465],
+        "route": [0.5600000023841858, 0.4480000138282776, 0.35840001702308655],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 4,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 2,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.699999988079071,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "below-activation"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "insufficient_strength",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": null,
+        "importance": 0.44249996542930603,
+        "legacy": [0.6646499037742615, 0.6310850381851196, 0.5992152094841003],
+        "route": [0.559999942779541, 0.4479999542236328, 0.3583999574184418],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 5,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 2,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.6999999284744263,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "below-strength"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": null,
+        "canAutoPromote": true,
+        "canPromote": true,
+        "epistemicBlock": null,
+        "importance": 0.4424999952316284,
+        "legacy": [0.6646499633789062, 0.6310850977897644, 0.5992152690887451],
+        "route": [0.5600000023841858, 0.4480000138282776, 0.35840001702308655],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 5,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 2,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.699999988079071,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "at-activation-and-strength"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "identity_evidence_threshold",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "identity_evidence_threshold",
+        "importance": 0.6899999976158142,
+        "legacy": [0.8991000056266785, 0.8982009291648865, 0.8973027467727661],
+        "route": [0.7199999690055847, 0.5759999752044678, 0.4607999920845032],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 19,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.8999999761581421,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "below-identity-activation"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "identity_evidence_threshold",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "identity_evidence_threshold",
+        "importance": 0.6974999904632568,
+        "legacy": [0.8990999460220337, 0.8982008695602417, 0.8973026871681213],
+        "route": [0.7199999690055847, 0.5759999752044678, 0.4607999920845032],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 20,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.8999999165534973,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "below-identity-strength"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": null,
+        "canAutoPromote": true,
+        "canPromote": true,
+        "epistemicBlock": null,
+        "importance": 0.6974999904632568,
+        "legacy": [0.8991000056266785, 0.8982009291648865, 0.8973027467727661],
+        "route": [0.7199999690055847, 0.5759999752044678, 0.4607999920845032],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 20,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.8999999761581421,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "at-identity-thresholds"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": null,
+        "canAutoPromote": true,
+        "canPromote": true,
+        "epistemicBlock": null,
+        "importance": 0.5300000309944153,
+        "legacy": [0.9790999889373779, 0.9586367607116699, 0.9386012554168701],
+        "route": [0.800000011920929, 0.64000004529953, 0.5120000243186951],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 9,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 1,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 1.0,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "below-legacy-ceiling"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": null,
+        "canAutoPromote": true,
+        "canPromote": true,
+        "epistemicBlock": null,
+        "importance": 0.5375000238418579,
+        "legacy": [0.9990000128746033, 0.9980010390281677, 0.9970030784606934],
+        "route": [0.800000011920929, 0.64000004529953, 0.5120000243186951],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 10,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 1,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 1.0,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "at-legacy-ceiling"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": null,
+        "canAutoPromote": true,
+        "canPromote": true,
+        "epistemicBlock": null,
+        "importance": 0.612500011920929,
+        "legacy": [0.9990000128746033, 0.9980010390281677, 0.9970030784606934],
+        "route": [0.800000011920929, 0.64000004529953, 0.5120000243186951],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 4294967295,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 1,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 1.0,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "max-activation"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "insufficient_activation",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": null,
+        "importance": 0.4625000059604645,
+        "legacy": [0.800000011920929, 0.64000004529953, 0.5120000243186951],
+        "route": [0.800000011920929, 0.64000004529953, 0.5120000243186951],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 0,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 1,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 1.0,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "working-unpinned"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "insufficient_activation",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": null,
+        "importance": 0.5249999761581421,
+        "legacy": [0.8999999761581421, 0.809999942779541, 0.7289999127388],
+        "route": [0.800000011920929, 0.64000004529953, 0.5120000243186951],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 0,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 2,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 1.0,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "decisions-unpinned"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "insufficient_activation",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": "identity_evidence_threshold",
+        "importance": 0.5874999761581421,
+        "legacy": [0.949999988079071, 0.9024999737739563, 0.8573749661445618],
+        "route": [0.800000011920929, 0.64000004529953, 0.5120000243186951],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 0,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 1.0,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "domain-unpinned"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "already_identity",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": "already_identity",
+        "importance": 0.6499999761581421,
+        "legacy": [0.9900000095367432, 0.9801000356674194, 0.9702990651130676],
+        "route": [1.0, 1.0, 1.0],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 0,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 4,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 1.0,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "identity-unpinned"
+    },
+    {
+      "expected": {
+        "alive": false,
+        "autoPromotionBlock": "already_identity",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": "already_identity",
+        "importance": 0.25,
+        "legacy": [0.0, 0.0],
+        "route": [0.0, 0.0],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 0,
+        "conflictMass": 1,
+        "connectionCount": 0,
+        "level": 4,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "contradiction",
+        "strength": 0.0,
+        "tags": [],
+        "volatility": 1.0
+      },
+      "name": "identity-first"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "insufficient_activation",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": "contradiction_record",
+        "importance": 0.39500001072883606,
+        "legacy": [0.5637600421905518, 0.5297089219093323],
+        "route": [0.48000001907348633, 0.3840000331401825],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 4,
+        "conflictMass": 1,
+        "connectionCount": 0,
+        "level": 2,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "contradiction",
+        "strength": 0.6000000238418579,
+        "tags": [],
+        "volatility": 1.0
+      },
+      "name": "activation-before-strength"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "insufficient_strength",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": "contradiction_record",
+        "importance": 0.4025000035762787,
+        "legacy": [0.5697000026702881, 0.5409301519393921],
+        "route": [0.48000001907348633, 0.3840000331401825],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 5,
+        "conflictMass": 1,
+        "connectionCount": 0,
+        "level": 2,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "contradiction",
+        "strength": 0.6000000238418579,
+        "tags": [],
+        "volatility": 1.0
+      },
+      "name": "strength-before-contradiction"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": null,
+        "canAutoPromote": true,
+        "canPromote": true,
+        "epistemicBlock": null,
+        "importance": 0.3799999952316284,
+        "legacy": [0.6296499967575073, 0.5663701891899109],
+        "route": [0.5600000023841858, 0.4480000138282776],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 5,
+        "conflictMass": 1,
+        "connectionCount": 0,
+        "level": 1,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.699999988079071,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "working-with-conflict"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": null,
+        "canAutoPromote": true,
+        "canPromote": true,
+        "epistemicBlock": null,
+        "importance": 0.3799999952316284,
+        "legacy": [0.6296499967575073, 0.5663701891899109],
+        "route": [0.5600000023841858, 0.4480000138282776],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 5,
+        "conflictMass": 4294967295,
+        "connectionCount": 0,
+        "level": 1,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "contradiction",
+        "strength": 0.699999988079071,
+        "tags": [],
+        "volatility": 1.0
+      },
+      "name": "working-with-all-blockers"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "contradiction_record",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "contradiction_record",
+        "importance": 0.4424999952316284,
+        "legacy": [0.6646499633789062, 0.6310850977897644],
+        "route": [0.5600000023841858, 0.4480000138282776],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 5,
+        "conflictMass": 4294967295,
+        "connectionCount": 0,
+        "level": 2,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "contradiction",
+        "strength": 0.699999988079071,
+        "tags": [],
+        "volatility": 1.0
+      },
+      "name": "contradiction-before-conflict"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "contradiction_record",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "contradiction_record",
+        "importance": 0.6974999904632568,
+        "legacy": [0.8991000056266785, 0.8982009291648865],
+        "route": [0.7199999690055847, 0.5759999752044678],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 20,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "contradiction",
+        "strength": 0.8999999761581421,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "contradiction-only"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "conflicting_evidence",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "conflicting_evidence",
+        "importance": 0.5049999952316284,
+        "legacy": [0.6821500062942505, 0.6647551655769348],
+        "route": [0.5600000023841858, 0.4480000138282776],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 5,
+        "conflictMass": 1,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.699999988079071,
+        "tags": [],
+        "volatility": 1.0
+      },
+      "name": "conflict-before-volatility"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "conflicting_evidence",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "conflicting_evidence",
+        "importance": 0.4424999952316284,
+        "legacy": [0.6646499633789062, 0.6310850977897644],
+        "route": [0.5600000023841858, 0.4480000138282776],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 5,
+        "conflictMass": 1,
+        "connectionCount": 0,
+        "level": 2,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.699999988079071,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "conflict-only"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "high_volatility",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "high_volatility",
+        "importance": 0.5049999952316284,
+        "legacy": [0.6821500062942505, 0.6647551655769348],
+        "route": [0.5600000023841858, 0.4480000138282776],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 5,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.699999988079071,
+        "tags": [],
+        "volatility": 0.20000000298023224
+      },
+      "name": "volatility-before-tenure"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": null,
+        "canAutoPromote": true,
+        "canPromote": true,
+        "epistemicBlock": null,
+        "importance": 0.4424999952316284,
+        "legacy": [0.6646499633789062, 0.6310850977897644],
+        "route": [0.5600000023841858, 0.4480000138282776],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 5,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 2,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.699999988079071,
+        "tags": [],
+        "volatility": 0.19999998807907104
+      },
+      "name": "below-volatility"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "high_volatility",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "high_volatility",
+        "importance": 0.4424999952316284,
+        "legacy": [0.6646499633789062, 0.6310850977897644],
+        "route": [0.5600000023841858, 0.4480000138282776],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 5,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 2,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.699999988079071,
+        "tags": [],
+        "volatility": 0.20000000298023224
+      },
+      "name": "at-volatility"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": null,
+        "canAutoPromote": true,
+        "canPromote": true,
+        "epistemicBlock": null,
+        "importance": 0.4424999952316284,
+        "legacy": [0.6646499633789062, 0.6310850977897644],
+        "route": [0.5600000023841858, 0.4480000138282776],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 5,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 2,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "Contradiction",
+        "strength": 0.699999988079071,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "semantic-case-sensitive"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "identity_evidence_threshold",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "identity_evidence_threshold",
+        "importance": 0.5720000267028809,
+        "legacy": [0.8169689774513245, 0.8041425943374634, 0.7915175557136536],
+        "route": [0.6639999747276306, 0.5311999917030334, 0.4249599874019623],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 7,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.8299999833106995,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "candidate"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "identity_evidence_threshold",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "identity_evidence_threshold",
+        "importance": 0.5720000267028809,
+        "legacy": [0.8169689774513245, 0.8041425943374634, 0.7915175557136536],
+        "route": [0.746999979019165, 0.6722999811172485, 0.6050699949264526],
+        "routeState": "EvidenceDebt"
+      },
+      "input": {
+        "activationCount": 7,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.8299999833106995,
+        "tags": ["consequence-inconclusive"],
+        "volatility": 0.0
+      },
+      "name": "evidence-debt"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "identity_evidence_threshold",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "identity_evidence_threshold",
+        "importance": 0.5720000267028809,
+        "legacy": [0.8169689774513245, 0.8041425943374634, 0.7915175557136536],
+        "route": [0.8133999705314636, 0.7971320152282715, 0.7811893820762634],
+        "routeState": "Confirmed"
+      },
+      "input": {
+        "activationCount": 7,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.8299999833106995,
+        "tags": ["consequence-support"],
+        "volatility": 0.0
+      },
+      "name": "confirmed"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "identity_evidence_threshold",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "identity_evidence_threshold",
+        "importance": 0.5720000267028809,
+        "legacy": [0.8169689774513245, 0.8041425943374634, 0.7915175557136536],
+        "route": [0.8299999833106995, 0.8299999833106995, 0.8299999833106995],
+        "routeState": "Refuted"
+      },
+      "input": {
+        "activationCount": 7,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.8299999833106995,
+        "tags": ["consequence-refute"],
+        "volatility": 0.0
+      },
+      "name": "refuted"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "identity_evidence_threshold",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "identity_evidence_threshold",
+        "importance": 0.5720000267028809,
+        "legacy": [0.8169689774513245, 0.8041425943374634, 0.7915175557136536],
+        "route": [0.8133999705314636, 0.7971320152282715, 0.7811893820762634],
+        "routeState": "Confirmed"
+      },
+      "input": {
+        "activationCount": 7,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.8299999833106995,
+        "tags": ["consequence-inconclusive", "consequence-support", "consequence-support"],
+        "volatility": 0.0
+      },
+      "name": "support-after-debt"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "identity_evidence_threshold",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "identity_evidence_threshold",
+        "importance": 0.5720000267028809,
+        "legacy": [0.8169689774513245, 0.8041425943374634, 0.7915175557136536],
+        "route": [0.8133999705314636, 0.7971320152282715, 0.7811893820762634],
+        "routeState": "Confirmed"
+      },
+      "input": {
+        "activationCount": 7,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.8299999833106995,
+        "tags": ["consequence-support", "consequence-inconclusive"],
+        "volatility": 0.0
+      },
+      "name": "support-before-debt"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "identity_evidence_threshold",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "identity_evidence_threshold",
+        "importance": 0.5720000267028809,
+        "legacy": [0.8169689774513245, 0.8041425943374634, 0.7915175557136536],
+        "route": [0.8299999833106995, 0.8299999833106995, 0.8299999833106995],
+        "routeState": "Refuted"
+      },
+      "input": {
+        "activationCount": 7,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.8299999833106995,
+        "tags": ["consequence-inconclusive", "consequence-support", "consequence-refute"],
+        "volatility": 0.0
+      },
+      "name": "refute-last"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "identity_evidence_threshold",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "identity_evidence_threshold",
+        "importance": 0.5720000267028809,
+        "legacy": [0.8169689774513245, 0.8041425943374634, 0.7915175557136536],
+        "route": [0.8299999833106995, 0.8299999833106995, 0.8299999833106995],
+        "routeState": "Refuted"
+      },
+      "input": {
+        "activationCount": 7,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.8299999833106995,
+        "tags": ["consequence-refute", "consequence-inconclusive", "consequence-support"],
+        "volatility": 0.0
+      },
+      "name": "refute-first"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "identity_evidence_threshold",
+        "canAutoPromote": false,
+        "canPromote": true,
+        "epistemicBlock": "identity_evidence_threshold",
+        "importance": 0.5720000267028809,
+        "legacy": [0.8169689774513245, 0.8041425943374634, 0.7915175557136536],
+        "route": [0.6639999747276306, 0.5311999917030334, 0.4249599874019623],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 7,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 3,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.8299999833106995,
+        "tags": ["CONSEQUENCE-REFUTE", "consequence-support ", "?", "?"],
+        "volatility": 0.0
+      },
+      "name": "unknown-and-duplicates"
+    },
+    {
+      "expected": {
+        "alive": false,
+        "autoPromotionBlock": "insufficient_activation",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": null,
+        "importance": 0.07850000262260437,
+        "legacy": [0.03999999910593033, 0.03999999910593033],
+        "route": [0.03999999910593033, 0.03999999910593033],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 0,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 1,
+        "pinned": true,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.03999999910593033,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "pinned-below-alive"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": null,
+        "canAutoPromote": true,
+        "canPromote": true,
+        "epistemicBlock": null,
+        "importance": 0.42000001668930054,
+        "legacy": [0.800000011920929, 0.800000011920929],
+        "route": [0.800000011920929, 0.800000011920929],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 5,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 1,
+        "pinned": true,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.800000011920929,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "pinned-eligible"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": null,
+        "canAutoPromote": true,
+        "canPromote": true,
+        "epistemicBlock": null,
+        "importance": 0.4660000205039978,
+        "legacy": [0.7003620266914368, 0.6719273328781128, 0.6446470618247986],
+        "route": [0.5840000510215759, 0.46720004081726074, 0.37376004457473755],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 6,
+        "conflictMass": 0,
+        "connectionCount": 1,
+        "level": 2,
+        "pinned": false,
+        "salience": -0.5,
+        "semanticType": "fact",
+        "strength": 0.7300000190734863,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "negative-salience"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": null,
+        "canAutoPromote": true,
+        "canPromote": true,
+        "epistemicBlock": null,
+        "importance": 0.4660000205039978,
+        "legacy": [0.7003620266914368, 0.6719273328781128, 0.6446470618247986],
+        "route": [0.5840000510215759, 0.46720004081726074, 0.37376004457473755],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 6,
+        "conflictMass": 0,
+        "connectionCount": 1,
+        "level": 2,
+        "pinned": false,
+        "salience": 0.0,
+        "semanticType": "fact",
+        "strength": 0.7300000190734863,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "zero-salience"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": null,
+        "canAutoPromote": true,
+        "canPromote": true,
+        "epistemicBlock": null,
+        "importance": 0.503000020980835,
+        "legacy": [0.708465039730072, 0.6875653266906738, 0.6672821640968323],
+        "route": [0.5840000510215759, 0.46720004081726074, 0.37376004457473755],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 6,
+        "conflictMass": 0,
+        "connectionCount": 1,
+        "level": 2,
+        "pinned": false,
+        "salience": 0.3700000047683716,
+        "semanticType": "fact",
+        "strength": 0.7300000190734863,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "fractional-salience"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": null,
+        "canAutoPromote": true,
+        "canPromote": true,
+        "epistemicBlock": null,
+        "importance": 0.5660000443458557,
+        "legacy": [0.7222620248794556, 0.7146060466766357, 0.7070311903953552],
+        "route": [0.5840000510215759, 0.46720004081726074, 0.37376004457473755],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 6,
+        "conflictMass": 0,
+        "connectionCount": 1,
+        "level": 2,
+        "pinned": false,
+        "salience": 1.0,
+        "semanticType": "fact",
+        "strength": 0.7300000190734863,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "unit-salience"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": null,
+        "canAutoPromote": true,
+        "canPromote": true,
+        "epistemicBlock": null,
+        "importance": 0.5660000443458557,
+        "legacy": [0.7222620248794556, 0.7146060466766357, 0.7070311903953552],
+        "route": [0.5840000510215759, 0.46720004081726074, 0.37376004457473755],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 6,
+        "conflictMass": 0,
+        "connectionCount": 1,
+        "level": 2,
+        "pinned": false,
+        "salience": 1.5,
+        "semanticType": "fact",
+        "strength": 0.7300000190734863,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "excess-salience"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "insufficient_activation",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": null,
+        "importance": 0.44200003147125244,
+        "legacy": [
+          0.6888800263404846, 0.6007034182548523, 0.5238134264945984, 0.4567653238773346,
+          0.39829936623573303, 0.34731706976890564, 0.3028604984283447, 0.26409435272216797,
+          0.2302902787923813, 0.20081312954425812, 0.17510905861854553, 0.15269510447978973,
+          0.1331501305103302, 0.11610691994428635, 0.10124523937702179, 0.08828585594892502,
+          0.07698526978492737, 0.0671311616897583, 0.05853837728500366, 0.05104546621441841
+        ],
+        "route": [
+          0.6320000290870667, 0.5056000351905823, 0.4044800400733948, 0.32358404994010925,
+          0.2588672339916229, 0.20709379017353058, 0.16567502915859222, 0.1325400322675705,
+          0.10603202879428864, 0.08482562750577927, 0.06786050647497177, 0.05428840592503548,
+          0.04343072697520256, 0.03474458307027817, 0.027795666828751564, 0.02223653346300125,
+          0.01778922788798809, 0.014231382869184017, 0.011385106481611729, 0.009108085185289383
+        ],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 3,
+        "conflictMass": 0,
+        "connectionCount": 0,
+        "level": 1,
+        "pinned": false,
+        "salience": 0.4099999964237213,
+        "semanticType": "fact",
+        "strength": 0.7900000214576721,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "twenty-ticks"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "already_identity",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": "already_identity",
+        "importance": 1.0959999561309814,
+        "legacy": [0.9990000128746033, 0.9980010390281677],
+        "route": [1.0, 1.0],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 4294967295,
+        "conflictMass": 0,
+        "connectionCount": 49,
+        "level": 4,
+        "pinned": false,
+        "salience": 1.0,
+        "semanticType": "fact",
+        "strength": 1.0,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "connections-49"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "already_identity",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": "already_identity",
+        "importance": 1.100000023841858,
+        "legacy": [0.9990000128746033, 0.9980010390281677],
+        "route": [1.0, 1.0],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 4294967295,
+        "conflictMass": 0,
+        "connectionCount": 50,
+        "level": 4,
+        "pinned": false,
+        "salience": 1.0,
+        "semanticType": "fact",
+        "strength": 1.0,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "connections-50"
+    },
+    {
+      "expected": {
+        "alive": true,
+        "autoPromotionBlock": "already_identity",
+        "canAutoPromote": false,
+        "canPromote": false,
+        "epistemicBlock": "already_identity",
+        "importance": 1.100000023841858,
+        "legacy": [0.9990000128746033, 0.9980010390281677],
+        "route": [1.0, 1.0],
+        "routeState": "Candidate"
+      },
+      "input": {
+        "activationCount": 4294967295,
+        "conflictMass": 0,
+        "connectionCount": 51,
+        "level": 4,
+        "pinned": false,
+        "salience": 1.0,
+        "semanticType": "fact",
+        "strength": 1.0,
+        "tags": [],
+        "volatility": 0.0
+      },
+      "name": "connections-51"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/record.rs:L266-L503",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

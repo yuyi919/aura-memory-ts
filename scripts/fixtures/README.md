@@ -473,3 +473,25 @@ fixture=fixtures/golden/phase-2/graph-mutations.json
 pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
 cmp "$work/formatted.json" "$fixture"
 ```
+
+## Phase 3 级别与记录动力学
+
+[级别](levels.rs)直接使用 `Level::from_value` 及其公开方法，另核验默认值和显示名。[记录](dynamics.rs)读取 `Record::importance`、存活、路由类别及晋升方法。两条强度序列分别从原记录的副本开始，按顺序调用 `apply_decay` 或 `apply_route_state_decay`。记录 ID 和时钟不参与比较。用相邻 `f32` 值区分强度 0.05、0.7、0.9 与波动率 0.20 的等号。生成器另核验无条件 `Record::promote` 的返回值和新等级。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for example in levels dynamics; do
+  cp "scripts/fixtures/$example.rs" "$work/examples/"
+  for run in 1 2; do
+    CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+      --frozen --locked --no-default-features --example "$example" > "$work/$run.json"
+  done
+  cmp "$work/1.json" "$work/2.json"
+  fixture="fixtures/golden/phase-3/$example.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```

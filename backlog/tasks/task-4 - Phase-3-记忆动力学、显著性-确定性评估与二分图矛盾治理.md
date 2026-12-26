@@ -1,9 +1,11 @@
 ---
 id: TASK-4
 title: 'Phase 3: 记忆动力学、显著性/确定性评估与二分图矛盾治理'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-19T21:27:56Z'
+updated_date: '2026-12-26T06:32:14Z'
 labels:
   - phase-3
   - dynamics
@@ -37,3 +39,9 @@ ordinal: 17000
 <!-- DOD:BEGIN -->
 - [ ] #1 所有 Phase 3 子任务与门禁 TASK-4.4 完成且测试全绿
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+依次交付单记录动力学和晋升、维护衰减与受控合并、显著性与确定性、信念与矛盾治理。按实际调用关系拆可运行小步，分别对照固定 Rust 提交、补充反例、独立 High 审查、逐轮双平台 CI，最后复核阶段门禁。
+<!-- SECTION:PLAN:END -->

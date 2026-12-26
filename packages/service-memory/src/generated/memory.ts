@@ -68,6 +68,53 @@ export const MemoryActivity = Schema.Struct({
 });
 export type MemoryActivity = typeof MemoryActivity.Type;
 
+export const MemoryDynamicsInput = Schema.Struct({
+  level: Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)).check(Schema.isLessThanOrEqualTo(4)),
+  pinned: Schema.Boolean,
+  strength: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+  activationCount: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(4294967295)),
+  connectionCount: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  tags: Schema.Array(Schema.String),
+  salience: Schema.Number.check(Schema.isFinite()),
+  semanticType: Schema.String,
+  conflictMass: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(4294967295)),
+  volatility: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+});
+export type MemoryDynamicsInput = typeof MemoryDynamicsInput.Type;
+
+export const MemoryLevel = Schema.Struct({
+  value: Schema.Int,
+  name: Schema.String,
+  decayRate: Schema.Number,
+  dna: Schema.String,
+  identitySdr: Schema.Boolean,
+  next: Schema.Union([Schema.Int, Schema.Null]),
+  tier: Schema.String,
+  cognitive: Schema.Boolean,
+  core: Schema.Boolean,
+});
+export type MemoryLevel = typeof MemoryLevel.Type;
+
+export const RouteStateClass = Schema.Literals(["Candidate", "EvidenceDebt", "Confirmed", "Refuted"]);
+export type RouteStateClass = typeof RouteStateClass.Type;
+
+export const PromotionBlock = Schema.Literals(["insufficient_activation", "insufficient_strength", "already_identity", "contradiction_record", "conflicting_evidence", "high_volatility", "identity_evidence_threshold"]);
+export type PromotionBlock = typeof PromotionBlock.Type;
+
+export const MemoryDynamics = Schema.Struct({
+  level: MemoryLevel,
+  importance: Schema.Number,
+  alive: Schema.Boolean,
+  routeState: RouteStateClass,
+  canPromote: Schema.Boolean,
+  epistemicBlock: Schema.Union([PromotionBlock, Schema.Null]),
+  autoPromotionBlock: Schema.Union([PromotionBlock, Schema.Null]),
+  canAutoPromote: Schema.Boolean,
+  legacyStrength: Schema.Number,
+  routeStrength: Schema.Number,
+});
+export type MemoryDynamics = typeof MemoryDynamics.Type;
+
 export const WriteStamp = Schema.Struct({
   source: Schema.String,
   sourceType: Schema.String,

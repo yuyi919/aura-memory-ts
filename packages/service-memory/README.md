@@ -317,6 +317,31 @@ console.log(after.records[0]?.record.tags, journal[0]?.deletes) // ["draft", "co
 
 单独删除用 `graph.apply({ kind: "remove", removeId: "copy" })`。它只追加删除标记，重放原始帧可能留下入边。合并会一起提交引用清理，但不会补齐幸存者新增标签的在线倒排。需要按当前记录重建的宿主须明确区分这两种状态。详见 [ADR 0023](../../docs/adr/0023-graph-mutations.md)。
 
+## 预测衰减与检查晋升
+
+宿主从可信记录取得当前强度、激活次数及冲突信息。`inspectMemoryDynamics` 同时返回当前资格、旧版频次衰减和维护用的路由衰减。两种强度各自从当前值计算一步。输入缺失、越界或有额外的可枚举自有字段时抛错。此操作不读写存储。
+
+```ts
+import { describeMemoryLevel, inspectMemoryDynamics } from "@aura-memory/service-memory"
+
+const report = inspectMemoryDynamics({
+  level: 3,
+  pinned: false,
+  strength: 0.9,
+  activationCount: 20,
+  connectionCount: 2,
+  tags: ["consequence-refute"],
+  salience: 0.2,
+  semanticType: "fact",
+  conflictMass: 0,
+  volatility: 0.2,
+})
+console.log(describeMemoryLevel(3)?.name, report.routeState) // DOMAIN Refuted
+console.log(report.canPromote, report.autoPromotionBlock) // true high_volatility
+```
+
+`level.next` 提供下一档编号，自动晋升须另看 `canAutoPromote`。`alive` 只比较当前强度，不能据此删除记录。路由衰减会保留 Refuted 的强度，旧版仍可能衰减。保留标签限可信数据使用。详见 [ADR 0024](../../docs/adr/0024-record-dynamics.md)。
+
 ## 从家庭与项目关系构建节点
 
 `makeStructuralGraph` 只读取宿主提供的同域记录。每个元素包含 `record`，可另带 `familyRelation`、`projectId`。先检查返回的 `relations`、`family` 和 `persons`，再决定是否装配 `nodes`。

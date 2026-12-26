@@ -12,6 +12,11 @@ export {
   EmbeddingError,
   type EmbedKind,
   StorageError,
+  type MemoryDynamicsInput,
+  type MemoryDynamics,
+  type MemoryLevel,
+  type PromotionBlock,
+  type RouteStateClass,
   type MemoryActivity,
   type RecallSessionStats,
   type WriteStamp,
@@ -36,6 +41,7 @@ export {
   recallProvenanceRanked,
   makeRecallSession,
   cleanupStaleSessions,
+  inspectMemoryDynamics,
   memoryActivity,
   memoryWriteStamp,
   contextCapsule,
@@ -59,6 +65,7 @@ export type { MultiSignalOptions, RecallNode, RecallProvenance } from "./expansi
 export type { TrustSettings } from "./trust.ts"
 export type { WriteSettings } from "./stamp.ts"
 export { makeTemporalMemory, type TemporalMemoryOptions } from "./temporal.ts"
+export { describeMemoryLevel } from "./levels.ts"
 export { SourceCredibility } from "./credibility.ts"
 export { makeProvenanceRanker } from "./provenance.ts"
 export { findSimilarMemoryPairs } from "./pairs.ts"

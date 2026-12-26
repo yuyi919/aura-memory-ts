@@ -10,6 +10,21 @@
                :entries (List CapsuleEntry) :omittedCount Int})
 (type MemoryActivity {:createdAt (Float :finite true) :lastActivated (Float :finite true)
                       :activationCount Int :activationVelocity Float :strength Float})
+(type MemoryDynamicsInput {:level (Int :min 1 :max 4) :pinned Bool :strength (Float :finite true :min 0.0 :max 1.0)
+                           :activationCount (Int :min 0 :max 4294967295)
+                           :connectionCount (Int :min 0 :max 9007199254740991)
+                           :tags (List String) :salience (Float :finite true) :semanticType String
+                           :conflictMass (Int :min 0 :max 4294967295)
+                           :volatility (Float :finite true :min 0.0 :max 1.0)})
+(type MemoryLevel {:value Int :name String :decayRate Float :dna String :identitySdr Bool
+                   :next (Nullable Int) :tier String :cognitive Bool :core Bool})
+(type RouteStateClass (Union :Candidate :EvidenceDebt :Confirmed :Refuted))
+(type PromotionBlock (Union :insufficient_activation :insufficient_strength :already_identity
+                      :contradiction_record :conflicting_evidence :high_volatility :identity_evidence_threshold))
+(type MemoryDynamics {:level MemoryLevel :importance Float :alive Bool :routeState RouteStateClass
+                      :canPromote Bool :epistemicBlock (Nullable PromotionBlock)
+                      :autoPromotionBlock (Nullable PromotionBlock) :canAutoPromote Bool
+                      :legacyStrength Float :routeStrength Float})
 (type WriteStamp {:source String :sourceType String :verified Bool :trustScoreText String
                   :volatility String :timestamp String :channel (Optional String)})
 (type RelationCount (Int :min 0 :max 9007199254740991))
@@ -131,4 +146,4 @@
   (let [hits (recall request)]
     (AuraAlgorithm.pack hits request.namespace budget)))
 
-(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity WriteStamp EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest GraphConnection GraphConnectionType GraphRecord GraphMutationKind GraphMutation GraphFrame AuraGraphWriter appendGraphFrame SynonymPair SimilarMemoryPair)
+(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity MemoryDynamicsInput MemoryLevel RouteStateClass PromotionBlock MemoryDynamics WriteStamp EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest GraphConnection GraphConnectionType GraphRecord GraphMutationKind GraphMutation GraphFrame AuraGraphWriter appendGraphFrame SynonymPair SimilarMemoryPair)
