@@ -612,3 +612,11 @@
 - [insights.rs:L589-L624](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L589-L624) 已要求两个簇分别至少三人，随后把两个成员数的乘积强制转换为 `u32` 并再与 9 比较。在 64 位宿主上，65,536² 转换后为 0，完全没有连接的两簇被跳过。
 - [原始对照](../../fixtures/golden/phase-4/insight-gap-overflow.json) 用[原版完整检测器](../../scripts/fixtures/insight-gap-overflow.rs)检查两个无重叠、无连边的簇。每簇 65,535、65,536、65,537 名成员时分别报告 1、0、1 项。仅记录可还原输入的规模、标签与实际报告数。
 - [ADR 0057](../adr/0057-cross-domain-insights.md) 直接使用每簇至少三名不同成员的前置条件，不做窄化乘法。三组均检查一对且报告一项。
+
+## UP-077
+
+### 反思类别统计完全并列时，最后一个名额随哈希表变化
+
+- [maintenance_service.rs:L1001-L1053](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L1001-L1053) 从无序映射收集类别，以高严重性数量、出现次数、平均分为序，三个值都相同时没有稳定的最终顺序，随后只保留 12 类。
+- [原始观测](../../fixtures/golden/phase-4/maintenance-history.json) 的 `observations` 各重建 256 次。`equal-kind-order` 同时出现 `a,z` 和 `z,a`。`equal-kind-cutoff` 在前十一类分数严格不同时，第十二名可能是 `a` 或 `z`。这会影响报告包含的类别。
+- [ADR 0058](../adr/0058-maintenance-history.md) 只在三项统计相同时按类别名 UTF-8 升序破同分，在截断前确定顺序。保留原有分类、f32 累加和分数，发现列表的稳定同分顺序不变。

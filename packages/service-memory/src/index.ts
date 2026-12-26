@@ -148,6 +148,21 @@ export type {
 } from "./generated/memory.ts"
 export type { Insight, InsightPhase, InsightSeverity, InsightEvidence } from "./generated/memory.ts"
 export type { MergePolicy } from "./consolidation.ts"
+export { summarizeMaintenanceHistory } from "./maintenance-history.ts"
+export type {
+  MaintenanceMetrics,
+  MaintenanceTrendSnapshot,
+  MaintenanceTrendSummary,
+  ReflectionSeverity,
+  ReflectionFinding,
+  ReflectionJobReport,
+  ReflectionSummary,
+  ReflectionKindSummary,
+  ReflectionDigest,
+  MaintenanceCycle,
+  MaintenanceHistoryInput,
+  MaintenanceHistoryReport,
+} from "./generated/memory.ts"
 export { makeMaintenanceGraph, type GraphChange, type GraphSnapshot } from "./maintenance-graph.ts"
 export {
   ExperienceThresholds,

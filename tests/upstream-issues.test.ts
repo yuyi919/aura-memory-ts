@@ -13,6 +13,7 @@ import policyAmbiguity from "../fixtures/golden/phase-4/policy-ambiguity.json" w
 import relationshipIssues from "../fixtures/golden/phase-4/insight-relationship-issues.json" with { type: "json" }
 import crossIssues from "../fixtures/golden/phase-4/insight-cross-issues.json" with { type: "json" }
 import gapOverflow from "../fixtures/golden/phase-4/insight-gap-overflow.json" with { type: "json" }
+import maintenanceHistory from "../fixtures/golden/phase-4/maintenance-history.json" with { type: "json" }
 import insightHealth from "../fixtures/golden/phase-4/insight-health.json" with { type: "json" }
 import policyPresentation from "../fixtures/golden/phase-4/policy-presentation.json" with { type: "json" }
 import policyRebuild from "../fixtures/golden/phase-4/policy-rebuild.json" with { type: "json" }
@@ -33,7 +34,7 @@ const ids = Array.from(ledger.matchAll(/^## (UP-\d{3})$/gm), (match) => match[1]
 const path = "docs/references/upstream-issues.md#"
 
 test("upstream observations and one-line source references point to unique, stable headings", () => {
-  expect(ids.length).toBeGreaterThanOrEqual(76)
+  expect(ids.length).toBeGreaterThanOrEqual(77)
   expect(new Set(ids).size).toBe(ids.length)
   for (const { issue } of [
     ...observations.cases,
@@ -51,6 +52,7 @@ test("upstream observations and one-line source references point to unique, stab
     ...policyRebuild.cases,
     ...policyPresentation.observations,
     ...insightHealth.observations,
+    ...maintenanceHistory.observations,
     ...gapOverflow.cases,
     ...crossIssues.cases,
     ...relationshipIssues.cases,
@@ -154,6 +156,7 @@ test("upstream observations and one-line source references point to unique, stab
     "UP-074",
     "UP-075",
     "UP-076",
+    "UP-077",
   ])
     expect(counts.has(id), id).toBe(true)
 })

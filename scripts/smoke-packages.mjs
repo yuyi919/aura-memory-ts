@@ -141,11 +141,25 @@ try {
     assert.deepEqual(crossView.insights,[])
     assert.deepEqual(crossView.knowledgeGaps,{checked:0,complete:true})
     assert.deepEqual(detectInsights(insightSnapshot).insights.slice(0,2).map(h=>h.phase),["RecordHealth","Relationships"])
+    import { summarizeMaintenanceHistory } from ${memory}
+    const historyWindow = summarizeMaintenanceHistory({namespaces:["lab"],cycles:[]})
+    assert.equal(historyWindow.digest.summaryCount,0)
+    assert.deepEqual(historyWindow.trends.recent,[])
+    assert.throws(()=>summarizeMaintenanceHistory({namespaces:[],cycles:[]}))
+    assert.equal(Object.hasOwn(Object.prototype, "limit"), false)
+    let inheritedLimitReads = 0
+    try {
+      Object.defineProperty(Object.prototype, "limit", {configurable: true, get() { inheritedLimitReads++; return 1 }})
+      summarizeMaintenanceHistory({namespaces:["lab"],cycles:[]})
+    } finally {
+      Reflect.deleteProperty(Object.prototype,"limit")
+    }
+    assert.equal(inheritedLimitReads, 0)
     for(const k of ["indexLiveNodes","serendipity","knowledgeGaps","decisionConflicts","healthRows","relationshipInsights","truncateScalars"]) assert.equal(k in (await import(${memory})),false)
 
     assert.equal("readInsightWindow" in (await import(${memory})),false)
 
-    for (const name of ["insight","insightFields","lifecycleProtected","readDecayRows","promotionBlock","captureInsightRow"]) assert.equal(name in (await import(${memory})),false)
+    for (const name of ["insight","insightFields","dataFields","finiteF32","summarizeTrends","summarizeReflections","trendSnapshot","lifecycleProtected","readDecayRows","promotionBlock","captureInsightRow"]) assert.equal(name in (await import(${memory})),false)
 
     assert.deepEqual(maintenance.snapshot().records,[merged])
     assert.equal(batches.length,1)
@@ -532,6 +546,17 @@ try {
     import { detectInsights,detectCrossDomainInsights,type InsightBudget,type InsightReport } from ${memory}
     const insightReports:InsightReport=detectInsights(insightSnapshot)
     const decisionBudget:InsightBudget=detectCrossDomainInsights(insightSnapshot).decisions
+    import { summarizeMaintenanceHistory, type MaintenanceCycle, type MaintenanceHistoryInput,type MaintenanceHistoryReport,type MaintenanceTrendSummary,type ReflectionSummary,type ReflectionDigest } from ${memory}
+    const maintenanceCycles:readonly MaintenanceCycle[]=[]
+    const historyInput:MaintenanceHistoryInput={namespaces:["lab"],cycles:maintenanceCycles}
+    const historyReport:MaintenanceHistoryReport=summarizeMaintenanceHistory(historyInput)
+    const trendHistory:MaintenanceTrendSummary=historyReport.trends
+    const reflectionDigest:ReflectionDigest=historyReport.digest
+    const recentSummaries:readonly ReflectionSummary[]=historyReport.recent
+    // @ts-expect-error reading a history requires an explicit scope
+    summarizeMaintenanceHistory({cycles:maintenanceCycles})
+    // @ts-expect-error a digest is not a history of measurements
+    summarizeMaintenanceHistory({...historyInput,cycles:[reflectionDigest]})
     // @ts-expect-error the report cannot be marked complete by a caller
     decisionBudget.complete=true
     // @ts-expect-error a report cannot be used to generate new insights
@@ -968,6 +993,9 @@ try {
       import { detectInsights,detectCrossDomainInsights } from ${memory}
       const emptyWindow={namespace:"lab",at:1,records:[]}
       if(detectInsights(emptyWindow).insights.length||!detectCrossDomainInsights(emptyWindow).serendipity.complete) throw new Error("unexpected aggregate report")
+      import {summarizeMaintenanceHistory} from ${memory}
+      const emptyHistory=summarizeMaintenanceHistory({namespaces:["lab"],cycles:[]})
+      if(emptyHistory.digest.totalFindings||emptyHistory.trends.snapshotCount) throw new Error("unexpected maintenance history")
 
 
 

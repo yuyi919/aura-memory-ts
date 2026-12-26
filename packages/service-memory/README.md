@@ -1060,3 +1060,17 @@ const partial = [report.serendipity, report.knowledgeGaps, report.decisions].som
 ```
 
 三项 `checked` 各自统计已核验的候选对，最多 5,000。`partial` 为真时请明确标出结果不完整，空列表也不能排除未检查的风险。无标签的两条决策沿用上游的相似度 1，可能触发宽泛提示。报告只供复核，无论是否截断都不会执行合并、撤回或维护。见 [ADR 0057](../../docs/adr/0057-cross-domain-insights.md)。
+
+### 维护历史
+
+`summarizeMaintenanceHistory({ namespaces, cycles, limit? })` 读取宿主已经授权的 `MaintenanceCycle[]`。每轮 `metrics` 与 `reflection` 的时间标签和主阶段必须一致。`namespaces` 是显式允许的域清单，越域发现会使整次读取失败。调用方须自行保证指标与文本也在同一授权范围内。
+
+```ts
+const { trends, digest, recent } = summarizeMaintenanceHistory({
+  namespaces: ["project"],
+  cycles,
+  limit: 8,
+})
+```
+
+按写入顺序传入，从旧到新。`trends.recent` 留最后 32 轮。为恢复窗口首轮准确的纠正增量，若有前一轮应一起传入。反思最多保留 16 轮，默认读取最近 8 轮。`recent` 从新到旧返回，`digest` 按原始写入顺序累计同一窗口。这个函数不会保存历史。见 [ADR 0058](../../docs/adr/0058-maintenance-history.md)。

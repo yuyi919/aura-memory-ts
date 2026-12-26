@@ -1047,6 +1047,132 @@ export const InsightReport = Schema.Struct({
 });
 export type InsightReport = typeof InsightReport.Type;
 
+export const MaintenanceMetrics = Schema.Struct({
+  timestamp: Schema.String,
+  dominantPhase: Schema.String,
+  totalRecords: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  recordsArchived: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  insightsFound: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  volatileRecords: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  beliefChurn: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  stableCauses: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  rejectedCauses: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  stableHints: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  suppressedHints: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  rejectedHints: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  feedbackBeliefsTouched: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  feedbackNetConfidenceDelta: Schema.Number.check(Schema.isFinite()),
+  feedbackNetVolatilityDelta: Schema.Number.check(Schema.isFinite()),
+  cumulativeCorrections: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  cycleTimeMs: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+});
+export type MaintenanceMetrics = typeof MaintenanceMetrics.Type;
+
+export const MaintenanceTrendSnapshot = Schema.Struct({
+  timestamp: Schema.String,
+  dominantPhase: Schema.String,
+  totalRecords: Schema.Int,
+  recordsArchived: Schema.Int,
+  insightsFound: Schema.Int,
+  volatileRecords: Schema.Int,
+  beliefChurn: Schema.Number,
+  causalRejectionRate: Schema.Number,
+  policySuppressionRate: Schema.Number,
+  feedbackBeliefsTouched: Schema.Int,
+  feedbackNetConfidenceDelta: Schema.Number,
+  feedbackNetVolatilityDelta: Schema.Number,
+  correctionEvents: Schema.Int,
+  cumulativeCorrections: Schema.Int,
+  cycleTimeMs: Schema.Number,
+});
+export type MaintenanceTrendSnapshot = typeof MaintenanceTrendSnapshot.Type;
+
+export const MaintenanceTrendSummary = Schema.Struct({
+  snapshotCount: Schema.Int,
+  recent: Schema.Array(MaintenanceTrendSnapshot),
+  avgBeliefChurn: Schema.Number,
+  avgCausalRejectionRate: Schema.Number,
+  avgPolicySuppressionRate: Schema.Number,
+  avgCycleTimeMs: Schema.Number,
+  avgCorrectionEvents: Schema.Number,
+  totalCorrectionsInWindow: Schema.Int,
+  latestDominantPhase: Schema.String,
+});
+export type MaintenanceTrendSummary = typeof MaintenanceTrendSummary.Type;
+
+export const ReflectionSeverity = Schema.Literals(["low", "medium", "high"]);
+export type ReflectionSeverity = typeof ReflectionSeverity.Type;
+
+export const ReflectionFinding = Schema.Struct({
+  kind: Schema.String,
+  namespace: Schema.String,
+  title: Schema.String,
+  detail: Schema.String,
+  relatedIds: Schema.Array(Schema.String),
+  score: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  severity: ReflectionSeverity,
+});
+export type ReflectionFinding = typeof ReflectionFinding.Type;
+
+export const ReflectionJobReport = Schema.Struct({
+  jobsRun: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  blockerFindings: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  contradictionFindings: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  trendFindings: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  totalFindings: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  capped: Schema.Boolean,
+});
+export type ReflectionJobReport = typeof ReflectionJobReport.Type;
+
+export const ReflectionSummary = Schema.Struct({
+  timestamp: Schema.String,
+  digest: Schema.String,
+  dominantPhase: Schema.String,
+  report: ReflectionJobReport,
+  findings: Schema.Array(ReflectionFinding),
+});
+export type ReflectionSummary = typeof ReflectionSummary.Type;
+
+export const ReflectionKindSummary = Schema.Struct({
+  kind: Schema.String,
+  count: Schema.Int,
+  highSeverityCount: Schema.Int,
+  avgScore: Schema.Number,
+});
+export type ReflectionKindSummary = typeof ReflectionKindSummary.Type;
+
+export const ReflectionDigest = Schema.Struct({
+  summaryCount: Schema.Int,
+  totalFindings: Schema.Int,
+  highSeverityFindings: Schema.Int,
+  latestTimestamp: Schema.String,
+  latestDominantPhase: Schema.String,
+  kinds: Schema.Array(ReflectionKindSummary),
+  namespaces: Schema.Array(Schema.String),
+  topFindings: Schema.Array(ReflectionFinding),
+});
+export type ReflectionDigest = typeof ReflectionDigest.Type;
+
+export const MaintenanceCycle = Schema.Struct({
+  metrics: MaintenanceMetrics,
+  reflection: ReflectionSummary,
+});
+export type MaintenanceCycle = typeof MaintenanceCycle.Type;
+
+export const MaintenanceHistoryInput = Schema.Struct({
+  namespaces: Schema.Array(Schema.String),
+  cycles: Schema.Array(MaintenanceCycle),
+  limit: Schema.optionalKey(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991))),
+});
+export type MaintenanceHistoryInput = typeof MaintenanceHistoryInput.Type;
+
+export const MaintenanceHistoryReport = Schema.Struct({
+  trends: MaintenanceTrendSummary,
+  recent: Schema.Array(ReflectionSummary),
+  digest: ReflectionDigest,
+});
+export type MaintenanceHistoryReport = typeof MaintenanceHistoryReport.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 
