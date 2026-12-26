@@ -1277,3 +1277,51 @@ for name in causal-evidence; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 4 因果强度
+
+[评分](causal-score.rs)从固定提交提取完整 `score_pattern`、常量与配套函数。`crate::outcome` 指向原库，记录 ID 以 UTF-8 升序装入模式。38 组对照只测试评分，6 组观察另外调用原版 `discover` 交叉核验。[顺序观测](causal-order.rs)不指定随机种子，每进程重新发现 256 次，按实际效果 ID 顺序保留六组结果。若没有收齐则生成失败。只比较整套结果，不比较各次出现频率。Rust 已有的 `fetch_update` 弃用提示与生成器无关。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+src="$work/src/causal.rs"
+{
+  echo 'use aura::{causal::{CausalEvidenceMode, CausalPattern}, Record};'
+  echo 'use aura::outcome;'
+  echo 'use std::collections::{HashMap, HashSet};'
+  sed -n '32p;43,46p;1405,1434p;1521,1553p' "$src"
+  echo 'struct Scorer { evidence_mode: CausalEvidenceMode }'
+  echo 'impl Scorer {'
+  sed -n '1155,1278p' "$src"
+} > "$work/examples/causal-metrics.rs"
+for name in causal-score causal-order; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+for run in {1..64}; do
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example causal-order > "$work/order.json"
+  cmp "$work/causal-order-1.json" "$work/order.json"
+done
+```
+
+UP-042 的修复值用独立的 Rust f32 表达式交叉计算，分别得到 `3f31b254`、`3f355338`。以下只复核修正后的数值，不生成上游样本。
+
+```rust
+for n in 2..=3 {
+    let score = 0.35 * 0.4_f32 + 0.30 * 1.0 + 0.20 * 1.0
+        + 0.15 * ((n as f32 + 1.0).log2() / 21_f32.log2());
+    println!("{:08x}", score.to_bits());
+}
+```

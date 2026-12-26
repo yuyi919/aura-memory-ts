@@ -281,6 +281,13 @@ try {
     assert.equal(assessCausalEvidence(edgeEvidence).kind,"causes")
     assert.equal(assessCausalEvidence({...edgeEvidence,explicitSupport:1},"ExplicitTrusted").kind,null)
     assert.equal("classifyCausalSignals" in (await import(${memory})),false)
+    import { scoreCausalPattern } from ${memory}
+    const causalInput={namespace:"work",records:["a","b","c"].map((id,i)=>({id,namespace:"work",createdAt:i,strength:0.5,content:"OK",semanticType:"event",metadataOutcome:"positive",tags:[]})),edges:["b","c"].map(effectId=>({causeId:"a",effectId,explicit:true})),competingSupport:0,competingOutcomes:0}
+    const scoredPattern=scoreCausalPattern(causalInput)
+    assert.equal(scoredPattern.assessment.kind,"causes")
+    assert.equal(scoredPattern.assessment.state,"Stable")
+    assert.equal(scoredPattern.evidence.signals.positive,2)
+    assert.equal("scoreCausalGroup" in (await import(${memory})),false)
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -629,6 +636,11 @@ try {
     const certainLabel:string=assessment.kind
     // @ts-expect-error modes must be explicit and known
     assessCausalEvidence(edgeEvidence,"trust")
+    import { scoreCausalPattern, type CausalScore, type CausalScoreInput } from ${memory}
+    const scoreInput:CausalScoreInput={namespace:"work",records:["a","b","c"].map((id,i)=>({id,namespace:"work",createdAt:i,strength:0.5,content:"OK",semanticType:"event",metadataOutcome:"positive",tags:[]})),edges:["b","c"].map(effectId=>({causeId:"a",effectId,explicit:true})),competingSupport:0,competingOutcomes:0}
+    const causalResult:CausalScore=scoreCausalPattern(scoreInput)
+    // @ts-expect-error only supplied support edges count
+    scoreCausalPattern({...scoreInput,support:3})
     // @ts-expect-error edge snapshots are read-only
     if(links[0]) links[0].weight=1
     // @ts-expect-error require an explicit world verdict even when consensus is strong
@@ -782,6 +794,8 @@ try {
       import { assessCausalEvidence } from ${memory}
       const edgeEvidence={explicitSupport:2,temporalSupport:0,temporalWindows:0,competingSupport:0,competingOutcomes:0,effectSignatures:1,signals:{positive:1,negative:0},normalizedLift:0.6,strength:0.75}
       if(assessCausalEvidence(edgeEvidence).state!=="Stable")throw new Error("causal evidence")
+      import { scoreCausalPattern } from ${memory}
+      if(scoreCausalPattern({namespace:"work",records:["a","b","c"].map((id,i)=>({id,namespace:"work",createdAt:i,strength:0.5,content:"OK",semanticType:"event",metadataOutcome:"positive",tags:[]})),edges:["b","c"].map(effectId=>({causeId:"a",effectId,explicit:true})),competingSupport:0,competingOutcomes:0}).assessment.kind!=="causes")throw new Error("causal scoring")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")
