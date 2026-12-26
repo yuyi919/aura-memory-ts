@@ -300,6 +300,14 @@ try {
     assert.equal(discoveredCausality.patterns[0].key,"work:orphan:a→orphan:b")
     assert.equal("hypothesisId" in (await import(${memory})),false)
     assert.equal("rankHypotheses" in (await import(${memory})),false)
+    import { CausalHistory } from ${memory}
+    const ledger=new CausalHistory("work")
+    const initialPattern=ledger.discover(causalHistory).patterns[0]
+    assert.equal(ledger.retract(initialPattern,0),true)
+    ledger.discover({namespace:"work",records:[],links:[]})
+    assert.equal(ledger.discover(causalHistory).patterns.length,2)
+    assert.equal(ledger.invalidations()[0].reason,"manual_retraction")
+    assert.equal("summarizeCausalPatterns" in (await import(${memory})),false)
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -664,6 +672,16 @@ try {
     const firstCausalPattern:CausalPattern|undefined=discoveredCausality.patterns[0]
     // @ts-expect-error an unresolved membership hint cannot stand in for a belief resolution
     discoverCausalPatterns(causalHistory,[{beliefId:"a",namespace:"work",state:"singleton"}])
+    import { CausalHistory, type CausalReference, type CausalInvalidation, type CausalRemoval } from ${memory}
+    const ledger=new CausalHistory("work")
+    const currentDiscovery:CausalDiscovery=ledger.discover(causalHistory)
+    const selected:CausalReference|undefined=ledger.active()[0]
+    if (selected) ledger.invalidate(selected,0)
+    const removal:CausalRemoval={namespace:"work",recordId:"a",beliefIds:[]}
+    const invalidations:readonly CausalInvalidation[]=ledger.invalidations()
+    ledger.removeRecordProvenance(removal)
+    // @ts-expect-error corrections require both the full key and namespace
+    ledger.retract({id:"target"},0)
     // @ts-expect-error edge snapshots are read-only
     if(links[0]) links[0].weight=1
     // @ts-expect-error require an explicit world verdict even when consensus is strong
@@ -824,6 +842,10 @@ try {
       if(extractCausalEdges({namespace:"work",records:edgeRows,links:[]}).temporalCount!==1)throw new Error("causal window")
       import { discoverCausalPatterns } from ${memory}
       if(discoverCausalPatterns({namespace:"work",records:edgeRows,links:[]}).blockedEvidence!==1)throw new Error("causal discovery")
+      import { CausalHistory } from ${memory}
+      const ledger=new CausalHistory("work")
+      const oneLink=ledger.discover({namespace:"work",records:edgeRows,links:[]})
+      if(!ledger.invalidate(oneLink.patterns[0],1)||ledger.active().length) throw new Error("causal history")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")

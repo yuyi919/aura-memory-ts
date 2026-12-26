@@ -1,0 +1,202 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "after": {
+          "averageHex": "3f6774e3",
+          "candidates": 1,
+          "edges": 2,
+          "invalidated": 0,
+          "skipped": false,
+          "stable": 1
+        },
+        "before": {
+          "averageHex": "3f6774e3",
+          "candidates": 1,
+          "edges": 2,
+          "invalidated": 0,
+          "skipped": false,
+          "stable": 1
+        },
+        "first": {
+          "averageHex": "00000000",
+          "candidates": 0,
+          "edges": 0,
+          "invalidated": 0,
+          "skipped": false,
+          "stable": 0
+        },
+        "repeat": {
+          "averageHex": "00000000",
+          "candidates": 0,
+          "edges": 2,
+          "invalidated": 0,
+          "skipped": true,
+          "stable": 0
+        }
+      },
+      "input": { "remaining": 0 },
+      "issue": "UP-053",
+      "name": "gap-0"
+    },
+    {
+      "expected": {
+        "after": {
+          "averageHex": "3f6774e3",
+          "candidates": 1,
+          "edges": 2,
+          "invalidated": 0,
+          "skipped": false,
+          "stable": 1
+        },
+        "before": {
+          "averageHex": "3f6774e3",
+          "candidates": 1,
+          "edges": 2,
+          "invalidated": 0,
+          "skipped": false,
+          "stable": 1
+        },
+        "first": {
+          "averageHex": "00000000",
+          "candidates": 0,
+          "edges": 0,
+          "invalidated": 0,
+          "skipped": false,
+          "stable": 0
+        },
+        "repeat": {
+          "averageHex": "00000000",
+          "candidates": 0,
+          "edges": 2,
+          "invalidated": 0,
+          "skipped": true,
+          "stable": 0
+        }
+      },
+      "input": { "remaining": 1 },
+      "issue": "UP-053",
+      "name": "gap-1"
+    },
+    {
+      "expected": {
+        "after": {
+          "averageHex": "3f6774e3",
+          "candidates": 1,
+          "edges": 2,
+          "invalidated": 0,
+          "skipped": false,
+          "stable": 1
+        },
+        "before": {
+          "averageHex": "3f6774e3",
+          "candidates": 1,
+          "edges": 2,
+          "invalidated": 0,
+          "skipped": false,
+          "stable": 1
+        },
+        "first": {
+          "averageHex": "00000000",
+          "candidates": 0,
+          "edges": 0,
+          "invalidated": 0,
+          "skipped": false,
+          "stable": 0
+        },
+        "repeat": {
+          "averageHex": "00000000",
+          "candidates": 0,
+          "edges": 2,
+          "invalidated": 0,
+          "skipped": true,
+          "stable": 0
+        }
+      },
+      "input": { "remaining": 2 },
+      "issue": "UP-053",
+      "name": "gap-2"
+    },
+    {
+      "expected": {
+        "after": {
+          "averageHex": "3f6774e3",
+          "candidates": 1,
+          "edges": 2,
+          "invalidated": 0,
+          "skipped": false,
+          "stable": 1
+        },
+        "before": {
+          "averageHex": "3f6774e3",
+          "candidates": 1,
+          "edges": 2,
+          "invalidated": 0,
+          "skipped": false,
+          "stable": 1
+        },
+        "first": {
+          "averageHex": "00000000",
+          "candidates": 0,
+          "edges": 0,
+          "invalidated": 0,
+          "skipped": false,
+          "stable": 0
+        },
+        "repeat": {
+          "averageHex": "00000000",
+          "candidates": 0,
+          "edges": 2,
+          "invalidated": 0,
+          "skipped": true,
+          "stable": 0
+        }
+      },
+      "input": { "remaining": 10 },
+      "issue": "UP-053",
+      "name": "gap-10"
+    },
+    {
+      "expected": {
+        "before": {
+          "averageHex": "3f6774e3",
+          "candidates": 2,
+          "edges": 4,
+          "invalidated": 0,
+          "skipped": false,
+          "stable": 2
+        },
+        "first": {
+          "averageHex": "3f6774e3",
+          "candidates": 2,
+          "edges": 4,
+          "invalidated": 1,
+          "skipped": true,
+          "stable": 1
+        },
+        "repeat": {
+          "averageHex": "3ee774e3",
+          "candidates": 2,
+          "edges": 4,
+          "invalidated": 1,
+          "skipped": true,
+          "stable": 1
+        },
+        "shifted": {
+          "averageHex": "3ee774e3",
+          "candidates": 2,
+          "edges": 4,
+          "invalidated": 1,
+          "skipped": false,
+          "stable": 1
+        }
+      },
+      "input": { "shift": 1 },
+      "issue": "UP-054",
+      "name": "invalidated-mean"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/causal.rs:L607-L787",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

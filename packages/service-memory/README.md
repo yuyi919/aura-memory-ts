@@ -989,3 +989,9 @@ const removed = topology.weakenEdge(right, shared, 0.5, 0.1) // 2 条有向边
 `discoverCausalPatterns(window, beliefs = [], mode = "StrictRepeatedWindows", topology?)` 读取同域的 `CausalWindow` 和 `resolveBelief` 的结果。调用方须提供授权快照与当时有效的分组，不能将不同阶段的成员混入同一轮。仅胜出假设共用信念端点。未归组、未决或落败的记录保留独立身份。
 
 `patterns` 包含被拒绝的模式，每项都有来源、`score.evidence` 和 `score.assessment`。`stable` 是稳定数，`extraction` 保留原始抽边与超额信息。模式键用于区分身份，不应通过拆分字符串解析端点。每次调用按当前快照重算，未接入推荐或召回。详见 [ADR 0049](../../docs/adr/0049-causal-discovery.md)。
+
+## 人工撤销和来源删除
+
+需要跨轮保留撤销时，为单个授权上下文创建 `new CausalHistory(namespace)`，重复调用 `history.discover(window, beliefs, mode, topology)`。用返回的模式作为目标调用 `history.invalidate(pattern, at, reason)` 或 `history.retract(pattern, at)`。`at` 是 Unix 秒。`history.active()` 列出未人工失效的引用，其中可能有被证据门槛拒绝的模式。`history.invalidations()` 返回含来源和原因的失效项。
+
+撤销后重新发现以取得最新报告。明确删除记录时调用 `history.removeRecordProvenance({ namespace, recordId, beliefIds })`，并在后续输入中移除记录和受影响的信念。无边重算不会清除撤销。已替换的历史来源被删除时，仅移除相关旧引用。返回值只包含完全清理的模式 ID。丢弃内存对象会丢失这些标记，无历史的纯计算函数也不会读取它们。见 [ADR 0050](../../docs/adr/0050-causal-history.md)。

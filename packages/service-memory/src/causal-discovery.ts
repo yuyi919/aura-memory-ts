@@ -181,7 +181,7 @@ function resolvePatterns(
 
 // @aura-source src/causal.rs:L679-L786
 // @aura-issue UP-052 (docs/references/upstream-issues.md#up-052)
-function summarize(patterns: readonly CausalPattern[]) {
+export function summarizeCausalPatterns(patterns: readonly CausalPattern[]) {
   let supportMet = 0,
     repeated = 0,
     competitionMet = 0,
@@ -224,5 +224,5 @@ export function discoverCausalPatterns(
   const rule = decodeMode(mode)
   const { records, extraction } = readCausalWindow(window, topology)
   const patterns = resolvePatterns(records, extraction, beliefs, rule)
-  return { mode: rule, extraction, patterns, ...summarize(patterns) }
+  return { mode: rule, extraction, patterns, ...summarizeCausalPatterns(patterns) }
 }

@@ -419,3 +419,19 @@
 - [causal.rs:L1078-L1088](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1078-L1088) 从无固定迭代顺序的映射产出模式。[causal.rs:L693-L744](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L693-L744) 与 [causal.rs:L755-L759](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L755-L759) 按到达顺序以 f32 累加后求平均。
 - [原版重复实验](../../scripts/fixtures/causal-identity.rs)固定一个双支持模式和三个单支持模式，在 256 个新引擎上得到 `3ee6eda4` 与 `3ee6eda5` 两个相邻结果。该例影响报告，未观察到单个模式晋级变化。
 - [ADR 0049](../adr/0049-causal-discovery.md) 先按键的 UTF-8 升序排列，再逐步 f32 求和与取均值。上述十种记录轮换和反向链接顺序均为 `3ee6eda4`。
+
+## UP-053
+
+### 零边重建丢失人工撤销，再次发现还会报告上一轮的边
+
+- [causal.rs:L651-L673](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L651-L673) 在清空前收集人工失效的模式。没有边时提前返回，跳过 [causal.rs:L746-L765](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L746-L765) 的标记恢复与统计更新，却已保存新指纹。[causal.rs:L612-L649](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L612-L649) 因此在下一轮回放旧边数。[causal.rs:L1983-L2029](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1983-L2029) 的原版测试只覆盖有边重建。
+- [四组原版观测](../../fixtures/golden/phase-4/causal-gap.json)先从十条记录得到一个有两条显式支持的稳定模式，执行撤销，再传入 0、1、2 或 10 条记录的无边快照。四种情况均丢失撤销，连续第二次无边发现都报告两条边。恢复原快照后原版均重新晋级。保留十条记录的用例只去掉了直接关系，记录和信念均未删除。
+- [ADR 0050](../adr/0050-causal-history.md) 独立维护人工失效及原始来源。空快照、临时无边或模式未出现时都保留标记，报告使用本轮抽边结果。显式删除来源另走清理入口。
+
+## UP-054
+
+### 失效模式改变有效模式的报告均值
+
+- [causal.rs:L617-L645](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L617-L645) 在缓存命中时对所有模式求平均，包含沿用旧分数的失效模式。[causal.rs:L690-L703](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L690-L703) 在重建时跳过失效模式的评分，[causal.rs:L739-L759](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L739-L759) 又将默认零分和数量计入均值。
+- [原版双模式实验](../../scripts/fixtures/causal-gap.rs)令两个稳定模式都为 `3f6774e3`，撤销其一时命中缓存仍报该值。仅将所有记录向后平移一秒触发重建，剩余模式的原始分数不变，报告均值变为一半，即 `3ee774e3`。
+- [ADR 0050](../adr/0050-causal-history.md) 将人工失效项从模式列表、门控计数与均值中一起排除。原始抽边与同因反证保留，防止撤销某项后让原先受反证拦截的另一项自动晋级。

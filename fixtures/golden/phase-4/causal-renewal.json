@@ -1,0 +1,157 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "continued": {
+          "id": "ca-ec48d06dea51b3b6",
+          "key": "work:C→E",
+          "reason": "manual_retraction",
+          "stable": 0,
+          "state": "Invalidated"
+        },
+        "initial": {
+          "id": "ca-ec48d06dea51b3b6",
+          "key": "work:C→E",
+          "reason": null,
+          "stable": 1,
+          "state": "Stable"
+        },
+        "removed": [],
+        "replacement": {
+          "id": "ca-ec48d06dea51b3b6",
+          "key": "work:C→E",
+          "reason": "manual_retraction",
+          "stable": 0,
+          "state": "Invalidated"
+        },
+        "retained": true
+      },
+      "input": { "beliefIds": [], "recordId": "ca", "resume": true },
+      "name": "remove-ca-only"
+    },
+    {
+      "expected": {
+        "continued": {
+          "id": "ca-ec48d06dea51b3b6",
+          "key": "work:C→E",
+          "reason": "manual_retraction",
+          "stable": 0,
+          "state": "Invalidated"
+        },
+        "initial": {
+          "id": "ca-ec48d06dea51b3b6",
+          "key": "work:C→E",
+          "reason": null,
+          "stable": 1,
+          "state": "Stable"
+        },
+        "removed": [],
+        "replacement": {
+          "id": "ca-ec48d06dea51b3b6",
+          "key": "work:C→E",
+          "reason": "manual_retraction",
+          "stable": 0,
+          "state": "Invalidated"
+        },
+        "retained": true
+      },
+      "input": { "beliefIds": [], "recordId": "eb", "resume": true },
+      "name": "remove-eb-only"
+    },
+    {
+      "expected": {
+        "continued": null,
+        "initial": {
+          "id": "ca-ec48d06dea51b3b6",
+          "key": "work:C→E",
+          "reason": null,
+          "stable": 1,
+          "state": "Stable"
+        },
+        "removed": ["ca-ec48d06dea51b3b6"],
+        "replacement": {
+          "id": "ca-ec48d06dea51b3b6",
+          "key": "work:C→E",
+          "reason": "manual_retraction",
+          "stable": 0,
+          "state": "Invalidated"
+        },
+        "retained": false
+      },
+      "input": { "beliefIds": [], "recordId": "cx", "resume": false },
+      "name": "remove-cx-only"
+    },
+    {
+      "expected": {
+        "continued": null,
+        "initial": {
+          "id": "ca-ec48d06dea51b3b6",
+          "key": "work:C→E",
+          "reason": null,
+          "stable": 1,
+          "state": "Stable"
+        },
+        "removed": ["ca-ec48d06dea51b3b6"],
+        "replacement": {
+          "id": "ca-ec48d06dea51b3b6",
+          "key": "work:C→E",
+          "reason": "manual_retraction",
+          "stable": 0,
+          "state": "Invalidated"
+        },
+        "retained": false
+      },
+      "input": { "beliefIds": [], "recordId": "ey", "resume": false },
+      "name": "remove-ey-only"
+    },
+    {
+      "expected": {
+        "continued": null,
+        "initial": {
+          "id": "ca-ec48d06dea51b3b6",
+          "key": "work:C→E",
+          "reason": null,
+          "stable": 1,
+          "state": "Stable"
+        },
+        "removed": ["ca-ec48d06dea51b3b6"],
+        "replacement": {
+          "id": "ca-ec48d06dea51b3b6",
+          "key": "work:C→E",
+          "reason": "manual_retraction",
+          "stable": 0,
+          "state": "Invalidated"
+        },
+        "retained": false
+      },
+      "input": { "beliefIds": ["C"], "recordId": "ca", "resume": false },
+      "name": "remove-ca-C"
+    },
+    {
+      "expected": {
+        "continued": null,
+        "initial": {
+          "id": "ca-ec48d06dea51b3b6",
+          "key": "work:C→E",
+          "reason": null,
+          "stable": 1,
+          "state": "Stable"
+        },
+        "removed": ["ca-ec48d06dea51b3b6"],
+        "replacement": {
+          "id": "ca-ec48d06dea51b3b6",
+          "key": "work:C→E",
+          "reason": "manual_retraction",
+          "stable": 0,
+          "state": "Invalidated"
+        },
+        "retained": false
+      },
+      "input": { "beliefIds": ["E"], "recordId": "eb", "resume": false },
+      "name": "remove-eb-E"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/causal.rs:L469-L503",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

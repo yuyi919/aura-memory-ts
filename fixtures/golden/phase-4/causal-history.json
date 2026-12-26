@@ -1,0 +1,1329 @@
+{
+  "cases": [
+    {
+      "expected": [
+        {
+          "active": [],
+          "changed": false,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": [],
+          "changed": false,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": [],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "key": "one:orphan:ca→orphan:ea",
+            "op": "invalidate",
+            "reason": "spurious"
+          },
+          {
+            "key": "one:orphan:cb→orphan:eb",
+            "op": "retract"
+          },
+          {
+            "beliefIds": ["C"],
+            "op": "remove",
+            "recordId": "ca"
+          }
+        ]
+      },
+      "name": "empty-engine"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-a683c36d0dc9831a"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-a683c36d0dc9831a"],
+          "changed": false,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-a683c36d0dc9831a"],
+          "changed": false,
+          "removed": [],
+          "tombstones": []
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": false,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a"]
+          },
+          {
+            "key": "one:orphan:cb→orphan:eb",
+            "op": "invalidate",
+            "reason": "spurious"
+          },
+          {
+            "key": "one:C→E",
+            "op": "retract"
+          }
+        ]
+      },
+      "name": "unknown-keeps-active"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-a683c36d0dc9831a", "ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": false,
+          "removed": [],
+          "tombstones": []
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": false,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "grouped": false,
+            "offset": 1,
+            "op": "discover",
+            "pairs": ["b"]
+          },
+          {
+            "key": "one:orphan:ca→orphan:ea",
+            "op": "retract"
+          }
+        ]
+      },
+      "name": "rebuild-drops-unmarked"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-a683c36d0dc9831a"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": [],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "spurious"
+            }
+          ]
+        },
+        {
+          "active": [],
+          "changed": null,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "spurious"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": false,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a"]
+          },
+          {
+            "key": "one:orphan:ca→orphan:ea",
+            "op": "invalidate",
+            "reason": "spurious"
+          },
+          {
+            "grouped": false,
+            "offset": 1,
+            "op": "discover",
+            "pairs": ["a"]
+          }
+        ]
+      },
+      "name": "invalidate-rejected-and-rebuild"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-a683c36d0dc9831a", "ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-a683c36d0dc9831a"],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-f53af4e665188831",
+              "key": "one:orphan:cb→orphan:eb",
+              "reason": "manual_retraction"
+            }
+          ]
+        },
+        {
+          "active": ["ca-a683c36d0dc9831a"],
+          "changed": null,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-f53af4e665188831",
+              "key": "one:orphan:cb→orphan:eb",
+              "reason": "manual_retraction"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": false,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "key": "one:orphan:cb→orphan:eb",
+            "op": "retract"
+          },
+          {
+            "grouped": false,
+            "offset": 1,
+            "op": "discover",
+            "pairs": ["b", "a"]
+          }
+        ]
+      },
+      "name": "retract-keeps-sibling"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-322e03539d72fbe2", "ca-b83d17b9a1bb9e83"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-322e03539d72fbe2"],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-b83d17b9a1bb9e83",
+              "key": "one:orphan:c😀→orphan:e😀",
+              "reason": "误判 🧭"
+            }
+          ]
+        },
+        {
+          "active": [],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-322e03539d72fbe2",
+              "key": "one:orphan:c→orphan:e",
+              "reason": "复核"
+            },
+            {
+              "hasTime": true,
+              "id": "ca-b83d17b9a1bb9e83",
+              "key": "one:orphan:c😀→orphan:e😀",
+              "reason": "误判 🧭"
+            }
+          ]
+        },
+        {
+          "active": [],
+          "changed": null,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-322e03539d72fbe2",
+              "key": "one:orphan:c→orphan:e",
+              "reason": "复核"
+            },
+            {
+              "hasTime": true,
+              "id": "ca-b83d17b9a1bb9e83",
+              "key": "one:orphan:c😀→orphan:e😀",
+              "reason": "误判 🧭"
+            }
+          ]
+        },
+        {
+          "active": [],
+          "changed": null,
+          "removed": ["ca-b83d17b9a1bb9e83"],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-322e03539d72fbe2",
+              "key": "one:orphan:c→orphan:e",
+              "reason": "复核"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": false,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["😀", ""]
+          },
+          {
+            "key": "one:orphan:c😀→orphan:e😀",
+            "op": "invalidate",
+            "reason": "误判 🧭"
+          },
+          {
+            "key": "one:orphan:c→orphan:e",
+            "op": "invalidate",
+            "reason": "复核"
+          },
+          {
+            "grouped": false,
+            "offset": 1,
+            "op": "discover",
+            "pairs": ["", "😀"]
+          },
+          {
+            "beliefIds": [],
+            "op": "remove",
+            "recordId": "e😀"
+          }
+        ]
+      },
+      "name": "unicode-reasons-and-key-order"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-a683c36d0dc9831a"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": [],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "unverified"
+            }
+          ]
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "unverified"
+            }
+          ]
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "unverified"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": false,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a"]
+          },
+          {
+            "key": "one:orphan:ca→orphan:ea",
+            "op": "invalidate",
+            "reason": "unverified"
+          },
+          {
+            "grouped": false,
+            "offset": 1,
+            "op": "discover",
+            "pairs": ["b"]
+          },
+          {
+            "grouped": false,
+            "offset": 2,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          }
+        ]
+      },
+      "name": "absent-then-returning-pair"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-a683c36d0dc9831a", "ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-a683c36d0dc9831a"],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-f53af4e665188831",
+              "key": "one:orphan:cb→orphan:eb",
+              "reason": "manual_retraction"
+            }
+          ]
+        },
+        {
+          "active": [],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "wrong order"
+            },
+            {
+              "hasTime": true,
+              "id": "ca-f53af4e665188831",
+              "key": "one:orphan:cb→orphan:eb",
+              "reason": "manual_retraction"
+            }
+          ]
+        },
+        {
+          "active": ["ca-97ea047b47e85960"],
+          "changed": null,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "wrong order"
+            },
+            {
+              "hasTime": true,
+              "id": "ca-f53af4e665188831",
+              "key": "one:orphan:cb→orphan:eb",
+              "reason": "manual_retraction"
+            }
+          ]
+        },
+        {
+          "active": ["ca-97ea047b47e85960"],
+          "changed": null,
+          "removed": ["ca-f53af4e665188831"],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "wrong order"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": false,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "key": "one:orphan:cb→orphan:eb",
+            "op": "retract"
+          },
+          {
+            "key": "one:orphan:ca→orphan:ea",
+            "op": "invalidate",
+            "reason": "wrong order"
+          },
+          {
+            "grouped": false,
+            "offset": 1,
+            "op": "discover",
+            "pairs": ["b", "d"]
+          },
+          {
+            "beliefIds": [],
+            "op": "remove",
+            "recordId": "cb"
+          }
+        ]
+      },
+      "name": "absent-and-present-markers"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-a683c36d0dc9831a", "ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": null,
+          "removed": ["ca-a683c36d0dc9831a"],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": false,
+          "removed": [],
+          "tombstones": []
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": false,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "beliefIds": [],
+            "op": "remove",
+            "recordId": "ca"
+          },
+          {
+            "beliefIds": [],
+            "op": "remove",
+            "recordId": "ca"
+          },
+          {
+            "key": "one:orphan:ca→orphan:ea",
+            "op": "retract"
+          }
+        ]
+      },
+      "name": "remove-active-cause-once"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-a683c36d0dc9831a", "ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-a683c36d0dc9831a"],
+          "changed": null,
+          "removed": ["ca-f53af4e665188831"],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-a683c36d0dc9831a"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": false,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "beliefIds": [],
+            "op": "remove",
+            "recordId": "eb"
+          },
+          {
+            "grouped": false,
+            "offset": 1,
+            "op": "discover",
+            "pairs": ["a"]
+          }
+        ]
+      },
+      "name": "remove-active-effect-and-rebuild"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-a683c36d0dc9831a", "ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "spurious"
+            }
+          ]
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": null,
+          "removed": ["ca-a683c36d0dc9831a"],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": false,
+          "removed": [],
+          "tombstones": []
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": false,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "key": "one:orphan:ca→orphan:ea",
+            "op": "invalidate",
+            "reason": "spurious"
+          },
+          {
+            "beliefIds": [],
+            "op": "remove",
+            "recordId": "ca"
+          },
+          {
+            "key": "one:orphan:ca→orphan:ea",
+            "op": "invalidate",
+            "reason": "missing"
+          }
+        ]
+      },
+      "name": "remove-invalidated-cause"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-a683c36d0dc9831a", "ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-a683c36d0dc9831a"],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-f53af4e665188831",
+              "key": "one:orphan:cb→orphan:eb",
+              "reason": "manual_retraction"
+            }
+          ]
+        },
+        {
+          "active": ["ca-a683c36d0dc9831a"],
+          "changed": null,
+          "removed": ["ca-f53af4e665188831"],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-a683c36d0dc9831a"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": false,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "key": "one:orphan:cb→orphan:eb",
+            "op": "retract"
+          },
+          {
+            "beliefIds": [],
+            "op": "remove",
+            "recordId": "eb"
+          },
+          {
+            "beliefIds": [],
+            "op": "remove",
+            "recordId": "cb"
+          }
+        ]
+      },
+      "name": "remove-retracted-effect"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-a683c36d0dc9831a"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": [],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "manual_retraction"
+            }
+          ]
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "manual_retraction"
+            }
+          ]
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": null,
+          "removed": ["ca-a683c36d0dc9831a"],
+          "tombstones": []
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": false,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a"]
+          },
+          {
+            "key": "one:orphan:ca→orphan:ea",
+            "op": "retract"
+          },
+          {
+            "grouped": false,
+            "offset": 1,
+            "op": "discover",
+            "pairs": ["b"]
+          },
+          {
+            "beliefIds": [],
+            "op": "remove",
+            "recordId": "ea"
+          }
+        ]
+      },
+      "name": "remove-absent-marked-pair"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-a683c36d0dc9831a", "ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "manual_retraction"
+            }
+          ]
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "manual_retraction"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": false,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "key": "one:orphan:ca→orphan:ea",
+            "op": "retract"
+          },
+          {
+            "beliefIds": ["ca", "eb", "C", "E"],
+            "op": "remove",
+            "recordId": "unrelated"
+          }
+        ]
+      },
+      "name": "record-and-belief-ids-are-distinct"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-96d8c9ef266d002e"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": [],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-96d8c9ef266d002e",
+              "key": "one:C→E",
+              "reason": "manual_invalidation"
+            }
+          ]
+        },
+        {
+          "active": [],
+          "changed": null,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-96d8c9ef266d002e",
+              "key": "one:C→E",
+              "reason": "manual_invalidation"
+            }
+          ]
+        },
+        {
+          "active": [],
+          "changed": null,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-96d8c9ef266d002e",
+              "key": "one:C→E",
+              "reason": "manual_invalidation"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": true,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "key": "one:C→E",
+            "op": "invalidate",
+            "reason": "manual_invalidation"
+          },
+          {
+            "grouped": true,
+            "offset": 1,
+            "op": "discover",
+            "pairs": ["b", "a"]
+          },
+          {
+            "beliefIds": ["ca"],
+            "op": "remove",
+            "recordId": "C"
+          }
+        ]
+      },
+      "name": "grouped-marker-survives-rebuild"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-96d8c9ef266d002e"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": [],
+          "changed": null,
+          "removed": ["ca-96d8c9ef266d002e"],
+          "tombstones": []
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": true,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "beliefIds": ["other", "C"],
+            "op": "remove",
+            "recordId": "other"
+          }
+        ]
+      },
+      "name": "remove-grouped-cause-belief"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-96d8c9ef266d002e"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": [],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-96d8c9ef266d002e",
+              "key": "one:C→E",
+              "reason": "manual_retraction"
+            }
+          ]
+        },
+        {
+          "active": [],
+          "changed": null,
+          "removed": ["ca-96d8c9ef266d002e"],
+          "tombstones": []
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": true,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "key": "one:C→E",
+            "op": "retract"
+          },
+          {
+            "beliefIds": ["E"],
+            "op": "remove",
+            "recordId": "other"
+          }
+        ]
+      },
+      "name": "remove-grouped-effect-belief"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-96d8c9ef266d002e"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": [],
+          "changed": null,
+          "removed": ["ca-96d8c9ef266d002e"],
+          "tombstones": []
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": true,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "beliefIds": [],
+            "op": "remove",
+            "recordId": "cb"
+          }
+        ]
+      },
+      "name": "remove-grouped-member"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-96d8c9ef266d002e"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": [],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-96d8c9ef266d002e",
+              "key": "one:C→E",
+              "reason": "spurious"
+            }
+          ]
+        },
+        {
+          "active": [],
+          "changed": null,
+          "removed": ["ca-96d8c9ef266d002e"],
+          "tombstones": []
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": true,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "key": "one:C→E",
+            "op": "invalidate",
+            "reason": "spurious"
+          },
+          {
+            "beliefIds": ["C", "E"],
+            "op": "remove",
+            "recordId": "ea"
+          }
+        ]
+      },
+      "name": "multiple-matches-remove-once"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-96d8c9ef266d002e"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": [],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-96d8c9ef266d002e",
+              "key": "one:C→E",
+              "reason": "manual_retraction"
+            }
+          ]
+        },
+        {
+          "active": [],
+          "changed": null,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-96d8c9ef266d002e",
+              "key": "one:C→E",
+              "reason": "manual_retraction"
+            }
+          ]
+        },
+        {
+          "active": [],
+          "changed": null,
+          "removed": ["ca-96d8c9ef266d002e"],
+          "tombstones": []
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": true,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a"]
+          },
+          {
+            "key": "one:C→E",
+            "op": "retract"
+          },
+          {
+            "grouped": true,
+            "offset": 1,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "beliefIds": [],
+            "op": "remove",
+            "recordId": "eb"
+          }
+        ]
+      },
+      "name": "same-key-new-provenance"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-96d8c9ef266d002e"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": [],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-96d8c9ef266d002e",
+              "key": "one:C→E",
+              "reason": "manual_retraction"
+            }
+          ]
+        },
+        {
+          "active": ["ca-a683c36d0dc9831a", "ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-96d8c9ef266d002e",
+              "key": "one:C→E",
+              "reason": "manual_retraction"
+            }
+          ]
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": null,
+          "removed": ["ca-96d8c9ef266d002e", "ca-a683c36d0dc9831a"],
+          "tombstones": []
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": true,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "key": "one:C→E",
+            "op": "retract"
+          },
+          {
+            "grouped": false,
+            "offset": 1,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "beliefIds": [],
+            "op": "remove",
+            "recordId": "ca"
+          }
+        ]
+      },
+      "name": "one-record-removes-active-and-marker"
+    },
+    {
+      "expected": [
+        {
+          "active": ["ca-a683c36d0dc9831a", "ca-f53af4e665188831"],
+          "changed": null,
+          "removed": [],
+          "tombstones": []
+        },
+        {
+          "active": ["ca-f53af4e665188831"],
+          "changed": true,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "wrong order"
+            }
+          ]
+        },
+        {
+          "active": ["ca-96d8c9ef266d002e"],
+          "changed": null,
+          "removed": [],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "wrong order"
+            }
+          ]
+        },
+        {
+          "active": [],
+          "changed": null,
+          "removed": ["ca-96d8c9ef266d002e"],
+          "tombstones": [
+            {
+              "hasTime": true,
+              "id": "ca-a683c36d0dc9831a",
+              "key": "one:orphan:ca→orphan:ea",
+              "reason": "wrong order"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "steps": [
+          {
+            "grouped": false,
+            "offset": 0,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "key": "one:orphan:ca→orphan:ea",
+            "op": "invalidate",
+            "reason": "wrong order"
+          },
+          {
+            "grouped": true,
+            "offset": 1,
+            "op": "discover",
+            "pairs": ["a", "b"]
+          },
+          {
+            "beliefIds": ["E"],
+            "op": "remove",
+            "recordId": "other"
+          }
+        ]
+      },
+      "name": "one-belief-leaves-orphan-marker"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/causal.rs:L469-L552",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
