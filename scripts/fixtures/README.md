@@ -1637,3 +1637,35 @@ for name in insight-gap-overflow; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 4 维护历史
+
+[生成器](maintenance-history.rs)直接包含 `maintenance_service.rs` 私有常量、构建趋势、追加两类历史和汇总的原始函数。`aura.rs` 的读取逻辑只略去运行时锁，直接传入同一切片。首轮的上次累计纠正数按 `aura.rs:L6565-L6568` 使用本轮值。发现和计数为合成输入，不用 TS 生成期望值。
+
+所有 f32 以八位小写十六进制位串保存，毫秒数为 f64。正常样本只在三项统计完全并列且不跨第十二名时按类别名字节序整理。诊断各从同一输入重算 256 次，保留并列组的全部实测顺序或末位入选者。没有得到两种变体时生成失败。
+
+```sh
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+mkdir -p "$work/examples/history"
+src="$work/src/maintenance_service.rs"
+sed -n '69,76p;685,773p;983,1082p' "$src" > "$work/examples/history/methods.rs"
+src="$work/src/aura.rs"
+{ echo '{'; sed -n '6672p;6674,6675p' "$src"; echo '}'; } > "$work/examples/history/digest.rs"
+{ echo '{'; sed -n '6657p;6659p' "$src"; echo '}'; } > "$work/examples/history/recent.rs"
+for name in maintenance-history; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run maintenance-history
+```

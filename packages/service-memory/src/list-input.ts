@@ -29,3 +29,21 @@ export function captureList<T>(rows: unknown, copy: (item: unknown) => T) {
   }
   return result
 }
+
+// @aura-source src/insights.rs:L34-L65
+export function dataFields(value: unknown) {
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    throw new TypeError("Expected record data")
+  const prototype = Object.getPrototypeOf(value)
+  if (prototype !== null && prototype !== Object.prototype)
+    throw new TypeError("Expected plain data")
+  const out: Record<string, unknown> = {}
+  Object.setPrototypeOf(out, null)
+  for (const key of Reflect.ownKeys(value)) {
+    const item = Object.getOwnPropertyDescriptor(value, key)
+    if (typeof key !== "string" || !item?.enumerable || !Object.hasOwn(item, "value"))
+      throw new TypeError("Expected own data fields")
+    out[key] = item.value
+  }
+  return out
+}

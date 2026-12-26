@@ -275,6 +275,54 @@
 (type InsightBudget {:checked (Int :min 0 :max 5000) :complete Bool})
 (type InsightReport {:insights (List Insight) :serendipity InsightBudget
                      :knowledgeGaps InsightBudget :decisions InsightBudget})
+(type MaintenanceMetrics {:timestamp String :dominantPhase String
+                          :totalRecords (Int :min 0 :max 9007199254740991)
+                          :recordsArchived (Int :min 0 :max 9007199254740991)
+                          :insightsFound (Int :min 0 :max 9007199254740991)
+                          :volatileRecords (Int :min 0 :max 9007199254740991)
+                          :beliefChurn (Float :finite true :min 0.0)
+                          :stableCauses (Int :min 0 :max 9007199254740991)
+                          :rejectedCauses (Int :min 0 :max 9007199254740991)
+                          :stableHints (Int :min 0 :max 9007199254740991)
+                          :suppressedHints (Int :min 0 :max 9007199254740991)
+                          :rejectedHints (Int :min 0 :max 9007199254740991)
+                          :feedbackBeliefsTouched (Int :min 0 :max 9007199254740991)
+                          :feedbackNetConfidenceDelta (Float :finite true)
+                          :feedbackNetVolatilityDelta (Float :finite true)
+                          :cumulativeCorrections (Int :min 0 :max 9007199254740991)
+                          :cycleTimeMs (Float :finite true :min 0.0)})
+(type MaintenanceTrendSnapshot {:timestamp String :dominantPhase String
+                                :totalRecords Int :recordsArchived Int :insightsFound Int
+                                :volatileRecords Int :beliefChurn Float :causalRejectionRate Float
+                                :policySuppressionRate Float :feedbackBeliefsTouched Int
+                                :feedbackNetConfidenceDelta Float :feedbackNetVolatilityDelta Float
+                                :correctionEvents Int :cumulativeCorrections Int :cycleTimeMs Float})
+(type MaintenanceTrendSummary {:snapshotCount Int :recent (List MaintenanceTrendSnapshot)
+                               :avgBeliefChurn Float :avgCausalRejectionRate Float
+                               :avgPolicySuppressionRate Float :avgCycleTimeMs Float
+                               :avgCorrectionEvents Float :totalCorrectionsInWindow Int
+                               :latestDominantPhase String})
+(type ReflectionSeverity (Union :low :medium :high))
+(type ReflectionFinding {:kind String :namespace String :title String :detail String
+                         :relatedIds (List String) :score (Float :finite true :min 0.0)
+                         :severity ReflectionSeverity})
+(type ReflectionJobReport {:jobsRun (Int :min 0 :max 9007199254740991)
+                           :blockerFindings (Int :min 0 :max 9007199254740991)
+                           :contradictionFindings (Int :min 0 :max 9007199254740991)
+                           :trendFindings (Int :min 0 :max 9007199254740991)
+                           :totalFindings (Int :min 0 :max 9007199254740991) :capped Bool})
+(type ReflectionSummary {:timestamp String :digest String :dominantPhase String
+                         :report ReflectionJobReport :findings (List ReflectionFinding)})
+(type ReflectionKindSummary {:kind String :count Int :highSeverityCount Int :avgScore Float})
+(type ReflectionDigest {:summaryCount Int :totalFindings Int :highSeverityFindings Int
+                        :latestTimestamp String :latestDominantPhase String
+                        :kinds (List ReflectionKindSummary) :namespaces (List String)
+                        :topFindings (List ReflectionFinding)})
+(type MaintenanceCycle {:metrics MaintenanceMetrics :reflection ReflectionSummary})
+(type MaintenanceHistoryInput {:namespaces (List String) :cycles (List MaintenanceCycle)
+                               :limit (Optional (Int :min 0 :max 9007199254740991))})
+(type MaintenanceHistoryReport {:trends MaintenanceTrendSummary :recent (List ReflectionSummary)
+                                :digest ReflectionDigest})
 (type ExperienceSource (Union :world_fact :human_statement :model_inference :internal_hypothesis))
 (type GeneratedClaimInput {:certainty ClaimCertainty :level (Int :min 1 :max 4)
                            :confidence (Optional (Float :finite true :min 0.0 :max 1.0))
@@ -363,4 +411,4 @@
   (let [hits (recall request)]
     (AuraAlgorithm.pack hits request.namespace budget)))
 
-(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity MemoryDynamicsInput MemoryLevel RouteStateClass PromotionBlock MemoryDynamics WriteStamp EmbedKind EmbeddingError ClaimCertainty ClaimAssessment HypothesisEvidence HypothesisInput BeliefHypothesis ContradictionEdge PreviousWinner BeliefInput BeliefState BeliefResolution BeliefRecordTags BeliefObservation BeliefInspectionInput BeliefVolatilityBands BeliefInstabilitySummary ContradictionCluster BeliefInspection WorldVerdict ScopedVerdict ConsequencePolarity LinkedConsequence RefutationCorrection VerdictPreview ConsequencePreview ConceptBelief ConceptInput ConceptState ConceptCandidate ConceptDiscovery ConceptSurfaceMode ConceptSurfaceOptions SurfacedConcept TemporalResolution SemanticConfig SemanticExpansion Outcome OutcomeEvidence OutcomeSignals CausalEvidenceMode CausalEdgeKind CausalEvidence CausalAssessment CausalRecord CausalSupport CausalScoreInput CausalScore CausalLinks CausalWindow CausalEdge CausalExtraction CausalPattern CausalDiscovery CausalReference CausalInvalidation CausalRemoval PolicyActionKind PolicyPolarity PolicyEvidence PolicyAssessment PolicyOrigin PolicyInput PolicyHint PolicyDiscovery SurfacedPolicyHint PolicyReference PolicyRetraction InsightPhase InsightSeverity InsightEvidence Insight InsightRecord InsightWindow InsightBudget InsightReport ExperienceSource GeneratedClaimInput GeneratedClaimAssessment ClassificationError AuraClaimClassifier consultClaim AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest GraphConnection GraphConnectionType GraphRecord ConsolidationFailure ConsolidationReport DecayRecord DecayPreview GraphMutationKind GraphMutation GraphFrame AuraGraphWriter appendGraphFrame SynonymPair SimilarMemoryPair MemoryFeedback AuraFeedback recordFeedback memoryFeedback)
+(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity MemoryDynamicsInput MemoryLevel RouteStateClass PromotionBlock MemoryDynamics WriteStamp EmbedKind EmbeddingError ClaimCertainty ClaimAssessment HypothesisEvidence HypothesisInput BeliefHypothesis ContradictionEdge PreviousWinner BeliefInput BeliefState BeliefResolution BeliefRecordTags BeliefObservation BeliefInspectionInput BeliefVolatilityBands BeliefInstabilitySummary ContradictionCluster BeliefInspection WorldVerdict ScopedVerdict ConsequencePolarity LinkedConsequence RefutationCorrection VerdictPreview ConsequencePreview ConceptBelief ConceptInput ConceptState ConceptCandidate ConceptDiscovery ConceptSurfaceMode ConceptSurfaceOptions SurfacedConcept TemporalResolution SemanticConfig SemanticExpansion Outcome OutcomeEvidence OutcomeSignals CausalEvidenceMode CausalEdgeKind CausalEvidence CausalAssessment CausalRecord CausalSupport CausalScoreInput CausalScore CausalLinks CausalWindow CausalEdge CausalExtraction CausalPattern CausalDiscovery CausalReference CausalInvalidation CausalRemoval PolicyActionKind PolicyPolarity PolicyEvidence PolicyAssessment PolicyOrigin PolicyInput PolicyHint PolicyDiscovery SurfacedPolicyHint PolicyReference PolicyRetraction InsightPhase InsightSeverity InsightEvidence Insight InsightRecord InsightWindow InsightBudget InsightReport MaintenanceMetrics MaintenanceTrendSnapshot MaintenanceTrendSummary ReflectionSeverity ReflectionFinding ReflectionJobReport ReflectionSummary ReflectionKindSummary ReflectionDigest MaintenanceCycle MaintenanceHistoryInput MaintenanceHistoryReport ExperienceSource GeneratedClaimInput GeneratedClaimAssessment ClassificationError AuraClaimClassifier consultClaim AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest GraphConnection GraphConnectionType GraphRecord ConsolidationFailure ConsolidationReport DecayRecord DecayPreview GraphMutationKind GraphMutation GraphFrame AuraGraphWriter appendGraphFrame SynonymPair SimilarMemoryPair MemoryFeedback AuraFeedback recordFeedback memoryFeedback)

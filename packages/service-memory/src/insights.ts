@@ -3,35 +3,17 @@ import { lifecycleProtected, readDecayRows } from "./decay.ts"
 import { isAlive, promotionBlock } from "./dynamics.ts"
 import type { DecayRecord, Insight } from "./generated/memory.ts"
 import { compareUtf8 } from "./lexical.ts"
-import { dataList } from "./list-input.ts"
+import { dataFields, dataList } from "./list-input.ts"
 import { textOf } from "./semantic-words.ts"
-
-// @aura-source src/insights.rs:L34-L65
-export function insightFields(value: unknown) {
-  if (!value || typeof value !== "object" || Array.isArray(value))
-    throw new TypeError("Expected insight data")
-  const prototype = Object.getPrototypeOf(value)
-  if (prototype !== null && prototype !== Object.prototype)
-    throw new TypeError("Expected plain insight data")
-  const out: Record<string, unknown> = {}
-  Object.setPrototypeOf(out, null)
-  for (const key of Reflect.ownKeys(value)) {
-    const item = Object.getOwnPropertyDescriptor(value, key)
-    if (typeof key !== "string" || !item?.enumerable || !Object.hasOwn(item, "value"))
-      throw new TypeError("Expected own insight data fields")
-    out[key] = item.value
-  }
-  return out
-}
 
 // @aura-source src/record.rs:L35-L78
 export function captureInsightRow(value: unknown) {
-  const row = insightFields(value)
-  const graph = insightFields(row.graph)
-  const record = insightFields(graph.record)
+  const row = dataFields(value)
+  const graph = dataFields(row.graph)
+  const record = dataFields(graph.record)
   if (Object.hasOwn(record, "tags")) record.tags = dataList(record.tags)
-  graph.connections = dataList(graph.connections).map(insightFields)
-  graph.connectionTypes = dataList(graph.connectionTypes).map(insightFields)
+  graph.connections = dataList(graph.connections).map(dataFields)
+  graph.connectionTypes = dataList(graph.connectionTypes).map(dataFields)
   graph.record = record
   row.graph = graph
   return row
