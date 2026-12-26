@@ -6,26 +6,32 @@ import { decodeDecayRecords } from "./model.ts"
 
 const f32 = Math.fround
 
+// @aura-source src/guards.rs:L131-L144
+export function lifecycleProtected(
+  row: DecayRecord,
+  state = routeStateOf(row.graph.record.tags ?? []),
+) {
+  return (
+    row.pinned ||
+    row.graph.level === 4 ||
+    state === "Refuted" ||
+    row.graph.record.validUntil !== undefined ||
+    row.supersededAt !== null ||
+    row.archiveProtected
+  )
+}
+
 // @aura-source src/record.rs:L41-L65
 // @aura-source src/record.rs:L408-L431
 // @aura-source src/maintenance_service.rs:L102-L118
 // archiveProtected is the host's tag-policy decision. It cannot override any
 // of the mandatory protections. A closed interval counts even in the future.
 function decayRecord(row: DecayRecord): DecayRecord | null {
-  const { graph, pinned, supersededAt, archiveProtected } = row
+  const { graph, pinned } = row
   const state = routeStateOf(graph.record.tags ?? [])
   const { level } = graph
   const strength = routeStrength({ level, pinned, strength: graph.strength }, state)
-  if (
-    !isAlive(strength) &&
-    !pinned &&
-    level !== 4 &&
-    state !== "Refuted" &&
-    graph.record.validUntil === undefined &&
-    supersededAt === null &&
-    !archiveProtected
-  )
-    return null
+  if (!isAlive(strength) && !lifecycleProtected(row, state)) return null
   return { ...row, graph: { ...graph, strength } }
 }
 
@@ -43,6 +49,18 @@ function decayEdges(graph: GraphRecord, archived: ReadonlySet<string>): GraphRec
   return { ...graph, connections, connectionTypes }
 }
 
+// @aura-source src/maintenance_service.rs:L97-L118
+export function readDecayRows(namespace: string, input: unknown) {
+  const { add } = graphInput(namespace)
+  return decodeDecayRecords(input).map((row) => {
+    // @aura-issue UP-004 (docs/references/upstream-issues.md#up-004)
+    const { pinned } = row.graph.record
+    if (pinned !== undefined && row.pinned !== pinned)
+      throw new RangeError("Inconsistent pin in maintenance input")
+    return { ...row, graph: add(row.graph) }
+  })
+}
+
 // @aura-source src/background_brain.rs:L88-L98
 // @aura-source src/background_brain.rs:L177-L183
 /** Preview one decay stage over an authorized namespace, without writing a journal or promoting. */
@@ -52,14 +70,7 @@ export function previewMemoryDecay(
   enabled = true,
 ): DecayPreview {
   if (typeof enabled !== "boolean") throw new RangeError("invalid decay setting")
-  const { add } = graphInput(namespace)
-  const rows = decodeDecayRecords(input).map((row) => {
-    // @aura-issue UP-004 (docs/references/upstream-issues.md#up-004)
-    const { pinned } = row.graph.record
-    if (pinned !== undefined && row.pinned !== pinned)
-      throw new RangeError("Inconsistent pin in maintenance input")
-    return { ...row, graph: add(row.graph) }
-  })
+  const rows = readDecayRows(namespace, input)
   if (!enabled) return { decayed: 0, archived: 0, archivedIds: [], records: rows }
 
   const archived = new Set<string>()

@@ -523,3 +523,11 @@
 - [policy.rs:L254-L261](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L254-L261) 只从提示和键索引删除当前项。[aura.rs:L9636-L9659](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L9636-L9659) 保存更改并记录纠正。[policy.rs:L270-L280](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L270-L280) 清空派生状态，[policy.rs:L371-L397](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L371-L397) 重新生成时没有读取撤回记录。[aura.rs:L23317-L23369](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L23317-L23369) 同时使因果模式失效，只核对重开后状态。
 - [17 组撤回](../../fixtures/golden/phase-4/policy-retraction.json) 经 [policy.rs:L837-L881](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L837-L881) 重开均保持最后视图。[5 组重新发现](../../fixtures/golden/phase-4/policy-rebuild.json) 在底层因果仍有效时，重开无提示，再发现后原 ID、键和分数全部复现。正向样本 `p-f20df5232b47a7db` 的 f32 位串为 `3f6adda5`，中间经过空窗口也可重现。
 - [ADR 0054](../adr/0054-policy-retraction.md) 在同一 TS 历史实例内保留按模式和行动定位的纠正。只移除建议，保留证据与冲突抑制。跨实例恢复尚未实现。
+
+## UP-066
+
+### 健康检测对六类免归档记录发出归档预警
+
+- [insights.rs:L94-L118](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L94-L118) 只判断 `0.05 ≤ strength < 0.15`。[record.rs:L420-L431](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L420-L431) 对部分记录保持强度，[maintenance_service.rs:L97-L119](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L97-L119) 还要核对 [guards.rs:L131-L144](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/guards.rs#L131-L144) 的六类保护。预警遗漏了这个条件。
+- [原始对照](../../fixtures/golden/phase-4/insight-health.json) 的六个强度 0.06 单例均收到风险提示，实际保护均为真，衰减一步均不会归档。`mixed` 提示 8 条风险，其中只有 `ordinary-a` 和 `ordinary-b` 会归档。两条晋升候选不受影响。
+- [ADR 0055](../adr/0055-record-health-insights.md) 在原始强度区间内排除置顶、Identity、Refuted、有截止时间、被替代和标签保护的记录，再计算 ID、数量与文案。保留普通低强度预警，即使一次衰减尚不会归档。

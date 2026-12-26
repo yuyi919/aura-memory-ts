@@ -82,7 +82,9 @@ function epistemicBlock(row: MemoryDynamicsInput, target: number | null): Promot
 }
 
 // @aura-source src/record.rs:L433-L459
-function eligibility(row: MemoryDynamicsInput): PromotionBlock | null {
+export function promotionBlock(
+  row: Pick<MemoryDynamicsInput, "level" | "activationCount" | "strength">,
+): PromotionBlock | null {
   if (row.level === 4) return "already_identity"
   if (row.activationCount < 5) return "insufficient_activation"
   if (row.strength < f32(0.7)) return "insufficient_strength"
@@ -104,7 +106,7 @@ export function projectDynamics(input: MemoryDynamicsInput): MemoryDynamics {
     salience: Math.min(1, Math.max(0, f32(input.salience))),
   }
   const routeState = routeStateOf(row.tags)
-  const basic = eligibility(row)
+  const basic = promotionBlock(row)
   const policy = epistemicBlock(row, level.next)
   const block = basic ?? policy
   return {

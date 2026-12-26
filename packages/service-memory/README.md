@@ -1035,3 +1035,9 @@ const removed = target ? history.retractPolicyHint(input, target, "outdated") : 
 重复或时间不符的引用返回 `false`，跨域或证据不完整会抛错。撤回后重新获取报告与展示列表。
 
 `history.policyRetractions()` 返回人工纠正。同一因果模式的新行动可以出现。原行动在重新发现后继续隐藏，仍保留对冲突提示的抑制。需要撤销因果证据时另用 `history.invalidate`。请按 [ADR 0054](../../docs/adr/0054-policy-retraction.md) 维护已删除的记录和信念。丢弃历史实例会丢失撤回，理由中请勿包含敏感内容。
+
+### 记录健康洞察
+
+`detectHealthInsights(namespace, rows)` 与 `previewMemoryDecay` 使用相同的单域 `DecayRecord` 快照。只传普通数据对象和稠密数组，不使用 getter 或代理。宿主须明确给出置顶、替代时间和按当前标签体系计算的归档保护。返回只读 `Insight` 列表，先列 `decay_risks`，再列 `promotion_candidates`。空组省略。记录 ID 按 UTF-8 排序，字符串证据以 `{ key, value }` 数组表示。
+
+强度在 `[0.05, 0.15)` 且无归档保护才进入预警。预警可能早于实际归档多轮。基本晋升候选不代表获准自动晋升，需要另查 `inspectMemoryDynamics(...).canAutoPromote`。本入口不写入记录。见 [ADR 0055](../../docs/adr/0055-record-health-insights.md)。

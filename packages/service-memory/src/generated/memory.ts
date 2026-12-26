@@ -996,6 +996,28 @@ export const PolicyRetraction = Schema.Struct({
 });
 export type PolicyRetraction = typeof PolicyRetraction.Type;
 
+export const InsightPhase = Schema.Literals(["RecordHealth", "Relationships", "CrossDomain"]);
+export type InsightPhase = typeof InsightPhase.Type;
+
+export const InsightSeverity = Schema.Literals(["Low", "Medium", "High", "Critical"]);
+export type InsightSeverity = typeof InsightSeverity.Type;
+
+export const InsightEvidence = Schema.Struct({
+  key: Schema.String,
+  value: Schema.String,
+});
+export type InsightEvidence = typeof InsightEvidence.Type;
+
+export const Insight = Schema.Struct({
+  insightType: Schema.String,
+  severity: InsightSeverity,
+  phase: InsightPhase,
+  recordIds: Schema.Array(Schema.String),
+  description: Schema.String,
+  evidence: Schema.Array(InsightEvidence),
+});
+export type Insight = typeof Insight.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

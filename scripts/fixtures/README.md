@@ -1522,3 +1522,27 @@ for name in policy-retraction policy-rebuild; do
 done
 pnpm exec vp test run policy-retraction
 ```
+
+## Phase 4 记录健康洞察
+
+[生成器](insight-health.rs) 直接调用原始 `detect_phase0`。只对来自散列表的成员 ID 和证据键排序，证据转键值对。保留 `strength` 的 f32 位串。`cases` 覆盖原始阈值及晋升候选，`observations` 单列 [UP-066](../../docs/references/upstream-issues.md#up-066)。后者用实际 `TagTaxonomy::default`、`apply_route_state_decay`、`is_alive`、`is_lifecycle_protected` 复核单步归档判定，不启动完整维护服务。
+
+```sh
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in insight-health; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run insight-health
+```
