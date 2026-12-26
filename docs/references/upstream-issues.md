@@ -73,3 +73,11 @@
 - [salience.rs:L148-L164](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/salience.rs#L148-L164) 无上下文入参，总分使用 1。[salience.rs:L247-L268](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/salience.rs#L247-L268) 另有几何平均函数，只乘正数却用全部元素计数。实测 `[0, 0]` 返回 1，`[0, 0.125, -1]` 返回 0.5。空输入回退 1 有注释依据。
 - [memory.rs:L505-L519](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/memory.rs#L505-L519) 和 [memory.rs:L764-L775](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/memory.rs#L764-L775) 只调用旧评分。增强公式未接入写入，不能推断现有写入排序有误。原版 `[0, 0.125]` 独立共鸣为 `0.3535533845424652`，`Hello world` 的增强评分仍用 1，得到 1.25。
 - [ADR 0030](../adr/0030-contextual-salience.md) 对无上下文保留 1，正值按原公式。显式相似度参与总分，已知 0 使几何平均为 0，越界拒绝。[原始观察](../../fixtures/golden/phase-3/salience.json)与[修正后的业务测试](../../packages/service-memory/tests/salience-context.test.ts)分开。
+
+## UP-010
+
+**参考平台差异 · 单精度幂的末位会影响百分位舍入**
+
+- [salience.rs:L253-L267](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/salience.rs#L253-L267) 使用 `f32::powf`，[salience.rs:L153-L159](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/salience.rs#L153-L159) 将总分按百分位舍入。原始独立共鸣输入为 `f32::from_bits(0x1fc17ed9)` 后接 85 个 1。在同一 Linux x86-64 二进制上，glibc 2.41 启用融合乘加时得到 `0x3f1991bd`，禁用后为 `0x3f1991be`。见[复现步骤](../../scripts/fixtures/README.md#融合乘加的宿主差异)。这是数学库分派差异。
+- 第一版 TS 在多个多项式中分别做乘法与加法，多一次舍入，命中后一个值。[修正公式](../adr/0030-contextual-salience.md) 在权重 `(0, 0, 0.023337997496128082)` 下会把总分从 0.03 推到 0.04。此处影响的是已接入上下文的 TS 公式。原始无上下文总分不读取相似度。
+- 选定参考 FMA 路径，TS 用精确整数对齐后一次舍入，保持两端一致。[固定样本](../../fixtures/golden/phase-3/salience.json) `fma-reciprocal-86` 和独立的百分位边界断言同时纳入 `verify`。更换参考平台需重跑原始对照。

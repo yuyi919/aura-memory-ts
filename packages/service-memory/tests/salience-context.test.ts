@@ -83,3 +83,12 @@ test("deterministic accumulation keeps first-appearance order and f32 rounding",
   expect(scorer.computeSalience("a b b").entropy).toBe(0.9182958006858826)
   expect(scorer.computeSalience("", [0.0957, 1]).resonance).toBe(0.30935418605804443)
 })
+
+test("a one-step error in the geometric mean cannot cross the hundredth boundary", () => {
+  const similarities = Array<number>(86).fill(1)
+  similarities[0] = 8.194853125403556e-20
+  const custom = new SalienceScorer({ alpha: 0, beta: 0, gamma: 0.023337997496128082 })
+  const result = custom.computeSalience("", similarities)
+  expect(result.resonance).toBe(0.599880039691925)
+  expect(result.total).toBe(Math.fround(0.03))
+})

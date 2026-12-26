@@ -21,13 +21,15 @@ TASK-4.13 是 TASK-4.2 的显著性切片。固定提交 `739081e6d9c5ed3b1411f9
 
 - 强度按上游英语和乌克兰语词组累计。词边界、十进制数字和简单大小写折叠来自锁定的 `regex` Unicode 16 数据。熵独立按原始大小写和 Unicode 空白分词，依首现次序累加。保留单精度舍入，包括略大于 1 的熵。见 [UP-008](../references/upstream-issues.md#up-008)。
 - 相似度必须是 [0, 1] 内的有限数，逐项转成 `f32`。先有 0 也须校验后续输入。缺省权重为 0.5、0.3、0.2，允许自定义有限 `f32`，不强制归一。分量依次加权后乘 2.5，限幅到 [0, 10] 并按原版保留两位小数，结果仍用单精度。相反方向溢出导致不定值时拒绝。见 [UP-009](../references/upstream-issues.md#up-009)。
-- 为严格复现参考 Linux 构建的 `log2f` 与 `powf`，沿用 [BM25 的数值实现思路](../../packages/service-memory/THIRD-PARTY-NOTICES.md#single-precision-logarithms-and-power)，只实现所需参数域。浏览器与 Node 不加载额外运行时。更正了高层共鸣定义，`salience.rs` 保持 `partial/temp`，不声明全文件逐行为一致。
+- 为严格复现参考 Linux 构建的 `log2f` 与 `powf`，沿用 [BM25 的数值实现思路](../../packages/service-memory/THIRD-PARTY-NOTICES.md#single-precision-logarithms-and-power)，只实现所需参数域。`powf` 按参考环境的融合乘加执行，有限正常数的有效位转为 `BigInt` 精确相乘、对齐和相加，一次转回双精度。每次共鸣计算最多进行一次乘方。浏览器与 Node 不加载额外运行时。更正了高层共鸣定义，`salience.rs` 保持 `partial/temp`，不声明全文件逐行为一致。
 
 ## 可重复证据
 
-- 见[双跑、顺序观察与数值复测](../../scripts/fixtures/README.md#phase-3-显著性)。Rust 1.100.1、Linux x86-64、glibc 2.41 与 Node 26.15.0、Chromium 156。81 组比较旧分、安全词、无上下文 Ψ 和独立正值或空列表共鸣，逐项严格相等。另存 5 组诊断，含两种累加结果与三种原版共鸣异常。对非法输入不提供旧语义。
+- 见[双跑、顺序观察与数值复测](../../scripts/fixtures/README.md#phase-3-显著性)。Rust 1.100.1、Linux x86-64、glibc 2.41 与 Node 26.15.0、Chromium 156。82 组比较旧分、安全词、无上下文 Ψ 和独立正值或空列表共鸣，逐项严格相等。另存 5 组诊断，含两种累加结果与三种原版共鸣异常。对非法输入不提供旧语义。
 - `pnpm exec vp test run salience`。`a b b` 熵为 `0x3f6b156f`，`[0.0957, 1]` 共鸣为 `0x3e9e63ac`，直接用 JS 数学函数再取单精度分别得到 `0x3f6b1570` 和 `0x3e9e63ab`。自定义权重的负零总分也逐位保留。
 - [业务测试](../../packages/service-memory/tests/salience-context.test.ts) 中 `Hello world` 无上下文为 1.25，`[0.25, 1]` 为 1，`[0, 0.125]` 为 0.75。后两项是公式验收。`pnpm run verify` 同时检查打包与外部类型消费。
+
+[UP-010](../references/upstream-issues.md#up-010) 记录了第一次 23,422,443 组幂扫描漏掉的 86 项列表反例。在相同二进制中切换 glibc 的 FMA 能力，旧 TS 与禁用路径一致。采用启用 FMA 的既定参考环境，避免给相同输入返回两个结果。新增 131,327 组邻域检查，仍不把抽样等同于穷举。
 
 ## 回滚与复查条件
 

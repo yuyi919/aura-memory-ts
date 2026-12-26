@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:56Z'
-updated_date: '2026-12-26T09:14:27Z'
+updated_date: '2026-12-26T09:21:57Z'
 labels:
   - phase-3
   - salience
@@ -58,4 +58,8 @@ ordinal: 19000
 
 <!-- SECTION:NOTES:BEGIN -->
 TASK-4.13 完成显著性部分。无上下文公式和正值共鸣严格对照；已知零值按几何平均修正，见 ADR 0030。后续继续分类 Layer 和经验阈值。
+
+TASK-4.13 在扩大独立复核时发现 n=86 幂运算误差，撤回评分项验收。
+
+TASK-4.13 按 UP-010 修正 FMA 后复核通过，恢复显著性项验收。保留 TASK-4.2 进行中，等待分类 Layer 与经验阈值。
 <!-- SECTION:NOTES:END -->

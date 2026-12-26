@@ -3,13 +3,14 @@ import { log2f, powf } from "../../packages/service-memory/src/salience-float.ts
 
 const expected = new Map([
   ["log", [0x7f7fffff, 0]],
+  ["fusion", [131_327, 131_327]],
   ["thresholds", [5_049_809, 5_034_574]],
   ["subnormals", [8_388_607, 8_388_607]],
   ["random", [12_000_000, 9_999_262]],
 ])
 const mode = process.argv[2]
 const counts = expected.get(mode)
-if (!counts) throw new Error("Expected log, thresholds, subnormals or random")
+if (!counts) throw new Error("Expected log, fusion, thresholds, subnormals or random")
 const exhaustive = mode === "log"
 const stride = exhaustive ? 4 : 16
 const input = new Float32Array(1)

@@ -48,6 +48,13 @@ fn main() {
                 test(bits, recip(rand() % 128 + 1));
             }
         }
+        "fusion" => {
+            for bits in 0x1fc17ed9 - 128..=0x1fc17ed9 + 128 {
+                for n in 2..=512 {
+                    test(bits, recip(n));
+                }
+            }
+        }
         "thresholds" => {
             let mut near = |boundary: u32| {
                 for offset in -3i32..=3 {
@@ -120,7 +127,7 @@ fn main() {
                 }
             }
         }
-        _ => panic!("expected log, thresholds, subnormals or random"),
+        _ => panic!("expected log, fusion, thresholds, subnormals or random"),
     }
     out.flush().unwrap();
 }

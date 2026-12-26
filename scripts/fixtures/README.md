@@ -653,7 +653,7 @@ done
 
 ## Phase 3 显著性
 
-[生成器](salience.rs)用 `#[path]` 装入固定的原版私有模块。81 个 `cases` 的无上下文公式、旧分、安全词及原版独立共鸣分别比较。每例的空白词最多两种或各词等频，避免随机遍历改变浮点加法。5 个 `observations` 只保留旧行为。UP-008 对原公式调用 256 次，按熵位模式去重，缺少任一结果即停止。
+[生成器](salience.rs)用 `#[path]` 装入固定的原版私有模块。82 个 `cases` 的无上下文公式、旧分、安全词及原版独立共鸣分别比较。每例的空白词最多两种或各词等频，避免随机遍历改变浮点加法。5 个 `observations` 只保留旧行为。UP-008 对原公式调用 256 次，按熵位模式去重，缺少任一结果即停止。
 
 [字符生成器](salience-unicode.rs)按锁定的 `regex 1.12.4` 与 `regex-syntax 0.8.11` 扫描 Unicode 标量，输出词字符、十进制数字和实际模式所需的简单大小写等价类。与词法索引的 Unicode 18 表独立。Rust 仅用于再生成，日常测试从仓库读取固定样本。
 
@@ -678,6 +678,21 @@ pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/salience-1" > "$work/forma
 cmp "$work/formatted.json" "$fixture"
 ```
 
+### 融合乘加的宿主差异
+
+`fma-reciprocal-86` 在参考 Linux x86-64、glibc 2.41 的 FMA 路径上取 `0x3f1991bd`。要核对另一条路径，在上方显著性双跑的 `work` 仍指向原版归档时执行下列命令。两次必须使用相同二进制和不同进程。第二次仅用于归因，不能用它覆盖 Golden。此开关只针对支持相应硬件能力的 GNU libc 环境。
+
+```bash
+for features in '' 'glibc.cpu.hwcaps=-FMA,-AVX2'; do
+  GLIBC_TUNABLES="$features" CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+    --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+    --example salience > "$work/variant.json"
+  node -e 'const data = require(process.argv[1]); const v = data.cases.find(c => c.name === "fma-reciprocal-86").expected.standaloneResonance; console.log(v, new Uint32Array(new Float32Array([v]).buffer)[0].toString(16))' "$work/variant.json"
+done
+```
+
+### 熵的累加次序
+
 可选地只在临时副本打印每次熵累加的频数，观察顺序与输出位模式。此探针不生成 Golden。不比较出现次数。
 
 ```bash
@@ -698,13 +713,13 @@ CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
   --frozen --locked --no-default-features --example observed | sort | uniq -c
 ```
 
-[数值生成器](salience-float.rs)与 [Node 核对脚本](salience-float.mjs)用管道检查参考 `f32::log2` 和 `f32::powf`。最后的 `log` 模式会流式传输约 8 GiB，不保存大文件，未纳入日常 `verify`。Linux x86-64、glibc 2.41、Rust 1.100.1 下穷举 2,139,095,039 个正有限单精度对数输入，另对阈值邻域、次正规与固定种子样本检查 23,422,443 对幂输入。遇到任何差异或不完整输出均失败。
+[数值生成器](salience-float.rs)与 [Node 核对脚本](salience-float.mjs)用管道检查参考 `f32::log2` 和 `f32::powf`。最后的 `log` 模式会流式传输约 8 GiB，不保存大文件，未纳入日常 `verify`。Linux x86-64、glibc 2.41、Rust 1.100.1 下穷举 2,139,095,039 个正有限单精度对数输入，另对阈值邻域、次正规与固定种子样本检查 23,553,770 对幂输入。遇到任何差异或不完整输出均失败。
 
 ```bash
 set -euo pipefail
 work=$(mktemp -d)
 rustc --edition 2021 -O scripts/fixtures/salience-float.rs -o "$work/float-check"
-for mode in thresholds subnormals random log; do
+for mode in fusion thresholds subnormals random log; do
   "$work/float-check" "$mode" | node scripts/fixtures/salience-float.mjs "$mode"
 done
 ```

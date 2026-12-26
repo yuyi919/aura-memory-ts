@@ -57,16 +57,42 @@ function reduceLog2(x: number) {
   if (!center) throw new Error("Missing salience logarithm interval")
   const [inverseCenter, logCenter] = center
   bits.setUint32(0, input - (shifted & 0xff800000))
-  return { r: bits.getFloat32(0) * inverseCenter - 1, base: logCenter + k }
+  return { z: bits.getFloat32(0), inverseCenter, base: logCenter + k }
 }
 
 // Math.fround(Math.log2(x)) differs by one ULP at x = Math.fround(2 / 3).
 // @aura-source src/salience.rs:L230-L240
 export function log2f(x: number): number {
-  const { r, base } = reduceLog2(x)
+  const { z, inverseCenter, base } = reduceLog2(x)
+  const r = z * inverseCenter - 1
   const square = r * r
   const high = -0.36051725506874704 * square + (0.4811247078767291 * r - 0.7213476299867769)
   return Math.fround(high * square + (1.4426950186867042 * r + base))
+}
+
+const implicitBit = 1n << 52n
+
+// Only normal binary64 operands occur in these polynomials, even for subnormal f32 inputs.
+function decompose(x: number) {
+  bits.setFloat64(0, x)
+  const magnitude = implicitBit | (bits.getBigUint64(0) & (implicitBit - 1n))
+  return {
+    coefficient: x < 0 ? -magnitude : magnitude,
+    exponent: ((bits.getUint32(0) >>> 20) & 0x7ff) - 1075,
+  }
+}
+
+// @aura-issue UP-010 (docs/references/upstream-issues.md#up-010)
+function fused(x: number, y: number, addend: number) {
+  if (x === 0 || y === 0 || addend === 0) return x * y + addend
+  const a = decompose(x)
+  const b = decompose(y)
+  const c = decompose(addend)
+  const productExponent = a.exponent + b.exponent
+  const common = Math.min(productExponent, c.exponent)
+  const product = (a.coefficient * b.coefficient) << BigInt(productExponent - common)
+  const offset = c.coefficient << BigInt(c.exponent - common)
+  return Number(product + offset) * 2 ** common
 }
 
 // Positive product and reciprocal count only. Keep the fifth-order log2
@@ -76,12 +102,13 @@ export function powf(x: number, exponent: number): number {
   if (x > 1 || !(exponent > 0 && exponent <= 1)) {
     throw new RangeError("Salience power requires a product and exponent in (0, 1]")
   }
-  const { r, base } = reduceLog2(x)
+  const { z: reduced, inverseCenter, base } = reduceLog2(x)
+  const r = fused(reduced, inverseCenter, -1)
   const square = r * r
-  const high = 0.288457581109214 * r - 0.36092606229713164
-  const middle = 0.480898481472577 * r - 0.7213474675006291
-  const low = 1.4426950408774342 * r + base
-  const log = high * (square * square) + (middle * square + low)
+  const high = fused(0.288457581109214, r, -0.36092606229713164)
+  const middle = fused(0.480898481472577, r, -0.7213474675006291)
+  const low = fused(1.4426950408774342, r, base)
+  const log = fused(high, square * square, fused(middle, square, low))
 
   // Adding the shift rounds to the nearest 1/32 with ties to even.
   const scaled = exponent * log
@@ -93,7 +120,10 @@ export function powf(x: number, exponent: number): number {
   bits.setUint32(0, bits.getUint32(0) + (Math.floor(nearest) << 20))
   const scale = bits.getFloat64(0)
   const z = scaled - nearest
-  const polynomial =
-    (0.05550361559341535 * z + 0.2402284522445722) * (z * z) + (0.6931471806916203 * z + 1)
+  const polynomial = fused(
+    fused(0.05550361559341535, z, 0.2402284522445722),
+    z * z,
+    fused(0.6931471806916203, z, 1),
+  )
   return Math.fround(polynomial * scale)
 }

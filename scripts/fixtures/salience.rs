@@ -199,6 +199,10 @@ fn main() {
         add(name, text, Some(weights), &[]);
     }
 
+    let mut fused = [1.0f32; 86];
+    fused[0] = f32::from_bits(0x1fc17ed9);
+    add("fma-reciprocal-86", "", None, &fused);
+
     for (name, similarities) in [
         ("single", &[0.2][..]),
         ("strong", &[0.8, 0.7, 0.9]),

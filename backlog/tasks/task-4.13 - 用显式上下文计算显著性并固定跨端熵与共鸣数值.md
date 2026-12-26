@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-26T09:00:25Z'
-updated_date: '2026-12-26T09:15:33Z'
+updated_date: '2026-12-26T09:21:57Z'
 labels:
   - phase-3
   - salience
@@ -57,10 +57,14 @@ TASK-4.2 的首个切片。原版 score_text 与无上下文 Psi 逐项比对。
 
 <!-- SECTION:NOTES:BEGIN -->
 Node 26.15.0 和 Chromium 156 的 81 组 Rust 对照零偏差，另保留 5 组原版观察。固定 1 与 4 线程输出一致；上游私有模块和字符表未改动原算法。Linux x86-64 glibc 2.41 全正有限 f32 log2f 穷举及 23,422,443 组 powf 抽样通过。
+
+将 x=f32::from_bits(0x1fc17ed9) 后接 85 个 1，Rust 参考为 0x3f1991bd，现有 TS 为 0x3f1991be。先加真实固定样本，再按 glibc 2.41 x86-64 的融合乘加复现，并重做全部门禁。
+
+原版 x86-64 glibc 2.41 FMA 路径与禁用 FMA 的 86 项反例已双跑，分别为 0x3f1991bd 和 0x3f1991be。加入第 82 组样本与 131,327 组邻域对照。复审修正后 0x3f1991bd 与两位小数总分均通过。
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-保留原版快速评分、无上下文公式与精确数值。按词首次出现顺序固定熵，已知零值参与共鸣，原始异常与修正测试分开。负零对照曾暴露 Math.max 限幅偏移，已按比较分支保留。pnpm peers check、verify 13/13、1130 项测试和独立 High 审查通过，显著性仍按部分对齐计入。
+无上下文 Ψ、快速评分与正值共鸣严格比对，词熵按首次出现次序。显式上下文使用修正的几何平均。保留负零，幂计算精确模拟参考 FMA。Node 与 Chromium 82 组对照及 6 项业务安全测试通过，另保留 5 组观察。pnpm peers check、verify 13/13、1132 项测试及独立 High 复审通过。
 <!-- SECTION:FINAL_SUMMARY:END -->
