@@ -1749,6 +1749,33 @@ export const LearningCyclePreview = Schema.Struct({
 });
 export type LearningCyclePreview = typeof LearningCyclePreview.Type;
 
+export const RerankEvidence = Schema.Struct({
+  namespace: Schema.String,
+  at: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  records: Schema.Array(MemoryRecord),
+  beliefs: Schema.optionalKey(Schema.Array(BeliefResolution)),
+});
+export type RerankEvidence = typeof RerankEvidence.Type;
+
+export const RerankReport = Schema.Struct({
+  layer: Schema.String,
+  wasApplied: Schema.Boolean,
+  skipReason: Schema.String,
+  recordsMoved: Schema.Int,
+  maxUpShift: Schema.Int,
+  maxDownShift: Schema.Int,
+  averageMultiplier: Schema.Number,
+  coverage: Schema.Number,
+  topKOverlap: Schema.Number,
+});
+export type RerankReport = typeof RerankReport.Type;
+
+export const RerankPreview = Schema.Struct({
+  hits: Schema.Array(Hit),
+  reports: Schema.Array(RerankReport),
+});
+export type RerankPreview = typeof RerankPreview.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

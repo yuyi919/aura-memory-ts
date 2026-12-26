@@ -1,0 +1,4261 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "hits": [],
+        "report": {
+          "averageMultiplier": "3f800000",
+          "coverage": "00000000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "too few results",
+          "topKOverlap": "3f800000",
+          "wasApplied": false
+        }
+      },
+      "input": {
+        "hits": [],
+        "topK": 1
+      },
+      "name": "minimum-results-0"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f800000"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f800000",
+          "coverage": "00000000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "too few results",
+          "topKOverlap": "3f800000",
+          "wasApplied": false
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "winner",
+            "score": "3f800000"
+          }
+        ],
+        "topK": 1
+      },
+      "name": "minimum-results-1"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f800000"
+          },
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f800000",
+          "coverage": "00000000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "too few results",
+          "topKOverlap": "3f800000",
+          "wasApplied": false
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "winner",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "winner",
+            "score": "3f7fbe77"
+          }
+        ],
+        "topK": 1
+      },
+      "name": "minimum-results-2"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f800000"
+          },
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r02",
+            "score": "3f7f7cee"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f800000",
+          "coverage": "00000000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "too few results",
+          "topKOverlap": "3f800000",
+          "wasApplied": false
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "winner",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "winner",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "winner",
+            "score": "3f7f7cee"
+          }
+        ],
+        "topK": 1
+      },
+      "name": "minimum-results-3"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f866666"
+          },
+          {
+            "id": "r01",
+            "score": "3f8643fe"
+          },
+          {
+            "id": "r02",
+            "score": "3f862196"
+          },
+          {
+            "id": "r03",
+            "score": "3f85ff2e"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f866666",
+          "coverage": "3f800000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "winner",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "winner",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "winner",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "winner",
+            "score": "3f7f3b64"
+          }
+        ],
+        "topK": 1
+      },
+      "name": "minimum-results-4"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f828f5c"
+          },
+          {
+            "id": "r01",
+            "score": "3f826df0"
+          },
+          {
+            "id": "r02",
+            "score": "3f824c83"
+          },
+          {
+            "id": "r03",
+            "score": "3f822b17"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f828f5c",
+          "coverage": "3f800000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "singleton",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "singleton",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "singleton",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "singleton",
+            "score": "3f7f3b64"
+          }
+        ],
+        "topK": 20
+      },
+      "name": "top-k-20"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f800000"
+          },
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r02",
+            "score": "3f7f7cee"
+          },
+          {
+            "id": "r03",
+            "score": "3f7f3b64"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f800000",
+          "coverage": "00000000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "top_k exceeds limit",
+          "topKOverlap": "3f800000",
+          "wasApplied": false
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "singleton",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "singleton",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "singleton",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "singleton",
+            "score": "3f7f3b64"
+          }
+        ],
+        "topK": 21
+      },
+      "name": "top-k-21"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f800000"
+          },
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r02",
+            "score": "3f7f7cee"
+          },
+          {
+            "id": "r03",
+            "score": "3f7f3b64"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f800000",
+          "coverage": "00000000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "top_k exceeds limit",
+          "topKOverlap": "3f800000",
+          "wasApplied": false
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "singleton",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "singleton",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "singleton",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "singleton",
+            "score": "3f7f3b64"
+          }
+        ],
+        "topK": 100
+      },
+      "name": "top-k-100"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f800000"
+          },
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r02",
+            "score": "3f7f7cee"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f800000",
+          "coverage": "00000000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "too few results",
+          "topKOverlap": "3f800000",
+          "wasApplied": false
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "none",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "none",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "none",
+            "score": "3f7f7cee"
+          }
+        ],
+        "topK": 21
+      },
+      "name": "too-few-before-top-k"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f800000"
+          },
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r02",
+            "score": "3f7f7cee"
+          },
+          {
+            "id": "r03",
+            "score": "3f7f3b64"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f800000",
+          "coverage": "00000000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "top_k exceeds limit",
+          "topKOverlap": "3f800000",
+          "wasApplied": false
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "none",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "none",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "none",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "none",
+            "score": "3f7f3b64"
+          }
+        ],
+        "topK": 21
+      },
+      "name": "top-k-before-coverage"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3e4ccccd"
+          },
+          {
+            "id": "r01",
+            "score": "3f000000"
+          },
+          {
+            "id": "r02",
+            "score": "3dcccccd"
+          },
+          {
+            "id": "r03",
+            "score": "3ecccccd"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f800000",
+          "coverage": "00000000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "no belief coverage",
+          "topKOverlap": "3f800000",
+          "wasApplied": false
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "none",
+            "score": "3e4ccccd"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "none",
+            "score": "3f000000"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "none",
+            "score": "3dcccccd"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "none",
+            "score": "3ecccccd"
+          }
+        ],
+        "topK": 3
+      },
+      "name": "no-coverage-retains-unsorted-order"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f862196"
+          },
+          {
+            "id": "r00",
+            "score": "3f800000"
+          },
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r03",
+            "score": "3f7f3b64"
+          },
+          {
+            "id": "r04",
+            "score": "3f7ef9db"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f8147ae",
+          "coverage": "3e4ccccd",
+          "maxDownShift": 1,
+          "maxUpShift": 2,
+          "recordsMoved": 3,
+          "skipReason": "",
+          "topKOverlap": "3f000000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "none",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "none",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "winner",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "none",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "none",
+            "score": "3f7ef9db"
+          }
+        ],
+        "topK": 2
+      },
+      "name": "one-winner"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f866666"
+          },
+          {
+            "id": "r01",
+            "score": "3f8643fe"
+          },
+          {
+            "id": "r02",
+            "score": "3f862196"
+          },
+          {
+            "id": "r03",
+            "score": "3f85ff2e"
+          },
+          {
+            "id": "r04",
+            "score": "3f85dcc6"
+          },
+          {
+            "id": "r05",
+            "score": "3f85ba5e"
+          },
+          {
+            "id": "r06",
+            "score": "3f8597f6"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f866667",
+          "coverage": "3f800000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "winner",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "winner",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "winner",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "winner",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "winner",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "Observation 5",
+            "id": "r05",
+            "role": "winner",
+            "score": "3f7eb852"
+          },
+          {
+            "content": "Observation 6",
+            "id": "r06",
+            "role": "winner",
+            "score": "3f7e76c9"
+          }
+        ],
+        "topK": 4
+      },
+      "name": "all-winner"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f800000"
+          },
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r03",
+            "score": "3f7f3b64"
+          },
+          {
+            "id": "r04",
+            "score": "3f7ef9db"
+          },
+          {
+            "id": "r02",
+            "score": "3f72b6af"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7d70a3",
+          "coverage": "3e4ccccd",
+          "maxDownShift": 2,
+          "maxUpShift": 1,
+          "recordsMoved": 3,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "none",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "none",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "loser",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "none",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "none",
+            "score": "3f7ef9db"
+          }
+        ],
+        "topK": 2
+      },
+      "name": "one-loser"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f733333"
+          },
+          {
+            "id": "r01",
+            "score": "3f72f4f1"
+          },
+          {
+            "id": "r02",
+            "score": "3f72b6af"
+          },
+          {
+            "id": "r03",
+            "score": "3f72786c"
+          },
+          {
+            "id": "r04",
+            "score": "3f723a2a"
+          },
+          {
+            "id": "r05",
+            "score": "3f71fbe8"
+          },
+          {
+            "id": "r06",
+            "score": "3f71bda5"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f733332",
+          "coverage": "3f800000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "loser",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "loser",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "loser",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "Observation 5",
+            "id": "r05",
+            "role": "loser",
+            "score": "3f7eb852"
+          },
+          {
+            "content": "Observation 6",
+            "id": "r06",
+            "role": "loser",
+            "score": "3f7e76c9"
+          }
+        ],
+        "topK": 4
+      },
+      "name": "all-loser"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f824c83"
+          },
+          {
+            "id": "r00",
+            "score": "3f800000"
+          },
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r03",
+            "score": "3f7f3b64"
+          },
+          {
+            "id": "r04",
+            "score": "3f7ef9db"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f808312",
+          "coverage": "3e4ccccd",
+          "maxDownShift": 1,
+          "maxUpShift": 2,
+          "recordsMoved": 3,
+          "skipReason": "",
+          "topKOverlap": "3f000000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "none",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "none",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "singleton",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "none",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "none",
+            "score": "3f7ef9db"
+          }
+        ],
+        "topK": 2
+      },
+      "name": "one-singleton"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f828f5c"
+          },
+          {
+            "id": "r01",
+            "score": "3f826df0"
+          },
+          {
+            "id": "r02",
+            "score": "3f824c83"
+          },
+          {
+            "id": "r03",
+            "score": "3f822b17"
+          },
+          {
+            "id": "r04",
+            "score": "3f8209aa"
+          },
+          {
+            "id": "r05",
+            "score": "3f81e83e"
+          },
+          {
+            "id": "r06",
+            "score": "3f81c6d2"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f828f5c",
+          "coverage": "3f800000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "singleton",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "singleton",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "singleton",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "singleton",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "singleton",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "Observation 5",
+            "id": "r05",
+            "role": "singleton",
+            "score": "3f7eb852"
+          },
+          {
+            "content": "Observation 6",
+            "id": "r06",
+            "role": "singleton",
+            "score": "3f7e76c9"
+          }
+        ],
+        "topK": 4
+      },
+      "name": "all-singleton"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f800000"
+          },
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r03",
+            "score": "3f7f3b64"
+          },
+          {
+            "id": "r04",
+            "score": "3f7ef9db"
+          },
+          {
+            "id": "r02",
+            "score": "3f77d2c9"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7e76ca",
+          "coverage": "3e4ccccd",
+          "maxDownShift": 2,
+          "maxUpShift": 1,
+          "recordsMoved": 3,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "none",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "none",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "unresolved",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "none",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "none",
+            "score": "3f7ef9db"
+          }
+        ],
+        "topK": 2
+      },
+      "name": "one-unresolved"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f7851ec"
+          },
+          {
+            "id": "r01",
+            "score": "3f78125a"
+          },
+          {
+            "id": "r02",
+            "score": "3f77d2c9"
+          },
+          {
+            "id": "r03",
+            "score": "3f779336"
+          },
+          {
+            "id": "r04",
+            "score": "3f7753a4"
+          },
+          {
+            "id": "r05",
+            "score": "3f771413"
+          },
+          {
+            "id": "r06",
+            "score": "3f76d481"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7851ee",
+          "coverage": "3f800000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "unresolved",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "unresolved",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "unresolved",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "unresolved",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "unresolved",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "Observation 5",
+            "id": "r05",
+            "role": "unresolved",
+            "score": "3f7eb852"
+          },
+          {
+            "content": "Observation 6",
+            "id": "r06",
+            "role": "unresolved",
+            "score": "3f7e76c9"
+          }
+        ],
+        "topK": 4
+      },
+      "name": "all-unresolved"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f866666"
+          },
+          {
+            "id": "r01",
+            "score": "3f428f5c"
+          },
+          {
+            "id": "r02",
+            "score": "3f1cac08"
+          },
+          {
+            "id": "r03",
+            "score": "3ec6a7f0"
+          },
+          {
+            "id": "r04",
+            "score": "3e4ccccd"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7f7ced",
+          "coverage": "3f4ccccd",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "winner",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "3f4ccccd"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "singleton",
+            "score": "3f19999a"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "unresolved",
+            "score": "3ecccccd"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "none",
+            "score": "3e4ccccd"
+          }
+        ],
+        "topK": 3
+      },
+      "name": "five-roles-separated"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f666666"
+          },
+          {
+            "id": "r01",
+            "score": "3f428f5c"
+          },
+          {
+            "id": "r02",
+            "score": "3f333333"
+          },
+          {
+            "id": "r04",
+            "score": "3f1e978c"
+          },
+          {
+            "id": "r03",
+            "score": "3f19999a"
+          },
+          {
+            "id": "r05",
+            "score": "3ecccccd"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f800000",
+          "coverage": "3eaaaaab",
+          "maxDownShift": 1,
+          "maxUpShift": 1,
+          "recordsMoved": 2,
+          "skipReason": "",
+          "topKOverlap": "3f400000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "none",
+            "score": "3f666666"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "3f4ccccd"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "none",
+            "score": "3f333333"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "none",
+            "score": "3f19999a"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "winner",
+            "score": "3f170a3d"
+          },
+          {
+            "content": "Observation 5",
+            "id": "r05",
+            "role": "none",
+            "score": "3ecccccd"
+          }
+        ],
+        "topK": 4
+      },
+      "name": "coverage-one-third"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r01",
+            "score": "3f6b020c"
+          },
+          {
+            "id": "r02",
+            "score": "3f2a3d70"
+          },
+          {
+            "id": "r00",
+            "score": "3f000000"
+          },
+          {
+            "id": "r03",
+            "score": "3dcccccd"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7e147b",
+          "coverage": "3f000000",
+          "maxDownShift": 2,
+          "maxUpShift": 1,
+          "recordsMoved": 3,
+          "skipReason": "",
+          "topKOverlap": "00000000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "none",
+            "score": "3f000000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "singleton",
+            "score": "3f666666"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "loser",
+            "score": "3f333333"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "none",
+            "score": "3dcccccd"
+          }
+        ],
+        "topK": 1
+      },
+      "name": "unsorted-partial-coverage"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f862196"
+          },
+          {
+            "id": "r03",
+            "score": "3f85ff2e"
+          },
+          {
+            "id": "r00",
+            "score": "3f733333"
+          },
+          {
+            "id": "r01",
+            "score": "3f72f4f1"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7fffff",
+          "coverage": "3f800000",
+          "maxDownShift": 2,
+          "maxUpShift": 2,
+          "recordsMoved": 4,
+          "skipReason": "",
+          "topKOverlap": "00000000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "winner",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "winner",
+            "score": "3f7f3b64"
+          }
+        ],
+        "topK": 1
+      },
+      "name": "swap-two-pairs-k-1"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f862196"
+          },
+          {
+            "id": "r03",
+            "score": "3f85ff2e"
+          },
+          {
+            "id": "r00",
+            "score": "3f733333"
+          },
+          {
+            "id": "r01",
+            "score": "3f72f4f1"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7fffff",
+          "coverage": "3f800000",
+          "maxDownShift": 2,
+          "maxUpShift": 2,
+          "recordsMoved": 4,
+          "skipReason": "",
+          "topKOverlap": "00000000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "winner",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "winner",
+            "score": "3f7f3b64"
+          }
+        ],
+        "topK": 2
+      },
+      "name": "swap-two-pairs-k-2"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f862196"
+          },
+          {
+            "id": "r03",
+            "score": "3f85ff2e"
+          },
+          {
+            "id": "r00",
+            "score": "3f733333"
+          },
+          {
+            "id": "r01",
+            "score": "3f72f4f1"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7fffff",
+          "coverage": "3f800000",
+          "maxDownShift": 2,
+          "maxUpShift": 2,
+          "recordsMoved": 4,
+          "skipReason": "",
+          "topKOverlap": "3f2aaaab",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "winner",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "winner",
+            "score": "3f7f3b64"
+          }
+        ],
+        "topK": 3
+      },
+      "name": "swap-two-pairs-k-3"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f862196"
+          },
+          {
+            "id": "r03",
+            "score": "3f85ff2e"
+          },
+          {
+            "id": "r00",
+            "score": "3f733333"
+          },
+          {
+            "id": "r01",
+            "score": "3f72f4f1"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7fffff",
+          "coverage": "3f800000",
+          "maxDownShift": 2,
+          "maxUpShift": 2,
+          "recordsMoved": 4,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "winner",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "winner",
+            "score": "3f7f3b64"
+          }
+        ],
+        "topK": 4
+      },
+      "name": "swap-two-pairs-k-4"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f862196"
+          },
+          {
+            "id": "r03",
+            "score": "3f85ff2e"
+          },
+          {
+            "id": "r00",
+            "score": "3f733333"
+          },
+          {
+            "id": "r01",
+            "score": "3f72f4f1"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7fffff",
+          "coverage": "3f800000",
+          "maxDownShift": 2,
+          "maxUpShift": 2,
+          "recordsMoved": 4,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "winner",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "winner",
+            "score": "3f7f3b64"
+          }
+        ],
+        "topK": 5
+      },
+      "name": "swap-two-pairs-k-5"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f800000"
+          },
+          {
+            "id": "r03",
+            "score": "3f85ff2e"
+          },
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r02",
+            "score": "3f7f7cee"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f81999a",
+          "coverage": "3e800000",
+          "maxDownShift": 1,
+          "maxUpShift": 2,
+          "recordsMoved": 3,
+          "skipReason": "",
+          "topKOverlap": "3f2aaaab",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "none",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "none",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "none",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "winner",
+            "score": "3f7f3b64"
+          }
+        ],
+        "topK": 3
+      },
+      "name": "repair-last-winner-4"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r02",
+            "score": "3f7f7cee"
+          },
+          {
+            "id": "r00",
+            "score": "3f733333"
+          },
+          {
+            "id": "r03",
+            "score": "3f7f3b64"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7ccccd",
+          "coverage": "3e800000",
+          "maxDownShift": 2,
+          "maxUpShift": 1,
+          "recordsMoved": 3,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "none",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "none",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "none",
+            "score": "3f7f3b64"
+          }
+        ],
+        "topK": 3
+      },
+      "name": "repair-first-loser-4"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f800000"
+          },
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r04",
+            "score": "3f85dcc6"
+          },
+          {
+            "id": "r02",
+            "score": "3f7f7cee"
+          },
+          {
+            "id": "r03",
+            "score": "3f7f3b64"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f8147ae",
+          "coverage": "3e4ccccd",
+          "maxDownShift": 1,
+          "maxUpShift": 2,
+          "recordsMoved": 3,
+          "skipReason": "",
+          "topKOverlap": "3f2aaaab",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "none",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "none",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "none",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "none",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "winner",
+            "score": "3f7ef9db"
+          }
+        ],
+        "topK": 3
+      },
+      "name": "repair-last-winner-5"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r02",
+            "score": "3f7f7cee"
+          },
+          {
+            "id": "r00",
+            "score": "3f733333"
+          },
+          {
+            "id": "r03",
+            "score": "3f7f3b64"
+          },
+          {
+            "id": "r04",
+            "score": "3f7ef9db"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7d70a3",
+          "coverage": "3e4ccccd",
+          "maxDownShift": 2,
+          "maxUpShift": 1,
+          "recordsMoved": 3,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "none",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "none",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "none",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "none",
+            "score": "3f7ef9db"
+          }
+        ],
+        "topK": 3
+      },
+      "name": "repair-first-loser-5"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f800000"
+          },
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r02",
+            "score": "3f7f7cee"
+          },
+          {
+            "id": "r03",
+            "score": "3f7f3b64"
+          },
+          {
+            "id": "r04",
+            "score": "3f7ef9db"
+          },
+          {
+            "id": "r07",
+            "score": "3f85758d"
+          },
+          {
+            "id": "r05",
+            "score": "3f7eb852"
+          },
+          {
+            "id": "r06",
+            "score": "3f7e76c9"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f80cccd",
+          "coverage": "3e000000",
+          "maxDownShift": 1,
+          "maxUpShift": 2,
+          "recordsMoved": 3,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "none",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "none",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "none",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "none",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "none",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "Observation 5",
+            "id": "r05",
+            "role": "none",
+            "score": "3f7eb852"
+          },
+          {
+            "content": "Observation 6",
+            "id": "r06",
+            "role": "none",
+            "score": "3f7e76c9"
+          },
+          {
+            "content": "Observation 7",
+            "id": "r07",
+            "role": "winner",
+            "score": "3f7e353f"
+          }
+        ],
+        "topK": 3
+      },
+      "name": "repair-last-winner-8"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r02",
+            "score": "3f7f7cee"
+          },
+          {
+            "id": "r00",
+            "score": "3f733333"
+          },
+          {
+            "id": "r03",
+            "score": "3f7f3b64"
+          },
+          {
+            "id": "r04",
+            "score": "3f7ef9db"
+          },
+          {
+            "id": "r05",
+            "score": "3f7eb852"
+          },
+          {
+            "id": "r06",
+            "score": "3f7e76c9"
+          },
+          {
+            "id": "r07",
+            "score": "3f7e353f"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7e6666",
+          "coverage": "3e000000",
+          "maxDownShift": 2,
+          "maxUpShift": 1,
+          "recordsMoved": 3,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "none",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "none",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "none",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "none",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "Observation 5",
+            "id": "r05",
+            "role": "none",
+            "score": "3f7eb852"
+          },
+          {
+            "content": "Observation 6",
+            "id": "r06",
+            "role": "none",
+            "score": "3f7e76c9"
+          },
+          {
+            "content": "Observation 7",
+            "id": "r07",
+            "role": "none",
+            "score": "3f7e353f"
+          }
+        ],
+        "topK": 3
+      },
+      "name": "repair-first-loser-8"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "a",
+            "score": "3f50e560"
+          },
+          {
+            "id": "中",
+            "score": "3f50e560"
+          },
+          {
+            "id": "",
+            "score": "3f50e560"
+          },
+          {
+            "id": "𐀀",
+            "score": "3f50e560"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f828f5c",
+          "coverage": "3f800000",
+          "maxDownShift": 1,
+          "maxUpShift": 1,
+          "recordsMoved": 4,
+          "skipReason": "",
+          "topKOverlap": "3f2aaaab",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Identical evidence",
+            "id": "中",
+            "role": "singleton",
+            "score": "3f4ccccd"
+          },
+          {
+            "content": "Identical evidence",
+            "id": "a",
+            "role": "singleton",
+            "score": "3f4ccccd"
+          },
+          {
+            "content": "Identical evidence",
+            "id": "𐀀",
+            "role": "singleton",
+            "score": "3f4ccccd"
+          },
+          {
+            "content": "Identical evidence",
+            "id": "",
+            "role": "singleton",
+            "score": "3f4ccccd"
+          }
+        ],
+        "topK": 3
+      },
+      "name": "tie-by-utf8-id"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f866666"
+          },
+          {
+            "id": "r02",
+            "score": "3f000000"
+          },
+          {
+            "id": "r01",
+            "score": "3f000000"
+          },
+          {
+            "id": "r03",
+            "score": "3e428f5c"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f800000",
+          "coverage": "3f000000",
+          "maxDownShift": 1,
+          "maxUpShift": 1,
+          "recordsMoved": 2,
+          "skipReason": "",
+          "topKOverlap": "3f000000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "winner",
+            "score": "3f800000"
+          },
+          {
+            "content": "星图",
+            "id": "r01",
+            "role": "none",
+            "score": "3f000000"
+          },
+          {
+            "content": "Telescope",
+            "id": "r02",
+            "role": "none",
+            "score": "3f000000"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "loser",
+            "score": "3e4ccccd"
+          }
+        ],
+        "topK": 2
+      },
+      "name": "tie-by-content-key"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f7f5c28"
+          },
+          {
+            "id": "r01",
+            "score": "3f7f5c28"
+          },
+          {
+            "id": "r02",
+            "score": "3ecccccd"
+          },
+          {
+            "id": "r03",
+            "score": "3e46a7f0"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7e147b",
+          "coverage": "3f400000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f866666"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "winner",
+            "score": "3f733333"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "none",
+            "score": "3ecccccd"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "unresolved",
+            "score": "3e4ccccd"
+          }
+        ],
+        "topK": 1
+      },
+      "name": "tie-after-scaling"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "00000000"
+          },
+          {
+            "id": "r00",
+            "score": "00000000"
+          },
+          {
+            "id": "r01",
+            "score": "00000000"
+          },
+          {
+            "id": "r03",
+            "score": "00000000"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7f5c29",
+          "coverage": "3f800000",
+          "maxDownShift": 1,
+          "maxUpShift": 2,
+          "recordsMoved": 3,
+          "skipReason": "",
+          "topKOverlap": "3f000000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "winner",
+            "score": "00000000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "00000000"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "unresolved",
+            "score": "00000000"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "singleton",
+            "score": "00000000"
+          }
+        ],
+        "topK": 2
+      },
+      "name": "zero-scores"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f5d4fe0"
+          },
+          {
+            "id": "r01",
+            "score": "3f05c290"
+          },
+          {
+            "id": "r02",
+            "score": "3e91eb86"
+          },
+          {
+            "id": "r03",
+            "score": "3ce978d5"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f733333",
+          "coverage": "3f800000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f68f5c3"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "3f0ccccd"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "loser",
+            "score": "3e99999a"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "loser",
+            "score": "3cf5c28f"
+          }
+        ],
+        "topK": 2
+      },
+      "name": "lower-clamp-rounding"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f6d9e84"
+          },
+          {
+            "id": "r01",
+            "score": "3f443958"
+          },
+          {
+            "id": "r02",
+            "score": "3ec1b08a"
+          },
+          {
+            "id": "r03",
+            "score": "3dfced91"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7f5c29",
+          "coverage": "3f800000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "singleton",
+            "score": "3f68f5c3"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "winner",
+            "score": "3f3ae148"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "unresolved",
+            "score": "3ec7ae14"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "loser",
+            "score": "3e051eb8"
+          }
+        ],
+        "topK": 3
+      },
+      "name": "decimal-products"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r01",
+            "score": "00866665"
+          },
+          {
+            "id": "r00",
+            "score": "0079999a"
+          },
+          {
+            "id": "r02",
+            "score": "00000020"
+          },
+          {
+            "id": "r03",
+            "score": "00000001"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7f5c29",
+          "coverage": "3f800000",
+          "maxDownShift": 1,
+          "maxUpShift": 1,
+          "recordsMoved": 2,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "00800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "winner",
+            "score": "007fffff"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "singleton",
+            "score": "0000001f"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "unresolved",
+            "score": "00000001"
+          }
+        ],
+        "topK": 3
+      },
+      "name": "normal-and-subnormal"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "0000001f"
+          },
+          {
+            "id": "r01",
+            "score": "0000001c"
+          },
+          {
+            "id": "r02",
+            "score": "0000000a"
+          },
+          {
+            "id": "r03",
+            "score": "00000009"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f800000",
+          "coverage": "3f800000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "winner",
+            "score": "0000001e"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "0000001e"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "winner",
+            "score": "0000000a"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "loser",
+            "score": "0000000a"
+          }
+        ],
+        "topK": 1
+      },
+      "name": "subnormal-half-steps"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "7ef33332"
+          },
+          {
+            "id": "r01",
+            "score": "71540bba"
+          },
+          {
+            "id": "r02",
+            "score": "60b0f119"
+          },
+          {
+            "id": "r03",
+            "score": "50108a91"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7f5c29",
+          "coverage": "3f800000",
+          "maxDownShift": 0,
+          "maxUpShift": 0,
+          "recordsMoved": 0,
+          "skipReason": "",
+          "topKOverlap": "3f800000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "7effffff"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "winner",
+            "score": "7149f2ca"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "singleton",
+            "score": "60ad78ec"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "unresolved",
+            "score": "501502f9"
+          }
+        ],
+        "topK": 3
+      },
+      "name": "large-finite-products"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f800000"
+          },
+          {
+            "id": "r01",
+            "score": "3f7fbe77"
+          },
+          {
+            "id": "r02",
+            "score": "3f7f7cee"
+          },
+          {
+            "id": "r03",
+            "score": "3f7f3b64"
+          },
+          {
+            "id": "r04",
+            "score": "3f7ef9db"
+          },
+          {
+            "id": "r05",
+            "score": "3f7eb852"
+          },
+          {
+            "id": "r06",
+            "score": "3f7e76c9"
+          },
+          {
+            "id": "r07",
+            "score": "3f7e353f"
+          },
+          {
+            "id": "r08",
+            "score": "3f7df3b6"
+          },
+          {
+            "id": "r09",
+            "score": "3f7db22d"
+          },
+          {
+            "id": "r10",
+            "score": "3f7d70a4"
+          },
+          {
+            "id": "r11",
+            "score": "3f7d2f1b"
+          },
+          {
+            "id": "r12",
+            "score": "3f7ced91"
+          },
+          {
+            "id": "r13",
+            "score": "3f7cac08"
+          },
+          {
+            "id": "r14",
+            "score": "3f7c6a7f"
+          },
+          {
+            "id": "r15",
+            "score": "3f7c28f6"
+          },
+          {
+            "id": "r16",
+            "score": "3f7be76d"
+          },
+          {
+            "id": "r17",
+            "score": "3f7ba5e3"
+          },
+          {
+            "id": "r20",
+            "score": "3f83b645"
+          },
+          {
+            "id": "r18",
+            "score": "3f7b645a"
+          },
+          {
+            "id": "r19",
+            "score": "3f7b22d1"
+          },
+          {
+            "id": "r21",
+            "score": "3f7a9fbe"
+          },
+          {
+            "id": "r22",
+            "score": "3f7a5e35"
+          },
+          {
+            "id": "r23",
+            "score": "3f7a1cac"
+          },
+          {
+            "id": "r24",
+            "score": "3f79db23"
+          },
+          {
+            "id": "r25",
+            "score": "3f79999a"
+          },
+          {
+            "id": "r26",
+            "score": "3f795810"
+          },
+          {
+            "id": "r27",
+            "score": "3f791687"
+          },
+          {
+            "id": "r28",
+            "score": "3f78d4fe"
+          },
+          {
+            "id": "r29",
+            "score": "3f789375"
+          },
+          {
+            "id": "r30",
+            "score": "3f7851ec"
+          },
+          {
+            "id": "r31",
+            "score": "3f781062"
+          },
+          {
+            "id": "r32",
+            "score": "3f77ced9"
+          },
+          {
+            "id": "r33",
+            "score": "3f778d50"
+          },
+          {
+            "id": "r34",
+            "score": "3f774bc7"
+          },
+          {
+            "id": "r35",
+            "score": "3f770a3d"
+          },
+          {
+            "id": "r36",
+            "score": "3f76c8b4"
+          },
+          {
+            "id": "r37",
+            "score": "3f76872b"
+          },
+          {
+            "id": "r38",
+            "score": "3f7645a2"
+          },
+          {
+            "id": "r39",
+            "score": "3f760419"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f8028f6",
+          "coverage": "3ccccccd",
+          "maxDownShift": 1,
+          "maxUpShift": 2,
+          "recordsMoved": 3,
+          "skipReason": "",
+          "topKOverlap": "3f733333",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "none",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "none",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "none",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "none",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "none",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "Observation 5",
+            "id": "r05",
+            "role": "none",
+            "score": "3f7eb852"
+          },
+          {
+            "content": "Observation 6",
+            "id": "r06",
+            "role": "none",
+            "score": "3f7e76c9"
+          },
+          {
+            "content": "Observation 7",
+            "id": "r07",
+            "role": "none",
+            "score": "3f7e353f"
+          },
+          {
+            "content": "Observation 8",
+            "id": "r08",
+            "role": "none",
+            "score": "3f7df3b6"
+          },
+          {
+            "content": "Observation 9",
+            "id": "r09",
+            "role": "none",
+            "score": "3f7db22d"
+          },
+          {
+            "content": "Observation 10",
+            "id": "r10",
+            "role": "none",
+            "score": "3f7d70a4"
+          },
+          {
+            "content": "Observation 11",
+            "id": "r11",
+            "role": "none",
+            "score": "3f7d2f1b"
+          },
+          {
+            "content": "Observation 12",
+            "id": "r12",
+            "role": "none",
+            "score": "3f7ced91"
+          },
+          {
+            "content": "Observation 13",
+            "id": "r13",
+            "role": "none",
+            "score": "3f7cac08"
+          },
+          {
+            "content": "Observation 14",
+            "id": "r14",
+            "role": "none",
+            "score": "3f7c6a7f"
+          },
+          {
+            "content": "Observation 15",
+            "id": "r15",
+            "role": "none",
+            "score": "3f7c28f6"
+          },
+          {
+            "content": "Observation 16",
+            "id": "r16",
+            "role": "none",
+            "score": "3f7be76d"
+          },
+          {
+            "content": "Observation 17",
+            "id": "r17",
+            "role": "none",
+            "score": "3f7ba5e3"
+          },
+          {
+            "content": "Observation 18",
+            "id": "r18",
+            "role": "none",
+            "score": "3f7b645a"
+          },
+          {
+            "content": "Observation 19",
+            "id": "r19",
+            "role": "none",
+            "score": "3f7b22d1"
+          },
+          {
+            "content": "Observation 20",
+            "id": "r20",
+            "role": "winner",
+            "score": "3f7ae148"
+          },
+          {
+            "content": "Observation 21",
+            "id": "r21",
+            "role": "none",
+            "score": "3f7a9fbe"
+          },
+          {
+            "content": "Observation 22",
+            "id": "r22",
+            "role": "none",
+            "score": "3f7a5e35"
+          },
+          {
+            "content": "Observation 23",
+            "id": "r23",
+            "role": "none",
+            "score": "3f7a1cac"
+          },
+          {
+            "content": "Observation 24",
+            "id": "r24",
+            "role": "none",
+            "score": "3f79db23"
+          },
+          {
+            "content": "Observation 25",
+            "id": "r25",
+            "role": "none",
+            "score": "3f79999a"
+          },
+          {
+            "content": "Observation 26",
+            "id": "r26",
+            "role": "none",
+            "score": "3f795810"
+          },
+          {
+            "content": "Observation 27",
+            "id": "r27",
+            "role": "none",
+            "score": "3f791687"
+          },
+          {
+            "content": "Observation 28",
+            "id": "r28",
+            "role": "none",
+            "score": "3f78d4fe"
+          },
+          {
+            "content": "Observation 29",
+            "id": "r29",
+            "role": "none",
+            "score": "3f789375"
+          },
+          {
+            "content": "Observation 30",
+            "id": "r30",
+            "role": "none",
+            "score": "3f7851ec"
+          },
+          {
+            "content": "Observation 31",
+            "id": "r31",
+            "role": "none",
+            "score": "3f781062"
+          },
+          {
+            "content": "Observation 32",
+            "id": "r32",
+            "role": "none",
+            "score": "3f77ced9"
+          },
+          {
+            "content": "Observation 33",
+            "id": "r33",
+            "role": "none",
+            "score": "3f778d50"
+          },
+          {
+            "content": "Observation 34",
+            "id": "r34",
+            "role": "none",
+            "score": "3f774bc7"
+          },
+          {
+            "content": "Observation 35",
+            "id": "r35",
+            "role": "none",
+            "score": "3f770a3d"
+          },
+          {
+            "content": "Observation 36",
+            "id": "r36",
+            "role": "none",
+            "score": "3f76c8b4"
+          },
+          {
+            "content": "Observation 37",
+            "id": "r37",
+            "role": "none",
+            "score": "3f76872b"
+          },
+          {
+            "content": "Observation 38",
+            "id": "r38",
+            "role": "none",
+            "score": "3f7645a2"
+          },
+          {
+            "content": "Observation 39",
+            "id": "r39",
+            "role": "none",
+            "score": "3f760419"
+          }
+        ],
+        "topK": 20
+      },
+      "name": "forty-hits-boundary-crossing"
+    }
+  ],
+  "diagnostics": [
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r03",
+            "score": "3f85ff2e"
+          },
+          {
+            "id": "r04",
+            "score": "3f85dcc6"
+          },
+          {
+            "id": "r05",
+            "score": "3f85ba5e"
+          },
+          {
+            "id": "r00",
+            "score": "3f733333"
+          },
+          {
+            "id": "r01",
+            "score": "3f72f4f1"
+          },
+          {
+            "id": "r02",
+            "score": "3f72b6af"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f800000",
+          "coverage": "3f800000",
+          "maxDownShift": 3,
+          "maxUpShift": 3,
+          "recordsMoved": 6,
+          "skipReason": "",
+          "topKOverlap": "00000000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "loser",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "winner",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "winner",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "Observation 5",
+            "id": "r05",
+            "role": "winner",
+            "score": "3f7eb852"
+          }
+        ],
+        "topK": 3
+      },
+      "issue": "UP-135",
+      "name": "two-blocks-6"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r04",
+            "score": "3f85dcc6"
+          },
+          {
+            "id": "r03",
+            "score": "3f85ff2e"
+          },
+          {
+            "id": "r05",
+            "score": "3f85ba5e"
+          },
+          {
+            "id": "r06",
+            "score": "3f8597f6"
+          },
+          {
+            "id": "r00",
+            "score": "3f733333"
+          },
+          {
+            "id": "r01",
+            "score": "3f72f4f1"
+          },
+          {
+            "id": "r02",
+            "score": "3f72b6af"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f80ea0f",
+          "coverage": "3f800000",
+          "maxDownShift": 4,
+          "maxUpShift": 4,
+          "recordsMoved": 7,
+          "skipReason": "",
+          "topKOverlap": "00000000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "loser",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "winner",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "winner",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "Observation 5",
+            "id": "r05",
+            "role": "winner",
+            "score": "3f7eb852"
+          },
+          {
+            "content": "Observation 6",
+            "id": "r06",
+            "role": "winner",
+            "score": "3f7e76c9"
+          }
+        ],
+        "topK": 3
+      },
+      "issue": "UP-135",
+      "name": "two-blocks-7"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r04",
+            "score": "3f85dcc6"
+          },
+          {
+            "id": "r05",
+            "score": "3f85ba5e"
+          },
+          {
+            "id": "r06",
+            "score": "3f8597f6"
+          },
+          {
+            "id": "r07",
+            "score": "3f85758d"
+          },
+          {
+            "id": "r00",
+            "score": "3f733333"
+          },
+          {
+            "id": "r01",
+            "score": "3f72f4f1"
+          },
+          {
+            "id": "r02",
+            "score": "3f72b6af"
+          },
+          {
+            "id": "r03",
+            "score": "3f72786c"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f800000",
+          "coverage": "3f800000",
+          "maxDownShift": 4,
+          "maxUpShift": 4,
+          "recordsMoved": 8,
+          "skipReason": "",
+          "topKOverlap": "00000000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "loser",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "loser",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "winner",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "Observation 5",
+            "id": "r05",
+            "role": "winner",
+            "score": "3f7eb852"
+          },
+          {
+            "content": "Observation 6",
+            "id": "r06",
+            "role": "winner",
+            "score": "3f7e76c9"
+          },
+          {
+            "content": "Observation 7",
+            "id": "r07",
+            "role": "winner",
+            "score": "3f7e353f"
+          }
+        ],
+        "topK": 4
+      },
+      "issue": "UP-135",
+      "name": "two-blocks-8"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r05",
+            "score": "3f85ba5e"
+          },
+          {
+            "id": "r06",
+            "score": "3f8597f6"
+          },
+          {
+            "id": "r07",
+            "score": "3f85758d"
+          },
+          {
+            "id": "r08",
+            "score": "3f855326"
+          },
+          {
+            "id": "r09",
+            "score": "3f8530be"
+          },
+          {
+            "id": "r00",
+            "score": "3f733333"
+          },
+          {
+            "id": "r01",
+            "score": "3f72f4f1"
+          },
+          {
+            "id": "r02",
+            "score": "3f72b6af"
+          },
+          {
+            "id": "r03",
+            "score": "3f72786c"
+          },
+          {
+            "id": "r04",
+            "score": "3f723a2a"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f800001",
+          "coverage": "3f800000",
+          "maxDownShift": 5,
+          "maxUpShift": 5,
+          "recordsMoved": 10,
+          "skipReason": "",
+          "topKOverlap": "00000000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "loser",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "loser",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "loser",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "Observation 5",
+            "id": "r05",
+            "role": "winner",
+            "score": "3f7eb852"
+          },
+          {
+            "content": "Observation 6",
+            "id": "r06",
+            "role": "winner",
+            "score": "3f7e76c9"
+          },
+          {
+            "content": "Observation 7",
+            "id": "r07",
+            "role": "winner",
+            "score": "3f7e353f"
+          },
+          {
+            "content": "Observation 8",
+            "id": "r08",
+            "role": "winner",
+            "score": "3f7df3b6"
+          },
+          {
+            "content": "Observation 9",
+            "id": "r09",
+            "role": "winner",
+            "score": "3f7db22d"
+          }
+        ],
+        "topK": 5
+      },
+      "issue": "UP-135",
+      "name": "two-blocks-10"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r10",
+            "score": "3f850e56"
+          },
+          {
+            "id": "r11",
+            "score": "3f84ebee"
+          },
+          {
+            "id": "r12",
+            "score": "3f84c985"
+          },
+          {
+            "id": "r13",
+            "score": "3f84a71d"
+          },
+          {
+            "id": "r14",
+            "score": "3f8484b5"
+          },
+          {
+            "id": "r15",
+            "score": "3f84624e"
+          },
+          {
+            "id": "r16",
+            "score": "3f843fe6"
+          },
+          {
+            "id": "r17",
+            "score": "3f841d7d"
+          },
+          {
+            "id": "r18",
+            "score": "3f83fb15"
+          },
+          {
+            "id": "r19",
+            "score": "3f83d8ad"
+          },
+          {
+            "id": "r00",
+            "score": "3f733333"
+          },
+          {
+            "id": "r01",
+            "score": "3f72f4f1"
+          },
+          {
+            "id": "r02",
+            "score": "3f72b6af"
+          },
+          {
+            "id": "r03",
+            "score": "3f72786c"
+          },
+          {
+            "id": "r04",
+            "score": "3f723a2a"
+          },
+          {
+            "id": "r05",
+            "score": "3f71fbe8"
+          },
+          {
+            "id": "r06",
+            "score": "3f71bda5"
+          },
+          {
+            "id": "r07",
+            "score": "3f717f62"
+          },
+          {
+            "id": "r08",
+            "score": "3f714120"
+          },
+          {
+            "id": "r09",
+            "score": "3f7102de"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7ffffe",
+          "coverage": "3f800000",
+          "maxDownShift": 10,
+          "maxUpShift": 10,
+          "recordsMoved": 20,
+          "skipReason": "",
+          "topKOverlap": "00000000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "loser",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "loser",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "loser",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "Observation 5",
+            "id": "r05",
+            "role": "loser",
+            "score": "3f7eb852"
+          },
+          {
+            "content": "Observation 6",
+            "id": "r06",
+            "role": "loser",
+            "score": "3f7e76c9"
+          },
+          {
+            "content": "Observation 7",
+            "id": "r07",
+            "role": "loser",
+            "score": "3f7e353f"
+          },
+          {
+            "content": "Observation 8",
+            "id": "r08",
+            "role": "loser",
+            "score": "3f7df3b6"
+          },
+          {
+            "content": "Observation 9",
+            "id": "r09",
+            "role": "loser",
+            "score": "3f7db22d"
+          },
+          {
+            "content": "Observation 10",
+            "id": "r10",
+            "role": "winner",
+            "score": "3f7d70a4"
+          },
+          {
+            "content": "Observation 11",
+            "id": "r11",
+            "role": "winner",
+            "score": "3f7d2f1b"
+          },
+          {
+            "content": "Observation 12",
+            "id": "r12",
+            "role": "winner",
+            "score": "3f7ced91"
+          },
+          {
+            "content": "Observation 13",
+            "id": "r13",
+            "role": "winner",
+            "score": "3f7cac08"
+          },
+          {
+            "content": "Observation 14",
+            "id": "r14",
+            "role": "winner",
+            "score": "3f7c6a7f"
+          },
+          {
+            "content": "Observation 15",
+            "id": "r15",
+            "role": "winner",
+            "score": "3f7c28f6"
+          },
+          {
+            "content": "Observation 16",
+            "id": "r16",
+            "role": "winner",
+            "score": "3f7be76d"
+          },
+          {
+            "content": "Observation 17",
+            "id": "r17",
+            "role": "winner",
+            "score": "3f7ba5e3"
+          },
+          {
+            "content": "Observation 18",
+            "id": "r18",
+            "role": "winner",
+            "score": "3f7b645a"
+          },
+          {
+            "content": "Observation 19",
+            "id": "r19",
+            "role": "winner",
+            "score": "3f7b22d1"
+          }
+        ],
+        "topK": 10
+      },
+      "issue": "UP-135",
+      "name": "two-blocks-20"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r20",
+            "score": "3f83b645"
+          },
+          {
+            "id": "r21",
+            "score": "3f8393dd"
+          },
+          {
+            "id": "r22",
+            "score": "3f837175"
+          },
+          {
+            "id": "r23",
+            "score": "3f834f0d"
+          },
+          {
+            "id": "r24",
+            "score": "3f832ca5"
+          },
+          {
+            "id": "r25",
+            "score": "3f830a3d"
+          },
+          {
+            "id": "r26",
+            "score": "3f82e7d5"
+          },
+          {
+            "id": "r27",
+            "score": "3f82c56d"
+          },
+          {
+            "id": "r28",
+            "score": "3f82a305"
+          },
+          {
+            "id": "r29",
+            "score": "3f82809d"
+          },
+          {
+            "id": "r30",
+            "score": "3f825e35"
+          },
+          {
+            "id": "r31",
+            "score": "3f823bcd"
+          },
+          {
+            "id": "r32",
+            "score": "3f821965"
+          },
+          {
+            "id": "r33",
+            "score": "3f81f6fd"
+          },
+          {
+            "id": "r34",
+            "score": "3f81d495"
+          },
+          {
+            "id": "r35",
+            "score": "3f81b22c"
+          },
+          {
+            "id": "r36",
+            "score": "3f818fc5"
+          },
+          {
+            "id": "r37",
+            "score": "3f816d5d"
+          },
+          {
+            "id": "r38",
+            "score": "3f814af5"
+          },
+          {
+            "id": "r39",
+            "score": "3f81288d"
+          },
+          {
+            "id": "r00",
+            "score": "3f733333"
+          },
+          {
+            "id": "r01",
+            "score": "3f72f4f1"
+          },
+          {
+            "id": "r02",
+            "score": "3f72b6af"
+          },
+          {
+            "id": "r03",
+            "score": "3f72786c"
+          },
+          {
+            "id": "r04",
+            "score": "3f723a2a"
+          },
+          {
+            "id": "r05",
+            "score": "3f71fbe8"
+          },
+          {
+            "id": "r06",
+            "score": "3f71bda5"
+          },
+          {
+            "id": "r07",
+            "score": "3f717f62"
+          },
+          {
+            "id": "r08",
+            "score": "3f714120"
+          },
+          {
+            "id": "r09",
+            "score": "3f7102de"
+          },
+          {
+            "id": "r10",
+            "score": "3f70c49c"
+          },
+          {
+            "id": "r11",
+            "score": "3f70865a"
+          },
+          {
+            "id": "r12",
+            "score": "3f704817"
+          },
+          {
+            "id": "r13",
+            "score": "3f7009d4"
+          },
+          {
+            "id": "r14",
+            "score": "3f6fcb92"
+          },
+          {
+            "id": "r15",
+            "score": "3f6f8d50"
+          },
+          {
+            "id": "r16",
+            "score": "3f6f4f0e"
+          },
+          {
+            "id": "r17",
+            "score": "3f6f10cb"
+          },
+          {
+            "id": "r18",
+            "score": "3f6ed289"
+          },
+          {
+            "id": "r19",
+            "score": "3f6e9447"
+          }
+        ],
+        "report": {
+          "averageMultiplier": "3f7ffffa",
+          "coverage": "3f800000",
+          "maxDownShift": 20,
+          "maxUpShift": 20,
+          "recordsMoved": 40,
+          "skipReason": "",
+          "topKOverlap": "00000000",
+          "wasApplied": true
+        }
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "Observation 0",
+            "id": "r00",
+            "role": "loser",
+            "score": "3f800000"
+          },
+          {
+            "content": "Observation 1",
+            "id": "r01",
+            "role": "loser",
+            "score": "3f7fbe77"
+          },
+          {
+            "content": "Observation 2",
+            "id": "r02",
+            "role": "loser",
+            "score": "3f7f7cee"
+          },
+          {
+            "content": "Observation 3",
+            "id": "r03",
+            "role": "loser",
+            "score": "3f7f3b64"
+          },
+          {
+            "content": "Observation 4",
+            "id": "r04",
+            "role": "loser",
+            "score": "3f7ef9db"
+          },
+          {
+            "content": "Observation 5",
+            "id": "r05",
+            "role": "loser",
+            "score": "3f7eb852"
+          },
+          {
+            "content": "Observation 6",
+            "id": "r06",
+            "role": "loser",
+            "score": "3f7e76c9"
+          },
+          {
+            "content": "Observation 7",
+            "id": "r07",
+            "role": "loser",
+            "score": "3f7e353f"
+          },
+          {
+            "content": "Observation 8",
+            "id": "r08",
+            "role": "loser",
+            "score": "3f7df3b6"
+          },
+          {
+            "content": "Observation 9",
+            "id": "r09",
+            "role": "loser",
+            "score": "3f7db22d"
+          },
+          {
+            "content": "Observation 10",
+            "id": "r10",
+            "role": "loser",
+            "score": "3f7d70a4"
+          },
+          {
+            "content": "Observation 11",
+            "id": "r11",
+            "role": "loser",
+            "score": "3f7d2f1b"
+          },
+          {
+            "content": "Observation 12",
+            "id": "r12",
+            "role": "loser",
+            "score": "3f7ced91"
+          },
+          {
+            "content": "Observation 13",
+            "id": "r13",
+            "role": "loser",
+            "score": "3f7cac08"
+          },
+          {
+            "content": "Observation 14",
+            "id": "r14",
+            "role": "loser",
+            "score": "3f7c6a7f"
+          },
+          {
+            "content": "Observation 15",
+            "id": "r15",
+            "role": "loser",
+            "score": "3f7c28f6"
+          },
+          {
+            "content": "Observation 16",
+            "id": "r16",
+            "role": "loser",
+            "score": "3f7be76d"
+          },
+          {
+            "content": "Observation 17",
+            "id": "r17",
+            "role": "loser",
+            "score": "3f7ba5e3"
+          },
+          {
+            "content": "Observation 18",
+            "id": "r18",
+            "role": "loser",
+            "score": "3f7b645a"
+          },
+          {
+            "content": "Observation 19",
+            "id": "r19",
+            "role": "loser",
+            "score": "3f7b22d1"
+          },
+          {
+            "content": "Observation 20",
+            "id": "r20",
+            "role": "winner",
+            "score": "3f7ae148"
+          },
+          {
+            "content": "Observation 21",
+            "id": "r21",
+            "role": "winner",
+            "score": "3f7a9fbe"
+          },
+          {
+            "content": "Observation 22",
+            "id": "r22",
+            "role": "winner",
+            "score": "3f7a5e35"
+          },
+          {
+            "content": "Observation 23",
+            "id": "r23",
+            "role": "winner",
+            "score": "3f7a1cac"
+          },
+          {
+            "content": "Observation 24",
+            "id": "r24",
+            "role": "winner",
+            "score": "3f79db23"
+          },
+          {
+            "content": "Observation 25",
+            "id": "r25",
+            "role": "winner",
+            "score": "3f79999a"
+          },
+          {
+            "content": "Observation 26",
+            "id": "r26",
+            "role": "winner",
+            "score": "3f795810"
+          },
+          {
+            "content": "Observation 27",
+            "id": "r27",
+            "role": "winner",
+            "score": "3f791687"
+          },
+          {
+            "content": "Observation 28",
+            "id": "r28",
+            "role": "winner",
+            "score": "3f78d4fe"
+          },
+          {
+            "content": "Observation 29",
+            "id": "r29",
+            "role": "winner",
+            "score": "3f789375"
+          },
+          {
+            "content": "Observation 30",
+            "id": "r30",
+            "role": "winner",
+            "score": "3f7851ec"
+          },
+          {
+            "content": "Observation 31",
+            "id": "r31",
+            "role": "winner",
+            "score": "3f781062"
+          },
+          {
+            "content": "Observation 32",
+            "id": "r32",
+            "role": "winner",
+            "score": "3f77ced9"
+          },
+          {
+            "content": "Observation 33",
+            "id": "r33",
+            "role": "winner",
+            "score": "3f778d50"
+          },
+          {
+            "content": "Observation 34",
+            "id": "r34",
+            "role": "winner",
+            "score": "3f774bc7"
+          },
+          {
+            "content": "Observation 35",
+            "id": "r35",
+            "role": "winner",
+            "score": "3f770a3d"
+          },
+          {
+            "content": "Observation 36",
+            "id": "r36",
+            "role": "winner",
+            "score": "3f76c8b4"
+          },
+          {
+            "content": "Observation 37",
+            "id": "r37",
+            "role": "winner",
+            "score": "3f76872b"
+          },
+          {
+            "content": "Observation 38",
+            "id": "r38",
+            "role": "winner",
+            "score": "3f7645a2"
+          },
+          {
+            "content": "Observation 39",
+            "id": "r39",
+            "role": "winner",
+            "score": "3f760419"
+          }
+        ],
+        "topK": 20
+      },
+      "issue": "UP-135",
+      "name": "two-blocks-40"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/recall.rs:L1958-L2113",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

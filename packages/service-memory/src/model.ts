@@ -53,6 +53,16 @@ const record = Schema.Unknown.check(
 ).pipe(Schema.decodeTo(recordShape))
 export type MemoryRecord = Spec.MemoryRecord
 
+// @aura-source src/recall.rs:L1958-L1965
+export const decodeRerankEvidence = Schema.decodeUnknownSync(
+  Schema.Struct({ ...Spec.RerankEvidence.fields, records: Schema.Array(record) }),
+  { onExcessProperty: "error" },
+)
+export const decodeRerankHits = Schema.decodeUnknownSync(
+  Schema.Array(Schema.Struct({ record, score: Spec.Hit.fields.score })),
+  { onExcessProperty: "error" },
+)
+
 // @aura-source src/learner.rs:L560-L602
 // @aura-source src/storage.rs:L241-L254
 export const decodeLearningWindow = Schema.decodeUnknownSync(
