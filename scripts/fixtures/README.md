@@ -1383,3 +1383,30 @@ for name in causal-discovery causal-identity; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 4 因果失效
+
+[生命周期生成器](causal-history.rs)在固定版 `CausalEngine` 上依次调用 34 次发现、12 次失效、12 次撤销和 19 次来源删除，保留每步结果，共 22 组。每个配对的原因 ID 与效果 ID 为 `c` 和 `e` 加上配对名，时间为基准秒数及 800,000 秒后。`grouped` 启用时将两侧各归入一个单例信念。每次发现都核验实际重建。只比较原版时钟是否写入，TS 的固定时间和乱序防护另测。
+
+[同键换来源](causal-renewal.rs)为同一信念对先后提供两组完全不同的证据。6 组分别删除旧记录、现有记录或连同相关信念一起删除。仅删除旧记录时，继续重放新证据，核验原版仍为失效。上面的 77 步对照将删除的 ID 在输出时排序再比对。
+
+[失效观测](causal-gap.rs)独立调用公开引擎，记录先撤销再经过无边快照，以及等分的两种模式撤销其一后的重算与缓存结果。共 5 组，见 [UP-053](../../docs/references/upstream-issues.md#up-053) 与 [UP-054](../../docs/references/upstream-issues.md#up-054)。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in causal-history causal-gap causal-renewal; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```
