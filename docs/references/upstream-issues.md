@@ -387,3 +387,35 @@
 - [causal.rs:L805-L813](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L805-L813) 迭代无固定顺序的记录表。[causal.rs:L839-L864](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L839-L864) 先到的方向占用去重键，没有学习权重时只看当前记录的静态连接。
 - [生成器](../../scripts/fixtures/causal-edges.rs)为同一有序对建立两份类型关系。原因端静态权重 0.25，效果端 0.75，256 次重建得到 `3e800000` 和 `3f400000` 两种权重。
 - [ADR 0048](../adr/0048-causal-window.md) 先取同域拓扑权重，包括零值。类型关系的两端均可用时固定先看效果端，再看原因端。该权重仅用于边检查，原版强度公式不读取它。
+
+## UP-049
+
+### 已决信念中的相反假设一起增加支持
+
+- [belief.rs:L488-L521](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L488-L521) 区分胜出与落败的假设，[belief.rs:L1832-L1839](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1832-L1839) 明示下游需要同时查看信念与假设。[causal.rs:L1130-L1151](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1130-L1151) 只检查信念已决或单例，把落败假设也映射到同一个信念。
+- [原版观测](../../fixtures/golden/phase-4/causal-identity.json)的 `opposed-C` 与 `opposed-E` 各有十条记录、两条显式边。将原因或效果拆成两个相反假设，分数固定为 1 和 0.1，胜方只拥有一条记录。两种情况下原版都把两条支持合为一个 `Stable` 模式。用例验证给定分组后的行为，未估计真实语料里的发生率。
+- [ADR 0049](../adr/0049-causal-discovery.md) 仅将胜出假设的记录归到信念。其余记录保留独立身份，两个反例均产生两个拒绝模式，各有一条支持。落败效果仍可作为同因其他显式结果参与竞争。
+
+## UP-050
+
+### 未归组记录与信念共用字符串身份，模式键还会吞掉分隔符
+
+- [causal.rs:L1000-L1020](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1000-L1020) 使用 `orphan:` 前缀，[causal.rs:L1081-L1089](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1081-L1089) 与 [causal.rs:L1436-L1448](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1436-L1448) 把域和两端用冒号、箭头相连并计算 ID。[causal.rs:L739-L743](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L739-L743) 用该 ID 覆盖写入。不同结构可先得到相同字符串，随后使用同一个 ID。
+- [合成输入](../../scripts/fixtures/causal-identity.rs)使用可控外部 ID。`A → B→C` 和 `A→B → C` 报告两个候选，实际只保留一个。信念 `orphan:c0` 和未归组记录 `c0` 之间的边被当成自环。域与原因分别为 `one:A`、`B` 和 `one`、`A:B` 的两次发现得到相同键。原版自动生成的信念 ID 不一定能产生上述字符，风险主要位于外部输入和恢复边界。
+- [ADR 0049](../adr/0049-causal-discovery.md) 按端点类型与身份分组。普通键和 XXH3-64 ID 保持原值。可能歧义的键用无裸箭头的结构化表示，发现同域 ID 冲突就拒绝整批。
+
+## UP-051
+
+### 只变更结果、强度或分组时沿用过期模式
+
+- [causal.rs:L554-L594](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L554-L594) 的指纹只收录记录 ID、域、创建时间、显式父 ID 和因果连接 ID。[causal.rs:L607-L649](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L607-L649) 命中即重用模式。实际分组还读取信念，[causal.rs:L1222-L1255](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1222-L1255) 还读取效果签名、信号和强度。
+- [三次改动](../../fixtures/golden/phase-4/causal-identity.json)均保持边不变。将正面改为负面后原引擎仍报正面两票，重新发现得到负面两票。移除分组或将其中一条效果强度从 0.5 改为 0，原引擎仍报一个稳定模式，新引擎均为零个。
+- [ADR 0049](../adr/0049-causal-discovery.md) 对每份授权快照重算，不缓存旧分数。后续若加速，必须同时比较分组、内容、证据模式与输入的全部有效字段。
+
+## UP-052
+
+### 发现报告的平均强度随散列表顺序波动
+
+- [causal.rs:L1078-L1088](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1078-L1088) 从无固定迭代顺序的映射产出模式。[causal.rs:L693-L744](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L693-L744) 与 [causal.rs:L755-L759](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L755-L759) 按到达顺序以 f32 累加后求平均。
+- [原版重复实验](../../scripts/fixtures/causal-identity.rs)固定一个双支持模式和三个单支持模式，在 256 个新引擎上得到 `3ee6eda4` 与 `3ee6eda5` 两个相邻结果。该例影响报告，未观察到单个模式晋级变化。
+- [ADR 0049](../adr/0049-causal-discovery.md) 先按键的 UTF-8 升序排列，再逐步 f32 求和与取均值。上述十种记录轮换和反向链接顺序均为 `3ee6eda4`。

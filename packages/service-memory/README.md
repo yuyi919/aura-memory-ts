@@ -983,3 +983,9 @@ const removed = topology.weakenEdge(right, shared, 0.5, 0.1) // 2 条有向边
 `extractCausalEdges({ namespace, records, links }, topology?)` 在一次已授权快照中抽边。`links` 的每行包括 `namespace`、`recordId`、可选 `causedById`、`connections` 和 `connectionTypes`，没有关系可传空列表。学习权重需显式传 `{ namespace, graph }`，其中 `graph` 为同域 `Topology`。
 
 直接父记录优先。每个原因最多检查最近 16 个后继，两类边合计不超过 5,000。`omittedTemporalEdges` 记录因总额舍弃的时间边，`ambiguousPairs` 记录无法定向的同刻类型关系。显式边单独超额会拒绝整批。`edges` 中的 `support` 可供同一模式的评分使用，不能把不同模式的边一起计分。见 [ADR 0048](../../docs/adr/0048-causal-window.md)。
+
+## 同域因果发现
+
+`discoverCausalPatterns(window, beliefs = [], mode = "StrictRepeatedWindows", topology?)` 读取同域的 `CausalWindow` 和 `resolveBelief` 的结果。调用方须提供授权快照与当时有效的分组，不能将不同阶段的成员混入同一轮。仅胜出假设共用信念端点。未归组、未决或落败的记录保留独立身份。
+
+`patterns` 包含被拒绝的模式，每项都有来源、`score.evidence` 和 `score.assessment`。`stable` 是稳定数，`extraction` 保留原始抽边与超额信息。模式键用于区分身份，不应通过拆分字符串解析端点。每次调用按当前快照重算，未接入推荐或召回。详见 [ADR 0049](../../docs/adr/0049-causal-discovery.md)。

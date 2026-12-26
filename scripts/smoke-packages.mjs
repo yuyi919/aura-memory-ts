@@ -294,6 +294,12 @@ try {
     assert.equal(evidenceEdges.temporalCount,3)
     assert.equal(evidenceEdges.pairsConsidered,3)
     assert.equal("readCausalWindow" in (await import(${memory})),false)
+    import { discoverCausalPatterns } from ${memory}
+    const discoveredCausality=discoverCausalPatterns(causalHistory)
+    assert.equal(discoveredCausality.rejected,3)
+    assert.equal(discoveredCausality.patterns[0].key,"work:orphan:a→orphan:b")
+    assert.equal("hypothesisId" in (await import(${memory})),false)
+    assert.equal("rankHypotheses" in (await import(${memory})),false)
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -653,6 +659,11 @@ try {
     const evidenceEdges:CausalExtraction=extractCausalEdges(causalHistory,scopedTopology)
     // @ts-expect-error a topology must carry a namespace
     extractCausalEdges(causalHistory,topology)
+    import { discoverCausalPatterns, type CausalDiscovery, type CausalPattern } from ${memory}
+    const discoveredCausality:CausalDiscovery=discoverCausalPatterns(causalHistory,[],"StrictRepeatedWindows",scopedTopology)
+    const firstCausalPattern:CausalPattern|undefined=discoveredCausality.patterns[0]
+    // @ts-expect-error an unresolved membership hint cannot stand in for a belief resolution
+    discoverCausalPatterns(causalHistory,[{beliefId:"a",namespace:"work",state:"singleton"}])
     // @ts-expect-error edge snapshots are read-only
     if(links[0]) links[0].weight=1
     // @ts-expect-error require an explicit world verdict even when consensus is strong
@@ -811,6 +822,8 @@ try {
       import { extractCausalEdges } from ${memory}
       const edgeRows=["a","b"].map((id,i)=>({id,namespace:"work",createdAt:i,strength:0.5,content:"OK",semanticType:"event",tags:[]}))
       if(extractCausalEdges({namespace:"work",records:edgeRows,links:[]}).temporalCount!==1)throw new Error("causal window")
+      import { discoverCausalPatterns } from ${memory}
+      if(discoverCausalPatterns({namespace:"work",records:edgeRows,links:[]}).blockedEvidence!==1)throw new Error("causal discovery")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")
