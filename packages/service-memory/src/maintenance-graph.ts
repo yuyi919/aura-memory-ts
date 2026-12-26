@@ -1,9 +1,12 @@
 // @aura-source src/graph.rs:L228-L405
-import { Effect, Semaphore } from "effect"
+import { Cause, Effect, Semaphore } from "effect"
+import { consolidationThreshold, selectMerge } from "./consolidation.ts"
 import type { RecallNode } from "./expansion.ts"
 import {
   appendGraphFrame,
   AuraGraphWriter,
+  type ConsolidationReport,
+  type ConsolidationFailure,
   type GraphRecord,
   type GraphMutation,
   type StorageError,
@@ -89,6 +92,11 @@ export function makeMaintenanceGraph(
     if (!hasText(request.removeId) || (request.keepId !== undefined && !hasText(request.keepId))) {
       return Effect.fail(new InputError({ reason: "Invalid graph identifier" }))
     }
+    return commitFrame(request).pipe(exclusive.withPermits(1))
+  }
+
+  // Both entry points hold the same permit. A pass must not acquire it again.
+  function commitFrame(request: GraphMutation) {
     const plan = Effect.try({
       try: () => planMutation(namespace, rows, request),
       catch: () => new InputError({ reason: "Invalid graph change" }),
@@ -111,7 +119,46 @@ export function makeMaintenanceGraph(
         // backfill postings for tags inherited by a survivor.
         for (const row of updated) rows.set(row.record.id, row)
       }).pipe(Effect.uninterruptible)
+    })
+  }
+
+  // @aura-source src/consolidation.rs:L16-L151
+  /** Run one hard-merge pass in the supplied signature order. Writes one frame per merge. */
+  function consolidate(): Effect.Effect<ConsolidationReport, InputError | StorageError> {
+    return Effect.gen(function* () {
+      // Capture pairs once, after preceding writes. This graph is scoped to one namespace.
+      const pairs = index.pairsInIndexOrder(consolidationThreshold)
+      const mergedIds: string[] = []
+      const failures: ConsolidationFailure[] = []
+      for (const { left, right } of pairs) {
+        // A prior merge can change level, importance, or conflicting edges.
+        const a = rows.get(left)
+        const b = rows.get(right)
+        if (!a || !b) continue
+        const selection = selectMerge(a, b)
+        if (!selection) continue
+        yield* commitFrame({ kind: "merge", ...selection }).pipe(
+          Effect.map(() => {
+            mergedIds.push(selection.removeId)
+          }),
+          Effect.catchCause((cause) => {
+            // A writer's finalizer may also interrupt or die. Recover only
+            // when the entire failure consists of typed storage errors.
+            const messages: string[] = []
+            for (const reason of cause.reasons) {
+              if (!Cause.isFailReason(reason) || reason.error._tag !== "StorageError")
+                return Effect.failCause(cause)
+              messages.push(reason.error.reason)
+            }
+            if (!messages.length) return Effect.failCause(cause)
+            return Effect.sync(() => {
+              failures.push({ ...selection, reason: messages.join("\n") })
+            })
+          }),
+        )
+      }
+      return { checked: pairs.length, merged: mergedIds.length, mergedIds, failures }
     }).pipe(exclusive.withPermits(1))
   }
-  return { snapshot, apply }
+  return { snapshot, apply, consolidate }
 }

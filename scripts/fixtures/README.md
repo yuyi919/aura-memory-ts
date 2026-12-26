@@ -571,3 +571,26 @@ fixture=fixtures/golden/phase-3/feedback.json
 pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
 cmp "$work/formatted.json" "$fixture"
 ```
+
+## Phase 3 受控去重合并
+
+[生成器](consolidation.rs)使用固定提交的原始 `consolidation::consolidate`、`NGramIndex` 与 `CognitiveStore`。每例至多三条有效签名。先按 `find_similar_pairs(0.0)` 第一行的左端和前 `n−1` 对右端还原真实签名遍历次序。最多新建 256 个实例，命中事先指定的顺序就直接在该实例上执行原始合并，否则报错。没有有效对时无需筛选。正反平票用例给出不同幸存者，不能把候选展示排序作为合并输入。
+
+每次提交核验 CRC、解析删除与更新项，并截取相应长度的真实日志，在临时目录重开。Golden 保留每一帧的更新 ID、删除 ID 与重放记录，以及最终的记录、标签倒排、别名和签名成员。记录、边和集合仅在比较无序输出时排序，保留候选输入、删除序列、提交和标签的原始顺序。另用关闭的存储验证失败路径。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+cp scripts/fixtures/consolidation.rs "$work/examples/"
+for threads in 1 4; do
+  RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+    --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+    --example consolidation > "$work/$threads.json"
+done
+cmp "$work/1.json" "$work/4.json"
+fixture=fixtures/golden/phase-3/consolidation.json
+pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+cmp "$work/formatted.json" "$fixture"
+```

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:56Z'
-updated_date: '2026-12-26T07:05:21Z'
+updated_date: '2026-12-26T07:19:03Z'
 labels:
   - phase-3
   - decay
@@ -29,6 +29,7 @@ documentation:
   - docs/adr/0024-record-dynamics.md
   - docs/adr/0025-maintenance-decay.md
   - docs/adr/0026-temporal-feedback.md
+  - docs/adr/0027-controlled-consolidation.md
 parent_task_id: TASK-4
 priority: high
 ordinal: 18000
@@ -69,4 +70,6 @@ TASK-4.5 已对齐两种独立的单步衰减及当前晋升门禁。Working 晋
 TASK-4.6 以固定 Rust 维护段和完整初始流程交叉验证批量路由衰减、生命保护、归档集合与边清理。AC3 边衰减已对齐，反馈部分将进一步通过时序 Layer 端到端复核。consolidation、gates、retention 还需专门验收。
 
 TASK-4.6 的维护边处理和 TASK-4.7 的反馈激活合并满足 AC3。TASK-4.5 晋升边界、时间推进及当前反馈测试覆盖 DoD。完整子任务仍待 consolidation、gates、retention 补齐。
+
+TASK-4.8 受控合并已按原始签名遍历、事务日志及逐帧重开验证。剩余 gates.rs 与 retention.rs 的阈值和启用条件需独立核查。
 <!-- SECTION:NOTES:END -->

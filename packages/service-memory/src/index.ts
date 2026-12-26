@@ -24,6 +24,7 @@ export {
   type StructuredQuery,
   type SynonymPair,
   type SimilarMemoryPair,
+  type ConsolidationReport,
   type GraphFrame,
   type DecayPreview,
   type DecayRecord,

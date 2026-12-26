@@ -25,11 +25,15 @@ function validate(row: GraphRecord) {
     connectionTypes.some(({ kind }) => /[\ud800-\udfff]/u.test(kind))
   )
     throw new RangeError("invalid graph metadata")
+  // @aura-source src/record.rs:L109-L114
+  if (row.salience !== undefined && !Number.isFinite(Math.fround(row.salience)))
+    throw new RangeError("expected finite f32 salience")
   checkKeys(connections)
   checkKeys(connectionTypes)
   return {
     ...row,
     strength: unit(row.strength),
+    ...(row.salience === undefined ? {} : { salience: Math.fround(row.salience) }),
     connections: connections.map(({ id, weight }) => ({ id, weight: unit(weight) })),
   }
 }
