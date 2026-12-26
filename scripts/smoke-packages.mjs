@@ -132,6 +132,12 @@ try {
     const atRisk={...weak,graph:{...original,level:1,strength:0.1,record:{...original.record,tags:[]}}}
     assert.deepEqual(detectHealthInsights("lab",[atRisk])[0].recordIds,["p"])
     assert.deepEqual(detectHealthInsights("lab",[{...atRisk,archiveProtected:true}]),[])
+    import { detectRelationshipInsights } from ${memory}
+    const insightSnapshot={namespace:"lab",at:100,records:[{row:atRisk,semanticType:"contradiction",lastActivated:1,activationVelocity:0}]}
+    assert.deepEqual(detectRelationshipInsights(insightSnapshot)[0].recordIds,["p"])
+    assert.throws(()=>detectRelationshipInsights({...insightSnapshot,at:0}))
+    assert.equal("readInsightWindow" in (await import(${memory})),false)
+
     for (const name of ["insight","insightFields","lifecycleProtected","readDecayRows","promotionBlock","captureInsightRow"]) assert.equal(name in (await import(${memory})),false)
 
     assert.deepEqual(maintenance.snapshot().records,[merged])
@@ -512,6 +518,15 @@ try {
     detectHealthInsights("lab",currentGraph.records)
     // @ts-expect-error read-only record set
     if(health[0]) health[0].recordIds.pop()
+    import { detectRelationshipInsights, type InsightRecord, type InsightWindow } from ${memory}
+    const insightRows:readonly InsightRecord[]=decayInput.map(row=>({row,semanticType:"event",activationVelocity:0,lastActivated:1}))
+    const insightSnapshot:InsightWindow={at:1,namespace:"lab",records:insightRows}
+    const relationshipReports:readonly Insight[]=detectRelationshipInsights(insightSnapshot)
+    // @ts-expect-error no implicit current time
+    detectRelationshipInsights({namespace:"lab",records:insightRows})
+    // @ts-expect-error relationship inputs include activity
+    detectRelationshipInsights({...insightSnapshot,records:decayInput})
+
 
     for(const graph of documents){
       // @ts-expect-error the tag policy decision must be supplied
@@ -933,6 +948,9 @@ try {
       if(previewMemoryDecay("lab",[]).archived!==0) throw new Error("unexpected archive")
       import {detectHealthInsights} from ${memory}
       if(detectHealthInsights("lab",[]).length) throw new Error("unexpected health report")
+      import {detectRelationshipInsights} from ${memory}
+      if(detectRelationshipInsights({namespace:"lab",at:1,records:[]}).length) throw new Error("unexpected relationship report")
+
 
       const maintenance = makeMaintenanceGraph("lab",[],()=>Effect.void)
       await Effect.runPromise(maintenance.apply({kind:"remove",removeId:"missing"}))

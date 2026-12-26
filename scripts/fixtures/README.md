@@ -1546,3 +1546,37 @@ for name in insight-health; do
 done
 pnpm exec vp test run insight-health
 ```
+
+## Phase 4 关系洞察
+
+[正常对照](insight-relationships.rs)与[问题观测](insight-relationship-issues.rs)在同一个临时归档里使用[公共投影](insight_common/mod.rs)。只替换 `record.rs` 对 `SystemTime` 的导入，在示例中将时钟固定为 1,800,000,000 秒。上游 `days_since_activation`、七个检测器、枚举与文案保持原样。时间用可往返的 f64 秒数，强度、速度、显著性和边权保留 f32 位串。
+
+`detect_phase1` 保留检测器顺序，按 UTF-8 稳定化成员集合、证据键与同类报告。因果链保持实际路径顺序。问题文件 `cases` 中的 11 组和 `branches` 中的分叉均为诊断。分叉在 256 次新建原版映射后按观察到的子节点保存不同路径，不依赖频次，未观察到两种结果时生成失败。
+
+```sh
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+cp scripts/fixtures/clocks/mod.rs "$work/src/clocks.rs"
+printf '\npub mod clocks;\n' >> "$work/src/lib.rs"
+path="$work/src/record.rs"
+sed 's/^use std::time::{SystemTime, UNIX_EPOCH};$/use crate::clocks::SystemTime; use std::time::UNIX_EPOCH;/' "$path" > "$path.new"
+grep -q '^use crate::clocks::SystemTime;' "$path.new"
+mv "$path.new" "$path"
+export CARGO_TARGET_DIR="$work/target"
+cp -R scripts/fixtures/insight_common "$work/examples/"
+for name in insight-relationships insight-relationship-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run insight-relationships
+```

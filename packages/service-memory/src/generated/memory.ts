@@ -1018,6 +1018,21 @@ export const Insight = Schema.Struct({
 });
 export type Insight = typeof Insight.Type;
 
+export const InsightRecord = Schema.Struct({
+  row: DecayRecord,
+  semanticType: Schema.String,
+  lastActivated: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  activationVelocity: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+});
+export type InsightRecord = typeof InsightRecord.Type;
+
+export const InsightWindow = Schema.Struct({
+  namespace: Schema.String,
+  at: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  records: Schema.Array(InsightRecord),
+});
+export type InsightWindow = typeof InsightWindow.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 
