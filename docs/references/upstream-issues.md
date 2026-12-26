@@ -522,7 +522,7 @@
 
 - [policy.rs:L254-L261](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L254-L261) 只从提示和键索引删除当前项。[aura.rs:L9636-L9659](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L9636-L9659) 保存更改并记录纠正。[policy.rs:L270-L280](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L270-L280) 清空派生状态，[policy.rs:L371-L397](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L371-L397) 重新生成时没有读取撤回记录。[aura.rs:L23317-L23369](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L23317-L23369) 同时使因果模式失效，只核对重开后状态。
 - [17 组撤回](../../fixtures/golden/phase-4/policy-retraction.json) 经 [policy.rs:L837-L881](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L837-L881) 重开均保持最后视图。[5 组重新发现](../../fixtures/golden/phase-4/policy-rebuild.json) 在底层因果仍有效时，重开无提示，再发现后原 ID、键和分数全部复现。正向样本 `p-f20df5232b47a7db` 的 f32 位串为 `3f6adda5`，中间经过空窗口也可重现。
-- [ADR 0054](../adr/0054-policy-retraction.md) 在同一 TS 历史实例内保留按模式和行动定位的纠正。只移除建议，保留证据与冲突抑制。跨实例恢复尚未实现。
+- [ADR 0054](../adr/0054-policy-retraction.md) 在同一 TS 历史实例内保留按模式和行动定位的纠正。只移除建议，保留证据与冲突抑制。[ADR 0084](../adr/0084-atomic-policy-retractions.md) 对同一份审计上的多条纠正实行整批提交。跨实例恢复尚未实现。
 
 ## UP-066
 
