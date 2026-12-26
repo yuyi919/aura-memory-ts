@@ -1,0 +1,133 @@
+{
+  "cases": [
+    {
+      "expected": { "injected": 1, "size": 2, "tracked": 1 },
+      "input": {
+        "known": null,
+        "left": ["credit", "credit", "credit"],
+        "maxPairs": 10000,
+        "minCooccurrence": 3,
+        "minOverlap": 0.30000001192092896,
+        "right": ["debit"],
+        "times": 1
+      },
+      "issue": "UP-118",
+      "name": "one repeated word"
+    },
+    {
+      "expected": { "injected": 1, "size": 2, "tracked": 1 },
+      "input": {
+        "known": null,
+        "left": ["fast", "quick"],
+        "maxPairs": 10000,
+        "minCooccurrence": 2,
+        "minOverlap": 0.30000001192092896,
+        "right": ["quick", "fast"],
+        "times": 1
+      },
+      "issue": "UP-118",
+      "name": "both orientations"
+    },
+    {
+      "expected": { "injected": 1, "size": 2, "tracked": 4 },
+      "input": {
+        "known": null,
+        "left": ["alpha"],
+        "maxPairs": 1,
+        "minCooccurrence": 1,
+        "minOverlap": 0.30000001192092896,
+        "right": ["bravo", "charlie", "delta", "echo"],
+        "times": 1
+      },
+      "issue": "UP-119",
+      "name": "overflow with strong edges"
+    },
+    {
+      "expected": { "injected": 0, "size": 0, "tracked": 0 },
+      "input": {
+        "known": null,
+        "left": ["alpha"],
+        "maxPairs": 1,
+        "minCooccurrence": 3,
+        "minOverlap": 0.30000001192092896,
+        "right": ["bravo", "charlie"],
+        "times": 2
+      },
+      "issue": "UP-119",
+      "name": "overflow weak purge"
+    },
+    {
+      "expected": { "injected": 1, "size": 2, "tracked": 1 },
+      "input": {
+        "known": null,
+        "left": ["rapid"],
+        "maxPairs": 0,
+        "minCooccurrence": 1,
+        "minOverlap": 0.30000001192092896,
+        "right": ["swift"],
+        "times": 1
+      },
+      "issue": "UP-119",
+      "name": "zero capacity"
+    },
+    {
+      "expected": { "injected": 1, "size": 2, "tracked": 1 },
+      "input": {
+        "known": null,
+        "left": ["north"],
+        "maxPairs": 10000,
+        "minCooccurrence": 3,
+        "minOverlap": 0.0,
+        "right": ["south"],
+        "times": 3
+      },
+      "issue": "UP-120",
+      "name": "no overlap minimum"
+    },
+    {
+      "expected": { "injected": 1, "size": 2, "tracked": 1 },
+      "input": {
+        "known": null,
+        "left": ["north"],
+        "maxPairs": 10000,
+        "minCooccurrence": 3,
+        "minOverlap": 1.0,
+        "right": ["south"],
+        "times": 3
+      },
+      "issue": "UP-120",
+      "name": "full overlap minimum"
+    },
+    {
+      "expected": { "injected": 0, "size": 2, "tracked": 1 },
+      "input": {
+        "known": ["alpha", "omega"],
+        "left": ["alpha"],
+        "maxPairs": 10000,
+        "minCooccurrence": 3,
+        "minOverlap": 0.30000001192092896,
+        "right": ["zoo"],
+        "times": 3
+      },
+      "issue": "UP-121",
+      "name": "known left"
+    },
+    {
+      "expected": { "injected": 1, "size": 3, "tracked": 1 },
+      "input": {
+        "known": ["zoo", "omega"],
+        "left": ["alpha"],
+        "maxPairs": 10000,
+        "minCooccurrence": 3,
+        "minOverlap": 0.30000001192092896,
+        "right": ["zoo"],
+        "times": 3
+      },
+      "issue": "UP-121",
+      "name": "known right"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/semantic_learner.rs:L11-L87",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

@@ -82,4 +82,6 @@ fn main() {
         println!("  {},", group.join(", "));
     }
     println!("}}");
+    println!("Object.setPrototypeOf(lower, null)");
+    println!("Object.freeze(lower)");
 }

@@ -2191,3 +2191,27 @@ cmp "$work/repeat.json" "$work/cortex-issues-1.json"
 ```
 
 末条诊断另用 `[0]` 至 `[9999]` 的 u32 切片填满新实例，只读取第一个，再新增一项。64 次重建中第一次命中被淘汰的次数写到标准错误，不作为稳定期望。标准输出必须仍与上面的确定性重放一致。详见 [ADR 0073](../../docs/adr/0073-scoped-reflex-cache.md)。
+
+## Phase 4 词对共现
+
+[ADR 0074](../../docs/adr/0074-semantic-learning.md) 的常规样本调用原始 `observe` 和 `extract_and_inject`。用 `get` 枚举输入词与先验词的邻接集合，检查覆盖词数后只规范无序边集。31 组 67 步保留实际注入次数、周期、跟踪数、词数和完整无向边。另 9 组上游诊断不计入对齐数。争用同一左端的 64 次实验只向标准错误输出胜出次数，不要求随机比例重复。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in semantic-learning semantic-learning-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run semantic-learning
+```
