@@ -23,7 +23,8 @@ function activate(record: Activation, nowUnix: number) {
   return {
     ...record,
     strength: strengthen ? Math.min(1, f32(f32(record.strength) + f32(0.2))) : record.strength,
-    activationCount: record.activationCount + 1,
+    // Record::activate increments a u32 even when feedback suppresses strength.
+    activationCount: (record.activationCount + 1) >>> 0,
     lastActivated: nowUnix,
     activationVelocity: f32(f32(alpha * rate) + previous),
     connections: new Map(record.connections),
