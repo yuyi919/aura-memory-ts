@@ -35,6 +35,11 @@ export {
   type RefutationCorrection,
   type VerdictPreview,
   type ConsequencePreview,
+  type ConceptBelief,
+  type ConceptInput,
+  type ConceptState,
+  type ConceptCandidate,
+  type ConceptDiscovery,
   type EmbedKind,
   StorageError,
   type MemoryDynamicsInput,
@@ -92,6 +97,7 @@ export {
 export { createMemory } from "./client.ts"
 export { classifyClaim, makeClaimClassifierLayer } from "./claim-layer.ts"
 export { previewConsequence, previewRefutationClear } from "./verdict.ts"
+export { discoverConcepts } from "./concept.ts"
 export { inspectBeliefs } from "./belief-inspection.ts"
 export { resolveBelief } from "./belief-resolution.ts"
 export { scoreHypothesis } from "./hypothesis.ts"

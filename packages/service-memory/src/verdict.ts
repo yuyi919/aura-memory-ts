@@ -29,7 +29,7 @@ function scoped(current: ScopedVerdict, event: LinkedConsequence | RefutationCor
     beliefId.includes("\0")
   )
     throw new TypeError("Invalid belief target")
-  return { state, fields: captureFields(event, state) }
+  return { state, fields: captureFields(event, { target: state }) }
 }
 
 const supports = new Set(["support", "supports", "supported", "success", "pass", "passed", "ok"])

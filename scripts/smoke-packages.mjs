@@ -218,6 +218,11 @@ try {
     assert.equal(decisionState.next.worldVerdict,"Refuted")
     assert.throws(()=>previewConsequence(decisionState.next,{...targetVerdict,namespace:"foreign",consequence:"pass",trust:1}))
     assert.equal(previewRefutationClear(decisionState.next,{...targetVerdict,reason:"retracted"}).needsVerification,true)
+    import { discoverConcepts } from ${memory}
+    const conceptData={namespace:"lab",at:0,records:[{namespace:"lab",id:"a",content:"Orchard gate"}],beliefs:["b","c"].map(beliefId=>({namespace:"lab",beliefId,semanticType:"fact",state:"singleton",worldVerdict:"Confirmed",stability:3,confidence:1,supportMass:2,recordIds:["a"],tags:["orchard"]}))}
+    assert.equal(discoverConcepts(conceptData).candidates[0].state,"stable")
+    assert.equal(discoverConcepts({...conceptData,beliefs:[conceptData.beliefs[0],{...conceptData.beliefs[1],worldVerdict:"Refuted"}]}).candidates.length,0)
+    assert.throws(()=>discoverConcepts({...conceptData,namespace:"other"}))
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -489,6 +494,16 @@ try {
     const sense: ConsequencePolarity = previewed.polarity
     const correction: RefutationCorrection = {namespace:"lab",beliefId:"b",reason:"retracted"}
     const corrected: VerdictPreview = previewRefutationClear(previewed.next,correction)
+    import { discoverConcepts, type ConceptInput, type ConceptBelief, type ConceptCandidate, type ConceptDiscovery, type ConceptState } from ${memory}
+    const seedInput: ConceptBelief={...currentVerdict,semanticType:"fact",state:"singleton",tags:["orchard"],stability:2,confidence:1,supportMass:2,recordIds:["a"]}
+    const conceptInput: ConceptInput={namespace:"lab",at:1,beliefs:[seedInput],records:[{id:"a",namespace:"lab",content:"orchard"}]}
+    const discovery: ConceptDiscovery=discoverConcepts(conceptInput)
+    const concept: ConceptCandidate|undefined=discovery.candidates[0]
+    const maturity: ConceptState|undefined=concept?.state
+    // @ts-expect-error require an explicit world verdict even when consensus is strong
+    discoverConcepts({...conceptInput,beliefs:[{...seedInput,worldVerdict:undefined}]})
+    // @ts-expect-error a single view requires an explicit time
+    discoverConcepts({namespace:"lab",beliefs:[],records:[]})
     // @ts-expect-error require scoped evidence
     previewConsequence(currentVerdict,{beliefId:"b",consequence:"ok",trust:1})
     // @ts-expect-error clearing a refutation requires a reason
@@ -605,6 +620,10 @@ try {
       const subject={namespace:"lab",beliefId:"b"}
       const denied=previewConsequence({...subject,worldVerdict:"Refuted"},{...subject,consequence:"pass",trust:1})
       if(denied.changed||!previewRefutationClear(denied.next,{...subject,reason:"error"}).needsVerification) throw new Error("world verdict")
+      import { discoverConcepts } from ${memory}
+      const selection = discoverConcepts({namespace:"lab",at:1,records:[{id:"s",namespace:"lab",content:"Orchard gate"}],
+        beliefs:["b","c"].map(beliefId=>({namespace:"lab",beliefId,state:"singleton",worldVerdict:"EvidenceDebt",stability:3,confidence:1,supportMass:2,recordIds:["s"],tags:["gate"],semanticType:"fact"}))})
+      if(selection.candidates[0]?.unverifiedBeliefIds.length!==2) throw new Error("concept source")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")

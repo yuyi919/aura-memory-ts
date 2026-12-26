@@ -182,3 +182,15 @@ test("inspect an unresolved result without writing the previous snapshot or inve
   expect(report.clusters[0]?.recordIds).toStrictEqual(["a", "b"])
   expect(result.winnerId).toBe(null)
 })
+
+test("validate hidden inspection limits before reading an accessor", () => {
+  const query = {
+    ...separate(2),
+    get namespace() {
+      Reflect.deleteProperty(this, "limit")
+      return "lab"
+    },
+  }
+  Object.defineProperty(query, "limit", { value: 0, configurable: true })
+  expect(() => inspectBeliefs(query)).toThrow()
+})

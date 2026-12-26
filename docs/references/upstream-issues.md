@@ -201,3 +201,19 @@
 - [consequence.rs:L45-L66](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/consequence.rs#L45-L66) 先判断正信任或支持词，任一命中就跳过反驳分支。[aura.rs:L2224-L2236](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L2224-L2236) 依据极性更新并保存信念。
 - [两个独立同域库](../../scripts/fixtures/README.md#phase-3-信念事实判定)分别传 `REFUTES` 和 `+1`、`SUPPORTS` 和 `-1`。两次极性都是 `supports`，待验证信念都变为 `Confirmed`，重开仍保留。上游未说明冲突的方向应由哪一个字段决定。
 - [ADR 0036](../adr/0036-scoped-world-verdict.md) 拒绝这两类矛盾输入，交给调用者核实。未知词与非零信任继续按信任方向判定。
+
+## UP-026
+
+**证伪信息遗漏 · 两个已证伪信念仍能组成并展示稳定概念**
+
+- [belief.rs:L168-L206](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L168-L206) 明确区分内部共识和外部证伪。[concept.rs:L759-L776](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L759-L776) 只检查共识、稳定性和置信度。[concept.rs:L647-L672](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L647-L672) 按支持、置信、稳定与凝聚度打分，[concept.rs:L1904-L1929](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L1904-L1929) 允许稳定候选进入展示。两处都不检查外部判定。
+- [四次独立发现](../../fixtures/golden/phase-4/concept-issues.json)使用同一批四条合成记录，公开 `BeliefEngine::update_with_sdr` 六次得到两个信念。依次保持未核实、全部确认、证伪北门、证伪两门。四次都展示同一稳定概念，分数均为 `0.8980079889297485`，最后一组的两个来源均已证伪。32 个独立进程重放结果一致。未观察到记录被修改。
+- [ADR 0037](../adr/0037-scoped-concept-discovery.md) 在截断和聚类前剔除 `Refuted`。未核实的信念可参与探索，候选另列 `unverifiedBeliefIds`，稳定性不能替代事实确认。
+
+## UP-027
+
+**派生来源丢失 · 同键概念在重建时互相覆盖**
+
+- [concept.rs:L1353-L1370](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L1353-L1370) 只保留达到半数的标签。[concept.rs:L1415-L1450](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L1415-L1450) 从域、这些标签、语义类型、前五个核心词和中心位集合签名生成标识。[concept.rs:L707-L730](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L707-L730) 先累计各簇状态数，再按标识插入映射，同键的后一簇覆盖前一簇。
+- [64 个独立进程](../../scripts/fixtures/README.md#phase-4-概念发现)从 20 条同文不同 ID 的内存记录形成两条互不相连的标签链。每侧五个信念，每个标签最多属于两个信念，未达到三个的门槛。两簇的完整键均为 `lab::fact:every,gates,monday,nine,open:f0888318`。每次都报告 2 个稳定簇，却只返回 1 个候选及其 10 条来源。30 次留下东侧，34 次留下西侧。这是同一键的重复插入。原始记录仍在，未测试常规写入口是否会先消除重复文本。
+- [ADR 0037](../adr/0037-scoped-concept-discovery.md) 检测同批标识重复并拒绝整次预览，保留输入供复核。禁止无声覆盖，也不自动合并来自两个独立簇的证据。

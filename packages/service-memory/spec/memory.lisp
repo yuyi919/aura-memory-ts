@@ -145,6 +145,22 @@
 (type VerdictPreview {:next ScopedVerdict :changed Bool :needsVerification Bool})
 (type ConsequencePreview {:next ScopedVerdict :changed Bool :needsVerification Bool
                           :polarity ConsequencePolarity})
+(type ConceptBelief {:namespace String :beliefId String :semanticType String :tags (List String)
+                     :state BeliefState :worldVerdict WorldVerdict
+                     :stability (Int :min 0 :max 16777216)
+                     :confidence (Float :finite true :min 0.0 :max 1.0)
+                     :supportMass (Float :finite true :min 0.0) :recordIds (List String)})
+(type ConceptInput {:namespace String :at (Float :finite true)
+                    :beliefs (List ConceptBelief) :records (List MemoryRecord)})
+(type ConceptState (Union :stable :candidate :rejected))
+(type ConceptCandidate {:id String :key String :namespace String :semanticType String
+                        :beliefIds (List String) :recordIds (List String)
+                        :unverifiedBeliefIds (List String)
+                        :coreTerms (List String) :shellTerms (List String) :tags (List String)
+                        :supportMass Float :confidence Float :stability Float :cohesion Float
+                        :abstractionScore Float :state ConceptState})
+(type ConceptDiscovery {:seedsFound Int :seedsCapped Int :pairwiseComparisons Int
+                        :pairwiseAboveThreshold Int :candidates (List ConceptCandidate)})
 (type ExperienceSource (Union :world_fact :human_statement :model_inference :internal_hypothesis))
 (type GeneratedClaimInput {:certainty ClaimCertainty :level (Int :min 1 :max 4)
                            :confidence (Optional (Float :finite true :min 0.0 :max 1.0))
@@ -233,4 +249,4 @@
   (let [hits (recall request)]
     (AuraAlgorithm.pack hits request.namespace budget)))
 
-(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity MemoryDynamicsInput MemoryLevel RouteStateClass PromotionBlock MemoryDynamics WriteStamp EmbedKind EmbeddingError ClaimCertainty ClaimAssessment HypothesisEvidence HypothesisInput BeliefHypothesis ContradictionEdge PreviousWinner BeliefInput BeliefState BeliefResolution BeliefRecordTags BeliefObservation BeliefInspectionInput BeliefVolatilityBands BeliefInstabilitySummary ContradictionCluster BeliefInspection WorldVerdict ScopedVerdict ConsequencePolarity LinkedConsequence RefutationCorrection VerdictPreview ConsequencePreview ExperienceSource GeneratedClaimInput GeneratedClaimAssessment ClassificationError AuraClaimClassifier consultClaim AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest GraphConnection GraphConnectionType GraphRecord ConsolidationFailure ConsolidationReport DecayRecord DecayPreview GraphMutationKind GraphMutation GraphFrame AuraGraphWriter appendGraphFrame SynonymPair SimilarMemoryPair MemoryFeedback AuraFeedback recordFeedback memoryFeedback)
+(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity MemoryDynamicsInput MemoryLevel RouteStateClass PromotionBlock MemoryDynamics WriteStamp EmbedKind EmbeddingError ClaimCertainty ClaimAssessment HypothesisEvidence HypothesisInput BeliefHypothesis ContradictionEdge PreviousWinner BeliefInput BeliefState BeliefResolution BeliefRecordTags BeliefObservation BeliefInspectionInput BeliefVolatilityBands BeliefInstabilitySummary ContradictionCluster BeliefInspection WorldVerdict ScopedVerdict ConsequencePolarity LinkedConsequence RefutationCorrection VerdictPreview ConsequencePreview ConceptBelief ConceptInput ConceptState ConceptCandidate ConceptDiscovery ExperienceSource GeneratedClaimInput GeneratedClaimAssessment ClassificationError AuraClaimClassifier consultClaim AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest GraphConnection GraphConnectionType GraphRecord ConsolidationFailure ConsolidationReport DecayRecord DecayPreview GraphMutationKind GraphMutation GraphFrame AuraGraphWriter appendGraphFrame SynonymPair SimilarMemoryPair MemoryFeedback AuraFeedback recordFeedback memoryFeedback)

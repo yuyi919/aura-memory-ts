@@ -1,0 +1,303 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "seedsFound": 2,
+        "stableCount": 1,
+        "surfaced": [
+          {
+            "id": "c-8cf957a98204388a",
+            "key": "lab:north,orchard,south:fact:every,gate,nine,o'clock,opens:c2edfb22",
+            "recordIds": ["r00", "r01", "r10", "r11"],
+            "refutedSources": 0,
+            "score": 0.8980079889297485,
+            "state": "stable"
+          }
+        ]
+      },
+      "input": {
+        "at": 100,
+        "beliefs": [
+          {
+            "beliefId": "lab:north,orchard:fact",
+            "confidence": 1.0,
+            "namespace": "lab",
+            "recordIds": ["r00", "r01"],
+            "semanticType": "fact",
+            "stability": 6.0,
+            "state": "singleton",
+            "supportMass": 4.0,
+            "tags": ["north", "orchard"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "lab:orchard,south:fact",
+            "confidence": 1.0,
+            "namespace": "lab",
+            "recordIds": ["r10", "r11"],
+            "semanticType": "fact",
+            "stability": 6.0,
+            "state": "singleton",
+            "supportMass": 4.0,
+            "tags": ["orchard", "south"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "content": "The north orchard gate opens every Monday at nine o'clock",
+            "id": "r00",
+            "namespace": "lab",
+            "tags": ["orchard", "north"]
+          },
+          {
+            "content": "The north orchard gate opens every Tuesday at nine o'clock",
+            "id": "r01",
+            "namespace": "lab",
+            "tags": ["orchard", "north"]
+          },
+          {
+            "content": "The south orchard gate opens every Monday at nine o'clock",
+            "id": "r10",
+            "namespace": "lab",
+            "tags": ["orchard", "south"]
+          },
+          {
+            "content": "The south orchard gate opens every Tuesday at nine o'clock",
+            "id": "r11",
+            "namespace": "lab",
+            "tags": ["orchard", "south"]
+          }
+        ]
+      },
+      "issue": "UP-026",
+      "name": "unchecked"
+    },
+    {
+      "expected": {
+        "seedsFound": 2,
+        "stableCount": 1,
+        "surfaced": [
+          {
+            "id": "c-8cf957a98204388a",
+            "key": "lab:north,orchard,south:fact:every,gate,nine,o'clock,opens:c2edfb22",
+            "recordIds": ["r00", "r01", "r10", "r11"],
+            "refutedSources": 0,
+            "score": 0.8980079889297485,
+            "state": "stable"
+          }
+        ]
+      },
+      "input": {
+        "at": 100,
+        "beliefs": [
+          {
+            "beliefId": "lab:north,orchard:fact",
+            "confidence": 1.0,
+            "namespace": "lab",
+            "recordIds": ["r00", "r01"],
+            "semanticType": "fact",
+            "stability": 6.0,
+            "state": "singleton",
+            "supportMass": 4.0,
+            "tags": ["north", "orchard"],
+            "worldVerdict": "Confirmed"
+          },
+          {
+            "beliefId": "lab:orchard,south:fact",
+            "confidence": 1.0,
+            "namespace": "lab",
+            "recordIds": ["r10", "r11"],
+            "semanticType": "fact",
+            "stability": 6.0,
+            "state": "singleton",
+            "supportMass": 4.0,
+            "tags": ["orchard", "south"],
+            "worldVerdict": "Confirmed"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "content": "The north orchard gate opens every Monday at nine o'clock",
+            "id": "r00",
+            "namespace": "lab",
+            "tags": ["orchard", "north"]
+          },
+          {
+            "content": "The north orchard gate opens every Tuesday at nine o'clock",
+            "id": "r01",
+            "namespace": "lab",
+            "tags": ["orchard", "north"]
+          },
+          {
+            "content": "The south orchard gate opens every Monday at nine o'clock",
+            "id": "r10",
+            "namespace": "lab",
+            "tags": ["orchard", "south"]
+          },
+          {
+            "content": "The south orchard gate opens every Tuesday at nine o'clock",
+            "id": "r11",
+            "namespace": "lab",
+            "tags": ["orchard", "south"]
+          }
+        ]
+      },
+      "issue": "UP-026",
+      "name": "confirmed"
+    },
+    {
+      "expected": {
+        "seedsFound": 2,
+        "stableCount": 1,
+        "surfaced": [
+          {
+            "id": "c-8cf957a98204388a",
+            "key": "lab:north,orchard,south:fact:every,gate,nine,o'clock,opens:c2edfb22",
+            "recordIds": ["r00", "r01", "r10", "r11"],
+            "refutedSources": 1,
+            "score": 0.8980079889297485,
+            "state": "stable"
+          }
+        ]
+      },
+      "input": {
+        "at": 100,
+        "beliefs": [
+          {
+            "beliefId": "lab:north,orchard:fact",
+            "confidence": 1.0,
+            "namespace": "lab",
+            "recordIds": ["r00", "r01"],
+            "semanticType": "fact",
+            "stability": 6.0,
+            "state": "singleton",
+            "supportMass": 4.0,
+            "tags": ["north", "orchard"],
+            "worldVerdict": "Refuted"
+          },
+          {
+            "beliefId": "lab:orchard,south:fact",
+            "confidence": 1.0,
+            "namespace": "lab",
+            "recordIds": ["r10", "r11"],
+            "semanticType": "fact",
+            "stability": 6.0,
+            "state": "singleton",
+            "supportMass": 4.0,
+            "tags": ["orchard", "south"],
+            "worldVerdict": "Confirmed"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "content": "The north orchard gate opens every Monday at nine o'clock",
+            "id": "r00",
+            "namespace": "lab",
+            "tags": ["orchard", "north"]
+          },
+          {
+            "content": "The north orchard gate opens every Tuesday at nine o'clock",
+            "id": "r01",
+            "namespace": "lab",
+            "tags": ["orchard", "north"]
+          },
+          {
+            "content": "The south orchard gate opens every Monday at nine o'clock",
+            "id": "r10",
+            "namespace": "lab",
+            "tags": ["orchard", "south"]
+          },
+          {
+            "content": "The south orchard gate opens every Tuesday at nine o'clock",
+            "id": "r11",
+            "namespace": "lab",
+            "tags": ["orchard", "south"]
+          }
+        ]
+      },
+      "issue": "UP-026",
+      "name": "north-refuted"
+    },
+    {
+      "expected": {
+        "seedsFound": 2,
+        "stableCount": 1,
+        "surfaced": [
+          {
+            "id": "c-8cf957a98204388a",
+            "key": "lab:north,orchard,south:fact:every,gate,nine,o'clock,opens:c2edfb22",
+            "recordIds": ["r00", "r01", "r10", "r11"],
+            "refutedSources": 2,
+            "score": 0.8980079889297485,
+            "state": "stable"
+          }
+        ]
+      },
+      "input": {
+        "at": 100,
+        "beliefs": [
+          {
+            "beliefId": "lab:north,orchard:fact",
+            "confidence": 1.0,
+            "namespace": "lab",
+            "recordIds": ["r00", "r01"],
+            "semanticType": "fact",
+            "stability": 6.0,
+            "state": "singleton",
+            "supportMass": 4.0,
+            "tags": ["north", "orchard"],
+            "worldVerdict": "Refuted"
+          },
+          {
+            "beliefId": "lab:orchard,south:fact",
+            "confidence": 1.0,
+            "namespace": "lab",
+            "recordIds": ["r10", "r11"],
+            "semanticType": "fact",
+            "stability": 6.0,
+            "state": "singleton",
+            "supportMass": 4.0,
+            "tags": ["orchard", "south"],
+            "worldVerdict": "Refuted"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "content": "The north orchard gate opens every Monday at nine o'clock",
+            "id": "r00",
+            "namespace": "lab",
+            "tags": ["orchard", "north"]
+          },
+          {
+            "content": "The north orchard gate opens every Tuesday at nine o'clock",
+            "id": "r01",
+            "namespace": "lab",
+            "tags": ["orchard", "north"]
+          },
+          {
+            "content": "The south orchard gate opens every Monday at nine o'clock",
+            "id": "r10",
+            "namespace": "lab",
+            "tags": ["orchard", "south"]
+          },
+          {
+            "content": "The south orchard gate opens every Tuesday at nine o'clock",
+            "id": "r11",
+            "namespace": "lab",
+            "tags": ["orchard", "south"]
+          }
+        ]
+      },
+      "issue": "UP-026",
+      "name": "both-refuted"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/concept.rs:L759-L776",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
