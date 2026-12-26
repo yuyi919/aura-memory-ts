@@ -68,6 +68,7 @@ function buckets(records: readonly EpistemicRecord[], at: number) {
 }
 
 // @aura-source src/maintenance_service.rs:L204-L243
+// @aura-source src/belief.rs:L1437-L1477
 // @aura-source src/belief.rs:L1516-L1544
 export function groupMaintenanceClaims(input: ClaimWindow): readonly ClaimGroup[] {
   const { namespace, at, records } = decode(dataFields(input))

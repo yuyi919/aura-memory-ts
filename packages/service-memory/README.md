@@ -1130,6 +1130,8 @@ const history = summarizeMaintenanceHistory({
 
 `groupMaintenanceClaims({ namespace, at, records })` 读取单域 `EpistemicRecord` 快照。`at` 为 Unix 秒。使用当时有效、存活、有标签且正文至少 10 个 UTF-8 字节的记录。按语义类型和前三个去重标签分桶，用当前正文的通用 SDR 做单链分组。仅返回至少两条记录的组，包含 `namespace`、`semanticType`、`tags`、`recordIds` 和 `key`。
 
+[ADR 0082](../../docs/adr/0082-bounded-claim-postings.md) 规定单桶倒排工作上限。高度重叠的信号超限时，分组抛出 `RangeError`，全周期以发现阶段 `AlgorithmError` 结束。不得把失败解释为空分组，也不要分批后直接拼接分量。
+
 键用于对照成员，不能证明内容版本或事实等价。一次分组内也可能包含不同站点、不同事件的文本。正文修改后重新计算分组和后续证据，不能由候选直接触发合并。详见 [ADR 0065](../../docs/adr/0065-maintenance-claim-groups.md)。
 
 ### 分层反馈预览

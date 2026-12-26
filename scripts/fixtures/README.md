@@ -2444,3 +2444,71 @@ console.log("Both limits rejected the full batch, input intact")
 JS
 )
 ```
+
+## Phase 4 信念分组压力
+
+[claim-pressure.rs](claim-pressure.rs) 生成 24 组正文分量及 3 组 UP-141 观测。另有两组 `bridges`，直接传入首段、4,096 条单位置位向量与末段，检查原始分量在 3/20 与 3/21 两个相似度下的区别。输入规则固定为六位十进制 ID，前缀依序为 A、B 等单字母重复 12 次，其余按英文模板或中英文交替。每位按先前出现次数累计无向配对，等于严格递增 SDR 在原版分块循环中需要的交集累加次数。成员按实际信念 ID 收集后只比较分量，详见 [ADR 0082](../../docs/adr/0082-bounded-claim-postings.md)。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in claim-pressure; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run claim-pressure claim-groups
+```
+
+另按[信念分组](#phase-4-信念分组)重放 129 批对照。用 `pnpm run build:packages` 构建后，以下 Node 26 压力反例检查超过倒排上限时的两个实际出口，不使用墙钟断言。
+
+```bash
+(
+cd packages/service-memory
+node --input-type=module <<'JS'
+import assert from "node:assert/strict"
+import { Effect } from "effect"
+import { groupMaintenanceClaims, previewMaintenance } from "./dist/index.mjs"
+import { maintenanceRow, postWindow, withGraph } from "./tests/post-input.ts"
+let seed = 0x13572468
+function word(n) {
+  let out = ""
+  for (let i = 0; i < n; i++) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    out += String.fromCharCode(97 + ((seed >>> 12) % 26))
+  }
+  return out
+}
+const rows = Array.from({length: 3072}, (_, i) => {
+  const id = String(i).padStart(6, "0")
+  return withGraph(maintenanceRow(id, "common " + word(18)), g =>
+    ({...g, record: {...g.record, tags: ["topic"]}}))
+})
+const claims = {namespace: "ops", at: 100, records: rows.map(r => r.evidence.record)}
+const before = JSON.stringify(rows)
+assert.throws(() => groupMaintenanceClaims(claims), {
+  name: "RangeError", message: "Too many overlapping claim postings"
+})
+const input = {window: postWindow(...rows), cycle: "0", insightsEnabled: false}
+let decisions = 0
+const failure = await Effect.runPromise(Effect.flip(previewMaintenance(input, () => {
+  decisions++
+  return []
+})))
+assert.equal(failure._tag, "AlgorithmError")
+assert.equal(failure.reason, "Maintenance failed during discovery")
+assert.equal(decisions, 0)
+assert.equal(before, JSON.stringify(rows))
+console.log("Both budgets rejected the full batch, no verdict requested")
+JS
+)
+```
