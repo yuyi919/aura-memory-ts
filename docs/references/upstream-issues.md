@@ -668,3 +668,35 @@
 - [aura.rs:L6561-L6607](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L6561-L6607) 用全局指标和未限定域的矛盾簇生成反思。[maintenance_service.rs:L909-L940](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L909-L940) 写入 [record.rs:L140-L140](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L140-L140) 的 `DEFAULT_NAMESPACE`，趋势本身没有项目参数。这是全局模型在单域调用上的局限，实验证据没有证明上游发生了跨域泄漏。
 - [原始对照](../../fixtures/golden/phase-4/maintenance-reflection.json) 的 `nondefault-trend` 和 `nondefault-with-blocker` 均用 `ops` 范围的数据。趋势都标记为 `default`。混合样本的阻塞项标记为 `ops`，同一份摘要不能直接通过只允许 `ops` 的历史校验。
 - [ADR 0060](../adr/0060-maintenance-reflection.md) 只接收同一授权域的指标和证据，生成时直接使用该域。不得给多域或全局结果改标签后冒充单域结果。
+
+## UP-084
+
+### 一条记录可以给自己提供支持或冲突
+
+- [record.rs:L123-L130](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L123-L130) 要求独立邻居。[background_brain.rs:L850-L869](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L850-L869) 扫标签时排除自身，读取连接表时却没有同样的约束。[record.rs:L505-L516](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L505-L516) 也允许目标 ID 等于自身。
+- [原始对照](../../fixtures/golden/phase-4/epistemic-signals.json) 中 `self-support` 与 `self-untyped-tag` 只有一条记录，各有一张支持票。`self-conflict` 产生一张冲突票，独自触发晋升阻止。实验使用显式传入的连接表，不能据此断定正常写入会自动建自环。
+- [ADR 0061](../adr/0061-epistemic-signals.md) 在标签分组、稀疏邻接和关系修正中都排除自身。原始图不改写。
+
+## UP-085
+
+### 空白标签能独立制造邻居证据
+
+- [background_brain.rs:L766-L790](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L766-L790) 对标签去重但不排除空白，随后 [background_brain.rs:L896-L914](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L896-L914) 只看交集大小、层级与语义类型。
+- [原始对照](../../fixtures/golden/phase-4/epistemic-signals.json) 的 `blank-support` 在两条同语义记录间产生两张支持票。`blank-levels` 在工作记忆和身份记忆间产生两张冲突票。两例唯一交集都是空白。
+- [ADR 0061](../adr/0061-epistemic-signals.md) 沿用 [UP-067](#up-067) 的标签证据边界，忽略空白标签，保留其他标签的大小写及前后空格。
+
+## UP-086
+
+### 单侧的明确冲突会漏过另一端的长期晋升保护
+
+- [maintenance_service.rs:L147-L156](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L147-L156) 要求先刷新冲突再晋升。[record.rs:L73-L78](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L73-L78) 称连接为双向，[background_brain.rs:L850-L890](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L850-L890) 仅从当前端的连接或共有标签取邻居，并优先采用出向关系。缺少出边时可能漏掉邻居，存在普通出向类型时又可能遮住反向冲突。
+- [原始对照](../../fixtures/golden/phase-4/epistemic-signals.json) 的 `asymmetric-conflict`、`incoming-conflict` 和 `hidden-conflict` 都由 b 指向 a 声明冲突。两条记录均为 Decisions、激活 10 次、强度 0.8。更新后只有 b 检出冲突。紧接着运行 [background_brain.rs:L977-L1033](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L977-L1033)，a 升到 Domain，b 留在 Decisions。是否会收到这样的非对称快照取决于宿主。
+- [ADR 0061](../adr/0061-epistemic-signals.md) 两个同域存活端点有任一连接或共享实质标签时，任一方向的明确冲突都优先，两端各计一次。保留 [record.rs:L465-L485](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L465-L485) 的原有晋升门槛。普通单向支持仍按方向判断。
+
+## UP-087
+
+### 置信度已经改变，波动率却读不到旧值
+
+- [record.rs:L132-L136](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L132-L136) 将置信度变化列为波动来源。[record.rs:L601-L619](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L601-L619) 从当前字段读取前值，直到相减都未更新字段，所以对有限值差额恒为零。
+- [原始对照](../../fixtures/golden/phase-4/epistemic-signals.json) 的 `confidence-flip` 先以 0 执行一次更新，再把置信度改为 1。两轮支持和冲突数都为零，后一次仍是 `volatility=00000000`，`updatedRecords=0`。
+- [ADR 0061](../adr/0061-epistemic-signals.md) 宿主有同一记录上一轮的观测时可提供 `previousConfidence`，上例波动率为 f32 的 0.3。未观测时只计可确认的变化。不推断历史，也不为缺少公式的层级变化自行设权重。

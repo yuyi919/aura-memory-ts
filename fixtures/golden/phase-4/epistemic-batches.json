@@ -1,0 +1,916 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "report": {
+          "totalConflictLinks": 12,
+          "totalSupportLinks": 14,
+          "updatedRecords": 6,
+          "volatileRecords": 6
+        },
+        "signals": [
+          {
+            "conflictMass": 2,
+            "health": "3ef2cabd",
+            "prefix": "a",
+            "supportMass": 3,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3ed9999a",
+            "prefix": "b",
+            "supportMass": 2,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3ef2cabd",
+            "prefix": "c",
+            "supportMass": 3,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 4,
+            "health": "00000000",
+            "prefix": "d",
+            "supportMass": 0,
+            "volatility": "3e75c290"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3ef2cabd",
+            "prefix": "e",
+            "supportMass": 3,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 0,
+            "health": "3f7851ec",
+            "prefix": "f",
+            "supportMass": 3,
+            "volatility": "3d75c290"
+          }
+        ]
+      },
+      "input": {
+        "copies": 1,
+        "namespace": "ops",
+        "roles": [
+          {
+            "edge": null,
+            "level": 1,
+            "prefix": "a",
+            "semanticType": "decision",
+            "tags": ["x", "x"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "c" },
+            "level": 2,
+            "prefix": "b",
+            "semanticType": "fact",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "b" },
+            "level": 2,
+            "prefix": "c",
+            "semanticType": "decision",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": null,
+            "level": 3,
+            "prefix": "d",
+            "semanticType": "contradiction",
+            "tags": ["x"]
+          },
+          {
+            "edge": null,
+            "level": 4,
+            "prefix": "e",
+            "semanticType": "preference",
+            "tags": ["x", "z"]
+          },
+          {
+            "edge": { "kind": "causal", "peer": "a" },
+            "level": 3,
+            "prefix": "f",
+            "semanticType": "decision",
+            "tags": ["z"]
+          }
+        ]
+      },
+      "name": "mixed-1"
+    },
+    {
+      "expected": {
+        "report": {
+          "totalConflictLinks": 132,
+          "totalSupportLinks": 384,
+          "updatedRecords": 36,
+          "volatileRecords": 36
+        },
+        "signals": [
+          {
+            "conflictMass": 7,
+            "health": "3ef3684e",
+            "prefix": "a",
+            "supportMass": 13,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3f1858db",
+            "prefix": "b",
+            "supportMass": 12,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3f1e78cd",
+            "prefix": "c",
+            "supportMass": 18,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 4,
+            "health": "3ee543b4",
+            "prefix": "d",
+            "supportMass": 5,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 7,
+            "health": "3edf97c7",
+            "prefix": "e",
+            "supportMass": 8,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 0,
+            "health": "3f7851ec",
+            "prefix": "f",
+            "supportMass": 8,
+            "volatility": "3d75c290"
+          }
+        ]
+      },
+      "input": {
+        "copies": 6,
+        "namespace": "ops",
+        "roles": [
+          {
+            "edge": null,
+            "level": 1,
+            "prefix": "a",
+            "semanticType": "decision",
+            "tags": ["x", "x"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "c" },
+            "level": 2,
+            "prefix": "b",
+            "semanticType": "fact",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "b" },
+            "level": 2,
+            "prefix": "c",
+            "semanticType": "decision",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": null,
+            "level": 3,
+            "prefix": "d",
+            "semanticType": "contradiction",
+            "tags": ["x"]
+          },
+          {
+            "edge": null,
+            "level": 4,
+            "prefix": "e",
+            "semanticType": "preference",
+            "tags": ["x", "z"]
+          },
+          {
+            "edge": { "kind": "causal", "peer": "a" },
+            "level": 3,
+            "prefix": "f",
+            "semanticType": "decision",
+            "tags": ["z"]
+          }
+        ]
+      },
+      "name": "mixed-6"
+    },
+    {
+      "expected": {
+        "report": {
+          "totalConflictLinks": 168,
+          "totalSupportLinks": 518,
+          "updatedRecords": 42,
+          "volatileRecords": 42
+        },
+        "signals": [
+          {
+            "conflictMass": 8,
+            "health": "3ef2cabd",
+            "prefix": "a",
+            "supportMass": 15,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3f1accd4",
+            "prefix": "b",
+            "supportMass": 14,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3f208a77",
+            "prefix": "c",
+            "supportMass": 21,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 4,
+            "health": "3eee317d",
+            "prefix": "d",
+            "supportMass": 6,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 8,
+            "health": "3edeb1ec",
+            "prefix": "e",
+            "supportMass": 9,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 0,
+            "health": "3f7851ec",
+            "prefix": "f",
+            "supportMass": 9,
+            "volatility": "3d75c290"
+          }
+        ]
+      },
+      "input": {
+        "copies": 7,
+        "namespace": "ops",
+        "roles": [
+          {
+            "edge": null,
+            "level": 1,
+            "prefix": "a",
+            "semanticType": "decision",
+            "tags": ["x", "x"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "c" },
+            "level": 2,
+            "prefix": "b",
+            "semanticType": "fact",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "b" },
+            "level": 2,
+            "prefix": "c",
+            "semanticType": "decision",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": null,
+            "level": 3,
+            "prefix": "d",
+            "semanticType": "contradiction",
+            "tags": ["x"]
+          },
+          {
+            "edge": null,
+            "level": 4,
+            "prefix": "e",
+            "semanticType": "preference",
+            "tags": ["x", "z"]
+          },
+          {
+            "edge": { "kind": "causal", "peer": "a" },
+            "level": 3,
+            "prefix": "f",
+            "semanticType": "decision",
+            "tags": ["z"]
+          }
+        ]
+      },
+      "name": "mixed-7"
+    },
+    {
+      "expected": {
+        "report": {
+          "totalConflictLinks": 672,
+          "totalSupportLinks": 2624,
+          "updatedRecords": 96,
+          "volatileRecords": 96
+        },
+        "signals": [
+          {
+            "conflictMass": 17,
+            "health": "3eef2acf",
+            "prefix": "a",
+            "supportMass": 33,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3f25935f",
+            "prefix": "b",
+            "supportMass": 32,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3f29b25d",
+            "prefix": "c",
+            "supportMass": 48,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 4,
+            "health": "3f09adf5",
+            "prefix": "d",
+            "supportMass": 15,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 17,
+            "health": "3edb9dc9",
+            "prefix": "e",
+            "supportMass": 18,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 0,
+            "health": "3f7851ec",
+            "prefix": "f",
+            "supportMass": 18,
+            "volatility": "3d75c290"
+          }
+        ]
+      },
+      "input": {
+        "copies": 16,
+        "namespace": "ops",
+        "roles": [
+          {
+            "edge": null,
+            "level": 1,
+            "prefix": "a",
+            "semanticType": "decision",
+            "tags": ["x", "x"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "c" },
+            "level": 2,
+            "prefix": "b",
+            "semanticType": "fact",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "b" },
+            "level": 2,
+            "prefix": "c",
+            "semanticType": "decision",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": null,
+            "level": 3,
+            "prefix": "d",
+            "semanticType": "contradiction",
+            "tags": ["x"]
+          },
+          {
+            "edge": null,
+            "level": 4,
+            "prefix": "e",
+            "semanticType": "preference",
+            "tags": ["x", "z"]
+          },
+          {
+            "edge": { "kind": "causal", "peer": "a" },
+            "level": 3,
+            "prefix": "f",
+            "semanticType": "decision",
+            "tags": ["z"]
+          }
+        ]
+      },
+      "name": "mixed-16"
+    },
+    {
+      "expected": {
+        "report": {
+          "totalConflictLinks": 748,
+          "totalSupportLinks": 2958,
+          "updatedRecords": 102,
+          "volatileRecords": 102
+        },
+        "signals": [
+          {
+            "conflictMass": 18,
+            "health": "3eeee71f",
+            "prefix": "a",
+            "supportMass": 35,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3f263bc2",
+            "prefix": "b",
+            "supportMass": 34,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3f2a42ab",
+            "prefix": "c",
+            "supportMass": 51,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 4,
+            "health": "3f0ac526",
+            "prefix": "d",
+            "supportMass": 16,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 18,
+            "health": "3edb7a9f",
+            "prefix": "e",
+            "supportMass": 19,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 0,
+            "health": "3f7851ec",
+            "prefix": "f",
+            "supportMass": 19,
+            "volatility": "3d75c290"
+          }
+        ]
+      },
+      "input": {
+        "copies": 17,
+        "namespace": "ops",
+        "roles": [
+          {
+            "edge": null,
+            "level": 1,
+            "prefix": "a",
+            "semanticType": "decision",
+            "tags": ["x", "x"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "c" },
+            "level": 2,
+            "prefix": "b",
+            "semanticType": "fact",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "b" },
+            "level": 2,
+            "prefix": "c",
+            "semanticType": "decision",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": null,
+            "level": 3,
+            "prefix": "d",
+            "semanticType": "contradiction",
+            "tags": ["x"]
+          },
+          {
+            "edge": null,
+            "level": 4,
+            "prefix": "e",
+            "semanticType": "preference",
+            "tags": ["x", "z"]
+          },
+          {
+            "edge": { "kind": "causal", "peer": "a" },
+            "level": 3,
+            "prefix": "f",
+            "semanticType": "decision",
+            "tags": ["z"]
+          }
+        ]
+      },
+      "name": "mixed-17"
+    },
+    {
+      "expected": {
+        "report": {
+          "totalConflictLinks": 2368,
+          "totalSupportLinks": 10368,
+          "updatedRecords": 192,
+          "volatileRecords": 192
+        },
+        "signals": [
+          {
+            "conflictMass": 33,
+            "health": "3eec4e3e",
+            "prefix": "a",
+            "supportMass": 65,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3f2c4386",
+            "prefix": "b",
+            "supportMass": 64,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3f2f7679",
+            "prefix": "c",
+            "supportMass": 96,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 4,
+            "health": "3f149841",
+            "prefix": "d",
+            "supportMass": 31,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 33,
+            "health": "3eda7d9f",
+            "prefix": "e",
+            "supportMass": 34,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 0,
+            "health": "3f7851ec",
+            "prefix": "f",
+            "supportMass": 34,
+            "volatility": "3d75c290"
+          }
+        ]
+      },
+      "input": {
+        "copies": 32,
+        "namespace": "ops",
+        "roles": [
+          {
+            "edge": null,
+            "level": 1,
+            "prefix": "a",
+            "semanticType": "decision",
+            "tags": ["x", "x"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "c" },
+            "level": 2,
+            "prefix": "b",
+            "semanticType": "fact",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "b" },
+            "level": 2,
+            "prefix": "c",
+            "semanticType": "decision",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": null,
+            "level": 3,
+            "prefix": "d",
+            "semanticType": "contradiction",
+            "tags": ["x"]
+          },
+          {
+            "edge": null,
+            "level": 4,
+            "prefix": "e",
+            "semanticType": "preference",
+            "tags": ["x", "z"]
+          },
+          {
+            "edge": { "kind": "causal", "peer": "a" },
+            "level": 3,
+            "prefix": "f",
+            "semanticType": "decision",
+            "tags": ["z"]
+          }
+        ]
+      },
+      "name": "mixed-32"
+    },
+    {
+      "expected": {
+        "report": {
+          "totalConflictLinks": 2508,
+          "totalSupportLinks": 11022,
+          "updatedRecords": 198,
+          "volatileRecords": 198
+        },
+        "signals": [
+          {
+            "conflictMass": 34,
+            "health": "3eec3033",
+            "prefix": "a",
+            "supportMass": 67,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3f2c85d8",
+            "prefix": "b",
+            "supportMass": 66,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3f2fb015",
+            "prefix": "c",
+            "supportMass": 99,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 4,
+            "health": "3f1502b7",
+            "prefix": "d",
+            "supportMass": 32,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 34,
+            "health": "3eda756b",
+            "prefix": "e",
+            "supportMass": 35,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 0,
+            "health": "3f7851ec",
+            "prefix": "f",
+            "supportMass": 35,
+            "volatility": "3d75c290"
+          }
+        ]
+      },
+      "input": {
+        "copies": 33,
+        "namespace": "ops",
+        "roles": [
+          {
+            "edge": null,
+            "level": 1,
+            "prefix": "a",
+            "semanticType": "decision",
+            "tags": ["x", "x"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "c" },
+            "level": 2,
+            "prefix": "b",
+            "semanticType": "fact",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "b" },
+            "level": 2,
+            "prefix": "c",
+            "semanticType": "decision",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": null,
+            "level": 3,
+            "prefix": "d",
+            "semanticType": "contradiction",
+            "tags": ["x"]
+          },
+          {
+            "edge": null,
+            "level": 4,
+            "prefix": "e",
+            "semanticType": "preference",
+            "tags": ["x", "z"]
+          },
+          {
+            "edge": { "kind": "causal", "peer": "a" },
+            "level": 3,
+            "prefix": "f",
+            "semanticType": "decision",
+            "tags": ["z"]
+          }
+        ]
+      },
+      "name": "mixed-33"
+    },
+    {
+      "expected": {
+        "report": {
+          "totalConflictLinks": 133632,
+          "totalSupportLinks": 656384,
+          "updatedRecords": 1536,
+          "volatileRecords": 1536
+        },
+        "signals": [
+          {
+            "conflictMass": 257,
+            "health": "3ee650d1",
+            "prefix": "a",
+            "supportMass": 513,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3f39069f",
+            "prefix": "b",
+            "supportMass": 512,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 2,
+            "health": "3f3aba8e",
+            "prefix": "c",
+            "supportMass": 768,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 4,
+            "health": "3f28a692",
+            "prefix": "d",
+            "supportMass": 255,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 257,
+            "health": "3ed9ad00",
+            "prefix": "e",
+            "supportMass": 258,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 0,
+            "health": "3f7851ec",
+            "prefix": "f",
+            "supportMass": 258,
+            "volatility": "3d75c290"
+          }
+        ]
+      },
+      "input": {
+        "copies": 256,
+        "namespace": "ops",
+        "roles": [
+          {
+            "edge": null,
+            "level": 1,
+            "prefix": "a",
+            "semanticType": "decision",
+            "tags": ["x", "x"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "c" },
+            "level": 2,
+            "prefix": "b",
+            "semanticType": "fact",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "b" },
+            "level": 2,
+            "prefix": "c",
+            "semanticType": "decision",
+            "tags": ["x", "y"]
+          },
+          {
+            "edge": null,
+            "level": 3,
+            "prefix": "d",
+            "semanticType": "contradiction",
+            "tags": ["x"]
+          },
+          {
+            "edge": null,
+            "level": 4,
+            "prefix": "e",
+            "semanticType": "preference",
+            "tags": ["x", "z"]
+          },
+          {
+            "edge": { "kind": "causal", "peer": "a" },
+            "level": 3,
+            "prefix": "f",
+            "semanticType": "decision",
+            "tags": ["z"]
+          }
+        ]
+      },
+      "name": "mixed-256"
+    },
+    {
+      "expected": {
+        "report": {
+          "totalConflictLinks": 2048,
+          "totalSupportLinks": 3072,
+          "updatedRecords": 2560,
+          "volatileRecords": 2560
+        },
+        "signals": [
+          {
+            "conflictMass": 1,
+            "health": "3f056bbc",
+            "prefix": "a",
+            "supportMass": 2,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 1,
+            "health": "00000000",
+            "prefix": "b",
+            "supportMass": 0,
+            "volatility": "3e75c290"
+          },
+          {
+            "conflictMass": 1,
+            "health": "3f056bbc",
+            "prefix": "c",
+            "supportMass": 2,
+            "volatility": "3e99999a"
+          },
+          {
+            "conflictMass": 0,
+            "health": "3f000000",
+            "prefix": "d",
+            "supportMass": 0,
+            "volatility": "00000000"
+          },
+          {
+            "conflictMass": 1,
+            "health": "00000000",
+            "prefix": "e",
+            "supportMass": 0,
+            "volatility": "3e75c290"
+          },
+          {
+            "conflictMass": 0,
+            "health": "3f7851ec",
+            "prefix": "f",
+            "supportMass": 2,
+            "volatility": "3d75c290"
+          }
+        ]
+      },
+      "input": {
+        "copies": 512,
+        "namespace": "ops",
+        "roles": [
+          { "edge": null, "level": 1, "prefix": "a", "semanticType": "decision", "tags": [] },
+          {
+            "edge": { "kind": "conflict", "peer": "c" },
+            "level": 2,
+            "prefix": "b",
+            "semanticType": "fact",
+            "tags": []
+          },
+          {
+            "edge": { "kind": "conflict", "peer": "b" },
+            "level": 2,
+            "prefix": "c",
+            "semanticType": "decision",
+            "tags": []
+          },
+          { "edge": null, "level": 3, "prefix": "d", "semanticType": "contradiction", "tags": [] },
+          { "edge": null, "level": 4, "prefix": "e", "semanticType": "preference", "tags": [] },
+          {
+            "edge": { "kind": "causal", "peer": "a" },
+            "level": 3,
+            "prefix": "f",
+            "semanticType": "decision",
+            "tags": []
+          }
+        ]
+      },
+      "name": "sparse-512"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/background_brain.rs:L727-L951",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

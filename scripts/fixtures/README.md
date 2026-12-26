@@ -1738,3 +1738,37 @@ for name in maintenance-reflection; do
 done
 pnpm exec vp test run maintenance-reflection
 ```
+
+## Phase 4 晋升前信号
+
+[普通样本](epistemic-signals.rs)直接调用 `update_epistemic_state` 与 `epistemic_health`，多轮沿用 Rust 的原始状态。9 组 `observations` 另调 `guarded_reflect` 保存实际晋升。置信度翻转先做一轮预热。所有 f32 用原始位串。输入连接类型和连接权重独立构造。
+
+[批量样本](epistemic-batches.rs) 以六种角色生成多份副本，每个副本有局部标签，角色另有全局标签和同副本关系。Rust 对每个副本的输出逐项断言相同后才按角色存储，TS 测试展开并验证全部 5,280 条记录。[额外扫描](epistemic-scan.rs) 以 254 到 349 为种子覆盖 96 个带重复标签、权重和类型缺失、双向冲突的混合图。扫描文件只存临时目录，Node [逐轮比对](epistemic-scan.mjs)。上游 `memory.rs:825` 有弃用警告。
+
+```sh
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in epistemic-signals epistemic-batches; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+cp scripts/fixtures/epistemic-scan.rs "$work/examples/"
+for threads in 1 4; do
+  RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+    --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+    --example epistemic-scan > "$work/signals-$threads.jsonl"
+done
+cmp "$work/signals-1.jsonl" "$work/signals-4.jsonl"
+node scripts/fixtures/epistemic-scan.mjs < "$work/signals-1.jsonl"
+pnpm exec vp test run epistemic
+```

@@ -1,0 +1,3977 @@
+{
+  "cases": [
+    {
+      "expected": [
+        {
+          "records": [],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": { "namespace": "ops", "records": [], "rounds": 1 },
+      "name": "empty"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "isolated"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "same-one"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "decision",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "different-one"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x", "y"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "decision",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["y", "x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "different-two"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x", "x"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "preference",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x", "x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "duplicate-is-one"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x", "x", "y"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x", "y", "y"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "duplicate-neighbor"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "contradiction",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "contradiction-one"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 2,
+            "totalSupportLinks": 0,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x", "y"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "contradiction",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["y", "x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "contradiction-two"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x", "y"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "Contradiction",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x", "y"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "contradiction-case"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["X", "é"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x", "é"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "exact-tags"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 2,
+            "totalSupportLinks": 0,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 4,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "working-identity"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 2,
+            "totalSupportLinks": 0,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "causal" }],
+            "connections": [{ "id": "b", "weight": "3f800000" }],
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "causal" }],
+            "connections": [{ "id": "a", "weight": "3f800000" }],
+            "id": "b",
+            "level": 4,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "levels-override-causal"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "causal" }],
+            "connections": [{ "id": "b", "weight": "3f800000" }],
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "causal" }],
+            "connections": [{ "id": "a", "weight": "3f800000" }],
+            "id": "b",
+            "level": 4,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "levels-without-overlap"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 2,
+            "totalSupportLinks": 0,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "associative" }],
+            "connections": [{ "id": "b", "weight": "3f333333" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x", "y"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "contradiction",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x", "y"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "contradiction-overrides-support"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "图",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "",
+              "supportMass": 0,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "𐀀",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [
+              { "id": "", "kind": "reflective" },
+              { "id": "𐀀", "kind": "causal" }
+            ],
+            "connections": [
+              { "id": "", "weight": "3f4ccccd" },
+              { "id": "𐀀", "weight": "3e4ccccd" }
+            ],
+            "id": "图",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["🛰"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "𐀀",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["🛰"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "utf8-order"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 1,
+            "updatedRecords": 1,
+            "volatileRecords": 1
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "causal" }],
+            "connections": [{ "id": "b", "weight": "3f333333" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "one-way-causal"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 1,
+            "updatedRecords": 1,
+            "volatileRecords": 1
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "associative" }],
+            "connections": [{ "id": "b", "weight": "3a83126f" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "weak-associative"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 1,
+            "updatedRecords": 1,
+            "volatileRecords": 1
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "coactivation" }],
+            "connections": [{ "id": "b", "weight": "00000000" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "zero-coactivation"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 1,
+            "updatedRecords": 1,
+            "volatileRecords": 1
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "causal" }],
+            "connections": [{ "id": "b", "weight": "00000001" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "tiny-causal"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "reflective" }],
+            "connections": [{ "id": "b", "weight": "3f800000" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "reflective"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "Causal" }],
+            "connections": [{ "id": "b", "weight": "3f800000" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "capitalized-causal"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "Conflict" }],
+            "connections": [{ "id": "b", "weight": "3f800000" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "capitalized-conflict"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "b", "weight": "3f800000" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "untyped"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "b", "weight": "3d4ccccd" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "weak-untyped"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "causal" }],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "type-only-no-tags"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "causal" }],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "decision",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "type-only-shared-tag"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 2,
+            "totalSupportLinks": 0,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "conflict" }],
+            "connections": [{ "id": "b", "weight": "3dcccccd" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "conflict" }],
+            "connections": [{ "id": "a", "weight": "3f333333" }],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "two-conflicts"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 2,
+            "totalSupportLinks": 0,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "pre-conflict-post" }],
+            "connections": [{ "id": "b", "weight": "3dcccccd" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "pre-conflict-post" }],
+            "connections": [{ "id": "a", "weight": "3f333333" }],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "embedded-conflict"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 2,
+            "totalSupportLinks": 0,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "not_contradictory" }],
+            "connections": [{ "id": "b", "weight": "3dcccccd" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "not_contradictory" }],
+            "connections": [{ "id": "a", "weight": "3f333333" }],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "embedded-contradict"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 2,
+            "totalSupportLinks": 0,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "conflict" }],
+            "connections": [{ "id": "b", "weight": "3dcccccd" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "contradicts" }],
+            "connections": [{ "id": "a", "weight": "3f333333" }],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "both-markers"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 2,
+            "totalSupportLinks": 0,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "b", "weight": "3dcccccd" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "conflict" }],
+            "connections": [{ "id": "a", "weight": "3f333333" }],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "incoming-conflict-fallback"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "b", "weight": "3dcccccd" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "associative" }],
+            "connections": [{ "id": "a", "weight": "3f333333" }],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "incoming-support-fallback"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 1,
+            "updatedRecords": 1,
+            "volatileRecords": 1
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "reflective" }],
+            "connections": [{ "id": "b", "weight": "3dcccccd" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "causal" }],
+            "connections": [{ "id": "a", "weight": "3f333333" }],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "prefer-outgoing"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 2,
+            "totalSupportLinks": 0,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "conflict" }],
+            "connections": [{ "id": "b", "weight": "3e4ccccd" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x", "y"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "conflict" }],
+            "connections": [{ "id": "a", "weight": "3e4ccccd" }],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x", "y"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "conflict-overrides-shared-tags"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [
+              { "id": "missing", "kind": "causal" },
+              { "id": "unknown", "kind": "associative" }
+            ],
+            "connections": [{ "id": "missing", "weight": "3f800000" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "dangling"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 5,
+              "health": "3e8cb414",
+              "id": "a",
+              "supportMass": 3,
+              "volatility": "3f19999a"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 5,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "00000000",
+            "supportMass": 3,
+            "tags": ["x"],
+            "volatility": "3f19999a"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "causal" }],
+            "connections": [{ "id": "a", "weight": "3f800000" }],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "dead"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 5,
+              "health": "3e8cb414",
+              "id": "a",
+              "supportMass": 3,
+              "volatility": "3f19999a"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 5,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3d4ccccc",
+            "supportMass": 3,
+            "tags": ["x"],
+            "volatility": "3f19999a"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "causal" }],
+            "connections": [{ "id": "a", "weight": "3f800000" }],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "alive-below"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f15c28f",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3f333334"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 5,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3d4ccccd",
+            "supportMass": 3,
+            "tags": ["x"],
+            "volatility": "3f19999a"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "causal" }],
+            "connections": [{ "id": "a", "weight": "3f800000" }],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "alive-equal"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f15c28f",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3f333334"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 5,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3d4cccce",
+            "supportMass": 3,
+            "tags": ["x"],
+            "volatility": "3f19999a"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "causal" }],
+            "connections": [{ "id": "a", "weight": "3f800000" }],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "alive-above"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66664",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "34955554"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "34d55553"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "epsilon-below"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66664",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "34955554"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "34d55554"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "epsilon-first-equal"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66664",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "34955556"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "34d55556"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "epsilon-last-equal"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66664",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "34955556"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 1,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "34d55557"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "epsilon-above"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f60a3d7",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d4ccccc"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f666666",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 1,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 2,
+            "tags": ["x"],
+            "volatility": "3cea0ea0"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 1,
+            "tags": ["x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "volatile-below"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f60a3d7",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d4ccccd"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f666666",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 1,
+            "volatileRecords": 1
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 2,
+            "tags": ["x"],
+            "volatility": "3cea0ea1"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 1,
+            "tags": ["x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "volatile-equal"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f60a3d7",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d4cccce"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f666666",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 1,
+            "volatileRecords": 1
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 2,
+            "tags": ["x"],
+            "volatility": "3cea0ea2"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 1,
+            "tags": ["x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "volatile-above"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "80000000",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 0,
+              "health": "00000000",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "00000001"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "80000000",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "80000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "00000001",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000001"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "signed-zero-and-subnormal"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3e800000",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "3f800000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 1,
+            "volatileRecords": 1
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f800000",
+            "conflictMass": 4294967295,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 4294967295,
+            "tags": [],
+            "volatility": "3f800000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "max-masses"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f666666",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f666666",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 1,
+            "tags": ["x"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 1,
+            "tags": ["x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "name": "unchanged-support"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        },
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f618fc4",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d2c0831"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f618fc4",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3d2c0831"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 0
+          }
+        },
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f63035c",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3cf0d844"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f63035c",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3cf0d844"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 0
+          }
+        },
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f640778",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3ca89763"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f640778",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3ca89763"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 0
+          }
+        },
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f64bd8d",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3c6c0724"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f64bd8d",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3c6c0724"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 0
+          }
+        },
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f653d01",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3c253833"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f653d01",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3c253833"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["x"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 6
+      },
+      "name": "stable-repeat"
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 1,
+              "health": "3eed9349",
+              "id": "a",
+              "supportMass": 3,
+              "volatility": "3ee81512"
+            },
+            {
+              "conflictMass": 2,
+              "health": "3e5272ab",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3e99999a"
+            },
+            {
+              "conflictMass": 3,
+              "health": "00000000",
+              "id": "c",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            },
+            {
+              "conflictMass": 1,
+              "health": "3ec3d70a",
+              "id": "d",
+              "supportMass": 1,
+              "volatility": "3e99999a"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "e",
+              "supportMass": 1,
+              "volatility": "3e99999a"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "f",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 8,
+            "totalSupportLinks": 6,
+            "updatedRecords": 5,
+            "volatileRecords": 5
+          }
+        },
+        {
+          "records": [
+            {
+              "conflictMass": 1,
+              "health": "3f013b3a",
+              "id": "a",
+              "supportMass": 3,
+              "volatility": "3ea27526"
+            },
+            {
+              "conflictMass": 2,
+              "health": "3e5d96db",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3e570a3e"
+            },
+            {
+              "conflictMass": 3,
+              "health": "00000000",
+              "id": "c",
+              "supportMass": 0,
+              "volatility": "3e2c0831"
+            },
+            {
+              "conflictMass": 1,
+              "health": "3ece353f",
+              "id": "d",
+              "supportMass": 1,
+              "volatility": "3e570a3e"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "e",
+              "supportMass": 1,
+              "volatility": "3e570a3e"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "f",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 8,
+            "totalSupportLinks": 6,
+            "updatedRecords": 5,
+            "volatileRecords": 5
+          }
+        },
+        {
+          "records": [
+            {
+              "conflictMass": 1,
+              "health": "3f088abe",
+              "id": "a",
+              "supportMass": 3,
+              "volatility": "3e6370cf"
+            },
+            {
+              "conflictMass": 2,
+              "health": "3e656363",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3e16872b"
+            },
+            {
+              "conflictMass": 3,
+              "health": "00000000",
+              "id": "c",
+              "supportMass": 0,
+              "volatility": "3df0d844"
+            },
+            {
+              "conflictMass": 1,
+              "health": "3ed57732",
+              "id": "d",
+              "supportMass": 1,
+              "volatility": "3e16872b"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "e",
+              "supportMass": 1,
+              "volatility": "3e16872b"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "f",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 8,
+            "totalSupportLinks": 6,
+            "updatedRecords": 5,
+            "volatileRecords": 5
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 3,
+            "connectionTypes": [
+              { "id": "b", "kind": "coactivation" },
+              { "id": "d", "kind": "causal" }
+            ],
+            "connections": [
+              { "id": "b", "weight": "3f333333" },
+              { "id": "d", "weight": "3dcccccd" }
+            ],
+            "id": "a",
+            "level": 3,
+            "semanticType": "decision",
+            "strength": "3f4ccccd",
+            "supportMass": 7,
+            "tags": ["deploy", "safe"],
+            "volatility": "3ebd70a4"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f200000",
+            "conflictMass": 0,
+            "connectionTypes": [
+              { "id": "a", "kind": "coactivation" },
+              { "id": "e", "kind": "conflict" }
+            ],
+            "connections": [
+              { "id": "a", "weight": "3f333333" },
+              { "id": "e", "weight": "3ecccccd" }
+            ],
+            "id": "b",
+            "level": 3,
+            "semanticType": "decision",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["safe", "deploy"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "c",
+            "level": 1,
+            "semanticType": "contradiction",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["safe", "deploy"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "f", "kind": "associative" }],
+            "connections": [{ "id": "f", "weight": "3f666666" }],
+            "id": "d",
+            "level": 4,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["safe"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "00000000",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "conflict" }],
+            "connections": [{ "id": "b", "weight": "3ecccccd" }],
+            "id": "e",
+            "level": 2,
+            "semanticType": "decision",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["deploy"],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 1,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "f",
+            "level": 2,
+            "semanticType": "decision",
+            "strength": "3c23d70a",
+            "supportMass": 0,
+            "tags": ["safe", "deploy"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 3
+      },
+      "name": "mixed"
+    }
+  ],
+  "observations": [
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 1,
+            "updatedRecords": 1,
+            "volatileRecords": 1
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "causal" }],
+            "connections": [{ "id": "a", "weight": "3f333333" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "issue": "UP-084",
+      "name": "self-support",
+      "reflected": { "blockedConflict": 0, "levels": [{ "id": "a", "level": 3 }], "promoted": 1 }
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 1,
+            "totalSupportLinks": 0,
+            "updatedRecords": 1,
+            "volatileRecords": 1
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "conflict" }],
+            "connections": [{ "id": "a", "weight": "3f333333" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "issue": "UP-084",
+      "name": "self-conflict",
+      "reflected": { "blockedConflict": 1, "levels": [{ "id": "a", "level": 2 }], "promoted": 0 }
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 1,
+            "updatedRecords": 1,
+            "volatileRecords": 1
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "a", "weight": "3f333333" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": ["deploy"],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "issue": "UP-084",
+      "name": "self-untyped-tag",
+      "reflected": { "blockedConflict": 0, "levels": [{ "id": "a", "level": 3 }], "promoted": 1 }
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            },
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "b",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 2,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [" \t "],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [" \t "],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "issue": "UP-085",
+      "name": "blank-support",
+      "reflected": {
+        "blockedConflict": 0,
+        "levels": [
+          { "id": "a", "level": 3 },
+          { "id": "b", "level": 3 }
+        ],
+        "promoted": 2
+      }
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 2,
+            "totalSupportLinks": 0,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [" \t "],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "b",
+            "level": 4,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [" \t "],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "issue": "UP-085",
+      "name": "blank-levels",
+      "reflected": {
+        "blockedConflict": 0,
+        "levels": [
+          { "id": "a", "level": 2 },
+          { "id": "b", "level": 4 }
+        ],
+        "promoted": 1
+      }
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f5f7cee",
+              "id": "a",
+              "supportMass": 1,
+              "volatility": "3d75c290"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 1,
+            "totalSupportLinks": 1,
+            "updatedRecords": 2,
+            "volatileRecords": 2
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "associative" }],
+            "connections": [{ "id": "b", "weight": "3f333333" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "conflict" }],
+            "connections": [{ "id": "a", "weight": "3f333333" }],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "issue": "UP-086",
+      "name": "asymmetric-conflict",
+      "reflected": {
+        "blockedConflict": 1,
+        "levels": [
+          { "id": "a", "level": 3 },
+          { "id": "b", "level": 2 }
+        ],
+        "promoted": 1
+      }
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 1,
+            "totalSupportLinks": 0,
+            "updatedRecords": 1,
+            "volatileRecords": 1
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "conflict" }],
+            "connections": [{ "id": "a", "weight": "3f333333" }],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "issue": "UP-086",
+      "name": "incoming-conflict",
+      "reflected": {
+        "blockedConflict": 1,
+        "levels": [
+          { "id": "a", "level": 3 },
+          { "id": "b", "level": 2 }
+        ],
+        "promoted": 1
+      }
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3ee66666",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            },
+            {
+              "conflictMass": 1,
+              "health": "00000000",
+              "id": "b",
+              "supportMass": 0,
+              "volatility": "3e75c290"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 1,
+            "totalSupportLinks": 0,
+            "updatedRecords": 1,
+            "volatileRecords": 1
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "b", "kind": "reflective" }],
+            "connections": [{ "id": "b", "weight": "3f333333" }],
+            "id": "a",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          },
+          {
+            "activationCount": 10,
+            "confidence": "3f666666",
+            "conflictMass": 0,
+            "connectionTypes": [{ "id": "a", "kind": "contradicts" }],
+            "connections": [{ "id": "a", "weight": "3f333333" }],
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "issue": "UP-086",
+      "name": "hidden-conflict",
+      "reflected": {
+        "blockedConflict": 1,
+        "levels": [
+          { "id": "a", "level": 3 },
+          { "id": "b", "level": 2 }
+        ],
+        "promoted": 1
+      }
+    },
+    {
+      "expected": [
+        {
+          "records": [
+            {
+              "conflictMass": 0,
+              "health": "3f000000",
+              "id": "a",
+              "supportMass": 0,
+              "volatility": "00000000"
+            }
+          ],
+          "report": {
+            "totalConflictLinks": 0,
+            "totalSupportLinks": 0,
+            "updatedRecords": 0,
+            "volatileRecords": 0
+          }
+        }
+      ],
+      "input": {
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 10,
+            "confidence": "3f800000",
+            "conflictMass": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "id": "a",
+            "level": 2,
+            "previousConfidence": "00000000",
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "supportMass": 0,
+            "tags": [],
+            "volatility": "00000000"
+          }
+        ],
+        "rounds": 1
+      },
+      "issue": "UP-087",
+      "name": "confidence-flip",
+      "reflected": { "blockedConflict": 0, "levels": [{ "id": "a", "level": 3 }], "promoted": 1 }
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/background_brain.rs:L727-L951",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
