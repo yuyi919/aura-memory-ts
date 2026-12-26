@@ -305,3 +305,28 @@
 - [topology.rs:L383-L406](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/topology.rs#L383-L406) 将两组邻居放进 `HashSet`，再按迭代顺序分别累加各边权的最小值与最大值。每次调用重新建立集合。f32 逐步舍入不满足结合律，故即使图和查询都没变，结果也可能不同。
 - [原版观测与固定顺序样本](../../fixtures/golden/phase-4/topology-order.json)中，两组共同邻居为 `[3,4,5]`，第一组权重全为 1，第二组为 `[1, 2⁻²⁴, 2⁻²⁴]`。两个小数若分别加到 1，会两次舍回 1。若先相加再加 1，则多保留一个最低位。分母都是 3。[固定提交实测](../../scripts/fixtures/README.md#phase-4-内存拓扑) 64 个进程各算 256 次，每个进程都得到两种结果。一次合计 `3eaaaaab` 11,010 次、`3eaaaaac` 5,374 次，次数会随随机遍历变化。
 - [ADR 0044](../adr/0044-ordered-topology.md) 固定按无符号节点 ID 的数值升序累加，每一步保持 f32。对照模块只替换第 389 行的集合类型。[topology.rs:L273-L309](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/topology.rs#L273-L309) 中无顺序承诺的源节点也升序输出，原有向边的登记顺序照常保留。
+
+## UP-039
+
+### 同一个提升度数字传入两个入口会改变因果标签
+
+- [causal.rs:L124-L151](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L124-L151) 直接比较原始提升度和 1。[causal.rs:L188-L222](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L188-L222) 比较模式内归一化提升度和 0.2。[causal.rs:L1163-L1185](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1163-L1185) 将原始值截到 5 后除以 5。字段同名，比例尺不同。
+- [原始观测](../../fixtures/golden/phase-4/causal-evidence.json)中，支持 2、无竞争，传入 0.5 得到 `enables` 和 `causes`。给原始入口传 2.5 后两者相同。单位明确后可以复用原始分类规则。
+- [ADR 0046](../adr/0046-causal-evidence.md) 的接口只收 `normalizedLift`，由评分方转换，拒绝超过 1 的值。对区间内填错的单位无法自动识别。原始标签与可用标签分开核验。
+
+## UP-040
+
+### 一条显式链接可被无关记录推成稳定模式
+
+- [causal.rs:L244-L251](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L244-L251) 和 [causal.rs:L1316-L1321](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1316-L1321) 仍提到支持数门槛，[causal.rs:L1262-L1277](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1262-L1277) 与 [causal.rs:L1284-L1291](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1284-L1291) 却明确让单条显式链接绕过门槛。[causal.rs:L1163-L1185](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1163-L1185) 把同域记录数引入基准概率。信任来源和证据重复性在这里混为一谈。
+- [causal.rs:L1341-L1348](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1341-L1348) 在没有支持也没有竞争时把竞争占比设为零。构造零支持、归一化提升度 0.5、正票 1，原始标签仍为 `causes`，模式被拒绝。TS 拒绝这类自相矛盾的统计输入。
+- [八次独立发现](../../scripts/fixtures/causal-evidence.rs)只给 `r0 → r1` 一条显式边，两记录间隔 1 秒。同域追加三条与其他记录相隔至少 700,000 秒的记录，边数仍为 1。`ExplicitTrusted` 下归一化提升度从 0.4 到 1，强度从 0.57415056 到 0.78415054，`Candidate` 升为 `Stable`。无极性和标为负向都能复现。严格模式始终拒绝。
+- [ADR 0046](../adr/0046-causal-evidence.md) 采用 TASK-5.2 的两条支持下限。信任选项可以改变重复条件与一致性检查，无法以单条边晋级。上游允许单边属于显式设计取舍，风险是把孤例当成可执行依据。
+
+## UP-041
+
+### 没有占优的正向证据也会得到 causes
+
+- [causal.rs:L94-L110](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L94-L110) 和 [causal.rs:L178-L187](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L178-L187) 描述 `causes` 需要正向占优。[causal.rs:L188-L216](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L188-L216) 仅排除负向占优，正负持平就继续比较提升度。[causal.rs:L1072-L1117](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L1072-L1117) 的竞争数来自同一原因的其他显式结果，不能证明移除原因会改变结果。
+- [两次严格模式发现](../../fixtures/golden/phase-4/causal-evidence.json)将两个效果记录归入同一信念，签名相同。两次分别无极性和正负各一。原版都给出 `Stable`、`causes`，强度位值 `3f439dd9`。原始分类入口本身也不查看晋级状态，见 UP-040 中的严格拒绝样本。
+- [ADR 0046](../adr/0046-causal-evidence.md) 保留原始晋级分数和状态。业务接口在正向未占优时不输出 `causes`，拒绝的候选不输出任何强标签。模式稳定程度与因果证明力分开说明。

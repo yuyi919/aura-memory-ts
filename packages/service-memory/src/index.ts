@@ -152,7 +152,12 @@ export {
   countOutcomeSignals,
   type OutcomeClassifier,
 } from "./outcome.ts"
+export { assessCausalEvidence } from "./causal-evidence.ts"
 export type {
+  CausalEvidence,
+  CausalAssessment,
+  CausalEdgeKind,
+  CausalEvidenceMode,
   Outcome,
   OutcomeEvidence,
   OutcomeSignals,

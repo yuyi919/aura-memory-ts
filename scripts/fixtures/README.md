@@ -1245,3 +1245,35 @@ for name in outcome; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 4 因果证据
+
+[生成器](causal-evidence.rs) 对两种公开分类入口分别传入归一化值和对应的原始值。为测试私有判断，只把固定提交的常量、门控、测试模式构造器、决策片段原样摘到临时示例内，不改上游库。合成输入从打分后开始，单独检查每个 f32 边界。观察项用同值异单位对比、零支持分类反例和 10 次真正的 `CausalEngine::discover`。后者还与摘录的原始状态、三个门槛计数交叉核验。运行环境需 Rust 1.86 以上的 `next_up` 与 `next_down`，以仓库固定源码的构建要求为准。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+src="$work/src/causal.rs"
+{
+  echo 'use aura::causal::{CausalPattern, CausalEvidenceMode, CausalState};'
+  sed -n '32,38p;48,50p;1284,1403p;1521,1553p' "$src"
+  echo 'struct Decision { evidence_mode: CausalEvidenceMode }'
+  echo 'impl Decision { fn decide(&self, mut pattern: CausalPattern) -> CausalState {'
+  sed -n '686,687p;704,705p;715,729p' "$src"
+  echo 'pattern.state } }'
+} > "$work/examples/causal-conditions.rs"
+for name in causal-evidence; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```

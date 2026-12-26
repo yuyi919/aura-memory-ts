@@ -965,3 +965,9 @@ const removed = topology.weakenEdge(right, shared, 0.5, 0.1) // 2 条有向边
 ## 结果信号
 
 `parseOutcome` 将元数据键 `outcomeMetadataKey`（`"outcome"`）的值解析为 `"positive"`、`"negative"` 或 `undefined`。将可信内部记录的标签、语义类型和可选元数据值投影给 `recordOutcomeSignals`，批量用 `countOutcomeSignals`。例如 `{ tags: ["consequence-support"], semanticType: "contradiction", metadataOutcome: "negative" }` 得到 `{ positive: 1, negative: 3 }`。同一个标签出现两次就计两次，调用方应另行核对独立证据数量。正文不参与判断，`remember` 保留写入限制。见 [ADR 0045](../../docs/adr/0045-outcome-signals.md)。
+
+## 因果证据
+
+`assessCausalEvidence(input, mode)` 评估单个同域模式的统计快照。由调用方核对证据来源和去重，仅传归一化提升度与强度。默认 `StrictRepeatedWindows` 要求两条显式边或两个时间桶。`TemporalClusterRecovery` 和 `ExplicitTrusted` 必须显式选择，任何模式都至少要两条支持边才能晋级。
+
+`state` 是评分状态，`kind` 可能为空。例如稳定但正负持平的高提升度模式不会得到 `causes`。竞争占比超过 0.5 时拒绝，满足数量和重复条件的只保留 `precedes` 弱提示。标签不证明干预有效，核心不会据此执行动作。参数和原版差异见 [ADR 0046](../../docs/adr/0046-causal-evidence.md)。

@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:57Z'
-updated_date: '2026-12-26T12:44:34Z'
+updated_date: '2026-12-26T13:07:58Z'
 labels:
   - phase-4
   - causal
@@ -40,7 +40,7 @@ ordinal: 24000
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 严格限定同命名空间内因果挖掘，MAX_EDGES_PER_NAMESPACE=5000 与 MAX_TEMPORAL_SUCCESSORS_PER_RECORD=16 生效
-- [ ] #2 support < 2 或反事实比例超限时正确降级或拒绝
+- [x] #2 support < 2 或反事实比例超限时正确降级或拒绝
 - [x] #3 topology 边权上限与 neighbor_mass 位图重叠计算结果与原逻辑一致
 <!-- AC:END -->
 
@@ -59,4 +59,6 @@ ordinal: 24000
 
 <!-- SECTION:NOTES:BEGIN -->
 TASK-5.13 和 TASK-5.14 完成有界边权与邻域计算，明确区分精确集合和近似足迹。继续补结构化极性、因果证据门控与窗口挖掘。宿主磁盘持久化仍未交付。
+
+TASK-5.16 独立完成模式晋级与拦截。严格执行最少两条支持，竞争结果占比超过一半时不得晋级。保留原版单位差异、单链升格和极性持平的实测，见 ADR 0046。仍需基于真实记录计算强度、时间窗口和全域预算，之后再验收完整发现路径。
 <!-- SECTION:NOTES:END -->
