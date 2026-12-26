@@ -1399,6 +1399,349 @@
         "steps": [true, true]
       },
       "name": "surviving-pair-then-archive"
+    },
+    {
+      "expected": [
+        {
+          "archived": 1,
+          "archivedIds": ["support"],
+          "decayed": 4,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "bare",
+                  "id": "bare",
+                  "namespace": "lab",
+                  "tags": ["consequence-refute"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.0
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "mixed",
+                  "id": "mixed",
+                  "namespace": "lab",
+                  "tags": ["consequence-refute", "consequence-support", "consequence-inconclusive"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.009999999776482582
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "strong",
+                  "id": "strong",
+                  "namespace": "lab",
+                  "tags": ["consequence-refute"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.75
+              },
+              "pinned": false,
+              "supersededAt": null
+            }
+          ]
+        },
+        {
+          "archived": 0,
+          "archivedIds": [],
+          "decayed": 0,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "bare",
+                  "id": "bare",
+                  "namespace": "lab",
+                  "tags": ["consequence-refute"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.0
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "mixed",
+                  "id": "mixed",
+                  "namespace": "lab",
+                  "tags": ["consequence-refute", "consequence-support", "consequence-inconclusive"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.009999999776482582
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "strong",
+                  "id": "strong",
+                  "namespace": "lab",
+                  "tags": ["consequence-refute"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.75
+              },
+              "pinned": false,
+              "supersededAt": null
+            }
+          ]
+        },
+        {
+          "archived": 0,
+          "archivedIds": [],
+          "decayed": 3,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "bare",
+                  "id": "bare",
+                  "namespace": "lab",
+                  "tags": ["consequence-refute"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.0
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "mixed",
+                  "id": "mixed",
+                  "namespace": "lab",
+                  "tags": ["consequence-refute", "consequence-support", "consequence-inconclusive"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.009999999776482582
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "strong",
+                  "id": "strong",
+                  "namespace": "lab",
+                  "tags": ["consequence-refute"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.75
+              },
+              "pinned": false,
+              "supersededAt": null
+            }
+          ]
+        },
+        {
+          "archived": 0,
+          "archivedIds": [],
+          "decayed": 3,
+          "records": [
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "bare",
+                  "id": "bare",
+                  "namespace": "lab",
+                  "tags": ["consequence-refute"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.0
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "mixed",
+                  "id": "mixed",
+                  "namespace": "lab",
+                  "tags": ["consequence-refute", "consequence-support", "consequence-inconclusive"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.009999999776482582
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "strong",
+                  "id": "strong",
+                  "namespace": "lab",
+                  "tags": ["consequence-refute"]
+                },
+                "sourceType": "recorded",
+                "strength": 0.75
+              },
+              "pinned": false,
+              "supersededAt": null
+            }
+          ]
+        }
+      ],
+      "input": {
+        "namespace": "lab",
+        "records": [
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "bare",
+                "id": "bare",
+                "namespace": "lab",
+                "tags": ["consequence-refute"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.0
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "mixed",
+                "id": "mixed",
+                "namespace": "lab",
+                "tags": ["consequence-refute", "consequence-support", "consequence-inconclusive"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.009999999776482582
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "strong",
+                "id": "strong",
+                "namespace": "lab",
+                "tags": ["consequence-refute"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.75
+            },
+            "pinned": false,
+            "supersededAt": null
+          },
+          {
+            "archiveProtected": false,
+            "graph": {
+              "activationCount": 0,
+              "connectionTypes": [],
+              "connections": [],
+              "level": 1,
+              "record": {
+                "content": "support",
+                "id": "support",
+                "namespace": "lab",
+                "tags": ["consequence-support"]
+              },
+              "sourceType": "recorded",
+              "strength": 0.009999999776482582
+            },
+            "pinned": false,
+            "supersededAt": null
+          }
+        ],
+        "steps": [true, false, true, true]
+      },
+      "name": "refuted-through-toggles"
     }
   ],
   "schemaVersion": 1,

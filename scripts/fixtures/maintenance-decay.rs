@@ -258,6 +258,18 @@ fn main() {
         &default,
     ));
 
+    cases.push(case(
+        "refuted-through-toggles",
+        vec![
+            node("bare", 0.0, &[REFUTE]),
+            node("mixed", 0.01, &[REFUTE, SUPPORT, DEBT]),
+            node("strong", 0.75, &[REFUTE]),
+            node("support", 0.01, &[SUPPORT]),
+        ],
+        &[true, false, true, true],
+        &default,
+    ));
+
     let fixture = json!({
         "schemaVersion": 1,
         "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f",

@@ -500,7 +500,7 @@ done
 
 ## Phase 3 单域维护衰减
 
-[生成器](maintenance-decay.rs)在独立归档里直接包含固定提交的衰减段。它用原生 `guards::is_archive_protected` 产生宿主输入，以 ID 排序消除散列表枚举差异。每步比较计数、删除名单和保留图，下一步沿用上一步的状态。以配置开关和相邻 `f32` 输入覆盖归档、保护与边清理顺序。
+[生成器](maintenance-decay.rs)在独立归档里直接包含固定提交的衰减段。它用原生 `guards::is_archive_protected` 产生宿主输入，以 ID 排序消除散列表枚举差异。每步比较计数、删除名单和保留图，下一步沿用上一步的状态。以配置开关和相邻 `f32` 输入覆盖归档、保护与边清理顺序。[Phase 3 审查](../../docs/references/phase-3-review.md)增加 `refuted-through-toggles`，未固定的证伪记录在启用、暂停及再次启用后仍保留。当前 12 组共 22 步，累计处理 45 条，归档 16 条。
 
 ```bash
 set -euo pipefail
@@ -544,6 +544,8 @@ cmp "$work/1.json" "$work/full.json"
 
 [反馈生成器](feedback.rs)先调用 `store_temporal` 和 `update`，再交错调用 `feedback`、`feedback_stats`、`recall_at` 和 `recall_as_of`。输入为毫秒数，临时归档的[测试时钟](clocks/mod.rs)改用微秒以支持 62.5 和 187.5 毫秒。除时钟来源外使用固定提交原始代码。`last` 来自 `feedback_last` 元数据。每步读取真实强度、速度、次数、时间和反馈统计，查询步另比较完整分数列表。固定单域单条记录、关闭图扩展和额外时效加分。跨域隔离和双记录共召回另由 TS 边界测试覆盖。
 
+时钟注入会改变同名 crate 的根模块。并发回放其他归档时，共用构建目录可能复用无 `clocks` 的库，引发 `E0432`。此处为两次运行共用一个独立目标目录。
+
 ```bash
 set -euo pipefail
 commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
@@ -563,7 +565,7 @@ sed -n '11100p' "$path.new" | grep -F 'crate::clocks::SystemTime::now()'
 mv "$path.new" "$path"
 cp scripts/fixtures/feedback.rs "$work/examples/"
 for run in 1 2; do
-  CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+  CARGO_TARGET_DIR="$work/target" CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
     --frozen --locked --no-default-features --example feedback \
     > "$work/$run.json" 2> "$work/$run.log" || { cat "$work/$run.log"; exit 1; }
   if grep -F 'failed to close on drop' "$work/$run.log"; then exit 1; fi

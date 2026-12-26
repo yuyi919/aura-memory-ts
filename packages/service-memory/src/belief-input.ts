@@ -68,6 +68,7 @@ function captureGroup(input: unknown) {
 }
 
 // @aura-source src/belief.rs:L1347-L1352
+// @aura-source src/belief.rs:L1379-L1405
 // @aura-source src/record.rs:L286-L303
 // @aura-issue UP-016 (docs/references/upstream-issues.md#up-016)
 function checkedGroup(group: HypothesisInput) {

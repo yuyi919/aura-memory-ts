@@ -79,13 +79,14 @@ const graphRecord = Schema.Struct({ ...Spec.GraphRecord.fields, record })
 export const decodeGraphRecords = Schema.decodeUnknownSync(Schema.Array(graphRecord), {
   onExcessProperty: "error",
 })
-// @aura-source src/record.rs:L41-L64
+// @aura-source src/record.rs:L41-L65
 // @aura-source src/maintenance_service.rs:L97-L144
 export const decodeDecayRecords = Schema.decodeUnknownSync(
   Schema.Array(Schema.Struct({ ...Spec.DecayRecord.fields, graph: graphRecord })),
   { onExcessProperty: "error" },
 )
 // @aura-source src/graph.rs:L228-L236
+// @aura-source src/graph.rs:L296-L304
 export const decodeGraphMutation = Schema.decodeUnknownSync(Spec.GraphMutation, {
   onExcessProperty: "error",
 })
