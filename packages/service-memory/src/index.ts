@@ -167,6 +167,8 @@ export type {
   PolicyOrigin,
   PolicyDiscovery,
   PolicyHint,
+  PolicyReference,
+  PolicyRetraction,
   SurfacedPolicyHint,
 } from "./generated/memory.ts"
 export type {

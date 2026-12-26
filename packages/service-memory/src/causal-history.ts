@@ -5,6 +5,10 @@ import type { CausalTopology } from "./causal-edges.ts"
 import {
   CausalReference,
   CausalRemoval,
+  PolicyReference,
+  type PolicyActionKind,
+  type PolicyHint,
+  type PolicyRetraction,
   type BeliefResolution,
   type CausalDiscovery,
   type CausalEvidenceMode,
@@ -22,9 +26,22 @@ import { selectPolicyHints, policyLimit } from "./policy-surface.ts"
 import { textOf } from "./semantic-words.ts"
 
 const decodeReference = Schema.decodeUnknownSync(CausalReference)
+const decodeTarget = Schema.decodeUnknownSync(PolicyReference)
 const decodeRemoval = Schema.decodeUnknownSync(CausalRemoval, { onExcessProperty: "error" })
 type Source = Omit<CausalInvalidation, "reason" | "invalidatedAt">
-type Veto = { audit: CausalInvalidation; latest: Source }
+type Correction = {
+  latest: Source
+  audit: CausalInvalidation | null
+  withdrawn: Map<PolicyActionKind, PolicyRetraction>
+}
+
+// @aura-source src/policy.rs:L371-L397
+function causalIdOf(hint: PolicyHint) {
+  const [id] = hint.triggerCausalIds
+  if (!id || hint.triggerCausalIds.length !== 1)
+    throw new TypeError("Missing unique policy trigger")
+  return id
+}
 
 function sameIds(a: readonly string[], b: readonly string[]) {
   return a.length === b.length && a.every((id, i) => id === b[i])
@@ -49,7 +66,7 @@ function rememberSource(pattern: CausalPattern): Source {
 export class CausalHistory {
   readonly #namespace: string
   #current = new Map<string, Source>()
-  readonly #invalid = new Map<string, Veto>()
+  readonly #corrections = new Map<string, Correction>()
   #mode: CausalEvidenceMode = "StrictRepeatedWindows"
   #busy = false
 
@@ -86,10 +103,10 @@ export class CausalHistory {
       const next = new Map<string, Source>()
       const patterns = found.patterns.filter((pattern) => {
         const { id, key } = pattern
-        const previous = this.#invalid.get(id)?.latest ?? this.#current.get(id)
+        const previous = this.#corrections.get(id)?.latest ?? this.#current.get(id)
         if (previous && key !== previous.key) throw new TypeError("Causal pattern ID collision")
         next.set(id, rememberSource(pattern))
-        return !this.#invalid.has(id)
+        return !this.#corrections.get(id)?.audit
       })
       // @aura-source src/causal.rs:L733-L786
       // @aura-issue UP-054 (docs/references/upstream-issues.md#up-054)
@@ -99,8 +116,8 @@ export class CausalHistory {
           : { ...found, patterns, ...summarizeCausalPatterns(patterns) }
       // @aura-source src/causal.rs:L693-L700
       for (const [id, source] of next) {
-        const veto = this.#invalid.get(id)
-        if (veto) veto.latest = source
+        const correction = this.#corrections.get(id)
+        if (correction) correction.latest = source
       }
       this.#current = next
       this.#mode = found.mode
@@ -115,28 +132,32 @@ export class CausalHistory {
     topology: CausalTopology | undefined,
     view: "audit" | "surface",
   ): PolicyDiscovery {
-    return this.#update(() => {
-      const snapshot = readPolicyInput(input, this.#mode, topology)
-      this.#checkScope(snapshot.namespace)
-      if (snapshot.patterns.length !== this.#current.size)
-        throw new TypeError("Refresh causal discovery before requesting hints")
-      const active = snapshot.patterns.filter((p) => {
-        const source = this.#current.get(p.id)
-        if (
-          !source ||
-          source.key !== p.key ||
-          !sameIds(p.causeRecordIds, source.causeRecordIds) ||
-          !sameIds(p.effectRecordIds, source.effectRecordIds)
-        )
-          throw new TypeError("Mismatched causal sources for policy")
-        return !this.#invalid.has(p.id)
-      })
-      return buildPolicyHints(snapshot, active, view)
+    const snapshot = readPolicyInput(input, this.#mode, topology)
+    this.#checkScope(snapshot.namespace)
+    if (snapshot.patterns.length !== this.#current.size)
+      throw new TypeError("Refresh causal discovery before requesting hints")
+    const active = snapshot.patterns.filter((p) => {
+      const source = this.#current.get(p.id)
+      if (
+        !source ||
+        source.key !== p.key ||
+        !sameIds(p.causeRecordIds, source.causeRecordIds) ||
+        !sameIds(p.effectRecordIds, source.effectRecordIds)
+      )
+        throw new TypeError("Mismatched causal sources for policy")
+      return !this.#corrections.get(p.id)?.audit
+    })
+    // @aura-issue UP-065 (docs/references/upstream-issues.md#up-065)
+    return buildPolicyHints(snapshot, active, view, (hint) => {
+      const withdrawn = this.#corrections.get(causalIdOf(hint))?.withdrawn.get(hint.actionKind)
+      if (withdrawn && (withdrawn.key !== hint.key || withdrawn.id !== hint.id))
+        throw new TypeError("Inconsistent policy identity")
+      return !withdrawn
     })
   }
 
   policyHints(input: PolicyInput, topology?: CausalTopology): PolicyDiscovery {
-    return this.#policies(input, topology, "audit")
+    return this.#update(() => this.#policies(input, topology, "audit"))
   }
 
   // @aura-source src/epistemic_runtime.rs:L811-L817
@@ -147,20 +168,69 @@ export class CausalHistory {
     topology?: CausalTopology,
   ): readonly SurfacedPolicyHint[] {
     if (!Number.isSafeInteger(limit) || limit < 0) throw new RangeError("Invalid policy limit")
-    const { hints } = this.#policies(input, topology, "surface")
-    return selectPolicyHints(hints, this.#namespace, limit)
+    return this.#update(() => {
+      const { hints } = this.#policies(input, topology, "surface")
+      return selectPolicyHints(hints, this.#namespace, limit)
+    })
+  }
+
+  // @aura-source src/policy.rs:L254-L261
+  // @aura-source src/aura.rs:L9636-L9659
+  // @aura-issue UP-065 (docs/references/upstream-issues.md#up-065)
+  retractPolicyHint(
+    input: PolicyInput,
+    target: PolicyReference,
+    reason = "manual_retraction",
+    topology?: CausalTopology,
+  ): boolean {
+    return this.#update(() => {
+      const { namespace, id, key, lastUpdated } = decodeTarget(captureFields(target))
+      this.#checkScope(namespace)
+      if (!validId(textOf(reason))) throw new TypeError("Invalid policy correction")
+      const { hints } = this.#policies(input, topology, "audit")
+      const hint = hints.find((h) => h.id === id && h.key === key && h.lastUpdated === lastUpdated)
+      if (!hint) return false
+      const causalId = causalIdOf(hint)
+      const latest = this.#current.get(causalId)
+      if (!latest) throw new TypeError("Missing policy source")
+      const prior = this.#corrections.get(causalId)
+      const withdrawn = prior?.withdrawn ?? new Map<PolicyActionKind, PolicyRetraction>()
+      const { actionKind } = hint
+      withdrawn.set(
+        actionKind,
+        Object.freeze({
+          namespace,
+          id,
+          key,
+          causalId,
+          actionKind,
+          retractedAt: lastUpdated,
+          reason,
+        }),
+      )
+      this.#corrections.set(causalId, { latest, audit: prior?.audit ?? null, withdrawn })
+      return true
+    })
+  }
+
+  policyRetractions(): readonly PolicyRetraction[] {
+    return [...this.#corrections.values()]
+      .flatMap((c) => [...c.withdrawn.values()])
+      .sort((a, b) => compareUtf8(a.key, b.key))
   }
 
   active(): readonly CausalReference[] {
     const current: CausalReference[] = []
     for (const { namespace, id, key } of this.#current.values()) {
-      if (!this.#invalid.has(id)) current.push({ namespace, id, key })
+      if (!this.#corrections.get(id)?.audit) current.push({ namespace, id, key })
     }
     return current
   }
 
   invalidations(): readonly CausalInvalidation[] {
-    return [...this.#invalid.values()].map((v) => v.audit).sort((a, b) => compareUtf8(a.key, b.key))
+    return [...this.#corrections.values()]
+      .flatMap((v) => v.audit ?? [])
+      .sort((a, b) => compareUtf8(a.key, b.key))
   }
 
   // @aura-source src/causal.rs:L533-L552
@@ -171,14 +241,15 @@ export class CausalHistory {
       this.#checkScope(namespace)
       if (!Number.isFinite(at) || at < 0 || !validId(textOf(reason)))
         throw new TypeError("Invalid causal correction")
-      const prior = this.#invalid.get(id)
+      const prior = this.#corrections.get(id)
       const source = prior?.audit ?? this.#current.get(id)
       if (!source || source.key !== key) return false
-      if (prior && at < prior.audit.invalidatedAt)
+      if (prior?.audit && at < prior.audit.invalidatedAt)
         throw new RangeError("Out-of-order causal correction")
-      this.#invalid.set(id, {
+      this.#corrections.set(id, {
         audit: Object.freeze({ ...source, reason, invalidatedAt: at }),
         latest: prior?.latest ?? source,
+        withdrawn: prior?.withdrawn ?? new Map(),
       })
       return true
     })
@@ -210,12 +281,12 @@ export class CausalHistory {
           removed.add(source.id)
       }
       this.#current.forEach(collect)
-      for (const veto of this.#invalid.values()) {
-        collect(veto.latest)
-        const { audit } = veto
-        if (removed.has(audit.id)) continue
+      for (const correction of this.#corrections.values()) {
+        collect(correction.latest)
+        const { audit } = correction
+        if (!audit || removed.has(audit.id)) continue
         if (audit.causeRecordIds.includes(recordId) || audit.effectRecordIds.includes(recordId)) {
-          veto.audit = Object.freeze({
+          correction.audit = Object.freeze({
             ...audit,
             causeRecordIds: Object.freeze(audit.causeRecordIds.filter((id) => id !== recordId)),
             effectRecordIds: Object.freeze(audit.effectRecordIds.filter((id) => id !== recordId)),
@@ -224,7 +295,7 @@ export class CausalHistory {
       }
       for (const id of removed) {
         this.#current.delete(id)
-        this.#invalid.delete(id)
+        this.#corrections.delete(id)
       }
       return [...removed].sort(compareUtf8)
     })

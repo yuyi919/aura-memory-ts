@@ -1,91 +1,8 @@
 import { expect, test } from "vite-plus/test"
 import policyView from "../../../fixtures/golden/phase-4/policy-presentation.json" with { type: "json" }
-import {
-  CausalHistory,
-  resolveBelief,
-  type PolicyInput,
-  type PolicyOrigin,
-  type CausalRecord,
-  type CausalLinks,
-  type SurfacedPolicyHint,
-} from "../src/index.ts"
+import { CausalHistory, type SurfacedPolicyHint } from "../src/index.ts"
 import { f32Hex } from "./float-fixture.ts"
-
-function domainTag(layout: string, i: number, suffix: string): string {
-  switch (layout) {
-    case "single":
-    case "identical":
-      return "deploy"
-    case "long":
-      return "🔧".repeat(220) + i
-    case "distinct":
-      return "d" + suffix
-    case "batches":
-      return "d" + Math.floor(i / 4)
-    case "full":
-      return i < 4 ? "part' in domain [d" : "d"
-    default:
-      throw new Error("Unknown presentation layout")
-  }
-}
-
-function presentation(count: number, layout: string): PolicyInput {
-  const at = 800000,
-    namespace = "one"
-  const records: CausalRecord[] = [],
-    links: CausalLinks[] = [],
-    origins: PolicyOrigin[] = []
-  const beliefs = Array.from({ length: count }, (_, i) => {
-    const suffix = String(i).padStart(2, "0")
-    const tag = domainTag(layout, i, suffix)
-    const cause = "c" + suffix
-    const effects = ["e" + suffix + "-0", "e" + suffix + "-1"]
-    function endpoint(beliefId: string, ids: string[], effect: boolean) {
-      const evidence = ids.map((id) => {
-        const createdAt = effect ? at : 0
-        const text =
-          layout === "full" && i === 4
-            ? "inspect 03' in domain [part"
-            : layout === "long" || layout === "identical"
-              ? "inspect"
-              : "inspect " + suffix
-        records.push({
-          id,
-          namespace,
-          createdAt,
-          content: effect ? "observed" : text,
-          semanticType: "event",
-          strength: 0.5,
-          tags: [effect ? "outcome" : tag],
-          ...(effect ? { metadataOutcome: layout === "long" ? "negative" : "positive" } : {}),
-        })
-        origins.push({
-          id,
-          namespace,
-          sourceType: !effect && layout === "long" ? "generated" : "recorded",
-          confidence: 1,
-        })
-        if (effect)
-          links.push({
-            recordId: id,
-            namespace,
-            causedById: cause,
-            connections: [],
-            connectionTypes: [],
-          })
-        return { id, namespace, createdAt, confidence: 1, supportMass: 0, conflictMass: 0 }
-      })
-      return resolveBelief({
-        group: { namespace, beliefId, at, evidence },
-        contradictions: [],
-        opposingIds: [],
-        previous: null,
-      })
-    }
-    return [endpoint("C" + suffix, [cause], false), endpoint("E" + suffix, effects, true)]
-  }).flat()
-  return { at, window: { namespace, records, links }, origins, beliefs, concepts: [] }
-}
+import { presentation, policyLedger } from "./policy-scenario.ts"
 
 function projectView(h: SurfacedPolicyHint) {
   expect(h.namespace).toBe("one")
@@ -105,12 +22,6 @@ function projectView(h: SurfacedPolicyHint) {
     riskHex: f32Hex(h.riskScore),
     policyHex: f32Hex(h.policyStrength),
   }
-}
-
-function policyLedger(input: PolicyInput) {
-  const ledger = new CausalHistory(input.window.namespace)
-  ledger.discover(input.window, input.beliefs)
-  return ledger
 }
 
 for (const {

@@ -1498,3 +1498,27 @@ for name in policy-surface policy-presentation; do
 done
 pnpm exec vp test run policy-surface policy-presentation
 ```
+
+## Phase 4 策略撤回
+
+`policy-retraction` 用原始 `PolicyEngine::retract_hint` 依次删除初始完整键排序后的指定下标。重复下标仍引用原提示，越界尝试未知 ID。逐步导出审计身份和公开展示顺序，最终保存至独立临时目录再重开。`policy-rebuild` 在撤回重开后额外执行一次相同证据的发现，部分样本先经过空轮。两者直接调用未改动的 Rust，后者保留 [UP-065](../../docs/references/upstream-issues.md#up-065) 观测。TS 只比对内存行为。
+
+```sh
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in policy-retraction policy-rebuild; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run policy-retraction
+```

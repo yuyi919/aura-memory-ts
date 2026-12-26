@@ -1,0 +1,92 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "actionKind": "Prefer",
+        "before": ["p-f20df5232b47a7db"],
+        "immediate": [],
+        "key": "one:prefer:one:C00→E00",
+        "policyHex": "3f6adda5",
+        "rebuilt": ["p-f20df5232b47a7db"],
+        "removed": true,
+        "reopened": [],
+        "sameKey": true,
+        "sameScore": true
+      },
+      "input": { "gap": false, "kind": "positive" },
+      "issue": "UP-065",
+      "name": "positive-direct"
+    },
+    {
+      "expected": {
+        "actionKind": "Prefer",
+        "before": ["p-f20df5232b47a7db"],
+        "immediate": [],
+        "key": "one:prefer:one:C00→E00",
+        "policyHex": "3f6adda5",
+        "rebuilt": ["p-f20df5232b47a7db"],
+        "removed": true,
+        "reopened": [],
+        "sameKey": true,
+        "sameScore": true
+      },
+      "input": { "gap": true, "kind": "positive" },
+      "issue": "UP-065",
+      "name": "positive-gap"
+    },
+    {
+      "expected": {
+        "actionKind": "Avoid",
+        "before": ["p-a09c6fdf4028337"],
+        "immediate": [],
+        "key": "one:avoid:one:C00→E00",
+        "policyHex": "3f6adda5",
+        "rebuilt": ["p-a09c6fdf4028337"],
+        "removed": true,
+        "reopened": [],
+        "sameKey": true,
+        "sameScore": true
+      },
+      "input": { "gap": false, "kind": "negative" },
+      "issue": "UP-065",
+      "name": "negative-direct"
+    },
+    {
+      "expected": {
+        "actionKind": "Warn",
+        "before": ["p-908e80485264dbfc"],
+        "immediate": [],
+        "key": "one:warn:one:C00→E00",
+        "policyHex": "3f6adda5",
+        "rebuilt": ["p-908e80485264dbfc"],
+        "removed": true,
+        "reopened": [],
+        "sameKey": true,
+        "sameScore": true
+      },
+      "input": { "gap": true, "kind": "neutral" },
+      "issue": "UP-065",
+      "name": "neutral-gap"
+    },
+    {
+      "expected": {
+        "actionKind": "VerifyFirst",
+        "before": ["p-f5443716d7a2f31d"],
+        "immediate": [],
+        "key": "one:verify:one:C00→E00",
+        "policyHex": "3f6adda5",
+        "rebuilt": ["p-f5443716d7a2f31d"],
+        "removed": true,
+        "reopened": [],
+        "sameKey": true,
+        "sameScore": true
+      },
+      "input": { "gap": true, "kind": "untrusted" },
+      "issue": "UP-065",
+      "name": "untrusted-gap"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/policy.rs:L254-L280",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
