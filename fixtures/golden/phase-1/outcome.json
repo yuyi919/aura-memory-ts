@@ -1,0 +1,266 @@
+{
+  "batches": [
+    {
+      "expected": {
+        "negative": 0,
+        "positive": 0
+      },
+      "input": []
+    },
+    {
+      "expected": {
+        "negative": 0,
+        "positive": 0
+      },
+      "input": [0, 1]
+    },
+    {
+      "expected": {
+        "negative": 1,
+        "positive": 1
+      },
+      "input": [2, 3]
+    },
+    {
+      "expected": {
+        "negative": 11,
+        "positive": 4
+      },
+      "input": [10, 11, 10]
+    },
+    {
+      "expected": {
+        "negative": 14,
+        "positive": 6
+      },
+      "input": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    }
+  ],
+  "cases": [
+    {
+      "expected": {
+        "negative": 0,
+        "positive": 0
+      },
+      "input": {
+        "semanticType": "fact",
+        "tags": ["outage", "failure"]
+      },
+      "name": "text only",
+      "text": "Після релізу платежі лежали дві години"
+    },
+    {
+      "expected": {
+        "negative": 0,
+        "positive": 0
+      },
+      "input": {
+        "semanticType": "positive",
+        "tags": ["positive", "supports"]
+      },
+      "name": "keywords",
+      "text": "SUCCESS, OK"
+    },
+    {
+      "expected": {
+        "negative": 0,
+        "positive": 1
+      },
+      "input": {
+        "semanticType": "fact",
+        "tags": ["consequence-support"]
+      },
+      "name": "support",
+      "text": "失败"
+    },
+    {
+      "expected": {
+        "negative": 1,
+        "positive": 0
+      },
+      "input": {
+        "semanticType": "fact",
+        "tags": ["consequence-refute"]
+      },
+      "name": "refute",
+      "text": "成功"
+    },
+    {
+      "expected": {
+        "negative": 0,
+        "positive": 1
+      },
+      "input": {
+        "metadataOutcome": "PosITive ",
+        "semanticType": "",
+        "tags": []
+      },
+      "name": "metadata positive",
+      "text": ""
+    },
+    {
+      "expected": {
+        "negative": 1,
+        "positive": 0
+      },
+      "input": {
+        "metadataOutcome": "Negative",
+        "semanticType": "",
+        "tags": []
+      },
+      "name": "metadata negative",
+      "text": ""
+    },
+    {
+      "expected": {
+        "negative": 0,
+        "positive": 0
+      },
+      "input": {
+        "metadataOutcome": "no",
+        "semanticType": "",
+        "tags": []
+      },
+      "name": "metadata invalid",
+      "text": ""
+    },
+    {
+      "expected": {
+        "negative": 2,
+        "positive": 0
+      },
+      "input": {
+        "semanticType": "contradiction",
+        "tags": []
+      },
+      "name": "contradiction",
+      "text": ""
+    },
+    {
+      "expected": {
+        "negative": 0,
+        "positive": 0
+      },
+      "input": {
+        "metadataOutcome": "﻿negative",
+        "semanticType": "Contradiction",
+        "tags": ["Consequence-support", "consequence-refute "]
+      },
+      "name": "no folding",
+      "text": ""
+    },
+    {
+      "expected": {
+        "negative": 2,
+        "positive": 2
+      },
+      "input": {
+        "semanticType": "fact",
+        "tags": [
+          "consequence-support",
+          "consequence-support",
+          "consequence-refute",
+          "consequence-refute"
+        ]
+      },
+      "name": "duplicates",
+      "text": ""
+    },
+    {
+      "expected": {
+        "negative": 3,
+        "positive": 2
+      },
+      "input": {
+        "metadataOutcome": "positive",
+        "semanticType": "contradiction",
+        "tags": ["consequence-refute", "consequence-support"]
+      },
+      "name": "conflict",
+      "text": ""
+    },
+    {
+      "expected": {
+        "negative": 5,
+        "positive": 0
+      },
+      "input": {
+        "metadataOutcome": "negative",
+        "semanticType": "contradiction",
+        "tags": ["consequence-refute", "consequence-refute"]
+      },
+      "name": "stacked",
+      "text": ""
+    }
+  ],
+  "metadataKey": "outcome",
+  "parse": [
+    {
+      "expected": "positive",
+      "input": "positive"
+    },
+    {
+      "expected": "negative",
+      "input": "negative"
+    },
+    {
+      "expected": "negative",
+      "input": " NEGATIVE\t"
+    },
+    {
+      "expected": "positive",
+      "input": "PoSiTive "
+    },
+    {
+      "expected": "negative",
+      "input": "\u000b NEGATIVE　"
+    },
+    {
+      "expected": null,
+      "input": "﻿positive"
+    },
+    {
+      "expected": null,
+      "input": "negative​"
+    },
+    {
+      "expected": null,
+      "input": "positive\u0000"
+    },
+    {
+      "expected": null,
+      "input": "poſitive"
+    },
+    {
+      "expected": null,
+      "input": "negatİve"
+    },
+    {
+      "expected": null,
+      "input": "pos itive"
+    },
+    {
+      "expected": null,
+      "input": ""
+    },
+    {
+      "expected": null,
+      "input": "+1"
+    },
+    {
+      "expected": null,
+      "input": "failure"
+    },
+    {
+      "expected": null,
+      "input": "constructor"
+    },
+    {
+      "expected": null,
+      "input": "支持"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/outcome.rs:L19-L82",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

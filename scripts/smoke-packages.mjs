@@ -270,6 +270,12 @@ try {
     assert.equal(topology.weakenEdge(3n,2n,0.25,0.5),2)
     assert.throws(()=>topology.mergeNodes(1n,3n))
     assert.equal(topology.edgeWeight(1n,2n),1)
+    import { countOutcomeSignals, recordOutcomeSignals, parseOutcome, outcomeMetadataKey } from ${memory}
+    assert.equal(outcomeMetadataKey,"outcome")
+    assert.equal(parseOutcome(" Positive "),"positive")
+    const evidenceRow={tags:["consequence-support"],semanticType:"contradiction"}
+    assert.deepEqual(recordOutcomeSignals(evidenceRow),{positive:1,negative:2})
+    assert.deepEqual(countOutcomeSignals([evidenceRow,evidenceRow]),{positive:2,negative:4})
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -603,6 +609,14 @@ try {
     const strength:number|undefined=topology.edgeWeight(0n,recordNode)
     // @ts-expect-error topology IDs require bigint
     topology.removeNode(0)
+    import { countOutcomeSignals, parseOutcome, type OutcomeClassifier, type OutcomeEvidence, type OutcomeSignals } from ${memory}
+    const classifyOutcome:OutcomeClassifier=parseOutcome
+    const outcomeRow:OutcomeEvidence={tags:[],semanticType:"fact",metadataOutcome:"positive"}
+    const outcomeCounts:OutcomeSignals=countOutcomeSignals([outcomeRow])
+    // @ts-expect-error optional metadata must be absent or a string
+    countOutcomeSignals([{...outcomeRow,metadataOutcome:undefined}])
+    // @ts-expect-error polarity must be a supported literal
+    const unknownOutcome:OutcomeClassifier=()=>"failure"
     // @ts-expect-error edge snapshots are read-only
     if(links[0]) links[0].weight=1
     // @ts-expect-error require an explicit world verdict even when consensus is strong
@@ -750,6 +764,9 @@ try {
       topology.connectBidirectional(1n,2n,0.25)
       topology.connectBidirectional(2n,3n,0.5)
       if(topology.weightedNeighborOverlap(1n,3n)!==0.5) throw new Error("weighted neighbor overlap")
+      import { countOutcomeSignals } from ${memory}
+      if(countOutcomeSignals([{tags:["consequence-refute"],semanticType:"contradiction"}]).negative!==3)
+        throw new Error("outcome signals")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")

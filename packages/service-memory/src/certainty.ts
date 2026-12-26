@@ -1,10 +1,11 @@
 // @aura-source src/certainty.rs:L24-L33
+import { asciiLabel } from "./ascii-label.ts"
 import { lower, termPattern } from "./generated/lexical-unicode.ts"
 import type { ClaimAssessment, ClaimCertainty } from "./generated/memory.ts"
 
 export function parseClaimCertainty(name: string): ClaimCertainty | undefined {
   if (typeof name !== "string") return
-  const label = /^\p{White_Space}*([A-Za-z]+)\p{White_Space}*$/u.exec(name)?.[1]?.toLowerCase()
+  const label = asciiLabel(name)
   switch (label) {
     case "asserted":
     case "hedged":

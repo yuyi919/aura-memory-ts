@@ -145,7 +145,17 @@ export {
   inspectGeneratedClaim,
   compareExperienceClaim,
 } from "./experience.ts"
+export {
+  outcomeMetadataKey,
+  parseOutcome,
+  recordOutcomeSignals,
+  countOutcomeSignals,
+  type OutcomeClassifier,
+} from "./outcome.ts"
 export type {
+  Outcome,
+  OutcomeEvidence,
+  OutcomeSignals,
   ExperienceSource,
   GeneratedClaimInput,
   GeneratedClaimAssessment,

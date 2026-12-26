@@ -707,6 +707,22 @@ export const SemanticExpansion = Schema.Struct({
 });
 export type SemanticExpansion = typeof SemanticExpansion.Type;
 
+export const Outcome = Schema.Literals(["positive", "negative"]);
+export type Outcome = typeof Outcome.Type;
+
+export const OutcomeEvidence = Schema.Struct({
+  tags: Schema.Array(Schema.String),
+  semanticType: Schema.String,
+  metadataOutcome: Schema.optionalKey(Schema.String),
+});
+export type OutcomeEvidence = typeof OutcomeEvidence.Type;
+
+export const OutcomeSignals = Schema.Struct({
+  positive: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+  negative: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(9007199254740991)),
+});
+export type OutcomeSignals = typeof OutcomeSignals.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 
