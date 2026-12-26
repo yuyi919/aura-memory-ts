@@ -22,6 +22,7 @@ try {
 
 - 使用 `MemoryLive`、`Bm25Memory`、`MiniSearchMemory` 或 `MultiSignalMemory` 时，`InMemoryStorage` 为每个客户端分配独立的 Map。每个实例可重复查询。相同命名空间下重复 ID 会收到 `StorageError`，原记录保留。数据只在当前实例中可用，没有持久化。`namespace` 按字符串精确匹配，调用方负责鉴权。
 - `id`、`namespace`、`content` 和 `query` 要求有非空白文本。拒绝未配对代理码元和额外字段。`validFrom`、`validUntil` 可省略，显式 `null` 或 `undefined` 会失败。时间均为有限 Unix 秒，`at` 由调用方指定，有效区间左闭右开。
+- `pinned` 接受显式布尔值，未提供时保留未知状态，不从级别推断。旧记录在确认固定指令前不会进入默认合并。
 - `tags` 是可选的只读字符串数组。外部写入按原数组计数，最多 50 项。保留顺序、重复、大小写和空字符串。拒绝 `consequence-unit`、`consequence-support`、`consequence-refute`、`consequence-inconclusive`。错误信息中的 `capture_consequence()` 是 Rust 的内部采集入口。
 - `recall` 只搜索同域有效记录。默认仅查正文。`limit` 为 1 到 100 的整数。默认 BM25 仅匹配完整词，`ERR_AUTH_431` 保持为一个词。连续汉字不自动分词。BM25 在每个算法实例内维护最近一次可见集合的倒排索引，复用未变正文的词频。每次请求仍需扫描读到的记录。MiniSearch 按请求重建。见 [ADR 0011](../../docs/adr/0011-scoped-lexical-index.md)。
 - `contextCapsule` 重新召回，再按得分顺序装入条目。预算为 1 到 32768 的整数，实际估算不会超预算。剩余 24 或更少时停止。`omittedCount` 仅包含本次限量召回中未装入的记录。截断的条目标记 `truncated`，不会改写原文。这是上游标量估算，模型实际消耗可能不同。
@@ -416,7 +417,7 @@ import { previewMemoryDecay, type GraphRecord } from "@aura-memory/service-memor
 function preview(graphs: readonly GraphRecord[]) {
   const rows = graphs.map((graph) => ({
     graph,
-    pinned: false,
+    pinned: graph.record.pinned ?? true,
     supersededAt: null,
     archiveProtected: graph.record.tags?.includes("vault") ?? false,
   }))
@@ -544,7 +545,7 @@ console.log(
 
 ## 替换存储
 
-`createMemory(Layer.merge(storage, Bm25Algorithm))` 可接收自定义 `Storage` Layer。`save` 必填，须原样保存可选标签。不支持的适配器应在含标签记录写入前返回 `StorageError`。`read` 与 `save` 返回的记录由适配器保证有效，来自外部的数据应先用 `decodeRecord` 校验，校验失败映射为 `StorageError`。另提供以下至少一个方法。所有方法都必须返回 Effect。适配器负责用 `Effect.try` 或 `Effect.tryPromise` 把驱动异常映射为 `StorageError`。
+`createMemory(Layer.merge(storage, Bm25Algorithm))` 可接收自定义 `Storage` Layer。`save` 必填，须原样保存可选标签以及 `pinned` 的缺失、显式假和真。写入与返回应使用同一次解码的快照。不支持这些字段的适配器应在写入含相应字段的记录前返回 `StorageError`。`read` 与 `save` 返回的记录由适配器保证有效，来自外部的数据应先用 `decodeRecord` 校验，校验失败映射为 `StorageError`。另提供以下至少一个方法。所有方法都必须返回 Effect。适配器负责用 `Effect.try` 或 `Effect.tryPromise` 把驱动异常映射为 `StorageError`。
 
 | 能力              | 约定                                                                                                                                                                                                                     |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

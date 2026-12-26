@@ -17,7 +17,7 @@ function decoder<S extends Schema.Constraint>(schema: S, reason: string) {
 }
 
 // @aura-source src/record.rs:L305-L325
-const record = Spec.MemoryRecord.check(
+const recordShape = Spec.MemoryRecord.check(
   Schema.makeFilter(
     ({ tags }) =>
       !tags || tags.every((tag) => !/[\ud800-\udfff]/u.test(tag)) || "Malformed Unicode tag",
@@ -35,8 +35,28 @@ const record = Spec.MemoryRecord.check(
       "validFrom must precede validUntil",
   ),
 )
+// @aura-source src/record.rs:L40-L45
+// @aura-issue UP-004 (docs/references/upstream-issues.md#up-004)
+const record = Schema.Unknown.check(
+  Schema.makeFilter(
+    (input) =>
+      typeof input !== "object" ||
+      input === null ||
+      !("pinned" in input) ||
+      Object.hasOwn(input, "pinned") ||
+      "Expected an explicit pin",
+  ),
+).pipe(Schema.decodeTo(recordShape))
 export type MemoryRecord = Spec.MemoryRecord
-export const decodeRecord = decoder(record, "Invalid record, text or validity interval")
+const parseRecord = Schema.decodeUnknownSync(record, { onExcessProperty: "error" })
+export function decodeRecord(input: unknown): Effect.Effect<MemoryRecord, InputError> {
+  // Capture the caller's fields before a storage layer can suspend.
+  try {
+    return Effect.succeed(parseRecord(input))
+  } catch {
+    return Effect.fail(new InputError({ reason: "Invalid record, text or validity interval" }))
+  }
+}
 
 // @aura-source src/record.rs:L35-L51
 // @aura-source src/record.rs:L93-L139
