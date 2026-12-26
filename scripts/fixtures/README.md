@@ -1189,3 +1189,36 @@ pnpm exec vp test run topology-id neighbor
 ```
 
 20 个字符串覆盖 1 至 4 字节编码、组合形式、空输入、内嵌零和 UTF-16 代理区两侧。邻域文件有 18 组明确输入，另含两种各 11 组的 `series`，每组在两种语言中先验证两侧共 `2 × count` 个不同 ID。`sequence` 使用 `[0, count)` 和 `[2000, 2000 + count)`。`record` 对同一范围的 i 分别映射 `lab-a-i`、`lab-b-i`。这些均为可比样本，近似重叠的限制见 [UP-037](../../docs/references/upstream-issues.md#up-037)。
+
+## Phase 4 内存拓扑
+
+`topology-graph` 直接调用未改动的公开 `Topology`。20 组共 116 步，30 步返回错误。`a`、`b` 是节点 ID，`x` 表示权重、增减量或衰减率，`y` 为剪枝阈值。未使用的槽为零。权重和分数为原始 f32 的 8 位十六进制，节点为带 `0x` 的 16 位十六进制。按数值排序源 ID 和去重邻居，保留原始边顺序。
+
+`topology-order` 另取固定源码内存部分的前 585 行，唯一变动是将第 389 行用于加权累加的 `HashSet` 换成 `BTreeSet`。宽度、权重处理和舍入不变。7 组为该顺序下的期望，1 组另存未修改公开库重复执行观察到的两种位值。[UP-038](../../docs/references/upstream-issues.md#up-038) 的探针每次执行同一张图 256 次，JSON 按位值汇总，频次不作常量断言。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+test "$(sed -n '389p' "$work/src/topology.rs")" = '        let mut union_keys: HashSet<NodeId> = HashSet::new();'
+sed -n '1,585p' "$work/src/topology.rs" | sed \
+  '389s/HashSet/std::collections::BTreeSet/g' > "$work/examples/ordered-topology.rs"
+for name in topology-graph topology-order; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+for run in $(seq 1 64); do
+  "${CARGO_TARGET_DIR:-$work/target}/debug/examples/topology-order" --probe
+done
+pnpm run build:packages
+pnpm exec vp test run topology neighbor
+```

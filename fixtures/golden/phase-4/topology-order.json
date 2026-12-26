@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "expected": { "weightedHex": "3eaaaaab" },
+      "input": {
+        "neighbors": [
+          { "id": "0x0000000000000003", "left": "3f800000", "right": "3f800000" },
+          { "id": "0x0000000000000004", "left": "3f800000", "right": "33800000" },
+          { "id": "0x0000000000000005", "left": "3f800000", "right": "33800000" }
+        ]
+      },
+      "name": "large-first"
+    },
+    {
+      "expected": { "weightedHex": "3eaaaaab" },
+      "input": {
+        "neighbors": [
+          { "id": "0x0000000000000005", "left": "3f800000", "right": "33800000" },
+          { "id": "0x0000000000000004", "left": "3f800000", "right": "33800000" },
+          { "id": "0x0000000000000003", "left": "3f800000", "right": "3f800000" }
+        ]
+      },
+      "name": "large-first-reverse-insertion"
+    },
+    {
+      "expected": { "weightedHex": "3eaaaaac" },
+      "input": {
+        "neighbors": [
+          { "id": "0x0000000000000003", "left": "3f800000", "right": "33800000" },
+          { "id": "0x0000000000000004", "left": "3f800000", "right": "33800000" },
+          { "id": "0x0000000000000005", "left": "3f800000", "right": "3f800000" }
+        ]
+      },
+      "name": "large-last"
+    },
+    {
+      "expected": { "weightedHex": "3eaaaaac" },
+      "input": {
+        "neighbors": [
+          { "id": "0x000000000000000a", "left": "3f800000", "right": "3f800000" },
+          { "id": "0x0000000000000004", "left": "3f800000", "right": "33800000" },
+          { "id": "0x0000000000000003", "left": "3f800000", "right": "33800000" }
+        ]
+      },
+      "name": "numeric-order"
+    },
+    {
+      "expected": { "weightedHex": "3eaaaaac" },
+      "input": {
+        "neighbors": [
+          { "id": "0xffffffffffffffff", "left": "3f800000", "right": "3f800000" },
+          { "id": "0x0000000000000000", "left": "3f800000", "right": "33800000" },
+          { "id": "0x8000000000000000", "left": "3f800000", "right": "33800000" }
+        ]
+      },
+      "name": "high-bit"
+    },
+    {
+      "expected": { "weightedHex": "3e638e39" },
+      "input": {
+        "neighbors": [
+          { "id": "0x0000000000000003", "left": "00000001", "right": "00000003" },
+          { "id": "0x0000000000000004", "left": "00000000", "right": "00000002" },
+          { "id": "0x0000000000000005", "left": "00000004", "right": "00000001" }
+        ]
+      },
+      "name": "subnormals"
+    },
+    {
+      "expected": { "weightedHex": "3e6cc4b5" },
+      "input": {
+        "neighbors": [
+          { "id": "0x0000000000000009", "left": "3dcccccd", "right": "3e6b851f" },
+          { "id": "0x0000000000000004", "left": "3f19999a", "right": "3ec7ae14" },
+          { "id": "0x000000000000000b", "left": "3f6e147b", "right": "3b83126f" },
+          { "id": "0x0000000000000005", "left": "391d4952", "right": "3f000000" },
+          { "id": "0x0000000000000007", "left": "3e828f5c", "right": "3f7ae148" }
+        ]
+      },
+      "name": "both-sums-round"
+    }
+  ],
+  "observations": [
+    {
+      "expected": { "originalHex": ["3eaaaaab", "3eaaaaac"] },
+      "input": {
+        "neighbors": [
+          { "id": "0x0000000000000003", "left": "3f800000", "right": "3f800000" },
+          { "id": "0x0000000000000004", "left": "3f800000", "right": "33800000" },
+          { "id": "0x0000000000000005", "left": "3f800000", "right": "33800000" }
+        ]
+      },
+      "issue": "UP-038",
+      "name": "random-order"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/topology.rs:L383-L406",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

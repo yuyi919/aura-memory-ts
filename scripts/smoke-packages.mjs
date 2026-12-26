@@ -260,6 +260,16 @@ try {
     assert.equal(footprint.words.length,8)
     assert.equal(neighborMassRoleSimilarity([recordNode],[recordNode]),1)
     assert.throws(()=>new NeighborMassFootprint([-1n]))
+    import { Topology } from ${memory}
+    const topology=new Topology()
+    topology.connectBidirectional(1n,2n,0.5)
+    topology.reinforceEdge(2n,1n,0.75)
+    topology.connectBidirectional(2n,3n,0.25)
+    assert.equal(topology.weightedNeighborOverlap(1n,3n),0.25)
+    assert.equal(topology.tanimotoNeighbors(1n,3n),1)
+    assert.equal(topology.weakenEdge(3n,2n,0.25,0.5),2)
+    assert.throws(()=>topology.mergeNodes(1n,3n))
+    assert.equal(topology.edgeWeight(1n,2n),1)
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -586,6 +596,15 @@ try {
     new NeighborMassFootprint([Number(recordNode)])
     // @ts-expect-error public snapshot is read-only
     presence[0]=0n
+    import { Topology, type TopologyEdge } from ${memory}
+    const topology=new Topology()
+    topology.connectBidirectional(0n,recordNode,0.5)
+    const links:readonly TopologyEdge[]=topology.neighborEdges(recordNode)
+    const strength:number|undefined=topology.edgeWeight(0n,recordNode)
+    // @ts-expect-error topology IDs require bigint
+    topology.removeNode(0)
+    // @ts-expect-error edge snapshots are read-only
+    if(links[0]) links[0].weight=1
     // @ts-expect-error require an explicit world verdict even when consensus is strong
     discoverConcepts({...conceptInput,beliefs:[{...seedInput,worldVerdict:undefined}]})
     // @ts-expect-error a single view requires an explicit time
@@ -726,6 +745,11 @@ try {
       import { nodeIdFor, NeighborMassFootprint } from ${memory}
       const footprint=new NeighborMassFootprint([nodeIdFor("rec-a")])
       if(footprint.popcount()!==3||footprint.overlap(footprint)!==1) throw new Error("neighbor mass")
+      import { Topology } from ${memory}
+      const topology=new Topology()
+      topology.connectBidirectional(1n,2n,0.25)
+      topology.connectBidirectional(2n,3n,0.5)
+      if(topology.weightedNeighborOverlap(1n,3n)!==0.5) throw new Error("weighted neighbor overlap")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")

@@ -938,3 +938,26 @@ const sharedBits = footprint.intersectionCount(new NeighborMassFootprint(second)
 ```
 
 `popcount()`、`intersectionCount` 和 `unionCount` 返回亮位数，`overlap` 返回这些位的交并比，空并集返回 0。只接受普通数组中的无符号 64 位 `bigint`。重复 ID 不会增加权重。不同的邻居集合可能点亮相同位置，甚至得到 1 分。判断是否有共同邻居须比较原始 ID。详见 [UP-037](../../docs/references/upstream-issues.md#up-037) 和 [ADR 0043](../../docs/adr/0043-neighbor-mass.md)。
+
+## 维护独立的内存拓扑图
+
+`Topology` 只存 u64 节点和 f32 权重。每个实例只用于一个授权域。使用者明确选择节点，图不读取记忆，也不参与 `safe` 判定。
+
+```ts
+import { Topology, nodeIdFor } from "@aura-memory/service-memory"
+
+const topology = new Topology()
+const left = nodeIdFor("a")
+const right = nodeIdFor("b")
+const shared = nodeIdFor("shared")
+topology.connectBidirectional(left, shared, 0.25)
+topology.connectBidirectional(right, shared, 0.5)
+const exact = topology.tanimotoNeighbors(left, right) // 1
+const weighted = topology.weightedNeighborOverlap(left, right) // 0.5
+topology.reinforceEdge(left, shared, 0.25)
+const removed = topology.weakenEdge(right, shared, 0.5, 0.1) // 2 条有向边
+```
+
+重复连接不覆盖权重。`reinforceEdge` 对缺边建立连接，权重上限为 1。`weakenEdge` 减去指定值，`decayEdges` 乘以保留比例，均只剪掉严格低于阈值的边。`nodeCount` 为非空源节点数，`edgeCount` 和剪枝数均计两个方向。`edgeWeight` 对缺边返回 `undefined`，零权重仍有连接。`sourceIds`、`neighborSet` 升序，`neighborEdges` 保留登记顺序。
+
+`removeNode` 清理关联边。`mergeNodes(keep, remove)` 只在调用方确认后重接这两个图节点，去掉二者之间的边，冲突时保留更大权重。没有剩余边的节点会消失。操作不改变对应记录。图只保存在内存中，进程重启会丢失。见 [ADR 0044](../../docs/adr/0044-ordered-topology.md)。
