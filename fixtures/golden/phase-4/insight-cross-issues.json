@@ -1,0 +1,1070 @@
+{
+  "cases": [
+    {
+      "expected": [
+        [],
+        [
+          {
+            "description": "Cross-domain connection: 'a' (red) <-> 'b' (blue) weight=0.75, jaccard=0.00",
+            "evidence": [
+              { "key": "connection_type", "value": "reflective" },
+              { "key": "connection_weight", "value": "0.75" },
+              { "key": "importance_a", "value": "0.47" },
+              { "key": "importance_b", "value": "0.47" },
+              { "key": "tag_jaccard", "value": "0.00" }
+            ],
+            "insightType": "serendipity",
+            "phase": "CrossDomain",
+            "recordIds": ["a", "b"],
+            "severity": "Medium"
+          }
+        ]
+      ],
+      "input": {
+        "at": 1800000000.0,
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [{ "id": "b", "kind": "reflective" }],
+            "connections": [{ "id": "b", "weightHex": "3f400000" }],
+            "content": "a",
+            "id": "a",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["red"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [{ "id": "a", "kind": "causal" }],
+            "connections": [{ "id": "a", "weightHex": "3f600000" }],
+            "content": "b",
+            "id": "b",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["blue"]
+          }
+        ]
+      },
+      "issue": "UP-072",
+      "name": "causal-reverse"
+    },
+    {
+      "expected": [
+        [
+          {
+            "description": "Cross-domain connection: 'a' (red) <-> 'b' (blue) weight=0.75, jaccard=0.00",
+            "evidence": [
+              { "key": "connection_type", "value": "reflective" },
+              { "key": "connection_weight", "value": "0.75" },
+              { "key": "importance_a", "value": "0.47" },
+              { "key": "importance_b", "value": "0.47" },
+              { "key": "tag_jaccard", "value": "0.00" }
+            ],
+            "insightType": "serendipity",
+            "phase": "CrossDomain",
+            "recordIds": ["a", "b"],
+            "severity": "Medium"
+          }
+        ]
+      ],
+      "input": {
+        "at": 1800000000.0,
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [{ "id": "b", "kind": "reflective" }],
+            "connections": [{ "id": "b", "weightHex": "3f400000" }],
+            "content": "a",
+            "id": "a",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["red"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [{ "id": "a", "kind": "causal" }],
+            "connections": [{ "id": "a", "weightHex": "3e800000" }],
+            "content": "b",
+            "id": "b",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["blue"]
+          }
+        ]
+      },
+      "issue": "UP-072",
+      "name": "causal-weak"
+    },
+    {
+      "expected": [
+        [
+          {
+            "description": "Cross-domain connection: 'a' (red) <-> 'b' (blue) weight=0.75, jaccard=0.00",
+            "evidence": [
+              { "key": "connection_type", "value": "reflective" },
+              { "key": "connection_weight", "value": "0.75" },
+              { "key": "importance_a", "value": "0.47" },
+              { "key": "importance_b", "value": "0.46" },
+              { "key": "tag_jaccard", "value": "0.00" }
+            ],
+            "insightType": "serendipity",
+            "phase": "CrossDomain",
+            "recordIds": ["a", "b"],
+            "severity": "Medium"
+          }
+        ]
+      ],
+      "input": {
+        "at": 1800000000.0,
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [{ "id": "b", "kind": "reflective" }],
+            "connections": [{ "id": "b", "weightHex": "3f400000" }],
+            "content": "a",
+            "id": "a",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["red"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": "a",
+            "connectionTypes": [],
+            "connections": [],
+            "content": "b",
+            "id": "b",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["blue"]
+          }
+        ]
+      },
+      "issue": "UP-072",
+      "name": "parent"
+    },
+    {
+      "expected": [
+        [
+          {
+            "description": "Cross-domain connection: 'a' (red) <-> 'b' (blue) weight=0.75, jaccard=0.00",
+            "evidence": [
+              { "key": "connection_type", "value": "reflective" },
+              { "key": "connection_weight", "value": "0.75" },
+              { "key": "importance_a", "value": "0.47" },
+              { "key": "importance_b", "value": "0.47" },
+              { "key": "tag_jaccard", "value": "0.00" }
+            ],
+            "insightType": "serendipity",
+            "phase": "CrossDomain",
+            "recordIds": ["a", "b"],
+            "severity": "Medium"
+          }
+        ],
+        [
+          {
+            "description": "Cross-domain connection: 'b' (blue) <-> 'a' (red) weight=0.88, jaccard=0.00",
+            "evidence": [
+              { "key": "connection_type", "value": "coactivation" },
+              { "key": "connection_weight", "value": "0.88" },
+              { "key": "importance_a", "value": "0.47" },
+              { "key": "importance_b", "value": "0.47" },
+              { "key": "tag_jaccard", "value": "0.00" }
+            ],
+            "insightType": "serendipity",
+            "phase": "CrossDomain",
+            "recordIds": ["b", "a"],
+            "severity": "Medium"
+          }
+        ]
+      ],
+      "input": {
+        "at": 1800000000.0,
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [{ "id": "b", "kind": "reflective" }],
+            "connections": [{ "id": "b", "weightHex": "3f400000" }],
+            "content": "a",
+            "id": "a",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["red"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [{ "id": "a", "kind": "coactivation" }],
+            "connections": [{ "id": "a", "weightHex": "3f600000" }],
+            "content": "b",
+            "id": "b",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["blue"]
+          }
+        ]
+      },
+      "issue": "UP-072",
+      "name": "asymmetric"
+    },
+    {
+      "expected": [
+        [
+          {
+            "description": "Cross-domain connection: 'a' (red) <-> 'b' (blue) weight=0.75, jaccard=0.00",
+            "evidence": [
+              { "key": "connection_type", "value": "untyped" },
+              { "key": "connection_weight", "value": "0.75" },
+              { "key": "importance_a", "value": "0.47" },
+              { "key": "importance_b", "value": "0.46" },
+              { "key": "tag_jaccard", "value": "0.00" }
+            ],
+            "insightType": "serendipity",
+            "phase": "CrossDomain",
+            "recordIds": ["a", "b"],
+            "severity": "Medium"
+          }
+        ]
+      ],
+      "input": {
+        "at": 1800000000.0,
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [{ "id": "b", "weightHex": "3f400000" }],
+            "content": "a",
+            "id": "a",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["red"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "b",
+            "id": "b",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["blue"]
+          }
+        ]
+      },
+      "issue": "UP-073",
+      "name": "untyped"
+    },
+    {
+      "expected": [
+        [
+          {
+            "description": "Cross-domain connection: 'a' (red) <-> 'b' (blue) weight=0.75, jaccard=0.00",
+            "evidence": [
+              { "key": "connection_type", "value": "custom" },
+              { "key": "connection_weight", "value": "0.75" },
+              { "key": "importance_a", "value": "0.47" },
+              { "key": "importance_b", "value": "0.46" },
+              { "key": "tag_jaccard", "value": "0.00" }
+            ],
+            "insightType": "serendipity",
+            "phase": "CrossDomain",
+            "recordIds": ["a", "b"],
+            "severity": "Medium"
+          }
+        ]
+      ],
+      "input": {
+        "at": 1800000000.0,
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [{ "id": "b", "kind": "custom" }],
+            "connections": [{ "id": "b", "weightHex": "3f400000" }],
+            "content": "a",
+            "id": "a",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["red"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "b",
+            "id": "b",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["blue"]
+          }
+        ]
+      },
+      "issue": "UP-073",
+      "name": "unrecognized"
+    },
+    {
+      "expected": [
+        [
+          {
+            "description": "Knowledge gap between 'a' (3 records) and 'b' (3 records): 0 bridge connections",
+            "evidence": [
+              { "key": "avg_bridge_weight", "value": "0.00" },
+              { "key": "bridge_count", "value": "0" },
+              { "key": "cluster_a_size", "value": "3" },
+              { "key": "cluster_a_tag", "value": "a" },
+              { "key": "cluster_b_size", "value": "3" },
+              { "key": "cluster_b_tag", "value": "b" }
+            ],
+            "insightType": "knowledge_gap",
+            "phase": "CrossDomain",
+            "recordIds": [],
+            "severity": "Low"
+          }
+        ],
+        [
+          {
+            "description": "Knowledge gap between 'b' (3 records) and 'a' (3 records): 1 bridge connections",
+            "evidence": [
+              { "key": "avg_bridge_weight", "value": "0.62" },
+              { "key": "bridge_count", "value": "1" },
+              { "key": "cluster_a_size", "value": "3" },
+              { "key": "cluster_a_tag", "value": "b" },
+              { "key": "cluster_b_size", "value": "3" },
+              { "key": "cluster_b_tag", "value": "a" }
+            ],
+            "insightType": "knowledge_gap",
+            "phase": "CrossDomain",
+            "recordIds": [],
+            "severity": "Low"
+          }
+        ]
+      ],
+      "input": {
+        "at": 1800000000.0,
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "a0",
+            "id": "a0",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["a"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "a1",
+            "id": "a1",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["a"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "a2",
+            "id": "a2",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["a"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [{ "id": "a0", "weightHex": "3f200000" }],
+            "content": "b0",
+            "id": "b0",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["b"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "b1",
+            "id": "b1",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["b"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "b2",
+            "id": "b2",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["b"]
+          }
+        ]
+      },
+      "issue": "UP-074",
+      "name": "bridge-direction"
+    },
+    {
+      "expected": [
+        [
+          {
+            "description": "Knowledge gap between 'a' (3 records) and 'b' (3 records): 1 bridge connections",
+            "evidence": [
+              { "key": "avg_bridge_weight", "value": "0.88" },
+              { "key": "bridge_count", "value": "1" },
+              { "key": "cluster_a_size", "value": "3" },
+              { "key": "cluster_a_tag", "value": "a" },
+              { "key": "cluster_b_size", "value": "3" },
+              { "key": "cluster_b_tag", "value": "b" }
+            ],
+            "insightType": "knowledge_gap",
+            "phase": "CrossDomain",
+            "recordIds": [],
+            "severity": "Low"
+          }
+        ],
+        [
+          {
+            "description": "Knowledge gap between 'b' (3 records) and 'a' (3 records): 1 bridge connections",
+            "evidence": [
+              { "key": "avg_bridge_weight", "value": "0.62" },
+              { "key": "bridge_count", "value": "1" },
+              { "key": "cluster_a_size", "value": "3" },
+              { "key": "cluster_a_tag", "value": "b" },
+              { "key": "cluster_b_size", "value": "3" },
+              { "key": "cluster_b_tag", "value": "a" }
+            ],
+            "insightType": "knowledge_gap",
+            "phase": "CrossDomain",
+            "recordIds": [],
+            "severity": "Low"
+          }
+        ]
+      ],
+      "input": {
+        "at": 1800000000.0,
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [{ "id": "b0", "weightHex": "3f600000" }],
+            "content": "a0",
+            "id": "a0",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["a"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "a1",
+            "id": "a1",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["a"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "a2",
+            "id": "a2",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["a"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [{ "id": "a0", "weightHex": "3f200000" }],
+            "content": "b0",
+            "id": "b0",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["b"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "b1",
+            "id": "b1",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["b"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "b2",
+            "id": "b2",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["b"]
+          }
+        ]
+      },
+      "issue": "UP-074",
+      "name": "unequal-weights"
+    },
+    {
+      "expected": [
+        [],
+        [
+          {
+            "description": "Knowledge gap between 'a' (3 records) and 'b' (3 records): 0 bridge connections",
+            "evidence": [
+              { "key": "avg_bridge_weight", "value": "0.00" },
+              { "key": "bridge_count", "value": "0" },
+              { "key": "cluster_a_size", "value": "3" },
+              { "key": "cluster_a_tag", "value": "a" },
+              { "key": "cluster_b_size", "value": "3" },
+              { "key": "cluster_b_tag", "value": "b" }
+            ],
+            "insightType": "knowledge_gap",
+            "phase": "CrossDomain",
+            "recordIds": [],
+            "severity": "Low"
+          }
+        ]
+      ],
+      "input": {
+        "at": 1800000000.0,
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "a0",
+            "id": "a0",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["a"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "a1",
+            "id": "a1",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["a"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "a2",
+            "id": "a2",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["a"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [{ "id": "a0", "weightHex": "3f200000" }],
+            "content": "b0",
+            "id": "b0",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["b"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [{ "id": "a1", "weightHex": "3e800000" }],
+            "content": "b1",
+            "id": "b1",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["b"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "b2",
+            "id": "b2",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["b"]
+          }
+        ]
+      },
+      "issue": "UP-074",
+      "name": "two-one-way"
+    },
+    {
+      "expected": [
+        [
+          {
+            "description": "Knowledge gap between 'a' (3 records) and 'b' (3 records): 1 bridge connections",
+            "evidence": [
+              { "key": "avg_bridge_weight", "value": "0.88" },
+              { "key": "bridge_count", "value": "1" },
+              { "key": "cluster_a_size", "value": "3" },
+              { "key": "cluster_a_tag", "value": "a" },
+              { "key": "cluster_b_size", "value": "3" },
+              { "key": "cluster_b_tag", "value": "b" }
+            ],
+            "insightType": "knowledge_gap",
+            "phase": "CrossDomain",
+            "recordIds": [],
+            "severity": "Low"
+          }
+        ],
+        [
+          {
+            "description": "Knowledge gap between 'b' (3 records) and 'a' (3 records): 1 bridge connections",
+            "evidence": [
+              { "key": "avg_bridge_weight", "value": "0.62" },
+              { "key": "bridge_count", "value": "1" },
+              { "key": "cluster_a_size", "value": "3" },
+              { "key": "cluster_a_tag", "value": "b" },
+              { "key": "cluster_b_size", "value": "3" },
+              { "key": "cluster_b_tag", "value": "a" }
+            ],
+            "insightType": "knowledge_gap",
+            "phase": "CrossDomain",
+            "recordIds": [],
+            "severity": "Low"
+          }
+        ]
+      ],
+      "input": {
+        "at": 1800000000.0,
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "a0",
+            "id": "a0",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["a"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [{ "id": "b1", "weightHex": "3f600000" }],
+            "content": "a1",
+            "id": "a1",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["a"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "a2",
+            "id": "a2",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["a"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [{ "id": "a0", "weightHex": "3f200000" }],
+            "content": "b0",
+            "id": "b0",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["b"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "b1",
+            "id": "b1",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["b"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "b2",
+            "id": "b2",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["b"]
+          }
+        ]
+      },
+      "issue": "UP-074",
+      "name": "two-opposite"
+    },
+    {
+      "expected": [
+        [
+          {
+            "description": "2 records trending (velocity >= 2): top velocity 2.2",
+            "evidence": [
+              { "key": "count", "value": "2" },
+              { "key": "threshold", "value": "2.0" },
+              { "key": "top_velocity", "value": "2.2" }
+            ],
+            "insightType": "trending",
+            "phase": "CrossDomain",
+            "recordIds": ["", "𐀀"],
+            "severity": "Medium"
+          }
+        ],
+        [
+          {
+            "description": "2 records trending (velocity >= 2): top velocity 2.2",
+            "evidence": [
+              { "key": "count", "value": "2" },
+              { "key": "threshold", "value": "2.0" },
+              { "key": "top_velocity", "value": "2.2" }
+            ],
+            "insightType": "trending",
+            "phase": "CrossDomain",
+            "recordIds": ["𐀀", ""],
+            "severity": "Medium"
+          }
+        ]
+      ],
+      "input": {
+        "at": 1800000000.0,
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "40100000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "𐀀",
+            "id": "𐀀",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["x"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "40100000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "",
+            "id": "",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "event",
+            "strengthHex": "3f800000",
+            "tags": ["y"]
+          }
+        ]
+      },
+      "issue": "UP-075",
+      "name": "velocity-tie"
+    },
+    {
+      "expected": [
+        [
+          {
+            "description": "Potentially conflicting decisions on [x, x]: 'a' vs 'b'",
+            "evidence": [
+              { "key": "shared_tags", "value": "x, x" },
+              { "key": "strength_a", "value": "1.00" },
+              { "key": "strength_b", "value": "1.00" },
+              { "key": "tag_overlap", "value": "1.00" }
+            ],
+            "insightType": "decision_conflict",
+            "phase": "CrossDomain",
+            "recordIds": ["a", "b"],
+            "severity": "High"
+          }
+        ],
+        [
+          {
+            "description": "Potentially conflicting decisions on [x]: 'b' vs 'a'",
+            "evidence": [
+              { "key": "shared_tags", "value": "x" },
+              { "key": "strength_a", "value": "1.00" },
+              { "key": "strength_b", "value": "1.00" },
+              { "key": "tag_overlap", "value": "1.00" }
+            ],
+            "insightType": "decision_conflict",
+            "phase": "CrossDomain",
+            "recordIds": ["b", "a"],
+            "severity": "High"
+          }
+        ]
+      ],
+      "input": {
+        "at": 1800000000.0,
+        "records": [
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "b",
+            "id": "b",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "decision",
+            "strengthHex": "3f800000",
+            "tags": ["x"]
+          },
+          {
+            "activationCount": 0,
+            "activationVelocityHex": "00000000",
+            "causedById": null,
+            "connectionTypes": [],
+            "connections": [],
+            "content": "a",
+            "id": "a",
+            "lastActivated": 1800000000.0,
+            "level": 1,
+            "namespace": "one",
+            "salienceHex": "00000000",
+            "semanticType": "decision",
+            "strengthHex": "3f800000",
+            "tags": ["x", "x"]
+          }
+        ]
+      },
+      "issue": "UP-067",
+      "name": "duplicate-decision-tags"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/insights.rs:L81-L89",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

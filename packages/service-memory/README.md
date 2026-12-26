@@ -1047,3 +1047,16 @@ const removed = target ? history.retractPolicyHint(input, target, "outdated") : 
 同一时刻、同一命名空间的完整授权窗口可交给 `detectRelationshipInsights(window)`。`window` 包含 `namespace`、Unix 秒 `at` 和 `records`。每项提供 `row`（上面的 `DecayRecord`）、`semanticType`、`lastActivated`（Unix 秒）和 `activationVelocity`。所有字段使用普通数据。未来激活时间、重复 ID 或混域将拒绝整批。
 
 检测结果依次涵盖标签簇、潜在层级冲突和明确矛盾、长期未访问与近期活跃、共激活、枢纽和因果链。共激活须有明确类型。只统计当前窗口内存在的另一端，缺失引用不会出现在输出里。因果链只展示每个根的一条路径，最多十跳。请把描述和标签当作待核查的数据。见 [ADR 0056](../../docs/adr/0056-relationship-insights.md)。
+
+### 跨主题与三阶段汇总
+
+对相同的 `InsightWindow`，`detectCrossDomainInsights(window)` 只检查意外关联、近期趋势、知识缺口、偏好和潜在决策冲突。`detectInsights(window)` 在前面加上健康、关系两阶段的结果。跨主题仍严格限于同一命名空间。两种入口都返回 `InsightReport`。
+
+```ts
+const report = detectInsights(window)
+const partial = [report.serendipity, report.knowledgeGaps, report.decisions].some(
+  (budget) => !budget.complete,
+)
+```
+
+三项 `checked` 各自统计已核验的候选对，最多 5,000。`partial` 为真时请明确标出结果不完整，空列表也不能排除未检查的风险。无标签的两条决策沿用上游的相似度 1，可能触发宽泛提示。报告只供复核，无论是否截断都不会执行合并、撤回或维护。见 [ADR 0057](../../docs/adr/0057-cross-domain-insights.md)。

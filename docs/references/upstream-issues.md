@@ -539,6 +539,7 @@
 - [insights.rs:L149-L178](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L149-L178) 与 [insights.rs:L185-L220](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L185-L220) 按每次出现的标签累加 ID，未核实成员唯一性或标签内容。
 - [原始对照](../../fixtures/golden/phase-4/insight-relationship-issues.json) 中 `one-member` 返回三次 `a`。`duplicate-conflict` 产生额外的簇和重复的冲突票，`blank-domain` 将三个空白标签当成主题。
 - [ADR 0056](../adr/0056-relationship-insights.md) 只用非空白标签，每条记录对每个原样标签只计一次。保持大小写和非空标签原有空格。
+- [insights.rs:L722-L754](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L722-L754) 用集合算分后又沿首条记录的原始标签生成说明。[决策反例](../../fixtures/golden/phase-4/insight-cross-issues.json) `duplicate-decision-tags` 对同一对记录写出 `x, x` 或 `x`。[ADR 0057](../adr/0057-cross-domain-insights.md) 的说明和分数共用去重标签。
 
 ## UP-068
 
@@ -571,3 +572,43 @@
 - [insights.rs:L353-L405](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L353-L405) 从无父节点的根出发，每跳都用 `values().find` 取遇到的第一个子节点，记录不变时也可能走向不同分支。
 - [`branches`](../../fixtures/golden/phase-4/insight-relationship-issues.json) 在同一根下放入 U+E000 与 U+10000 两个子节点。重建 256 次观察到两种路径，仅规范化结果集合，不重排路径。
 - [ADR 0056](../adr/0056-relationship-insights.md) 保留每个根一条链与十跳上限，每一步取 UTF-8 顺序首个子节点，即本例的 U+E000。此链不代表所有分支。
+
+## UP-072
+
+### 反向因果证据可能被当成意外关联
+
+- [insights.rs:L417-L482](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L417-L482) 按无向端点标记已处理，却只读先遇到的强边的方向、类型和权重，未检查另一端或父记录引用。
+- [原始对照](../../fixtures/golden/phase-4/insight-cross-issues.json) 的 `causal-reverse` 可报告或跳过同一对。`causal-weak` 和 `parent` 始终报告已知因果关系。`asymmetric` 在 0.75 与 0.88 间切换。
+- [ADR 0057](../adr/0057-cross-domain-insights.md) 先排除任一方向的因果标记或父记录引用，再从通过筛选的方向中取实际最强边，类型与权重同源。相同权重以 UTF-8 较小的起点优先。
+
+## UP-073
+
+### 缺失或未知类型也能触发意外关联
+
+- [insights.rs:L421-L425](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L421-L425) 列出三种关系，[insights.rs:L456-L482](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L456-L482) 却只排除显式 `causal`，未分类的边也能通过。
+- [原始对照](../../fixtures/golden/phase-4/insight-cross-issues.json) 的 `untyped` 和 `unrecognized` 各生成一条跨主题提示，前者没有类型，后者类型为 `custom`。
+- [ADR 0057](../adr/0057-cross-domain-insights.md) 只认可明确的 `associative`、`reflective`、`coactivation`。旧数据缺少类型时可能少报，不能仅凭强度推测来源。
+
+## UP-074
+
+### 知识缺口取决于两个主题簇的遍历方向
+
+- [insights.rs:L589-L638](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L589-L638) 从无序映射取出两个簇，只查前者指向后者的边。调换簇的顺序会漏计或更改证据。
+- [原始对照](../../fixtures/golden/phase-4/insight-cross-issues.json) 中 `bridge-direction` 计 0 或 1 条，`unequal-weights` 权重显示 0.62 或 0.88。`two-one-way` 可能遗漏两条连接而报零。`two-opposite` 有两组不同端点，任一方向却都只报一条。
+- [ADR 0057](../adr/0057-cross-domain-insights.md) 按无向端点计数。同一对只保留最大权重，第二对出现即排除该缺口。方向信息不从底层图删除。
+
+## UP-075
+
+### 同速记录顺序随哈希表变化
+
+- [insights.rs:L525-L565](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L525-L565) 只按速度降序排列。上游同速记录保留没有稳定保证的映射顺序。
+- [原始对照](../../fixtures/golden/phase-4/insight-cross-issues.json) 中 `velocity-tie` 的 U+E000 与 U+10000 各自都曾排在第一位，最高速度均由 2.25 显示为 2.2。
+- [ADR 0057](../adr/0057-cross-domain-insights.md) 只在 f32 同速时按 ID 的 UTF-8 字节序排列，保留原有速度阈值、时间端点和舍入。
+
+## UP-076
+
+### 两个各有 65,536 名成员的断开簇没有缺口提示
+
+- [insights.rs:L589-L624](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/insights.rs#L589-L624) 已要求两个簇分别至少三人，随后把两个成员数的乘积强制转换为 `u32` 并再与 9 比较。在 64 位宿主上，65,536² 转换后为 0，完全没有连接的两簇被跳过。
+- [原始对照](../../fixtures/golden/phase-4/insight-gap-overflow.json) 用[原版完整检测器](../../scripts/fixtures/insight-gap-overflow.rs)检查两个无重叠、无连边的簇。每簇 65,535、65,536、65,537 名成员时分别报告 1、0、1 项。仅记录可还原输入的规模、标签与实际报告数。
+- [ADR 0057](../adr/0057-cross-domain-insights.md) 直接使用每簇至少三名不同成员的前置条件，不做窄化乘法。三组均检查一对且报告一项。

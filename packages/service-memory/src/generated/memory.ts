@@ -1033,6 +1033,20 @@ export const InsightWindow = Schema.Struct({
 });
 export type InsightWindow = typeof InsightWindow.Type;
 
+export const InsightBudget = Schema.Struct({
+  checked: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(5000)),
+  complete: Schema.Boolean,
+});
+export type InsightBudget = typeof InsightBudget.Type;
+
+export const InsightReport = Schema.Struct({
+  insights: Schema.Array(Insight),
+  serendipity: InsightBudget,
+  knowledgeGaps: InsightBudget,
+  decisions: InsightBudget,
+});
+export type InsightReport = typeof InsightReport.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

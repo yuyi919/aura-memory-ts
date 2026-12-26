@@ -59,7 +59,10 @@ export function detectHealthInsights(
   input: readonly DecayRecord[],
 ): readonly Insight[] {
   if (!validId(textOf(namespace))) throw new TypeError("Invalid insight scope")
-  const rows = readDecayRows(namespace, dataList(input).map(captureInsightRow))
+  return healthRows(readDecayRows(namespace, dataList(input).map(captureInsightRow)))
+}
+
+export function healthRows(rows: readonly DecayRecord[]): readonly Insight[] {
   const risk: string[] = [],
     candidates: string[] = []
   for (const row of rows) {

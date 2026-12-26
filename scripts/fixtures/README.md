@@ -1580,3 +1580,60 @@ for name in insight-relationships insight-relationship-issues; do
 done
 pnpm exec vp test run insight-relationships
 ```
+
+## Phase 4 跨主题洞察
+
+[正常样本](insight-cross.rs)沿用上节的时钟及公共投影。分别调用原版 `detect_phase2` 与五个检测器、`detect_all` 与三个阶段，投影结果逐项断言一致。集合成员、证据键及同类报告按标签、领域或 ID 的 UTF-8 顺序整理。趋势只稳定同速项，因果链保留路径顺序。
+
+每例至多一对可交换端点。每次最多重建 256 次映射，保留原版实际输出的小 ID 在前的等价双向边或决策、按标签升序的主题簇对。单向边保留实际起点。未观察到约定顺序即失败，不改写文案、共享标签或权重。[问题观测](insight-cross-issues.rs)每例另建 256 次映射，保留所有实际观察到的不同输出，不按频率断言，不计入零偏差样本。
+
+```sh
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+cp scripts/fixtures/clocks/mod.rs "$work/src/clocks.rs"
+printf '\npub mod clocks;\n' >> "$work/src/lib.rs"
+path="$work/src/record.rs"
+sed 's/^use std::time::{SystemTime, UNIX_EPOCH};$/use crate::clocks::SystemTime; use std::time::UNIX_EPOCH;/' "$path" > "$path.new"
+grep -q '^use crate::clocks::SystemTime;' "$path.new"
+mv "$path.new" "$path"
+export CARGO_TARGET_DIR="$work/target"
+cp -R scripts/fixtures/insight_common "$work/examples/"
+for name in insight-cross insight-cross-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run insight-cross
+```
+
+### 断开簇的成员数边界
+
+[UP-076](../../docs/references/upstream-issues.md#up-076) 另用 64 位宿主的 release 构建。运行完整 `detect_knowledge_gaps`，不替换时钟，无需生成 130,000 多行记录的静态文件。每侧分别以标签 `a`、`b` 拼接从 0 开始的十进制编号生成独立的存活节点，无边。三个规模都走原始两层循环。仅记录规模和实际报告数，全部归入原始诊断。
+
+```sh
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in insight-gap-overflow; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run --release \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```
