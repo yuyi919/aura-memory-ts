@@ -1,6 +1,7 @@
 import { globSync, readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { expect, test } from "vite-plus/test"
+import salience from "../fixtures/golden/phase-3/salience.json" with { type: "json" }
 import observations from "../fixtures/golden/phase-3/upstream-issues.json" with { type: "json" }
 
 const root = resolve(import.meta.dirname, "..")
@@ -12,7 +13,8 @@ const path = "docs/references/upstream-issues.md#"
 test("upstream observations and one-line source references point to unique, stable headings", () => {
   expect(ids.length).toBeGreaterThanOrEqual(9)
   expect(new Set(ids).size).toBe(ids.length)
-  for (const { issue } of observations.cases) expect(ids).toContain(issue)
+  for (const { issue } of [...observations.cases, ...salience.observations])
+    expect(ids).toContain(issue)
   const counts = new Map<string, number>()
   for (const file of globSync("packages/*/src/**/*.{ts,mts}", { cwd: root })) {
     const lines = read(file).split(/\r?\n/u)
@@ -28,6 +30,6 @@ test("upstream observations and one-line source references point to unique, stab
     }
   }
   expect(counts.get("UP-001")).toBeGreaterThanOrEqual(2)
-  for (const id of ["UP-002", "UP-003", "UP-004", "UP-005", "UP-006", "UP-007"])
+  for (const id of ["UP-002", "UP-003", "UP-004", "UP-005", "UP-006", "UP-007", "UP-008", "UP-009"])
     expect(counts.has(id), id).toBe(true)
 })

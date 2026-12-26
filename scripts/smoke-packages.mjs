@@ -83,6 +83,11 @@ try {
     import { GateRegistry, isRetentionActive } from ${memory}
     assert.equal(GateRegistry.BELIEF_CHURN_STABLE_MAX,Math.fround(0.1))
     assert.equal(Object.isFrozen(GateRegistry),true)
+    import { SalienceScorer } from ${memory}
+    const salience = new SalienceScorer()
+    assert.equal(salience.computeSalience("a b b").entropy,0.9182958006858826)
+    assert.equal(salience.computeSalience("Hello world",[0,1]).total,0.75)
+    assert.equal(salience.isSafetyCritical("Key"),true)
     assert.equal(isRetentionActive(),false)
     assert.equal(isRetentionActive({maxRecords:0xffff_ffff_ffff_ffffn}),true)
     assert.throws(()=>isRetentionActive({maxRecords:2**53}))
@@ -293,6 +298,11 @@ try {
     findSimilarMemoryPairs("lab",[],1,[{left:"start"}])
     import { makeMaintenanceGraph, type GraphFrame, type GraphRecord, type GraphSnapshot, type GraphChange, type ConsolidationReport } from ${memory}
     import { inspectMemoryDynamics, describeMemoryLevel, type MemoryDynamicsInput, type MemoryDynamics, type MemoryLevel, type PromotionBlock, type RouteStateClass } from ${memory}
+    import { SalienceScorer, type SalienceWeights, type SalienceResult } from ${memory}
+    const weights: SalienceWeights = {alpha:0.5,beta:0.3,gamma:0.2}
+    const scored: SalienceResult = new SalienceScorer(weights).computeSalience("hello",[1])
+    // @ts-expect-error similarities must be numbers
+    new SalienceScorer().computeSalience("hello",["0.1"])
     import { GateRegistry, isRetentionActive, type RetentionPolicy } from ${memory}
     const retention: RetentionPolicy = {maxAgeDays:1, maxRecords:0xffff_ffff_ffff_ffffn}
     const active: boolean = isRetentionActive(retention)
@@ -467,6 +477,8 @@ try {
         connectionCount:0,tags:[],salience:0,semanticType:"fact",conflictMass:0,volatility:0}).canAutoPromote) throw new Error("promotion")
       import { recordFeedback, memoryFeedback } from ${memory}
       import { previewMemoryDecay } from ${memory}
+      import { SalienceScorer } from ${memory}
+      if (new SalienceScorer().computeSalience("hello",[0.0957,1]).resonance!==0.30935418605804443) throw new Error("invalid resonance")
       if(previewMemoryDecay("lab",[]).archived!==0) throw new Error("unexpected archive")
       const maintenance = makeMaintenanceGraph("lab",[],()=>Effect.void)
       await Effect.runPromise(maintenance.apply({kind:"remove",removeId:"missing"}))

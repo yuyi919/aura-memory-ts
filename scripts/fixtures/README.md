@@ -650,3 +650,61 @@ for example in gates retention; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 3 显著性
+
+[生成器](salience.rs)用 `#[path]` 装入固定的原版私有模块。81 个 `cases` 的无上下文公式、旧分、安全词及原版独立共鸣分别比较。每例的空白词最多两种或各词等频，避免随机遍历改变浮点加法。5 个 `observations` 只保留旧行为。UP-008 对原公式调用 256 次，按熵位模式去重，缺少任一结果即停止。
+
+[字符生成器](salience-unicode.rs)按锁定的 `regex 1.12.4` 与 `regex-syntax 0.8.11` 扫描 Unicode 标量，输出词字符、十进制数字和实际模式所需的简单大小写等价类。与词法索引的 Unicode 18 表独立。Rust 仅用于再生成，日常测试从仓库读取固定样本。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+cp scripts/fixtures/{salience,salience-unicode}.rs "$work/examples/"
+for n in 1 4; do
+  for name in salience salience-unicode; do
+    RAYON_NUM_THREADS=$n CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$n"
+  done
+done
+cmp "$work/salience-1" "$work/salience-4"
+cmp "$work/salience-unicode-1" "$work/salience-unicode-4"
+cmp "$work/salience-unicode-1" packages/service-memory/src/generated/salience-unicode.ts
+fixture=fixtures/golden/phase-3/salience.json
+pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/salience-1" > "$work/formatted.json"
+cmp "$work/formatted.json" "$fixture"
+```
+
+可选地只在临时副本打印每次熵累加的频数，观察顺序与输出位模式。此探针不生成 Golden。不比较出现次数。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+sed '/for count in freq.values() {/a\            print!("{} ", count);' "$work/src/salience.rs" > "$work/examples/observed.rs"
+cat >> "$work/examples/observed.rs" <<'RS'
+fn main() {
+    let scorer = SalienceScorer::new();
+    for _ in 0..128 {
+        println!("{:08x}", scorer.compute_entropy("a b c d d").to_bits());
+    }
+}
+RS
+CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+  --frozen --locked --no-default-features --example observed | sort | uniq -c
+```
+
+[数值生成器](salience-float.rs)与 [Node 核对脚本](salience-float.mjs)用管道检查参考 `f32::log2` 和 `f32::powf`。最后的 `log` 模式会流式传输约 8 GiB，不保存大文件，未纳入日常 `verify`。Linux x86-64、glibc 2.41、Rust 1.100.1 下穷举 2,139,095,039 个正有限单精度对数输入，另对阈值邻域、次正规与固定种子样本检查 23,422,443 对幂输入。遇到任何差异或不完整输出均失败。
+
+```bash
+set -euo pipefail
+work=$(mktemp -d)
+rustc --edition 2021 -O scripts/fixtures/salience-float.rs -o "$work/float-check"
+for mode in thresholds subnormals random log; do
+  "$work/float-check" "$mode" | node scripts/fixtures/salience-float.mjs "$mode"
+done
+```

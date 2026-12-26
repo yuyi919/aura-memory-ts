@@ -1,9 +1,11 @@
 ---
 id: TASK-4.2
 title: 3.2 实现零 LLM 显著性评分与规则型 Claim 确定性分类 Layer
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-19T21:27:56Z'
+updated_date: '2026-12-26T09:14:27Z'
 labels:
   - phase-3
   - salience
@@ -36,7 +38,7 @@ ordinal: 19000
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 SalienceScorer Psi 值域严格 clamped 至 [0, 10] 并支持自定义权重
+- [x] #1 SalienceScorer Psi 值域严格 clamped 至 [0, 10] 并支持自定义权重
 - [ ] #2 默认规则分类器符合 LLM Context 契约且支持多语言 Unicode 词边界
 - [ ] #3 experience.rs 置信度上下界与确认 Tanimoto 阈值常量完整对齐
 <!-- AC:END -->
@@ -45,3 +47,15 @@ ordinal: 19000
 <!-- DOD:BEGIN -->
 - [ ] #1 补充多语言词边界测试、香农熵边界测试与可替换 Mock LLM Layer 测试
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+按依赖拆成显著性、规则确定性和经验阈值三个可独立交付的切片。先核实原版用途和高层公式，再分别实现原语对照与正确性验收。分类器保持可注入，最后核对整个任务。
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+TASK-4.13 完成显著性部分。无上下文公式和正值共鸣严格对照；已知零值按几何平均修正，见 ADR 0030。后续继续分类 Layer 和经验阈值。
+<!-- SECTION:NOTES:END -->

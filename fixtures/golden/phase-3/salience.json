@@ -1,0 +1,1212 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 0.5
+      },
+      "input": { "similarities": [], "text": "", "weights": null },
+      "name": "empty"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 0.5
+      },
+      "input": { "similarities": [], "text": "\t \r\n  　", "weights": null },
+      "name": "whitespace"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.25
+      },
+      "input": { "similarities": [], "text": "Hello world", "weights": null },
+      "name": "neutral"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 2.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 3.0,
+        "standaloneResonance": 1.0,
+        "total": 3.75
+      },
+      "input": { "similarities": [], "text": "I was born in 1990", "weights": null },
+      "name": "birth"
+    },
+    {
+      "expected": {
+        "entropy": 1.0000001192092896,
+        "intensity": 7.0,
+        "resonance": 1.0,
+        "safetyCritical": true,
+        "scoreText": 2.0,
+        "standaloneResonance": 1.0,
+        "total": 10.0
+      },
+      "input": {
+        "similarities": [],
+        "text": "I love this so much, it's critical!",
+        "weights": null
+      },
+      "name": "personal"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 6.0,
+        "resonance": 1.0,
+        "safetyCritical": true,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 8.75
+      },
+      "input": {
+        "similarities": [],
+        "text": "DANGER! This is an emergency situation!",
+        "weights": null
+      },
+      "name": "danger"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 6.0,
+        "resonance": 1.0,
+        "safetyCritical": true,
+        "scoreText": 1.5,
+        "standaloneResonance": 1.0,
+        "total": 8.75
+      },
+      "input": { "similarities": [], "text": "This is my secret password", "weights": null },
+      "name": "secret"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 1.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.5,
+        "standaloneResonance": 1.0,
+        "total": 2.5
+      },
+      "input": { "similarities": [], "text": "I me my mine am", "weights": null },
+      "name": "identity-en"
+    },
+    {
+      "expected": {
+        "entropy": 1.0000001192092896,
+        "intensity": 1.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.5,
+        "standaloneResonance": 1.0,
+        "total": 2.5
+      },
+      "input": { "similarities": [], "text": "Я мене мені моє мій моя мої", "weights": null },
+      "name": "identity-uk"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 1.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.5,
+        "standaloneResonance": 1.0,
+        "total": 2.5
+      },
+      "input": { "similarities": [], "text": "МІЙ i ME я", "weights": null },
+      "name": "identity-once"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 1.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.5,
+        "standaloneResonance": 1.0,
+        "total": 1.75
+      },
+      "input": { "similarities": [], "text": "mine", "weights": null },
+      "name": "possessive-en"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 1.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.5,
+        "standaloneResonance": 1.0,
+        "total": 1.75
+      },
+      "input": { "similarities": [], "text": "МОЇ", "weights": null },
+      "name": "possessive-uk"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 1.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 2.5
+      },
+      "input": { "similarities": [], "text": "YEAR years", "weights": null },
+      "name": "year-en"
+    },
+    {
+      "expected": {
+        "entropy": 1.0000001192092896,
+        "intensity": 1.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 2.5
+      },
+      "input": { "similarities": [], "text": "рік РОКУ років", "weights": null },
+      "name": "year-uk"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 1.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.75
+      },
+      "input": { "similarities": [], "text": "років", "weights": null },
+      "name": "years-uk"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 1.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.75
+      },
+      "input": { "similarities": [], "text": "BoRn", "weights": null },
+      "name": "born-en"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 1.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.75
+      },
+      "input": { "similarities": [], "text": "НАРОДИВ", "weights": null },
+      "name": "born-uk"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 1.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 2.0,
+        "standaloneResonance": 1.0,
+        "total": 2.5
+      },
+      "input": { "similarities": [], "text": "born 1984 2000 years народив", "weights": null },
+      "name": "factual-once"
+    },
+    {
+      "expected": {
+        "entropy": 1.0000001192092896,
+        "intensity": 1.5,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.0,
+        "standaloneResonance": 1.0,
+        "total": 3.130000114440918
+      },
+      "input": { "similarities": [], "text": "always never important", "weights": null },
+      "name": "intensifier-group-en"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 2.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.0,
+        "standaloneResonance": 1.0,
+        "total": 3.75
+      },
+      "input": { "similarities": [], "text": "завжди ніколи обожнюю важливо", "weights": null },
+      "name": "intensifier-group-uk"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 0.5,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.0,
+        "standaloneResonance": 1.0,
+        "total": 1.1299999952316284
+      },
+      "input": { "similarities": [], "text": "дуже", "weights": null },
+      "name": "very-uk"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 2.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.5,
+        "standaloneResonance": 1.0,
+        "total": 3.75
+      },
+      "input": { "similarities": [], "text": "very дуже always ніколи always!", "weights": null },
+      "name": "intensifier-groups-capped"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 2.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.0,
+        "standaloneResonance": 1.0,
+        "total": 3.0
+      },
+      "input": { "similarities": [], "text": "very very very very very", "weights": null },
+      "name": "intensifier-count-capped"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 5.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.0,
+        "standaloneResonance": 1.0,
+        "total": 7.5
+      },
+      "input": { "similarities": [], "text": "love HATE", "weights": null },
+      "name": "love-and-hate"
+    },
+    {
+      "expected": {
+        "entropy": 1.0000001192092896,
+        "intensity": 6.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 8.75
+      },
+      "input": { "similarities": [], "text": "adore cherish treasure", "weights": null },
+      "name": "positive-en"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 6.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 8.75
+      },
+      "input": { "similarities": [], "text": "happy joy excited thrilled", "weights": null },
+      "name": "joy-en"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 8.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 10.0
+      },
+      "input": { "similarities": [], "text": "кохаю люблю щасливий радий", "weights": null },
+      "name": "positive-uk"
+    },
+    {
+      "expected": {
+        "entropy": 1.0000001192092896,
+        "intensity": 6.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 8.75
+      },
+      "input": { "similarities": [], "text": "despise fear terrified", "weights": null },
+      "name": "negative-en"
+    },
+    {
+      "expected": {
+        "entropy": 1.0000001192092896,
+        "intensity": 5.399999618530273,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 8.0
+      },
+      "input": { "similarities": [], "text": "angry furious devastated", "weights": null },
+      "name": "anger-en"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 8.5,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.0,
+        "standaloneResonance": 1.0,
+        "total": 10.0
+      },
+      "input": { "similarities": [], "text": "ненавиджу боюся злий сумний", "weights": null },
+      "name": "negative-uk"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 12.5,
+        "resonance": 1.0,
+        "safetyCritical": true,
+        "scoreText": 1.0,
+        "standaloneResonance": 1.0,
+        "total": 10.0
+      },
+      "input": { "similarities": [], "text": "danger emergency urgent critical", "weights": null },
+      "name": "safety-en"
+    },
+    {
+      "expected": {
+        "entropy": 1.0000001192092896,
+        "intensity": 9.5,
+        "resonance": 1.0,
+        "safetyCritical": true,
+        "scoreText": 1.0,
+        "standaloneResonance": 1.0,
+        "total": 10.0
+      },
+      "input": { "similarities": [], "text": "небезпека терміново критично", "weights": null },
+      "name": "safety-uk"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 10.0,
+        "resonance": 1.0,
+        "safetyCritical": true,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 10.0
+      },
+      "input": { "similarities": [], "text": "secret confidential password key", "weights": null },
+      "name": "strategic-en"
+    },
+    {
+      "expected": {
+        "entropy": 1.0000001192092896,
+        "intensity": 7.5,
+        "resonance": 1.0,
+        "safetyCritical": true,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 10.0
+      },
+      "input": { "similarities": [], "text": "таємниця пароль ключ", "weights": null },
+      "name": "strategic-uk"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 12.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.0,
+        "standaloneResonance": 1.0,
+        "total": 10.0
+      },
+      "input": { "similarities": [], "text": "love love love love love", "weights": null },
+      "name": "intensity-unclamped"
+    },
+    {
+      "expected": {
+        "entropy": 0.9182958006858826,
+        "intensity": 5.099999904632568,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 7.559999942779541
+      },
+      "input": { "similarities": [], "text": "joy angry angry", "weights": null },
+      "name": "anger-and-joy"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 7.5,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.0,
+        "standaloneResonance": 1.0,
+        "total": 9.880000114440918
+      },
+      "input": { "similarities": [], "text": "love,love!love", "weights": null },
+      "name": "adjacent-punctuation"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.25
+      },
+      "input": { "similarities": [], "text": "donkey monkey secretive фокусмій", "weights": null },
+      "name": "inside-words"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 6.0,
+        "resonance": 1.0,
+        "safetyCritical": true,
+        "scoreText": 2.0,
+        "standaloneResonance": 1.0,
+        "total": 8.0
+      },
+      "input": { "similarities": [], "text": "🧡I💡love🔑key🚨", "weights": null },
+      "name": "emoji"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.25
+      },
+      "input": { "similarities": [], "text": "keý ́secret", "weights": null },
+      "name": "combining-mark"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 0.5
+      },
+      "input": { "similarities": [], "text": "key⃝", "weights": null },
+      "name": "enclosing-mark"
+    },
+    {
+      "expected": {
+        "entropy": 1.0000001192092896,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.25
+      },
+      "input": { "similarities": [], "text": "secret_name key‿ring my⁔", "weights": null },
+      "name": "connector"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.25
+      },
+      "input": { "similarities": [], "text": "key‍ ‌secret", "weights": null },
+      "name": "join-control"
+    },
+    {
+      "expected": {
+        "entropy": 1.0000001192092896,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.25
+      },
+      "input": { "similarities": [], "text": "字key secret字 𐐀I", "weights": null },
+      "name": "letter-adjacent"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 1.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 2.0,
+        "standaloneResonance": 1.0,
+        "total": 1.75
+      },
+      "input": { "similarities": [], "text": "foo١bar", "weights": null },
+      "name": "decimal-arabic"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 1.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 2.0,
+        "standaloneResonance": 1.0,
+        "total": 1.75
+      },
+      "input": { "similarities": [], "text": "𝟠key", "weights": null },
+      "name": "decimal-astral"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 1.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 2.0,
+        "standaloneResonance": 1.0,
+        "total": 1.75
+      },
+      "input": { "similarities": [], "text": "４２", "weights": null },
+      "name": "decimal-fullwidth"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 2.5,
+        "resonance": 1.0,
+        "safetyCritical": true,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 3.630000114440918
+      },
+      "input": { "similarities": [], "text": "²key", "weights": null },
+      "name": "other-number"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 2.5,
+        "resonance": 1.0,
+        "safetyCritical": true,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 3.630000114440918
+      },
+      "input": { "similarities": [], "text": "ſecret", "weights": null },
+      "name": "long-s"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 2.5,
+        "resonance": 1.0,
+        "safetyCritical": true,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 3.630000114440918
+      },
+      "input": { "similarities": [], "text": "Key", "weights": null },
+      "name": "kelvin"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.25
+      },
+      "input": { "similarities": [], "text": "İ ı", "weights": null },
+      "name": "turkish-i"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 2.5,
+        "resonance": 1.0,
+        "safetyCritical": true,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 3.630000114440918
+      },
+      "input": { "similarities": [], "text": "𑶰key", "weights": null },
+      "name": "unicode-17-boundary"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 0.5
+      },
+      "input": { "similarities": [], "text": "𑷠", "weights": null },
+      "name": "unicode-17-digit"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.25
+      },
+      "input": { "similarities": [], "text": "Word word", "weights": null },
+      "name": "case-sensitive-entropy"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.25
+      },
+      "input": { "similarities": [], "text": "word word.", "weights": null },
+      "name": "punctuation-entropy"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.25
+      },
+      "input": { "similarities": [], "text": "a b", "weights": null },
+      "name": "nonbreaking-space"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.25
+      },
+      "input": { "similarities": [], "text": "ab", "weights": null },
+      "name": "next-line"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 0.5
+      },
+      "input": { "similarities": [], "text": "a﻿b", "weights": null },
+      "name": "bom-is-not-space"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 0.5
+      },
+      "input": { "similarities": [], "text": "a​b", "weights": null },
+      "name": "zero-width-space"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 0.5
+      },
+      "input": { "similarities": [], "text": "yes yes yes yes yes", "weights": null },
+      "name": "one-word-repeated"
+    },
+    {
+      "expected": {
+        "entropy": 0.9182958006858826,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.190000057220459
+      },
+      "input": { "similarities": [], "text": "a b b", "weights": null },
+      "name": "log2f"
+    },
+    {
+      "expected": {
+        "entropy": 0.4394969642162323,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 0.8299999833106995
+      },
+      "input": { "similarities": [], "text": "a b b b b b b b b b b", "weights": null },
+      "name": "skewed"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.25
+      },
+      "input": {
+        "similarities": [],
+        "text": "The quick brown fox jumps over the lazy dog",
+        "weights": null
+      },
+      "name": "unique-normalization"
+    },
+    {
+      "expected": {
+        "entropy": 1.0000001192092896,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.25
+      },
+      "input": { "similarities": [], "text": "a b c a b c", "weights": null },
+      "name": "uniform-repeated"
+    },
+    {
+      "expected": {
+        "entropy": 1.0000001192092896,
+        "intensity": 3.5,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 2.0,
+        "standaloneResonance": 1.0,
+        "total": 7.5
+      },
+      "input": {
+        "similarities": [],
+        "text": "I love this!",
+        "weights": {
+          "alpha": 0.800000011920929,
+          "beta": 0.10000000149011612,
+          "gamma": 0.10000000149011612
+        }
+      },
+      "name": "custom"
+    },
+    {
+      "expected": {
+        "entropy": 0.9182958006858826,
+        "intensity": 6.800000190734863,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.0,
+        "standaloneResonance": 1.0,
+        "total": 4.369999885559082
+      },
+      "input": {
+        "similarities": [],
+        "text": "angry love love",
+        "weights": {
+          "alpha": 0.1899999976158142,
+          "beta": 0.3100000023841858,
+          "gamma": 0.17000000178813934
+        }
+      },
+      "name": "custom-mixed"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 1.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 1.5,
+        "standaloneResonance": 1.0,
+        "total": 0.0
+      },
+      "input": {
+        "similarities": [],
+        "text": "I",
+        "weights": { "alpha": -1.0, "beta": 0.0, "gamma": 0.10000000149011612 }
+      },
+      "name": "negative-clamp"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 1.5,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 10.0
+      },
+      "input": {
+        "similarities": [],
+        "text": "joy",
+        "weights": { "alpha": 3.0, "beta": 0.0, "gamma": 0.0 }
+      },
+      "name": "positive-clamp"
+    },
+    {
+      "expected": {
+        "entropy": 1.0000001192092896,
+        "intensity": 3.5,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 2.0,
+        "standaloneResonance": 1.0,
+        "total": 0.0
+      },
+      "input": {
+        "similarities": [],
+        "text": "I love this!",
+        "weights": { "alpha": 0.0, "beta": 0.0, "gamma": 0.0 }
+      },
+      "name": "all-zero-weights"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": -0.0
+      },
+      "input": {
+        "similarities": [],
+        "text": "",
+        "weights": { "alpha": -1.0, "beta": -1.0, "gamma": -0.0 }
+      },
+      "name": "negative-zero"
+    },
+    {
+      "expected": {
+        "entropy": 0.9182958006858826,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 2.299999952316284
+      },
+      "input": {
+        "similarities": [],
+        "text": "a b b",
+        "weights": { "alpha": 0.0, "beta": 1.0, "gamma": 0.0 }
+      },
+      "name": "entropy-only"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 0.009999999776482582
+      },
+      "input": {
+        "similarities": [],
+        "text": "",
+        "weights": { "alpha": 0.0, "beta": 0.0, "gamma": 0.0020000000949949026 }
+      },
+      "name": "round-half-up"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 0.009999999776482582
+      },
+      "input": {
+        "similarities": [],
+        "text": "",
+        "weights": { "alpha": 0.0, "beta": 0.0, "gamma": 0.001999999862164259 }
+      },
+      "name": "round-predecessor"
+    },
+    {
+      "expected": {
+        "entropy": 0.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 0.0
+      },
+      "input": {
+        "similarities": [],
+        "text": "",
+        "weights": { "alpha": 0.0, "beta": 0.0, "gamma": 0.0019999996293336153 }
+      },
+      "name": "round-below-half"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 0.20000000298023224,
+        "total": 1.25
+      },
+      "input": { "similarities": [0.20000000298023224], "text": "Hello world", "weights": null },
+      "name": "single"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 0.7958114147186279,
+        "total": 1.25
+      },
+      "input": {
+        "similarities": [0.800000011920929, 0.699999988079071, 0.8999999761581421],
+        "text": "Hello world",
+        "weights": null
+      },
+      "name": "strong"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.25
+      },
+      "input": { "similarities": [1.0, 1.0], "text": "Hello world", "weights": null },
+      "name": "perfect"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 0.30935418605804443,
+        "total": 1.25
+      },
+      "input": {
+        "similarities": [0.09570000320672989, 1.0],
+        "text": "Hello world",
+        "weights": null
+      },
+      "name": "powf"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 7.666466952210875e-20,
+        "total": 1.25
+      },
+      "input": {
+        "similarities": [1.1754943508222875e-38, 0.5],
+        "text": "Hello world",
+        "weights": null
+      },
+      "name": "subnormal-product"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 3.743392066509216e-23,
+        "total": 1.25
+      },
+      "input": {
+        "similarities": [1.401298464324817e-45, 1.0],
+        "text": "Hello world",
+        "weights": null
+      },
+      "name": "smallest-product"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 0.0,
+        "total": 1.25
+      },
+      "input": {
+        "similarities": [1.401298464324817e-45, 0.5],
+        "text": "Hello world",
+        "weights": null
+      },
+      "name": "underflow"
+    }
+  ],
+  "observations": [
+    {
+      "expected": {
+        "entropy": 0.9609639644622803,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.2200000286102295
+      },
+      "input": { "similarities": [], "text": "a b c d d", "weights": null },
+      "issue": "UP-008",
+      "name": "entropy-low"
+    },
+    {
+      "expected": {
+        "entropy": 0.960964024066925,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.2200000286102295
+      },
+      "input": { "similarities": [], "text": "a b c d d", "weights": null },
+      "issue": "UP-008",
+      "name": "entropy-high"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 1.0,
+        "total": 1.25
+      },
+      "input": { "similarities": [0.0, 0.0], "text": "Hello world", "weights": null },
+      "issue": "UP-009",
+      "name": "all-zero"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 0.5,
+        "total": 1.25
+      },
+      "input": { "similarities": [0.0, 0.125, -1.0], "text": "Hello world", "weights": null },
+      "issue": "UP-009",
+      "name": "mixed-invalid"
+    },
+    {
+      "expected": {
+        "entropy": 1.0,
+        "intensity": 0.0,
+        "resonance": 1.0,
+        "safetyCritical": false,
+        "scoreText": 0.5,
+        "standaloneResonance": 0.3535533845424652,
+        "total": 1.25
+      },
+      "input": { "similarities": [0.0, 0.125], "text": "Hello world", "weights": null },
+      "issue": "UP-009",
+      "name": "mixed-zero"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/salience.rs:L17-L293",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

@@ -382,6 +382,22 @@ console.log(report.failures.length, journal.length) // 0 1
 
 仅对隔离副本使用 `graph.consolidate("compat")` 或 `graph.apply(change, "compat")`。前者按原版词集合规则执行，后者按指定方向直接合并。两者都会写入，有[误删风险](../../docs/references/upstream-issues.md#up-001)。两两比较适合有限的离线批次。详见 [ADR 0029](../../docs/adr/0029-fact-preservation.md)。
 
+## 单独估计文本显著性
+
+`SalienceScorer` 是纯计算，不会修改记忆或改变默认检索。`scoreText` 复现旧版快速重要性，`computeSalience` 给出强度、词熵、共鸣和 [0, 10] 的总分。可指定 `{ alpha, beta, gamma }` 三个有限单精度权重。持久记录的 `salience` 范围为 [0, 1]，不能直接写入此总分。
+
+```ts
+import { SalienceScorer } from "@aura-memory/service-memory"
+
+const scorer = new SalienceScorer({ alpha: 0.5, beta: 0.3, gamma: 0.2 })
+scorer.computeSalience("Hello world").total // 1.25
+scorer.computeSalience("Hello world", [0.25, 1]).total // 1
+scorer.computeSalience("Hello world", [0, 0.125]).total // 0.75
+scorer.isSafetyCritical("keep this secret") // true
+```
+
+相似度由宿主提供，须在 [0, 1] 内。省略或空列表沿用原版基线 1。非空列表取单精度乘积的几何平均，有 0 或乘积下溢时为 0。不跳过非法值。`isSafetyCritical` 使用固定的英语和乌克兰语关键词，不能判定文本是否安全。详见 [ADR 0030](../../docs/adr/0030-contextual-salience.md)。
+
 ## 预测衰减与检查晋升
 
 宿主从可信记录取得当前强度、激活次数及冲突信息。`inspectMemoryDynamics` 同时返回当前资格、旧版频次衰减和维护用的路由衰减。两种强度各自从当前值计算一步。输入缺失、越界或有额外的可枚举自有字段时抛错。此操作不读写存储。

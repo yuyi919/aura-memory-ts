@@ -64,11 +64,12 @@
 **不可复现顺序 · 熵的末位**
 
 - [salience.rs:L214-L244](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/salience.rs#L214-L244) 以随机哈希表顺序累加 `f32`。`a b c d d` 在同一进程的 128 次重算中出现 `0x3f7601bc` 和 `0x3f7601bd`。加法次序改变舍入。
-- [ADR 0029](../adr/0029-fact-preservation.md) 约定固定顺序后严格验算。显著性实现及固定顺序样本由 TASK-4.2 跟进。
+- [临时顺序探针](../../scripts/fixtures/README.md#phase-3-显著性)在原循环逐项打印频数。按 1、1、1、2 相加得到前者，其余三种排列得到后者。[ADR 0030](../adr/0030-contextual-salience.md) 采用单词首次出现顺序，两种结果都保留在[观察样本](../../fixtures/golden/phase-3/salience.json)。
 
 ## UP-009
 
-**待核实意图 · 显著性与跨记忆共鸣**
+**公式未接入 · 显著性与跨记忆共鸣**
 
 - [salience.rs:L148-L164](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/salience.rs#L148-L164) 无上下文入参，总分使用 1。[salience.rs:L247-L268](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/salience.rs#L247-L268) 另有几何平均函数，只乘正数却用全部元素计数。实测 `[0, 0]` 返回 1，`[0, 0.125, -1]` 返回 0.5。空输入回退 1 有注释依据。
-- [ADR 0029](../adr/0029-fact-preservation.md) 要求保留原始观察。TASK-4.2 将对照调用点与注释区分缺省值和已知零相似度，再确定有上下文时的公式。
+- [memory.rs:L505-L519](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/memory.rs#L505-L519) 和 [memory.rs:L764-L775](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/memory.rs#L764-L775) 只调用旧评分。增强公式未接入写入，不能推断现有写入排序有误。原版 `[0, 0.125]` 独立共鸣为 `0.3535533845424652`，`Hello world` 的增强评分仍用 1，得到 1.25。
+- [ADR 0030](../adr/0030-contextual-salience.md) 对无上下文保留 1，正值按原公式。显式相似度参与总分，已知 0 使几何平均为 0，越界拒绝。[原始观察](../../fixtures/golden/phase-3/salience.json)与[修正后的业务测试](../../packages/service-memory/tests/salience-context.test.ts)分开。

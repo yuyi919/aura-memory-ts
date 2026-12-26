@@ -30,13 +30,17 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-## Single-precision logarithm
+## Single-precision logarithms and power
 
 `src/idf-log.ts` adapts [logf.c](https://github.com/ARM-software/optimized-routines/blob/v23.01/math/logf.c) and [logf_data.c](https://github.com/ARM-software/optimized-routines/blob/v23.01/math/logf_data.c) from Arm Optimized Routines v23.01 under the MIT license option.
 
+`src/salience-float.ts` adapts `log2f.c`, `log2f_data.c`, `powf.c`, `powf_log2_data.c` and `exp2f_data.c` from [Arm Optimized Routines v23.01](https://github.com/ARM-software/optimized-routines/tree/56e3bf05c19c4e28e1f5edd9093c712f16c5c32a/math) under the same MIT license option.
+
 Copyright (c) 2017-2023, Arm Limited. (logf.c)
 
-Copyright (c) 2017-2019, Arm Limited. (logf_data.c)
+Copyright (c) 2017-2019, Arm Limited. (logf_data.c, powf.c, powf_log2_data.c)
+
+Copyright (c) 2017-2018, Arm Limited. (log2f.c, log2f_data.c, exp2f_data.c)
 
 ```text
 Copyright (c) 1999-2022, Arm Limited.
@@ -62,7 +66,7 @@ SOFTWARE.
 
 ## Unicode character data
 
-`src/generated/lexical-unicode.ts` contains lexical properties and case mappings derived from Rust 1.100.1 using Unicode 18.0. [Unicode License v3](https://www.unicode.org/license.txt) applies to the data.
+`src/generated/lexical-unicode.ts` contains lexical properties and case mappings derived from Rust 1.100.1 using Unicode 18.0. `src/generated/salience-unicode.ts` contains word, decimal and simple case-fold data derived with regex 1.12.4 and regex-syntax 0.8.11 using Unicode 16.0. [Unicode License v3](https://www.unicode.org/license.txt) applies to the data.
 
 ```text
 UNICODE LICENSE V3
