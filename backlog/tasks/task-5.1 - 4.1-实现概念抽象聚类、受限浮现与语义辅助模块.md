@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:57Z'
-updated_date: '2026-12-26T11:28:28Z'
+updated_date: '2026-12-26T11:46:58Z'
 labels:
   - phase-4
   - concept
@@ -39,7 +39,7 @@ ordinal: 23000
 <!-- AC:BEGIN -->
 - [x] #1 未消解信念自动过滤，abstraction_score 权重（0.35/0.25/0.20/0.20）与阈值（0.75/0.50）完全一致
 - [x] #2 MAX_PARTITION_SIZE=80、MAX_SURFACED_CONCEPTS=10、MAX_SURFACED_PER_NAMESPACE=5 护栏生效
-- [ ] #3 semantic/temporal.rs 相对日期解析通过 Effect ClockService 保持确定性
+- [x] #3 semantic/temporal.rs 相对日期解析通过 Effect ClockService 保持确定性
 <!-- AC:END -->
 
 ## Definition of Done
@@ -57,4 +57,6 @@ ordinal: 23000
 
 <!-- SECTION:NOTES:BEGIN -->
 TASK-5.6 与 TASK-5.7 交付标准发现与只读展示，已覆盖分区上限、打分、证伪来源、配额和拥挤反例。继续检查来源数组、相对日期时钟及语义辅助。
+
+TASK-5.9 已完成相对日期和时钟验证。父任务仍保留 In Progress，等待同义扩展、上下位关系及统一查询辅助完成。
 <!-- SECTION:NOTES:END -->
