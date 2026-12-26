@@ -2,6 +2,8 @@
 // Adapted from Arm optimized-routines v23.01 under MIT, see ../THIRD-PARTY-NOTICES.md.
 // math/exp.c       Copyright (c) 2018-2019, Arm Limited.
 // math/exp_data.c  Copyright (c) 2018, Arm Limited.
+// math/pow.c       Copyright (c) 2018-2020, Arm Limited.
+// math/pow_log_data.c Copyright (c) 2018, Arm Limited.
 
 import { fused } from "./fused.ts"
 
@@ -147,19 +149,48 @@ export function beliefExp(exponent: number): number {
   if (exponent <= -104) return 0
   if (exponent > -(2 ** -54)) return 1
 
+  return Math.fround(decayExp(exponent, 0))
+}
+
+// @aura-source src/semantic/temporal.rs:L254-L268
+export function recencyDecay(power: number): number {
+  if (power > -(2 ** -54)) return 1
+  if (power <= -1075) return 0
+  // log(2) is the only base. Carry its low part through range reduction.
+  const exponent = power * Math.LN2
+  const residual = fused(power, 2.31904681384628e-17, fused(power, Math.LN2, -exponent))
+  return decayExp(exponent, residual)
+}
+
+function decayExp(exponent: number, residual: number) {
   // Reduce x = k * ln(2) / 128 + r. The shift rounds k to nearest, ties to even.
   const shift = 1.5 * 2 ** 52
   const k = fused(exponent, 184.6649652337873, shift) - shift
-  const r = fused(k, -1.2864023111638346e-14, fused(k, -0.005415212348111709, exponent))
+  const r = fused(k, -1.2864023111638346e-14, fused(k, -0.005415212348111709, exponent)) + residual
   const entry = powers[k & 127]
-  if (!entry) throw new Error("Missing belief exponential interval")
+  if (!entry) throw new Error("Missing exponential interval")
   const [high, tail] = entry
-  const scale = high * 2 ** Math.floor(k / 128)
+  const scalePower = Math.floor(k / 128)
 
   // Preserve the fused evaluation order of tail + exp(r) - 1.
   const square = r * r
   const low = fused(r, 0.16666666666665886, 0.49999999999996786)
   const upper = fused(r, 0.008333335853059549, 0.0416666808410674)
   const correction = fused(square * square, upper, fused(square, low, tail + r))
-  return Math.fround(fused(scale, correction, scale))
+  if (exponent > -512) {
+    const scale = high * 2 ** scalePower
+    return fused(scale, correction, scale)
+  }
+
+  // The pinned pow special case rounds the multiply and add separately.
+  // Rescale before the final rounding into the subnormal range.
+  const scale = high * 2 ** (scalePower + 1022)
+  const delta = scale * correction
+  let result = scale + delta
+  if (result < 1) {
+    const remainder = scale - result + delta
+    const sum = 1 + result
+    result = sum + (1 - sum + result + remainder) - 1
+  }
+  return 2 ** -1022 * result
 }

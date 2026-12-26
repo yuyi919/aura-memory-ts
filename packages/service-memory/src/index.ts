@@ -43,6 +43,7 @@ export {
   type ConceptSurfaceMode,
   type ConceptSurfaceOptions,
   type SurfacedConcept,
+  type TemporalResolution,
   type EmbedKind,
   StorageError,
   type MemoryDynamicsInput,
@@ -101,6 +102,7 @@ export { createMemory } from "./client.ts"
 export { classifyClaim, makeClaimClassifierLayer } from "./claim-layer.ts"
 export { previewConsequence, previewRefutationClear } from "./verdict.ts"
 export { discoverConcepts } from "./concept.ts"
+export { resolveTemporal, temporalRecencyWeight } from "./semantic-temporal.ts"
 export { surfaceConcepts } from "./concept-surface.ts"
 export { inspectBeliefs } from "./belief-inspection.ts"
 export { resolveBelief } from "./belief-resolution.ts"

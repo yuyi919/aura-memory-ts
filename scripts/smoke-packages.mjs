@@ -228,6 +228,11 @@ try {
     assert.deepEqual(surfaceConcepts(pool,{namespace:"lab"}),[])
     assert.deepEqual(surfaceConcepts(pool,{namespace:"lab",mode:"inspect",recordId:"a"})[0].recordIds,["a"])
     assert.throws(()=>surfaceConcepts(pool,{namespace:null,mode:"inspect",recordId:"a"}))
+    import { resolveTemporal, temporalRecencyWeight } from ${memory}
+    const calendar = Effect.runSync(resolveTemporal("this morning"))
+    assert.equal(calendar.resolved, calendar.today + " morning")
+    assert.equal(temporalRecencyWeight("2024-02-21","2024-02-29",3),0.15749013123685915)
+    assert.throws(()=>temporalRecencyWeight("2024-02-21","2024-02-29",0))
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -512,6 +517,13 @@ try {
     surfaceConcepts(discovery.candidates,{mode:"inspect"})
     // @ts-expect-error omit absent options
     surfaceConcepts(discovery.candidates,{namespace:"lab",mode:undefined})
+    import { resolveTemporal, temporalRecencyWeight, type TemporalResolution } from ${memory}
+    const calendar:TemporalResolution=Effect.runSync(resolveTemporal("today",480))
+    const relativeWeight:number=temporalRecencyWeight(calendar.date??calendar.today,calendar.today,7)
+    // @ts-expect-error offset is expressed in minutes
+    resolveTemporal("today","+08:00")
+    // @ts-expect-error date can be absent
+    temporalRecencyWeight(calendar.date,calendar.today,7)
     // @ts-expect-error require an explicit world verdict even when consensus is strong
     discoverConcepts({...conceptInput,beliefs:[{...seedInput,worldVerdict:undefined}]})
     // @ts-expect-error a single view requires an explicit time
@@ -638,6 +650,9 @@ try {
       if(selection.candidates[0]?.unverifiedBeliefIds.length!==2) throw new Error("concept source")
       import { surfaceConcepts } from ${memory}
       if(surfaceConcepts(selection.candidates,{mode:"inspect",namespace:"lab",recordId:"s"})[0]?.unverifiedBeliefIds.length!==2) throw new Error("concept projection")
+      import { resolveTemporal, temporalRecencyWeight } from ${memory}
+      const calendar = Effect.runSync(resolveTemporal("snow today"))
+      if(calendar.resolved !== "snow " + calendar.today || temporalRecencyWeight("2024-01-01","2024-01-08",7)!==0.5) throw new Error("semantic calendar")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")

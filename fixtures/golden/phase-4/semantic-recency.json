@@ -1,0 +1,795 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "bits": "3ff0000000000000",
+        "weight": 1.0
+      },
+      "input": {
+        "date": "2024-03-01",
+        "halfLifeDays": 7.0,
+        "today": "2024-02-29"
+      },
+      "name": "future-tomorrow"
+    },
+    {
+      "expected": {
+        "bits": "3ff0000000000000",
+        "weight": 1.0
+      },
+      "input": {
+        "date": "2124-03-01",
+        "halfLifeDays": 0.1,
+        "today": "2024-02-29"
+      },
+      "name": "future-century"
+    },
+    {
+      "expected": {
+        "bits": "3ff0000000000000",
+        "weight": 1.0
+      },
+      "input": {
+        "date": "2024-02-29",
+        "halfLifeDays": 7.0,
+        "today": "2024-02-29"
+      },
+      "name": "today"
+    },
+    {
+      "expected": {
+        "bits": "3fecfbb031a741a5",
+        "weight": 0.9057236642639067
+      },
+      "input": {
+        "date": "2024-02-28",
+        "halfLifeDays": 7.0,
+        "today": "2024-02-29"
+      },
+      "name": "yesterday"
+    },
+    {
+      "expected": {
+        "bits": "3fe0000000000000",
+        "weight": 0.5
+      },
+      "input": {
+        "date": "2024-02-22",
+        "halfLifeDays": 7.0,
+        "today": "2024-02-29"
+      },
+      "name": "half-life"
+    },
+    {
+      "expected": {
+        "bits": "3fd0000000000000",
+        "weight": 0.25
+      },
+      "input": {
+        "date": "2024-02-15",
+        "halfLifeDays": 7.0,
+        "today": "2024-02-29"
+      },
+      "name": "two-half-lives"
+    },
+    {
+      "expected": {
+        "bits": "3fe965fea53d6e3d",
+        "weight": 0.7937005259840998
+      },
+      "input": {
+        "date": "2024-02-28",
+        "halfLifeDays": 3.0,
+        "today": "2024-02-29"
+      },
+      "name": "third"
+    },
+    {
+      "expected": {
+        "bits": "3fc428a2f98d728b",
+        "weight": 0.15749013123685915
+      },
+      "input": {
+        "date": "2024-02-21",
+        "halfLifeDays": 3.0,
+        "today": "2024-02-29"
+      },
+      "name": "eight-thirds"
+    },
+    {
+      "expected": {
+        "bits": "3fb428a2f98d728b",
+        "weight": 0.07874506561842957
+      },
+      "input": {
+        "date": "2024-02-18",
+        "halfLifeDays": 3.0,
+        "today": "2024-02-29"
+      },
+      "name": "eleven-thirds"
+    },
+    {
+      "expected": {
+        "bits": "3feb1889a0146d6f",
+        "weight": 0.8467453123625271
+      },
+      "input": {
+        "date": "2024-02-26",
+        "halfLifeDays": 12.5,
+        "today": "2024-02-29"
+      },
+      "name": "fractional"
+    },
+    {
+      "expected": {
+        "bits": "3e10000000000000",
+        "weight": 9.313225746154785e-10
+      },
+      "input": {
+        "date": "2024-02-26",
+        "halfLifeDays": 0.1,
+        "today": "2024-02-29"
+      },
+      "name": "tenth"
+    },
+    {
+      "expected": {
+        "bits": "3fe001f198f55b66",
+        "weight": 0.500237272974897
+      },
+      "input": {
+        "date": "2023-03-01",
+        "halfLifeDays": 365.25,
+        "today": "2024-02-29"
+      },
+      "name": "leap"
+    },
+    {
+      "expected": {
+        "bits": "3087a4933274dd4d",
+        "weight": 6.533882224296805e-75
+      },
+      "input": {
+        "date": "0000-01-01",
+        "halfLifeDays": 3000.0,
+        "today": "2024-02-29"
+      },
+      "name": "past-year-zero"
+    },
+    {
+      "expected": {
+        "bits": "3ff0000000000000",
+        "weight": 1.0
+      },
+      "input": {
+        "date": "2024-02-28",
+        "halfLifeDays": 1.7976931348623157e308,
+        "today": "2024-02-29"
+      },
+      "name": "largest-half-life"
+    },
+    {
+      "expected": {
+        "bits": "0000000000000000",
+        "weight": 0.0
+      },
+      "input": {
+        "date": "2024-02-28",
+        "halfLifeDays": 5e-324,
+        "today": "2024-02-29"
+      },
+      "name": "minimum-half-life"
+    },
+    {
+      "expected": {
+        "bits": "11c1197f2ebc29fe",
+        "weight": 3.69572029025281e-223
+      },
+      "input": {
+        "date": "1285-09-30",
+        "halfLifeDays": 365.0,
+        "today": "2024-02-29"
+      },
+      "name": "large-exp"
+    },
+    {
+      "expected": {
+        "bits": "00032cbfd4a7adf7",
+        "weight": 4.415105729626825e-309
+      },
+      "input": {
+        "date": "2015-10-01",
+        "halfLifeDays": 3.0,
+        "today": "2024-02-29"
+      },
+      "name": "subnormal-rounding"
+    },
+    {
+      "expected": {
+        "bits": "0000000000000000",
+        "weight": 0.0
+      },
+      "input": {
+        "date": "2020-01-21",
+        "halfLifeDays": 1.0,
+        "today": "2024-02-29"
+      },
+      "name": "below-zero"
+    },
+    {
+      "expected": {
+        "bits": "3fdfffffffffffff",
+        "weight": 0.49999999999999994
+      },
+      "input": {
+        "date": "2024-02-28",
+        "halfLifeDays": 0.9999999999999999,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1-below"
+    },
+    {
+      "expected": {
+        "bits": "3fe0000000000000",
+        "weight": 0.5
+      },
+      "input": {
+        "date": "2024-02-28",
+        "halfLifeDays": 1.0,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1-exact"
+    },
+    {
+      "expected": {
+        "bits": "3fe0000000000001",
+        "weight": 0.5000000000000001
+      },
+      "input": {
+        "date": "2024-02-28",
+        "halfLifeDays": 1.0000000000000002,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1-above"
+    },
+    {
+      "expected": {
+        "bits": "1feffffffffffd3a",
+        "weight": 7.458340731199619e-155
+      },
+      "input": {
+        "date": "2022-10-05",
+        "halfLifeDays": 0.9999999999999999,
+        "today": "2024-02-29"
+      },
+      "name": "binary-512-below"
+    },
+    {
+      "expected": {
+        "bits": "1ff0000000000000",
+        "weight": 7.458340731200207e-155
+      },
+      "input": {
+        "date": "2022-10-05",
+        "halfLifeDays": 1.0,
+        "today": "2024-02-29"
+      },
+      "name": "binary-512-exact"
+    },
+    {
+      "expected": {
+        "bits": "1ff0000000000163",
+        "weight": 7.458340731200795e-155
+      },
+      "input": {
+        "date": "2022-10-05",
+        "halfLifeDays": 1.0000000000000002,
+        "today": "2024-02-29"
+      },
+      "name": "binary-512-above"
+    },
+    {
+      "expected": {
+        "bits": "11cffffffffffd3a",
+        "weight": 6.9161308285220365e-223
+      },
+      "input": {
+        "date": "2022-02-21",
+        "halfLifeDays": 0.9999999999999999,
+        "today": "2024-02-29"
+      },
+      "name": "binary-738-below"
+    },
+    {
+      "expected": {
+        "bits": "11d0000000000000",
+        "weight": 6.916130828522582e-223
+      },
+      "input": {
+        "date": "2022-02-21",
+        "halfLifeDays": 1.0,
+        "today": "2024-02-29"
+      },
+      "name": "binary-738-exact"
+    },
+    {
+      "expected": {
+        "bits": "11d0000000000163",
+        "weight": 6.916130828523127e-223
+      },
+      "input": {
+        "date": "2022-02-21",
+        "halfLifeDays": 1.0000000000000002,
+        "today": "2024-02-29"
+      },
+      "name": "binary-738-above"
+    },
+    {
+      "expected": {
+        "bits": "11bffffffffffd3a",
+        "weight": 3.4580654142610182e-223
+      },
+      "input": {
+        "date": "2022-02-20",
+        "halfLifeDays": 0.9999999999999999,
+        "today": "2024-02-29"
+      },
+      "name": "binary-739-below"
+    },
+    {
+      "expected": {
+        "bits": "11c0000000000000",
+        "weight": 3.458065414261291e-223
+      },
+      "input": {
+        "date": "2022-02-20",
+        "halfLifeDays": 1.0,
+        "today": "2024-02-29"
+      },
+      "name": "binary-739-exact"
+    },
+    {
+      "expected": {
+        "bits": "11c0000000000163",
+        "weight": 3.4580654142615634e-223
+      },
+      "input": {
+        "date": "2022-02-20",
+        "halfLifeDays": 1.0000000000000002,
+        "today": "2024-02-29"
+      },
+      "name": "binary-739-above"
+    },
+    {
+      "expected": {
+        "bits": "001ffffffffffd3a",
+        "weight": 4.450147717014052e-308
+      },
+      "input": {
+        "date": "2021-05-14",
+        "halfLifeDays": 0.9999999999999999,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1021-below"
+    },
+    {
+      "expected": {
+        "bits": "0020000000000000",
+        "weight": 4.450147717014403e-308
+      },
+      "input": {
+        "date": "2021-05-14",
+        "halfLifeDays": 1.0,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1021-exact"
+    },
+    {
+      "expected": {
+        "bits": "00200000000002c6",
+        "weight": 4.450147717015104e-308
+      },
+      "input": {
+        "date": "2021-05-14",
+        "halfLifeDays": 1.0000000000000002,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1021-above"
+    },
+    {
+      "expected": {
+        "bits": "000ffffffffffe9d",
+        "weight": 2.225073858507026e-308
+      },
+      "input": {
+        "date": "2021-05-13",
+        "halfLifeDays": 0.9999999999999999,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1022-below"
+    },
+    {
+      "expected": {
+        "bits": "0010000000000000",
+        "weight": 2.2250738585072014e-308
+      },
+      "input": {
+        "date": "2021-05-13",
+        "halfLifeDays": 1.0,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1022-exact"
+    },
+    {
+      "expected": {
+        "bits": "00100000000002c6",
+        "weight": 2.225073858507552e-308
+      },
+      "input": {
+        "date": "2021-05-13",
+        "halfLifeDays": 1.0000000000000002,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1022-above"
+    },
+    {
+      "expected": {
+        "bits": "0007ffffffffff4f",
+        "weight": 1.112536929253513e-308
+      },
+      "input": {
+        "date": "2021-05-12",
+        "halfLifeDays": 0.9999999999999999,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1023-below"
+    },
+    {
+      "expected": {
+        "bits": "0008000000000000",
+        "weight": 1.1125369292536007e-308
+      },
+      "input": {
+        "date": "2021-05-12",
+        "halfLifeDays": 1.0,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1023-exact"
+    },
+    {
+      "expected": {
+        "bits": "0008000000000163",
+        "weight": 1.112536929253776e-308
+      },
+      "input": {
+        "date": "2021-05-12",
+        "halfLifeDays": 1.0000000000000002,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1023-above"
+    },
+    {
+      "expected": {
+        "bits": "0000000000000002",
+        "weight": 1e-323
+      },
+      "input": {
+        "date": "2021-03-23",
+        "halfLifeDays": 0.9999999999999999,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1073-below"
+    },
+    {
+      "expected": {
+        "bits": "0000000000000002",
+        "weight": 1e-323
+      },
+      "input": {
+        "date": "2021-03-23",
+        "halfLifeDays": 1.0,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1073-exact"
+    },
+    {
+      "expected": {
+        "bits": "0000000000000002",
+        "weight": 1e-323
+      },
+      "input": {
+        "date": "2021-03-23",
+        "halfLifeDays": 1.0000000000000002,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1073-above"
+    },
+    {
+      "expected": {
+        "bits": "0000000000000001",
+        "weight": 5e-324
+      },
+      "input": {
+        "date": "2021-03-22",
+        "halfLifeDays": 0.9999999999999999,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1074-below"
+    },
+    {
+      "expected": {
+        "bits": "0000000000000001",
+        "weight": 5e-324
+      },
+      "input": {
+        "date": "2021-03-22",
+        "halfLifeDays": 1.0,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1074-exact"
+    },
+    {
+      "expected": {
+        "bits": "0000000000000001",
+        "weight": 5e-324
+      },
+      "input": {
+        "date": "2021-03-22",
+        "halfLifeDays": 1.0000000000000002,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1074-above"
+    },
+    {
+      "expected": {
+        "bits": "0000000000000000",
+        "weight": 0.0
+      },
+      "input": {
+        "date": "2021-03-21",
+        "halfLifeDays": 0.9999999999999999,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1075-below"
+    },
+    {
+      "expected": {
+        "bits": "0000000000000000",
+        "weight": 0.0
+      },
+      "input": {
+        "date": "2021-03-21",
+        "halfLifeDays": 1.0,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1075-exact"
+    },
+    {
+      "expected": {
+        "bits": "0000000000000001",
+        "weight": 5e-324
+      },
+      "input": {
+        "date": "2021-03-21",
+        "halfLifeDays": 1.0000000000000002,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1075-above"
+    },
+    {
+      "expected": {
+        "bits": "0000000000000000",
+        "weight": 0.0
+      },
+      "input": {
+        "date": "2021-03-20",
+        "halfLifeDays": 0.9999999999999999,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1076-below"
+    },
+    {
+      "expected": {
+        "bits": "0000000000000000",
+        "weight": 0.0
+      },
+      "input": {
+        "date": "2021-03-20",
+        "halfLifeDays": 1.0,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1076-exact"
+    },
+    {
+      "expected": {
+        "bits": "0000000000000000",
+        "weight": 0.0
+      },
+      "input": {
+        "date": "2021-03-20",
+        "halfLifeDays": 1.0000000000000002,
+        "today": "2024-02-29"
+      },
+      "name": "binary-1076-above"
+    }
+  ],
+  "observations": [
+    {
+      "expected": {
+        "date": "2024-02-29",
+        "dates": [],
+        "resolved": "S2024-02-29 in k2024-02-29ledge"
+      },
+      "input": {
+        "text": "Snow in knowledge",
+        "today": "2024-02-29"
+      },
+      "issue": "UP-029"
+    },
+    {
+      "expected": {
+        "date": "2024-02-28",
+        "dates": [],
+        "resolved": "2024-02-28land and 2024-03-01land"
+      },
+      "input": {
+        "text": "Yesterdayland and tomorrowland",
+        "today": "2024-02-29"
+      },
+      "issue": "UP-029"
+    },
+    {
+      "expected": {
+        "date": "2024-02-22",
+        "dates": [
+          "2024-02-22",
+          "2024-02-23",
+          "2024-02-24",
+          "2024-02-25",
+          "2024-02-26",
+          "2024-02-27",
+          "2024-02-28"
+        ],
+        "resolved": "2024-02-22 to 2024-02-28end"
+      },
+      "input": {
+        "text": "last weekend",
+        "today": "2024-02-29"
+      },
+      "issue": "UP-029"
+    },
+    {
+      "expected": {
+        "date": "2024-02-29",
+        "dates": [],
+        "resolved": "2024-02-29_2024-02-29"
+      },
+      "input": {
+        "text": "now_now",
+        "today": "2024-02-29"
+      },
+      "issue": "UP-029"
+    },
+    {
+      "expected": {
+        "date": "2024-03-01",
+        "dates": [],
+        "resolved": "2024-03-012"
+      },
+      "input": {
+        "text": "tomorrow2",
+        "today": "2024-02-29"
+      },
+      "issue": "UP-029"
+    },
+    {
+      "expected": {
+        "date": "2024-02-29",
+        "dates": [],
+        "resolved": "2024-02-29 2024-02-29 morning"
+      },
+      "input": {
+        "text": "this morning",
+        "today": "2024-02-29"
+      },
+      "issue": "UP-030"
+    },
+    {
+      "expected": {
+        "date": "2024-02-29",
+        "dates": [],
+        "resolved": "2024-02-29 2024-02-29 afternoon"
+      },
+      "input": {
+        "text": "THIS AFTERNOON",
+        "today": "2024-02-29"
+      },
+      "issue": "UP-030"
+    },
+    {
+      "expected": {
+        "date": "2024-02-29",
+        "dates": [],
+        "resolved": "2024-02-29 2024-02-29 evening"
+      },
+      "input": {
+        "text": "this evening",
+        "today": "2024-02-29"
+      },
+      "issue": "UP-030"
+    },
+    {
+      "expected": {
+        "date": "2024-02-29",
+        "dates": [],
+        "resolved": "2024-02-29 night"
+      },
+      "input": {
+        "text": "last night",
+        "today": "2024-02-29"
+      },
+      "issue": "UP-030"
+    },
+    {
+      "expected": {
+        "date": "2024-02-28",
+        "dates": [],
+        "resolved": "2024-02-28 2024-02-29 morning"
+      },
+      "input": {
+        "text": "yesterday morning",
+        "today": "2024-02-29"
+      },
+      "issue": "UP-030"
+    },
+    {
+      "expected": {
+        "date": "2024-02-23",
+        "dates": [],
+        "resolved": "2024-02-23 2024-02-29 afternoon"
+      },
+      "input": {
+        "text": "last Friday afternoon",
+        "today": "2024-02-29"
+      },
+      "issue": "UP-030"
+    },
+    {
+      "expected": {
+        "date": "2024-02-28",
+        "dates": [],
+        "resolved": "2024-02-28 2024-02-29 evening"
+      },
+      "input": {
+        "text": "2024-02-28 evening",
+        "today": "2024-02-29"
+      },
+      "issue": "UP-030"
+    },
+    {
+      "expected": {
+        "printedWeight": "NaN"
+      },
+      "input": {
+        "date": "2024-02-29",
+        "halfLifeDays": 0.0,
+        "today": "2024-02-29"
+      },
+      "issue": "UP-032"
+    },
+    {
+      "expected": {
+        "printedWeight": "2"
+      },
+      "input": {
+        "date": "2024-02-22",
+        "halfLifeDays": -7.0,
+        "today": "2024-02-29"
+      },
+      "issue": "UP-032"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/semantic/temporal.rs:L254-L268",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

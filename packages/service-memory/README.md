@@ -851,3 +851,17 @@ const related = surfaceConcepts(discovery.candidates, {
 ```
 
 默认关闭，`inspect` 和 `limited` 在此均只做检查。先匹配域和记录再取最多 3 条，保留 `unverifiedBeliefIds`。省略记录 ID 时单域最多 5 条，显式 `namespace: null` 则从已授权的所有域取最多 10 条，可用 `limit` 缩小上限。来源、词项和标签须用普通连续数组，元素不能是访问器。证据、时点或权限变化后须重新生成候选。详见 [ADR 0038](../../docs/adr/0038-scoped-concept-surface.md)。
+
+## 解析相对日期
+
+`resolveTemporal` 使用一次 Effect Clock 采样，默认以 UTC 为业务日。下例指定 UTC+8。宿主负责给出业务时点对应的偏移，包括夏令时变化。
+
+```ts
+import { Effect } from "effect"
+import { resolveTemporal, temporalRecencyWeight } from "@aura-memory/service-memory"
+
+const query = await Effect.runPromise(resolveTemporal("yesterday morning and next week", 480))
+const weight = query.date === null ? null : temporalRecencyWeight(query.date, query.today, 7)
+```
+
+`resolved` 是解析后的英文查询，`date` 来自其中首个形如日期的片段，`dates` 展开首个滚动区间。示例中首日是昨天，区间为明天起的 7 天，权重以今天为基准计算。时间解析失败返回 `InputError`，权重函数要求有效 `YYYY-MM-DD` 和有限正半衰期，传错时同步抛出 `RangeError`。不改变默认召回。见 [ADR 0039](../../docs/adr/0039-semantic-calendar.md)。

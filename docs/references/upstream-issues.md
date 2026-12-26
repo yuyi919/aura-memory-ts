@@ -225,3 +225,35 @@
 - [aura.rs:L7635-L7660](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L7635-L7660) 提供按记录查询。[epistemic_runtime.rs:L485-L524](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/epistemic_runtime.rs#L485-L524) 先调用全局展示，再按记录 ID 过滤并取最多 3 条。[concept.rs:L1834-L1841](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L1834-L1841) 与 [concept.rs:L1952-L1997](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/concept.rs#L1952-L1997) 已将全局、单域结果限制为 10 和 5，后续无法找回被排除的概念。
 - [5 组公开运行时观察](../../fixtures/golden/phase-4/concept-window.json)中，`lab` 域的 `target` 仅关联 `wanted`。同域有 4 条更高分无关概念或其他域合计 9 条时仍找到它。增加到同域 5 条或其他域合计 10 条时，按记录查询均返回空。后者按域查询仍能找到目标。实验直接注入候选，影响展示完整性，未发生源记录删除。
 - [ADR 0038](../adr/0038-scoped-concept-surface.md) 保留全局与单域配额，按记录检查时先在授权快照中匹配域和记录，再取最多 3 条。
+
+## UP-029
+
+**误改原文 · 时间词吞掉词内子串**
+
+- [semantic/temporal.rs:L141-L164](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/temporal.rs#L141-L164) 对小写文本做 `contains`，再用无词界的正则替换。[semantic/temporal.rs:L222-L240](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/temporal.rs#L222-L240) 查范围也只做子串判断。
+- [原版观察](../../fixtures/golden/phase-4/semantic-recency.json)固定到 2024-02-29。`Snow in knowledge` 变成 `S2024-02-29 in k2024-02-29ledge`，`last weekend` 被改为 `2024-02-22 to 2024-02-28end`，还得到 7 个日期。其余三组覆盖粘连专名、下划线和数字。
+- [ADR 0039](../adr/0039-semantic-calendar.md) 在原始文本上按 Unicode 词界匹配，文字替换与日期列表共用匹配结果。只生成派生查询，不改记录。
+
+## UP-030
+
+**时段错日 · 重复注入日期，昨晚变今天**
+
+- [semantic/temporal.rs:L120-L138](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/temporal.rs#L120-L138) 将 `tonight`、`last night` 都映射成 `night`，[semantic/temporal.rs:L190-L192](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/temporal.rs#L190-L192) 固定使用当天。[semantic/temporal.rs:L147-L160](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/temporal.rs#L147-L160) 按长度逐轮改写上轮结果，短时段会再次处理已经替换的文本。
+- [7 组固定日观察](../../fixtures/golden/phase-4/semantic-recency.json)中，`this morning` 输出 `2024-02-29 2024-02-29 morning`，`yesterday morning` 输出 `2024-02-28 2024-02-29 morning`，`last night` 输出 `2024-02-29 night`。下午、傍晚、上周五及显式日期同样有对照。
+- [ADR 0039](../adr/0039-semantic-calendar.md) 一次匹配完整日期和时段，避免重新扫描替换结果。昨晚归前一天，今晚归当天。
+
+## UP-031
+
+**范围不稳定 · 同一查询有多个时间范围时随机选中一个**
+
+- [semantic/temporal.rs:L19-L23](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/temporal.rs#L19-L23) 与 [semantic/temporal.rs:L223-L239](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/temporal.rs#L223-L239) 直接遍历 `HashMap`，遇到第一个命中的范围就返回。选择顺序与原文出现位置无关。
+- [固定日原函数，128 个独立进程](../../scripts/fixtures/README.md#phase-4-语义日期与权重)解析 `last week and next week`。59 次返回 2024-02-22 至 02-28，69 次返回 2024-03-01 至 03-07。只要求区间内容可复现，频次随进程改变。
+- [ADR 0039](../adr/0039-semantic-calendar.md) 固定展开原文最先出现的完整区间，文本仍解析全部命中。不把多个区间之间的间隙当作命中。
+
+## UP-032
+
+**输入保护缺口 · 非正半衰期产生非数或越界权重**
+
+- [semantic/temporal.rs:L254-L268](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/temporal.rs#L254-L268) 注明结果在 0 到 1 之间，未校验除数。用时差除以半衰期再以 2 为底计算幂，零天除零得到非数，负半衰期反转衰减。
+- [原版观测值](../../fixtures/golden/phase-4/semantic-recency.json)中，当天传入 0 天得到 `NaN`，7 天前传入 −7 天得到 2。用字符串保存原始打印值。
+- [ADR 0039](../adr/0039-semantic-calendar.md) 先校验两个日期和有限正半衰期，再判断未来日和计算权重。合法输入保留固定版二进制双精度结果。
