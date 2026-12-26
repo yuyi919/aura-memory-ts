@@ -1938,3 +1938,64 @@ node scripts/fixtures/feedback-scan.mjs < "$work/scan-1.txt"
 ```
 
 `pnpm exec vp test run layer-feedback` 对照 65 组常规引擎输入、1 组固定顺序与 8 组诊断，并单独检查授权、纠错、波动和确定性。扩展脚本按种子 429 每次组合一个策略与一个因果模式，4,096 组共 8,192 条审计明细。脚本直连内部纯函数，公开入口另有针对同域证据与撤回状态的回归。
+
+## Phase 4 信念裁决轮次
+
+`belief-version` 在原样归档中对改写前后的同一对记录重新计算 SDR，每轮都重建证据。仅第二轮额外调用 `confirm_by_world`。比较身份是否延续、稳定次数、修订数及判定。这里不核对分数，保持真实时钟。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in belief-version; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```
+
+`belief-round` 使用另一份同版本归档。仅替换 `belief.rs` 的时钟导入，保留真实 `update_with_sdr`、记录有效期、正文编码、分区、评分、赢家与信念清理。随机 UUID 不直接比较，按假设的实际成员投影赢家和竞争集合，输出排序在计算结束后进行。每组新建引擎重放八次，组内跨轮保留状态。以下命令要求已构建工作区。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+cp scripts/fixtures/clocks/mod.rs "$work/src/clocks.rs"
+printf '\npub mod clocks;\n' >> "$work/src/lib.rs"
+path="$work/src/belief.rs"
+sed 's/^use std::time::{SystemTime, UNIX_EPOCH};$/use crate::clocks::SystemTime; use std::time::UNIX_EPOCH;/' "$path" > "$path.new"
+grep -q '^use crate::clocks::SystemTime;' "$path.new"
+mv "$path.new" "$path"
+export CARGO_TARGET_DIR="$work/target"
+for name in belief-round; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+cp scripts/fixtures/belief-round-scan.rs "$work/examples/"
+for threads in 1 4; do
+  RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+    --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+    --example belief-round-scan > "$work/scan-$threads.txt"
+done
+cmp "$work/scan-1.txt" "$work/scan-4.txt"
+node scripts/fixtures/belief-round-scan.mjs < "$work/scan-1.txt"
+```
+
+`pnpm exec vp test run belief-round` 覆盖 41 组 106 步、1 组四轮不变对照及 5 组改写后诊断。扩展脚本枚举四条记录间六条无向边的所有组合，再枚举任意前后两组，检查 4,096 种转换的计数、修订率、赢家成员、得分、状态和连续次数。

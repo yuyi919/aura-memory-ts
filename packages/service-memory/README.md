@@ -1135,3 +1135,9 @@ const history = summarizeMaintenanceHistory({
 在同一 `CausalHistory` 上调用 `discover` 后，把同一批已授权证据、原始裁决和来源交给 `previewLayerFeedback(input, previous, topology?)`。`input` 与 `policyHints` 共用 `PolicyInput`。`previous` 为本次每个信念提供一条 `{ namespace, beliefId, volatility }`，首次出现时显式给 0。原始裁决与上一轮波动的真实性由调用方负责。
 
 返回 `FeedbackReview`，含每个目标的预览值、触及及升降次数、净变化和逐来源解释。仅波动变化也算触及，极小变化的分摊可能为 0。请用前后值核账。手动撤回策略只排除该策略，撤回因果也排除其派生提示。预览不保存、不改变胜者和稳定次数，不能把预览分数写进下一次的 `BeliefResolution`。详见 [ADR 0066](../../docs/adr/0066-layer-feedback.md)。
+
+### 单轮信念裁决
+
+`new BeliefRound(input, previous?)` 接收完整的授权域快照。`input` 包含 `namespace`、非负 Unix 秒 `at`、`records` 与 `contradictions`。每行 `{ record, createdAt }` 对应一条 `EpistemicRecord` 和它的创建时点。即使没有冲突也要显式传空数组。冲突必须是已核实的 `{ left, right }` 记录 ID 对。关系文字不自动转成端点。
+
+`claims` 与 `beliefs` 按相同顺序列出候选组及共识。`report` 给出创建、移除、修订和当前状态计数。前轮使用同一域紧邻的真实实例，缺失时从空历史开始。实例在内存中保留当前各组的版本比对材料，使用完毕及时释放。更改成员、正文、来源类型、创建时点或有效区间会换身份。当前分数与稳定次数不能证明外部确认，证伪历史仍由宿主保留。详见 [ADR 0067](../../docs/adr/0067-belief-round.md)。

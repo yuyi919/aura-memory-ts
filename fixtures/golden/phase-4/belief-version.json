@@ -1,0 +1,338 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "steps": [
+          {
+            "retained": false,
+            "revisions": 0,
+            "stability": "3f800000",
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "retained": true,
+            "revisions": 0,
+            "stability": "40000000",
+            "worldVerdict": "Confirmed"
+          },
+          {
+            "retained": true,
+            "revisions": 0,
+            "stability": "40400000",
+            "worldVerdict": "Confirmed"
+          },
+          { "retained": true, "revisions": 0, "stability": "40800000", "worldVerdict": "Confirmed" }
+        ]
+      },
+      "input": {
+        "steps": [
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          }
+        ]
+      },
+      "name": "unchanged"
+    }
+  ],
+  "observations": [
+    {
+      "expected": {
+        "steps": [
+          {
+            "retained": false,
+            "revisions": 0,
+            "stability": "3f800000",
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "retained": true,
+            "revisions": 0,
+            "stability": "40000000",
+            "worldVerdict": "Confirmed"
+          },
+          {
+            "retained": true,
+            "revisions": 0,
+            "stability": "40400000",
+            "worldVerdict": "Confirmed"
+          },
+          { "retained": true, "revisions": 0, "stability": "40800000", "worldVerdict": "Confirmed" }
+        ]
+      },
+      "input": {
+        "steps": [
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "The rating is negative 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "The rating is negative 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          }
+        ]
+      },
+      "issue": "UP-105",
+      "name": "sign"
+    },
+    {
+      "expected": {
+        "steps": [
+          {
+            "retained": false,
+            "revisions": 0,
+            "stability": "3f800000",
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "retained": true,
+            "revisions": 0,
+            "stability": "40000000",
+            "worldVerdict": "Confirmed"
+          },
+          {
+            "retained": true,
+            "revisions": 0,
+            "stability": "40400000",
+            "worldVerdict": "Confirmed"
+          },
+          { "retained": true, "revisions": 0, "stability": "40800000", "worldVerdict": "Confirmed" }
+        ]
+      },
+      "input": {
+        "steps": [
+          {
+            "content": "Alice supports Bob on this project.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "Alice supports Bob on this project.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "Bob supports Alice on this project.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "Bob supports Alice on this project.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          }
+        ]
+      },
+      "issue": "UP-105",
+      "name": "roles"
+    },
+    {
+      "expected": {
+        "steps": [
+          {
+            "retained": false,
+            "revisions": 0,
+            "stability": "3f800000",
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "retained": true,
+            "revisions": 0,
+            "stability": "40000000",
+            "worldVerdict": "Confirmed"
+          },
+          {
+            "retained": true,
+            "revisions": 0,
+            "stability": "40400000",
+            "worldVerdict": "Confirmed"
+          },
+          { "retained": true, "revisions": 0, "stability": "40800000", "worldVerdict": "Confirmed" }
+        ]
+      },
+      "input": {
+        "steps": [
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "inferred",
+            "validFrom": 50.0
+          },
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "inferred",
+            "validFrom": 50.0
+          }
+        ]
+      },
+      "issue": "UP-105",
+      "name": "provenance"
+    },
+    {
+      "expected": {
+        "steps": [
+          {
+            "retained": false,
+            "revisions": 0,
+            "stability": "3f800000",
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "retained": true,
+            "revisions": 0,
+            "stability": "40000000",
+            "worldVerdict": "Confirmed"
+          },
+          {
+            "retained": true,
+            "revisions": 0,
+            "stability": "40400000",
+            "worldVerdict": "Confirmed"
+          },
+          { "retained": true, "revisions": 0, "stability": "40800000", "worldVerdict": "Confirmed" }
+        ]
+      },
+      "input": {
+        "steps": [
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 90.0
+          },
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 90.0
+          }
+        ]
+      },
+      "issue": "UP-105",
+      "name": "interval"
+    },
+    {
+      "expected": {
+        "steps": [
+          {
+            "retained": false,
+            "revisions": 0,
+            "stability": "3f800000",
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "retained": true,
+            "revisions": 0,
+            "stability": "40000000",
+            "worldVerdict": "Confirmed"
+          },
+          {
+            "retained": true,
+            "revisions": 0,
+            "stability": "40400000",
+            "worldVerdict": "Confirmed"
+          },
+          { "retained": true, "revisions": 0, "stability": "40800000", "worldVerdict": "Confirmed" }
+        ]
+      },
+      "input": {
+        "steps": [
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 20.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 40.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          },
+          {
+            "content": "The rating is positive 300 points.",
+            "createdAt": 40.0,
+            "sourceType": "recorded",
+            "validFrom": 50.0
+          }
+        ]
+      },
+      "issue": "UP-105",
+      "name": "created"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/belief.rs:L1528-L1593",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

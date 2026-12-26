@@ -178,6 +178,13 @@ try {
     const claimBatch={namespace:"lab",at:100,records:["y","x"].map(id=>statement(id,"星空观测笔记"))}
     assert.deepEqual(groupMaintenanceClaims(claimBatch).map(group=>group.recordIds),[["x","y"]])
     assert.throws(()=>groupMaintenanceClaims({...claimBatch,namespace:"other"}))
+    import {BeliefRound} from ${memory}
+    const roundInput={...claimBatch,records:claimBatch.records.map(record=>({record,createdAt:10})),contradictions:[]}
+    const priorRound=new BeliefRound(roundInput)
+    assert.equal(priorRound.report.beliefsCreated,1)
+    assert.equal(new BeliefRound(roundInput,priorRound).beliefs[0].stability,2)
+    assert.throws(()=>new BeliefRound(roundInput,{...priorRound}))
+    assert.equal("groupClaimRows" in (await import(${memory})),false)
     assert.equal("clusterSdr" in (await import(${memory})),false)
     assert.equal(cyclePreview.levelFix.totalIdentity,0)
     assert.equal(cyclePreview.records[0].volatility,Math.fround(0.3))
@@ -638,6 +645,15 @@ try {
     import {groupMaintenanceClaims,type ClaimWindow,type ClaimGroup} from ${memory}
     const claimSnapshot:ClaimWindow={...evidenceWindow,at:0}
     const groups:readonly ClaimGroup[]=groupMaintenanceClaims(claimSnapshot)
+    import {BeliefRound,type BeliefRoundReport,type BeliefRoundInput,type BeliefEvidenceRecord} from ${memory}
+    const membersForBelief:readonly BeliefEvidenceRecord[]=claimSnapshot.records.map(record=>({record,createdAt:0}))
+    const roundInput:BeliefRoundInput={...claimSnapshot,records:membersForBelief,contradictions:[]}
+    const priorRound=new BeliefRound(roundInput)
+    const roundReport:BeliefRoundReport=new BeliefRound(roundInput,priorRound).report
+    // @ts-expect-error a plain copy cannot provide continuity
+    new BeliefRound(roundInput,{...priorRound})
+    // @ts-expect-error belief round counters are immutable
+    roundReport.totalBeliefs=0
     // @ts-expect-error grouping needs an evaluation instant
     groupMaintenanceClaims(evidenceWindow)
     // @ts-expect-error a graph window needs an authorized namespace
@@ -1164,6 +1180,8 @@ try {
       if(discoverCrossConnections({namespace:"lab",records:[]}).length)throw new Error("bad indirect connection")
       import {groupMaintenanceClaims} from ${memory}
       if(groupMaintenanceClaims({namespace:"lab",records:[],at:0}).length)throw new Error("bad claim window")
+      import {BeliefRound} from ${memory}
+      if(new BeliefRound({namespace:"lab",records:[],at:0,contradictions:[]}).report.churnRate!==0) throw new Error("bad initial belief history")
 
 
 

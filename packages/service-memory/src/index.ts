@@ -153,6 +153,12 @@ export type {
   ReflectReport,
 } from "./generated/memory.ts"
 export { groupMaintenanceClaims } from "./claim-groups.ts"
+export { BeliefRound } from "./belief-round.ts"
+export type {
+  BeliefEvidenceRecord,
+  BeliefRoundReport,
+  BeliefRoundInput,
+} from "./generated/memory.ts"
 export type {
   ClaimGroup,
   ClaimWindow,

@@ -14,7 +14,12 @@ const decode = Schema.decodeUnknownSync(
   { onExcessProperty: "error" },
 )
 const sdr = new SdrEncoder()
-type Bucket = { tags: string[]; semanticType: string; byContent: Map<string, string[]> }
+type Bucket = {
+  namespace: string
+  tags: string[]
+  semanticType: string
+  byContent: Map<string, string[]>
+}
 
 function stringList(texts: readonly string[]) {
   return "[" + texts.map((s) => JSON.stringify(s)).join(",") + "]"
@@ -49,6 +54,7 @@ function buckets(records: readonly EpistemicRecord[], at: number) {
     // @aura-issue UP-097 (docs/references/upstream-issues.md#up-097)
     const key = stringList([namespace, semanticType, ...tags])
     const current = groups.get(key) ?? {
+      namespace,
       tags,
       semanticType,
       byContent: new Map<string, string[]>(),
@@ -66,8 +72,15 @@ function buckets(records: readonly EpistemicRecord[], at: number) {
 export function groupMaintenanceClaims(input: ClaimWindow): readonly ClaimGroup[] {
   const { namespace, at, records } = decode(dataFields(input))
   const rows = readEpistemicRows({ namespace, records })
+  return groupClaimRows(rows, at)
+}
+
+export function groupClaimRows(
+  rows: readonly EpistemicRecord[],
+  at: number,
+): readonly ClaimGroup[] {
   const result: ClaimGroup[] = []
-  for (const [bucket, { semanticType, tags, byContent }] of buckets(rows, at)) {
+  for (const [bucket, { namespace, semanticType, tags, byContent }] of buckets(rows, at)) {
     // @aura-issue UP-096 (docs/references/upstream-issues.md#up-096)
     const unique = [...byContent.entries()]
     if (unique.length === 1 && unique[0]?.[1].length === 1) continue
