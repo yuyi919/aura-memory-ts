@@ -1,13 +1,14 @@
 // @aura-source src/graph.rs:L228-L405
 import type { GraphRecord, GraphMutation, GraphFrame } from "./generated/memory.ts"
 import { maxConnections } from "./association.ts"
+import { ownField } from "./list-input.ts"
 
 const f32 = Math.fround
 
 // @aura-source src/graph.rs:L305-L369
 function merge(keep: GraphRecord, removed: GraphRecord): GraphRecord {
-  const tags = [...(keep.record.tags ?? [])]
-  for (const tag of removed.record.tags ?? []) {
+  const tags = [...(ownField(keep.record, "tags") ?? [])]
+  for (const tag of ownField(removed.record, "tags") ?? []) {
     if (!tags.includes(tag)) tags.push(tag)
   }
 
@@ -40,19 +41,20 @@ function merge(keep: GraphRecord, removed: GraphRecord): GraphRecord {
 // @aura-source src/graph.rs:L268-L289
 // @aura-source src/graph.rs:L371-L393
 function withoutReference(row: GraphRecord, target: string): GraphRecord {
+  const causedById = ownField(row, "causedById")
   if (
-    row.causedById !== target &&
+    causedById !== target &&
     !row.connections.some((edge) => edge.id === target) &&
     !row.connectionTypes.some((edge) => edge.id === target)
   )
     return row
-  const { causedById, connections, connectionTypes, ...rest } = row
-  return {
-    ...rest,
-    ...(causedById === target || causedById === undefined ? {} : { causedById }),
-    connections: connections.filter(({ id }) => id !== target),
-    connectionTypes: connectionTypes.filter(({ id }) => id !== target),
+  const result = {
+    ...row,
+    connections: row.connections.filter(({ id }) => id !== target),
+    connectionTypes: row.connectionTypes.filter(({ id }) => id !== target),
   }
+  if (causedById === target) Reflect.deleteProperty(result, "causedById")
+  return result
 }
 
 // @aura-source src/graph.rs:L228-L241
@@ -62,8 +64,10 @@ function withoutReference(row: GraphRecord, target: string): GraphRecord {
 export function planMutation(
   namespace: string,
   rows: ReadonlyMap<string, GraphRecord>,
-  { kind, removeId, keepId }: GraphMutation,
+  request: GraphMutation,
 ) {
+  const { kind, removeId } = request
+  const keepId = ownField(request, "keepId")
   const removed = rows.get(removeId)
   let survivor: GraphRecord | undefined
   if (kind === "merge") {

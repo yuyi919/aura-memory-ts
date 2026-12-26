@@ -16,7 +16,8 @@ import {
   type GraphMutation,
   type StorageError,
 } from "./generated/memory.ts"
-import { graphInput } from "./graph-input.ts"
+import { captureGraph, graphInput } from "./graph-input.ts"
+import { dataFields, dataList, ownField } from "./list-input.ts"
 import { planMutation } from "./graph-mutation.ts"
 import { decodeGraphMutation, decodeGraphRecords, hasText, InputError } from "./model.ts"
 import { NgramIndex } from "./ngram.ts"
@@ -33,14 +34,25 @@ export type GraphSnapshot = {
   readonly ngram: ReadonlySet<string>
 }
 
+// @aura-source src/graph.rs:L371-L405
+function copyGraphRow(row: GraphRecord): GraphRecord {
+  const tags = ownField(row.record, "tags")
+  return {
+    ...row,
+    record: { ...row.record, ...(tags === undefined ? {} : { tags: [...tags] }) },
+    connections: row.connections.map((edge) => ({ ...edge })),
+    connectionTypes: row.connectionTypes.map((edge) => ({ ...edge })),
+  }
+}
+
 // @aura-source src/aura.rs:L1092-L1111
 function buildIndexes(input: readonly GraphRecord[], add: (row: GraphRecord) => GraphRecord) {
   const tags = new Map<string, Set<string>>()
   const index = new NgramIndex()
-  for (const raw of decodeGraphRecords(input)) {
+  for (const raw of decodeGraphRecords(dataList(input).map(captureGraph))) {
     const row = add(raw)
     const { id, content } = row.record
-    for (const tag of row.record.tags ?? []) {
+    for (const tag of ownField(row.record, "tags") ?? []) {
       const postings = tags.get(tag) ?? new Set<string>()
       postings.add(id)
       tags.set(tag, postings)
@@ -68,14 +80,18 @@ export function makeMaintenanceGraph(
   const writer = Effect.provideService(AuraGraphWriter, AuraGraphWriter.of({ append }))
 
   function snapshot(): GraphSnapshot {
-    const records = decodeGraphRecords([...rows.values()])
-    const nodes = records.map(({ record, strength, connections, causedById }) => ({
-      namespace,
-      id: record.id,
-      strength,
-      connections,
-      ...(causedById === undefined ? {} : { causedById }),
-    }))
+    const records = Array.from(rows.values(), copyGraphRow)
+    const nodes = records.map((row) => {
+      const { record, strength, connections } = row
+      const causedById = ownField(row, "causedById")
+      return {
+        namespace,
+        id: record.id,
+        strength,
+        connections,
+        ...(causedById === undefined ? {} : { causedById }),
+      }
+    })
     return {
       records,
       nodes,
@@ -95,16 +111,17 @@ export function makeMaintenanceGraph(
     // the latest rows only after the preceding write has finished.
     let request: GraphMutation
     try {
-      request = decodeGraphMutation(change)
+      request = decodeGraphMutation(dataFields(change))
     } catch {
       return Effect.fail(new InputError({ reason: "Invalid graph change" }))
     }
-    if (!hasText(request.removeId) || (request.keepId !== undefined && !hasText(request.keepId))) {
+    const keepId = ownField(request, "keepId")
+    if (!hasText(request.removeId) || (keepId !== undefined && !hasText(keepId))) {
       return Effect.fail(new InputError({ reason: "Invalid graph identifier" }))
     }
     return Effect.suspend(() => {
-      if (policy === "safe" && request.kind === "merge" && request.keepId !== undefined) {
-        const keep = rows.get(request.keepId)
+      if (policy === "safe" && request.kind === "merge" && keepId !== undefined) {
+        const keep = rows.get(keepId)
         const removed = rows.get(request.removeId)
         if (keep && removed && !safeMergeGuard(rows.values())(keep, removed))
           return Effect.fail(new InputError({ reason: "Unsafe graph merge" }))
@@ -125,13 +142,16 @@ export function makeMaintenanceGraph(
       // Give the host its own copy. No live mutation precedes the durable write.
       const submit = appendGraphFrame({
         ...frame,
-        upserts: decodeGraphRecords(frame.upserts),
+        upserts: frame.upserts.map(copyGraphRow),
       }).pipe(writer)
       // @aura-source src/graph.rs:L243-L293
       return Effect.map(submit, () => {
         index.remove(removeId)
-        for (const tag of removed?.record.tags ?? []) tags.get(tag)?.delete(removeId)
-        if (removed?.auraId !== undefined) aliases.delete(removed.auraId)
+        if (removed) {
+          for (const tag of ownField(removed.record, "tags") ?? []) tags.get(tag)?.delete(removeId)
+          const alias = ownField(removed, "auraId")
+          if (alias !== undefined) aliases.delete(alias)
+        }
         rows.delete(removeId)
         // Like the upstream graph helper, keep empty tag buckets and do not
         // backfill postings for tags inherited by a survivor.

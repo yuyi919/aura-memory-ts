@@ -6,6 +6,7 @@ import { countNeighbors, type Neighbor } from "./epistemic-neighbors.ts"
 import {
   EpistemicRecord,
   EpistemicWindow,
+  type DecayRecord,
   type EpistemicReview,
   type EpistemicSignal,
 } from "./generated/memory.ts"
@@ -31,7 +32,10 @@ export function readEpistemicRows(input: unknown): EpistemicRecord[] {
   )
 }
 
-export function decodeEpistemicRows(input: unknown): EpistemicRecord[] {
+export function decodeEpistemicRows(
+  input: unknown,
+  check?: (row: DecayRecord) => void,
+): EpistemicRecord[] {
   const fields = dataFields(input)
   fields.records = dataList(fields.records).map(dataFields)
   const { namespace, records } = decode(fields)
@@ -39,6 +43,7 @@ export function decodeEpistemicRows(input: unknown): EpistemicRecord[] {
   const rows = readDecayRows(
     namespace,
     records.map((r) => r.row),
+    check,
   )
   return rows.map((row, i) => {
     const entry = records[i]

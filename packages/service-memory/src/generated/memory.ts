@@ -1516,6 +1516,47 @@ export const LayerStability = Schema.Struct({
 });
 export type LayerStability = typeof LayerStability.Type;
 
+export const MaintenanceRecord = Schema.Struct({
+  evidence: DiscoveryRecord,
+  lastActivated: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  activationVelocity: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  status: Schema.Union([Schema.String, Schema.Null]),
+  timestamp: Schema.Union([Schema.String, Schema.Null]),
+  createdAtMetadata: Schema.Union([Schema.String, Schema.Null]),
+  completedAt: Schema.Union([Schema.String, Schema.Null]),
+  dueDate: Schema.Union([Schema.String, Schema.Null]),
+  description: Schema.Union([Schema.String, Schema.Null]),
+  completed: Schema.Union([Schema.String, Schema.Null]),
+});
+export type MaintenanceRecord = typeof MaintenanceRecord.Type;
+
+export const PostDiscoveryWindow = Schema.Struct({
+  namespace: Schema.String,
+  at: Schema.String,
+  records: Schema.Array(MaintenanceRecord),
+  contradictions: Schema.Array(ContradictionEdge),
+  taskTag: Schema.optionalKey(Schema.String),
+  consolidationEnabled: Schema.optionalKey(Schema.Boolean),
+  synthesisEnabled: Schema.optionalKey(Schema.Boolean),
+  archivalEnabled: Schema.optionalKey(Schema.Boolean),
+  identityTags: Schema.optionalKey(Schema.Array(Schema.String)),
+  rules: Schema.optionalKey(Schema.Array(ArchivalRule)),
+  completedRules: Schema.optionalKey(Schema.Array(CompletedArchivalRule)),
+});
+export type PostDiscoveryWindow = typeof PostDiscoveryWindow.Type;
+
+export const PostDiscoveryPreview = Schema.Struct({
+  consolidation: ConsolidationReport,
+  archived: RelationCount,
+  archivedIds: Schema.Array(Schema.String),
+  missingCompletionIds: Schema.Array(Schema.String),
+  removedIds: Schema.Array(Schema.String),
+  records: Schema.Array(MaintenanceRecord),
+  tasks: ScheduledTaskReview,
+  connections: Schema.Array(IndirectConnection),
+});
+export type PostDiscoveryPreview = typeof PostDiscoveryPreview.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

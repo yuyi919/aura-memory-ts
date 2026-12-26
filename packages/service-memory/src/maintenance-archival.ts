@@ -75,7 +75,7 @@ function cutoff(at: Instant, rule: CompletedArchivalRule): Instant {
 }
 
 // @aura-source src/record.rs:L109-L114
-function requireSalience({ graph }: DecayRecord) {
+export function requireSalience({ graph }: DecayRecord) {
   const salience = ownField(graph, "salience")
   if (salience === undefined || salience < 0 || salience > 1)
     throw new RangeError("Expected explicit archival salience in [0, 1]")

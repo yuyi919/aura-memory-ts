@@ -1,0 +1,133 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "archived": 0,
+        "connections": [
+          "Deploy payment service ← Audit account roles → Review old access request (indirect connection)"
+        ],
+        "reminders": ["Due today: Review old access request"],
+        "removedIds": [],
+        "taskVisible": true,
+        "viaVisible": true
+      },
+      "input": {
+        "cacheTask": false,
+        "cacheVia": false,
+        "from": 1772280000.0,
+        "until": null,
+        "viaUntil": null
+      },
+      "issue": "UP-112",
+      "name": "live"
+    },
+    {
+      "expected": {
+        "archived": 0,
+        "connections": [
+          "Deploy payment service ← Audit account roles → Review old access request (indirect connection)"
+        ],
+        "reminders": ["Due today: Review old access request"],
+        "removedIds": [],
+        "taskVisible": false,
+        "viaVisible": true
+      },
+      "input": {
+        "cacheTask": false,
+        "cacheVia": false,
+        "from": null,
+        "until": 1772280000.0,
+        "viaUntil": null
+      },
+      "issue": "UP-112",
+      "name": "expired"
+    },
+    {
+      "expected": {
+        "archived": 0,
+        "connections": [
+          "Deploy payment service ← Audit account roles → Review old access request (indirect connection)"
+        ],
+        "reminders": ["Due today: Review old access request"],
+        "removedIds": [],
+        "taskVisible": false,
+        "viaVisible": true
+      },
+      "input": {
+        "cacheTask": false,
+        "cacheVia": false,
+        "from": 1772280001.0,
+        "until": null,
+        "viaUntil": null
+      },
+      "issue": "UP-112",
+      "name": "not-yet-valid"
+    },
+    {
+      "expected": {
+        "archived": 0,
+        "connections": [
+          "Deploy payment service ← Audit account roles → Review old access request (indirect connection)"
+        ],
+        "reminders": ["Due today: Review old access request"],
+        "removedIds": [],
+        "taskVisible": true,
+        "viaVisible": false
+      },
+      "input": {
+        "cacheTask": false,
+        "cacheVia": false,
+        "from": null,
+        "until": null,
+        "viaUntil": 1772280000.0
+      },
+      "issue": "UP-112",
+      "name": "expired-via"
+    },
+    {
+      "expected": {
+        "archived": 1,
+        "connections": [
+          "Deploy payment service ← Audit account roles → Review old access request (indirect connection)"
+        ],
+        "reminders": ["Due today: Review old access request"],
+        "removedIds": ["000000000003"],
+        "taskVisible": false,
+        "viaVisible": true
+      },
+      "input": {
+        "cacheTask": true,
+        "cacheVia": false,
+        "from": null,
+        "until": null,
+        "viaUntil": null
+      },
+      "issue": "UP-112",
+      "name": "archived"
+    },
+    {
+      "expected": {
+        "archived": 1,
+        "connections": [
+          "Deploy payment service ← Audit account roles → Review old access request (indirect connection)"
+        ],
+        "reminders": ["Due today: Review old access request"],
+        "removedIds": ["000000000002"],
+        "taskVisible": true,
+        "viaVisible": false
+      },
+      "input": {
+        "cacheTask": false,
+        "cacheVia": true,
+        "from": null,
+        "until": null,
+        "viaUntil": null
+      },
+      "issue": "UP-112",
+      "name": "archived-via"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/maintenance_service.rs:L559-L617",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
