@@ -141,3 +141,60 @@ test("anchors are partial until a full TS port is attested by a matching Rust re
     rmSync(cwd, { force: true, recursive: true })
   }
 })
+
+test("the fixture inventory rejects unregistered evidence, invalid secondary anchors and empty cases", () => {
+  const cwd = mkdtempSync(join(tmpdir(), "aura fixtures "))
+  try {
+    const root = resolve(import.meta.dirname, "..")
+    const local = join(cwd, "scripts", "check-anchors.mjs")
+    mkdirSync(join(cwd, "scripts"))
+    copyFileSync(script, local)
+    for (const path of ["backlog/docs/plans", "fixtures/golden"]) {
+      cpSync(join(root, path), join(cwd, path), { recursive: true })
+    }
+    const src = join(cwd, "packages/service-memory/src")
+    mkdirSync(src, { recursive: true })
+    writeFileSync(join(src, "graph.ts"), "// @aura-source src/graph.rs:L228-L405")
+    const run = () => spawnSync(process.execPath, [local], { cwd, encoding: "utf8" })
+    expect(run().status).toBe(0)
+
+    const path = join(cwd, "fixtures/golden/phase-2/graph-mutations.json")
+    const text = readFileSync(path, "utf8")
+    const invalid = [
+      { storeAnchor: "src/cognitive_store.rs:L393-L9999" },
+      { storeAnchor: undefined },
+      { sourceAnchor: "src/graph.rs:L0-L405" },
+      { cases: [] },
+      { cases: [{ input: {} }] },
+      { schemaVersion: 0 },
+    ]
+    for (const change of invalid) {
+      writeFileSync(path, JSON.stringify({ ...JSON.parse(text), ...change }))
+      const bad = run()
+      expect(bad.status, JSON.stringify(change)).toBe(1)
+      expect(bad.stderr).toContain("graph-mutations.json")
+    }
+    writeFileSync(path, text)
+    const surprise = join(cwd, "fixtures/golden/phase-2/unchecked.json")
+    copyFileSync(path, surprise)
+    const extra = run()
+    expect(extra.status).toBe(1)
+    expect(extra.stderr).toContain("unchecked.json")
+  } finally {
+    rmSync(cwd, { force: true, recursive: true })
+  }
+})
+
+test("the explicit upstream audit cannot silently fall back to the offline manifest", () => {
+  const cwd = resolve(import.meta.dirname, "..")
+  const empty = mkdtempSync(join(tmpdir(), "aura no upstream "))
+  try {
+    for (const args of [["--upstream"], ["--upstream", empty]]) {
+      const result = check(cwd, ...args)
+      expect(result.status).toBe(1)
+      expect(result.stderr).toContain("upstream")
+    }
+  } finally {
+    rmSync(empty, { force: true, recursive: true })
+  }
+})

@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process"
 import { globSync, readFileSync } from "node:fs"
 import { dirname, relative, resolve } from "node:path"
 
@@ -7,7 +8,8 @@ const manifests = globSync("backlog/docs/plans/doc-1 - *.md", { cwd: root })
 if (manifests.length !== 1) throw new Error("Expected exactly one doc-1 manifest")
 const [manifest] = manifests
 const sources = new Map()
-for (const line of readFileSync(resolve(root, manifest), "utf8").split(/\r?\n/)) {
+const doc = readFileSync(resolve(root, manifest), "utf8")
+for (const line of doc.split(/\r?\n/)) {
   const match =
     /^\| \[`(src\/[\w./-]+\.rs)`\]\(([^)]+)\) \| (\d+) \| \*\*(\w+)\*\* \| ([^|]+) \|/.exec(line)
   if (!match) continue
@@ -34,6 +36,60 @@ if (all.length !== 89 || ports !== 44 || selective !== 14 || count("DROP") !== 3
 }
 const retained = all.filter((source) => source.kind !== "DROP")
 
+// Opt in to checking the pinned Git objects. Working-tree edits and replacement
+// refs must not silently turn the local checkout into a different oracle.
+function auditUpstream(path) {
+  if (!path || path.startsWith("--")) throw new Error("Expected --upstream <path>")
+  const git = (...args) =>
+    execFileSync("git", ["--no-replace-objects", "-C", resolve(path), ...args], {
+      encoding: "utf8",
+      maxBuffer: 8 * 1024 * 1024,
+      env: { ...process.env, GIT_NO_LAZY_FETCH: "1" },
+    })
+  const files = git("ls-tree", "-r", "--name-only", commit, "--", "src/")
+    .split(/\r?\n/)
+    .filter((name) => name.endsWith(".rs"))
+  if (files.length !== all.length || files.some((name) => !sources.has(name))) {
+    throw new Error("Rust inventory differs from doc-1")
+  }
+  const lines = new Map()
+  for (const file of files) {
+    const rows = git("cat-file", "blob", commit + ":" + file)
+      .replace(/\r?\n$/u, "")
+      .split(/\r?\n/)
+    if (rows.length !== sources.get(file).length) throw new Error("Length mismatch for " + file)
+    lines.set(file, rows)
+  }
+  const checked = new Set()
+  const covered = new Set()
+  const entries = /^- `(src\/[\w./-]+\.rs):L([1-9]\d*)` — `([^`]+)`/gm
+  for (const [, file, number, decl] of doc.matchAll(entries)) {
+    const ref = file + ":L" + number
+    if (
+      checked.has(ref) ||
+      sources.get(file)?.kind === "DROP" ||
+      !lines.get(file)?.[Number(number) - 1]?.includes(decl)
+    ) {
+      throw new Error("Invalid symbol start " + ref + " " + decl)
+    }
+    checked.add(ref)
+    covered.add(file)
+  }
+  if (checked.size !== 803 || covered.size !== retained.length)
+    throw new Error("Missing doc-1 symbol starts")
+  console.log("upstream", commit, files.length, "files,", checked.size, "symbol starts")
+}
+
+const upstream = process.argv.indexOf("--upstream", 2)
+if (upstream !== -1) {
+  try {
+    auditUpstream(process.argv[upstream + 1])
+  } catch (error) {
+    console.error("upstream audit failed:", error.message)
+    process.exit(1)
+  }
+}
+
 function sourceOf(anchor) {
   const match = /^(src\/[\w./-]+\.rs):L([1-9]\d*)-L([1-9]\d*)$/.exec(anchor)
   if (!match) return
@@ -42,7 +98,7 @@ function sourceOf(anchor) {
 }
 
 const failures = []
-for (const name of [
+const inventory = [
   "phase-1/memory.json",
   "phase-1/lexical.json",
   "phase-2/lexical-quality.json",
@@ -81,7 +137,13 @@ for (const name of [
   "phase-2/embedding.json",
   "phase-2/embedding-hook.json",
   "phase-2/tag-ingress.json",
-]) {
+]
+const goldenRoot = resolve(root, "fixtures/golden")
+for (const path of globSync("**/*.json", { cwd: goldenRoot })) {
+  const name = path.replaceAll("\\", "/")
+  if (!inventory.includes(name)) failures.push(name + ": unregistered Rust evidence")
+}
+for (const name of inventory) {
   const fixture = JSON.parse(readFileSync(resolve(root, "fixtures/golden", name), "utf8"))
   const anchors = [fixture.sourceAnchor]
   if (name === "phase-1/memory.json") anchors.push(fixture.ranking?.sourceAnchor)
@@ -89,6 +151,15 @@ for (const name of [
   if (name === "phase-2/session-clock.json") anchors.push(fixture.clockAnchor)
   if (name === "phase-2/activation.json") anchors.push(fixture.recordAnchor)
   if (name === "phase-2/sdr.json") anchors.push(fixture.indexAnchor)
+  if (name === "phase-2/graph-mutations.json") anchors.push(fixture.storeAnchor)
+  if (
+    fixture.schemaVersion !== 1 ||
+    !Array.isArray(fixture.cases) ||
+    !fixture.cases.length ||
+    !fixture.cases.every((item) => item?.input !== undefined && item?.expected !== undefined)
+  ) {
+    failures.push(name + ": missing or invalid Rust cases")
+  }
   if (fixture.upstreamCommit !== commit || anchors.some((anchor) => !sourceOf(anchor))) {
     failures.push(name + ": invalid upstream commit or source anchor")
   }
