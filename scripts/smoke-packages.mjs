@@ -122,6 +122,7 @@ try {
     }
     import { memoryWriteStamp, SourceCredibility, makeProvenanceRanker, recallProvenanceRanked } from ${memory}
     assert.equal(new SourceCredibility().getScore("github.com"),Math.fround(0.7))
+    import { recordFeedback, memoryFeedback } from ${memory}
     import { makeTemporalMemory, remember, recallAt, recallAsOf, memoryActivity, DefaultNoopLlmLayer, makeRecallSession, cleanupStaleSessions } from ${memory}
     await Effect.runPromise(Effect.gen(function*(){
       const request = {namespace:"lab",query:"quartz",at:-1,limit:1}
@@ -143,6 +144,15 @@ try {
       yield* visit.recallProvenanceRanked({namespace:"lab",query:"quartz",limit:1})
       yield* cleanupStaleSessions()
       assert.deepEqual(Option.getOrThrow(yield* visit.end()),{sessionRecords:1,pairsStrengthened:0})
+      assert.equal(yield* recordFeedback("lab","past",false),true)
+      const weaker = Option.getOrThrow(yield* memoryActivity("lab","past"))
+      const afterFeedback = yield* recallAt({...request,at:before.createdAt})
+      assert.deepEqual(afterFeedback.map(hit=>hit.record.id),["past"])
+      const activated = Option.getOrThrow(yield* memoryActivity("lab","past"))
+      assert.equal(activated.strength,weaker.strength)
+      assert.equal(activated.activationCount,weaker.activationCount+1)
+      assert.equal(Option.getOrThrow(yield* memoryFeedback("lab","past")).net,-1)
+      assert.equal(yield* recordFeedback("other","past",true),false)
       assert.ok(Option.isNone(yield* visit.end()))
     }).pipe(Effect.provide(makeTemporalMemory().pipe(Layer.provide(DefaultNoopLlmLayer)))))
     const auto = makeTemporalMemory({associateByTags:true}).pipe(Layer.provide(DefaultNoopLlmLayer))
@@ -326,6 +336,13 @@ try {
     const ranked: readonly ProvenanceHit[] = await Effect.runPromise(recallProvenanceRanked(current).pipe(Effect.provide(historical)))
     // @ts-expect-error structured recall gets the current time from the host
     recallProvenanceRanked({...current,at:0})
+    import { MemoryLive, remember, recordFeedback, memoryFeedback, type MemoryFeedback } from ${memory}
+    const changed: boolean = await Effect.runPromise(recordFeedback("lab","past",false).pipe(Effect.provide(historical)))
+    const feedbackStats: Option.Option<MemoryFeedback> = await Effect.runPromise(memoryFeedback("lab","past").pipe(Effect.provide(historical)))
+    // @ts-expect-error the feedback service is not part of ordinary memory
+    await Effect.runPromise(recordFeedback("lab","past",true).pipe(Effect.provide(MemoryLive)))
+    // @ts-expect-error callers cannot write unsigned counters through remember
+    remember({namespace:"lab",id:"past",content:"data",feedbackPositive:3})
     const activity: Option.Option<MemoryActivity> = await Effect.runPromise(memoryActivity("lab","past").pipe(Effect.provide(historical)))
     // @ts-expect-error a regular storage has no system creation clock
     await Effect.runPromise(recallAt(historyQuery).pipe(Effect.provide(InMemoryStorage)))
@@ -413,6 +430,7 @@ try {
       import { describeMemoryLevel, inspectMemoryDynamics } from ${memory}
       if (!inspectMemoryDynamics({level:describeMemoryLevel().value,pinned:false,strength:1,activationCount:5,
         connectionCount:0,tags:[],salience:0,semanticType:"fact",conflictMass:0,volatility:0}).canAutoPromote) throw new Error("promotion")
+      import { recordFeedback, memoryFeedback } from ${memory}
       import { previewMemoryDecay } from ${memory}
       if(previewMemoryDecay("lab",[]).archived!==0) throw new Error("unexpected archive")
       const maintenance = makeMaintenanceGraph("lab",[],()=>Effect.void)
@@ -422,6 +440,8 @@ try {
       await Effect.runPromise(memoryWriteStamp("lab","worker").pipe(Effect.provide(layer)))
       const visit = makeRecallSession("browser")
       await Effect.runPromise(Effect.gen(function*(){
+        if (yield* recordFeedback("lab","missing",true)) throw new Error("feedback created a row")
+        yield* memoryFeedback("lab","missing")
         yield* visit.recallAt({namespace:"lab",query:"quartz",at:42,limit:1})
         yield* visit.end()
         yield* cleanupStaleSessions()

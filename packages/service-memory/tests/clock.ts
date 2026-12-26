@@ -1,7 +1,9 @@
 import { type Clock, Effect } from "effect"
 
 export function clockAt(ms: number) {
-  const nanos = BigInt(Number.isFinite(ms) ? ms : 0) * 1_000_000n
+  const millis = Number.isFinite(ms) ? ms : 0
+  const nanos =
+    BigInt(Math.trunc(millis)) * 1_000_000n + BigInt(Math.trunc((millis % 1) * 1_000_000))
   return {
     currentTimeMillisUnsafe: () => ms,
     currentTimeMillis: Effect.succeed(ms),

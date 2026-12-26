@@ -10,6 +10,10 @@
                :entries (List CapsuleEntry) :omittedCount Int})
 (type MemoryActivity {:createdAt (Float :finite true) :lastActivated (Float :finite true)
                       :activationCount Int :activationVelocity Float :strength Float})
+(type MemoryFeedback {:positive (Int :min 0 :max 4294967295)
+                      :negative (Int :min 0 :max 4294967295)
+                      :net (Int :min -2147483648 :max 2147483647)
+                      :last (Nullable String)})
 (type MemoryDynamicsInput {:level (Int :min 1 :max 4) :pinned Bool :strength (Float :finite true :min 0.0 :max 1.0)
                            :activationCount (Int :min 0 :max 4294967295)
                            :connectionCount (Int :min 0 :max 9007199254740991)
@@ -97,6 +101,9 @@
   (: search (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError]))))
 (service AuraProvenance
   (: adjust (-> (List Hit) (Effect (List ProvenanceHit) [AlgorithmError]))))
+(service AuraFeedback
+  (: submit (-> String String Bool (Effect Bool [StorageError])))
+  (: stats (-> String String (Effect (Option MemoryFeedback) [StorageError]))))
 (service AuraTimeline
   (: searchStructured (-> StructuredQuery (Effect (List Hit) [StorageError AlgorithmError])))
   (: searchAsOf (-> RecallQuery (Effect (List Hit) [StorageError AlgorithmError])))
@@ -139,6 +146,12 @@
 (: cleanupStaleSessions (-> (Effect Unit [StorageError] [AuraTimeline.cleanupStaleSessions])))
 (define cleanupStaleSessions [] (AuraTimeline.cleanupStaleSessions))
 
+(: recordFeedback (-> String String Bool (Effect Bool [StorageError] [AuraFeedback.submit])))
+(define recordFeedback [scope id useful] (AuraFeedback.submit scope id useful))
+
+(: memoryFeedback (-> String String (Effect (Option MemoryFeedback) [StorageError] [AuraFeedback.stats])))
+(define memoryFeedback [scope id] (AuraFeedback.stats scope id))
+
 (: memoryActivity (-> String String (Effect (Option MemoryActivity) [StorageError] [AuraTimeline.activity])))
 (define memoryActivity [namespace id] (AuraTimeline.activity namespace id))
 
@@ -150,4 +163,4 @@
   (let [hits (recall request)]
     (AuraAlgorithm.pack hits request.namespace budget)))
 
-(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity MemoryDynamicsInput MemoryLevel RouteStateClass PromotionBlock MemoryDynamics WriteStamp EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest GraphConnection GraphConnectionType GraphRecord DecayRecord DecayPreview GraphMutationKind GraphMutation GraphFrame AuraGraphWriter appendGraphFrame SynonymPair SimilarMemoryPair)
+(export MemoryRecord RecallQuery StructuredQuery Hit ProvenanceHit ProvenanceKind CapsuleEntry Capsule StorageError AlgorithmError MemoryActivity MemoryDynamicsInput MemoryLevel RouteStateClass PromotionBlock MemoryDynamics WriteStamp EmbedKind EmbeddingError AuraLLM AuraWriter AuraLexical AuraTimeline AuraProvenance AuraAlgorithm remember recall recallAsOf recallAt recallProvenanceRanked memoryActivity memoryWriteStamp contextCapsule endSession cleanupStaleSessions RelationCount RecallSessionStats StructuralRelation RelationEdge RelationDigest EntityDigest EntityRelationEdge EntityGraphNeighbor EntityGraphDigest FamilyRelationMember FamilyGraphSnapshot PersonDigest ProjectGraphSnapshot ProjectStatusSnapshot ProjectTimelineEntry ProjectTimelineSnapshot ProjectDigest GraphConnection GraphConnectionType GraphRecord DecayRecord DecayPreview GraphMutationKind GraphMutation GraphFrame AuraGraphWriter appendGraphFrame SynonymPair SimilarMemoryPair MemoryFeedback AuraFeedback recordFeedback memoryFeedback)

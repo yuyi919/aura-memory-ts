@@ -10,9 +10,11 @@ import {
   type MultiSignalOptions,
   type RecallProvenance,
 } from "./expansion.ts"
+import { feedbackPatch, feedbackSnapshot } from "./feedback.ts"
 import type { FusionMode } from "./fusion.ts"
 import {
   AuraAlgorithm,
+  AuraFeedback,
   AuraLLM,
   AuraTimeline,
   AuraProvenance,
@@ -31,6 +33,7 @@ import { Storage } from "./storage.ts"
 
 type Timed = Activation &
   GraphEdges & {
+    readonly feedbackLast?: string
     readonly stamp?: WriteStamp
     readonly createdAt: number
     readonly provenance: RecallProvenance
@@ -146,6 +149,25 @@ export function makeTemporalMemory(
           ).pipe(Effect.uninterruptible, commit),
       })
       const { storage, algorithm, rank } = attachEmbeddings(timed, llm, mode, plan, true)
+      // @aura-source src/aura.rs:L11081-L11153
+      const feedback = AuraFeedback.of({
+        submit: (namespace, id, useful) =>
+          Effect.suspend(() => {
+            const bucket = states.get(namespace)
+            if (!bucket?.has(id)) return Effect.succeed(false)
+            return Effect.map(systemTime, (now) => {
+              // Re-read after the clock callback and publish the update in one turn.
+              const row = bucket.get(id)
+              if (!row) return false
+              bucket.set(id, { ...row, ...feedbackPatch(row, useful, now) })
+              return true
+            })
+          }).pipe(commit),
+        stats: (namespace, id) =>
+          Effect.sync(() =>
+            Option.map(Option.fromNullishOr(states.get(namespace)?.get(id)), feedbackSnapshot),
+          ),
+      })
       // @aura-source src/aura.rs:L3002-L3047
       const provenance = AuraProvenance.of({
         adjust: (hits) =>
@@ -234,6 +256,7 @@ export function makeTemporalMemory(
       })
       return Context.make(Storage, storage).pipe(
         Context.add(AuraAlgorithm, algorithm),
+        Context.add(AuraFeedback, feedback),
         Context.add(AuraTimeline, timeline),
         Context.add(AuraProvenance, provenance),
       )
