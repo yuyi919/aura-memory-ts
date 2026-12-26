@@ -349,6 +349,38 @@ console.log(after.records[0]?.record.tags, journal[0]?.deletes) // ["draft", "co
 
 单独删除用 `graph.apply({ kind: "remove", removeId: "copy" })`。它只追加删除标记，重放原始帧可能留下入边。合并会一起提交引用清理，但不会补齐幸存者新增标签的在线倒排。需要按当前记录重建的宿主须明确区分这两种状态。详见 [ADR 0023](../../docs/adr/0023-graph-mutations.md)。
 
+## 在批准的维护图上合并近似重复记录
+
+`graph.consolidate()` 会向写入器提交真实的合并和删除。先由宿主选择同一授权域、允许合并且已经备份的记录。正文的词集合相等仍可能出现语义差异。下面仅向内存数组写入，同源同分时保留先输入的记录。
+
+```ts
+import { Effect } from "effect"
+import { makeMaintenanceGraph, type GraphFrame } from "@aura-memory/service-memory"
+
+const records = ["z", "a"].map((id) => ({
+  record: { namespace: "lab", id, content: "North star" },
+  level: 1,
+  strength: 0.5,
+  activationCount: 0,
+  sourceType: "recorded",
+  connections: [],
+  connectionTypes: [],
+}))
+const journal: GraphFrame[] = []
+const graph = makeMaintenanceGraph("lab", records, (frame) =>
+  Effect.sync(() => {
+    journal.push(frame)
+  }),
+)
+const report = await Effect.runPromise(graph.consolidate())
+console.log(report.checked, report.merged, report.mergedIds[0]) // 1 1 a
+console.log(report.failures.length, journal.length) // 0 1
+```
+
+`checked` 计入阈值以上的全部候选，包含随后被保护或跳过的对。候选按签名输入顺序处理，与只读近似对展示顺序分开。每笔成功后更新图。只有存储错误时，单笔失败会带着 `keepId`、`removeId` 和 `reason` 出现在 `failures`，不阻止其他候选。若同时出现中断或内部错误，整轮停止，中断前已经提交的帧仍然有效。再次执行会按当前图重新计算。
+
+`salience` 缺失按零分处理，有值时参与重要性比较。请保留可信的来源、伤疤标签与冲突边。这里没有自动授权、跨域或按有效期筛选。两两比较适合有限的离线批次。详见 [ADR 0027](../../docs/adr/0027-controlled-consolidation.md)。
+
 ## 预测衰减与检查晋升
 
 宿主从可信记录取得当前强度、激活次数及冲突信息。`inspectMemoryDynamics` 同时返回当前资格、旧版频次衰减和维护用的路由衰减。两种强度各自从当前值计算一步。输入缺失、越界或有额外的可枚举自有字段时抛错。此操作不读写存储。

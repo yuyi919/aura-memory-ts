@@ -13,7 +13,13 @@ const f32 = Math.fround
 
 // @aura-source src/record.rs:L265-L280
 // The salience term is additional. A fully connected, active identity can exceed 1.
-function importance(row: MemoryDynamicsInput) {
+export function importance(
+  row: Pick<
+    MemoryDynamicsInput,
+    "level" | "strength" | "connectionCount" | "activationCount" | "salience"
+  >,
+) {
+  const salience = Math.min(1, Math.max(0, f32(row.salience)))
   const level = row.level / 4
   const connections = Math.min(1, f32(f32(row.connectionCount) / 50))
   const activations = Math.min(1, f32(f32(row.activationCount) / 20))
@@ -21,7 +27,7 @@ function importance(row: MemoryDynamicsInput) {
   score = f32(score + f32(0.25 * level))
   score = f32(score + f32(f32(0.2) * connections))
   score = f32(score + f32(f32(0.15) * activations))
-  return f32(score + f32(f32(0.1) * row.salience))
+  return f32(score + f32(f32(0.1) * salience))
 }
 
 // @aura-source src/record.rs:L358-L376

@@ -11,7 +11,7 @@ export type EvidenceOrigin = {
 }
 
 // @aura-source src/ingress.rs:L88-L96
-function rank(label: string): number {
+export function sourceTypeRank(label: string): number {
   switch (label) {
     case "recorded":
       return 3
@@ -30,9 +30,12 @@ export function effectiveSourceType({
   claimCertainty,
   relayedByModel,
 }: EvidenceOrigin): string {
-  const label = relayedByModel && rank(sourceType) > rank("retrieved") ? "retrieved" : sourceType
+  const label =
+    relayedByModel && sourceTypeRank(sourceType) > sourceTypeRank("retrieved")
+      ? "retrieved"
+      : sourceType
   const weak = claimCertainty === "hearsay" || claimCertainty === "speculative"
-  return weak && rank(label) > rank("inferred") ? "inferred" : label
+  return weak && sourceTypeRank(label) > sourceTypeRank("inferred") ? "inferred" : label
 }
 
 // @aura-source src/recall.rs:L653-L687

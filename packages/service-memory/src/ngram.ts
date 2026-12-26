@@ -145,9 +145,18 @@ export class NgramIndex {
 
   // @aura-source src/ngram.rs:L211-L238
   findSimilarPairs(threshold: number): readonly SimilarMemoryPair[] {
-    const cutoff = Math.fround(threshold)
-    // Rust's map iteration is unordered. Present each unordered pair once, in UTF-8 order.
+    // Only the public inspection path sorts pairs for display.
     const entries = [...this.entries].sort(([a], [b]) => compareUtf8(a, b))
+    return this.collectPairs(entries, threshold)
+  }
+
+  // @aura-source src/ngram.rs:L217-L236
+  pairsInIndexOrder(threshold: number): readonly SimilarMemoryPair[] {
+    return this.collectPairs([...this.entries], threshold)
+  }
+
+  private collectPairs(entries: [string, Entry][], threshold: number) {
+    const cutoff = Math.fround(threshold)
     const pairs: SimilarMemoryPair[] = []
     for (const [i, [left, a]] of entries.entries()) {
       for (let j = i + 1; j < entries.length; j++) {

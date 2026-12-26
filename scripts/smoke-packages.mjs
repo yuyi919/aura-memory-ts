@@ -99,6 +99,15 @@ try {
     assert.deepEqual([...maintenance.snapshot().ngram],["p"])
     import { previewMemoryDecay } from ${memory}
     const original = maintenance.snapshot().records[0]
+    const duplicate = {...original,salience:1,record:{...original.record,id:"copy"}}
+    const journal = []
+    const reviewGraph = makeMaintenanceGraph("lab",[original,duplicate],
+      frame=>Effect.sync(()=>{journal.push(frame)}))
+    assert.deepEqual(await Effect.runPromise(reviewGraph.consolidate()),
+      {checked:1,merged:1,mergedIds:["p"],failures:[]})
+    assert.deepEqual(journal.map(frame=>frame.deletes),[["p"]])
+    assert.equal(reviewGraph.snapshot().records[0].record.id,"copy")
+    assert.equal(reviewGraph.snapshot().records[0].salience,1)
     const historical = {graph:original,pinned:false,supersededAt:null,archiveProtected:false}
     const weak = {...historical,graph:{...original,strength:0.01}}
     const pending = previewMemoryDecay("lab",[weak])
@@ -273,7 +282,7 @@ try {
     findSimilarMemoryPairs("lab",[],"1")
     // @ts-expect-error each alias needs both endpoints
     findSimilarMemoryPairs("lab",[],1,[{left:"start"}])
-    import { makeMaintenanceGraph, type GraphFrame, type GraphRecord, type GraphSnapshot, type GraphChange } from ${memory}
+    import { makeMaintenanceGraph, type GraphFrame, type GraphRecord, type GraphSnapshot, type GraphChange, type ConsolidationReport } from ${memory}
     import { inspectMemoryDynamics, describeMemoryLevel, type MemoryDynamicsInput, type MemoryDynamics, type MemoryLevel, type PromotionBlock, type RouteStateClass } from ${memory}
     const trusted: MemoryDynamicsInput = {level:1,activationCount:5,strength:1,connectionCount:0,
       tags:[],pinned:false,volatility:0,semanticType:"fact",salience:0,conflictMass:0}
@@ -289,6 +298,10 @@ try {
     const maintenance = makeMaintenanceGraph("lab",documents,(frame:GraphFrame)=>Effect.void)
     const deletion: GraphChange = {kind:"remove",removeId:"p"}
     await Effect.runPromise(maintenance.apply(deletion))
+    const pass: ConsolidationReport = await Effect.runPromise(maintenance.consolidate())
+    const removed: readonly string[] = pass.mergedIds
+    // @ts-expect-error a caller cannot weaken the hard-merge threshold
+    maintenance.consolidate(0)
     const currentGraph: GraphSnapshot = maintenance.snapshot()
     import { previewMemoryDecay, type DecayPreview, type DecayRecord } from ${memory}
     const decayInput:readonly DecayRecord[]=currentGraph.records.map(graph=>({
@@ -435,6 +448,8 @@ try {
       if(previewMemoryDecay("lab",[]).archived!==0) throw new Error("unexpected archive")
       const maintenance = makeMaintenanceGraph("lab",[],()=>Effect.void)
       await Effect.runPromise(maintenance.apply({kind:"remove",removeId:"missing"}))
+      if ((await Effect.runPromise(maintenance.consolidate())).checked!==0) throw new Error("empty graph")
+
       const {nodes} = makeStructuralGraph("lab",[])
       const layer = makeTemporalMemory({nodes,write:{channel:"voice"},associateByTags:true}).pipe(Layer.provide(DefaultNoopLlmLayer))
       await Effect.runPromise(memoryWriteStamp("lab","worker").pipe(Effect.provide(layer)))

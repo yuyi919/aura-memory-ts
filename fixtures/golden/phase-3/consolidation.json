@@ -1,0 +1,3588 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "tie-z-a"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["zzzzzzzzzzzz"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "aaaaaaaaaaaa",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["zzzzzzzzzzzz"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "tie-a-z"
+    },
+    {
+      "expected": {
+        "checked": 3,
+        "frames": [
+          {
+            "deletes": ["bbbbbbbbbbbb"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "aaaaaaaaaaaa",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6000000238418579
+              },
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          },
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.8299999833106995
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 2,
+        "mergedIds": ["bbbbbbbbbbbb", "aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.8299999833106995
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.8299999833106995
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "bbbbbbbbbbbb",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6000000238418579
+          }
+        ]
+      },
+      "name": "strength-overtakes-third"
+    },
+    {
+      "expected": {
+        "checked": 3,
+        "frames": [
+          {
+            "deletes": ["bbbbbbbbbbbb"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "aaaaaaaaaaaa",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.699999988079071
+              },
+              {
+                "activationCount": 2,
+                "auraId": "north",
+                "connectionTypes": [
+                  {
+                    "id": "aaaaaaaaaaaa",
+                    "kind": "contradicts"
+                  }
+                ],
+                "connections": [
+                  {
+                    "id": "aaaaaaaaaaaa",
+                    "weight": 0.800000011920929
+                  }
+                ],
+                "level": 2,
+                "record": {
+                  "content": "North star",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab",
+                  "tags": ["sky", "night"]
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.9900000095367432
+              }
+            ],
+            "upserts": ["aaaaaaaaaaaa", "zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {
+            "north": "zzzzzzzzzzzz"
+          },
+          "ngram": ["aaaaaaaaaaaa", "zzzzzzzzzzzz"],
+          "tags": {
+            "night": [],
+            "sky": ["zzzzzzzzzzzz"]
+          }
+        },
+        "merged": 1,
+        "mergedIds": ["bbbbbbbbbbbb"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.699999988079071
+          },
+          {
+            "activationCount": 2,
+            "auraId": "north",
+            "connectionTypes": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "kind": "contradicts"
+              }
+            ],
+            "connections": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "weight": 0.800000011920929
+              }
+            ],
+            "level": 2,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["sky", "night"]
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.9900000095367432
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.699999988079071
+          },
+          {
+            "activationCount": 2,
+            "auraId": "north",
+            "connectionTypes": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "kind": "contradicts"
+              }
+            ],
+            "connections": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "weight": 0.800000011920929
+              }
+            ],
+            "level": 2,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["sky", "night"]
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.9900000095367432
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "auraId": "north",
+            "connectionTypes": [],
+            "connections": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "weight": 0.20000000298023224
+              }
+            ],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["sky"]
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.8999999761581421
+          },
+          {
+            "activationCount": 2,
+            "auraId": "polar",
+            "connectionTypes": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "kind": "contradicts"
+              }
+            ],
+            "connections": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "weight": 0.800000011920929
+              }
+            ],
+            "level": 2,
+            "record": {
+              "content": "North star",
+              "id": "bbbbbbbbbbbb",
+              "namespace": "lab",
+              "tags": ["sky", "night"]
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.30000001192092896
+          },
+          {
+            "activationCount": 0,
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": [
+              {
+                "id": "bbbbbbbbbbbb",
+                "kind": "causal"
+              }
+            ],
+            "connections": [
+              {
+                "id": "bbbbbbbbbbbb",
+                "weight": 0.4000000059604645
+              }
+            ],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.699999988079071
+          }
+        ]
+      },
+      "name": "transferred-conflict"
+    },
+    {
+      "expected": {
+        "checked": 3,
+        "frames": [],
+        "indexes": {
+          "aura": {
+            "north": "zzzzzzzzzzzz",
+            "polar": "bbbbbbbbbbbb"
+          },
+          "ngram": ["aaaaaaaaaaaa", "bbbbbbbbbbbb", "zzzzzzzzzzzz"],
+          "tags": {
+            "night": ["bbbbbbbbbbbb"],
+            "sky": ["bbbbbbbbbbbb", "zzzzzzzzzzzz"]
+          }
+        },
+        "merged": 0,
+        "mergedIds": [],
+        "records": [
+          {
+            "activationCount": 0,
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": [
+              {
+                "id": "bbbbbbbbbbbb",
+                "kind": "causal"
+              }
+            ],
+            "connections": [
+              {
+                "id": "bbbbbbbbbbbb",
+                "weight": 0.4000000059604645
+              }
+            ],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.699999988079071
+          },
+          {
+            "activationCount": 2,
+            "auraId": "polar",
+            "connectionTypes": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "kind": "contradicts"
+              }
+            ],
+            "connections": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "weight": 0.800000011920929
+              }
+            ],
+            "level": 2,
+            "record": {
+              "content": "North star",
+              "id": "bbbbbbbbbbbb",
+              "namespace": "lab",
+              "tags": ["sky", "night"]
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.30000001192092896
+          },
+          {
+            "activationCount": 0,
+            "auraId": "north",
+            "connectionTypes": [],
+            "connections": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "weight": 0.20000000298023224
+              }
+            ],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["sky"]
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.8999999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": [
+              {
+                "id": "bbbbbbbbbbbb",
+                "kind": "causal"
+              }
+            ],
+            "connections": [
+              {
+                "id": "bbbbbbbbbbbb",
+                "weight": 0.4000000059604645
+              }
+            ],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.699999988079071
+          },
+          {
+            "activationCount": 2,
+            "auraId": "polar",
+            "connectionTypes": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "kind": "contradicts"
+              }
+            ],
+            "connections": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "weight": 0.800000011920929
+              }
+            ],
+            "level": 2,
+            "record": {
+              "content": "North star",
+              "id": "bbbbbbbbbbbb",
+              "namespace": "lab",
+              "tags": ["sky", "night"]
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.30000001192092896
+          },
+          {
+            "activationCount": 0,
+            "auraId": "north",
+            "connectionTypes": [],
+            "connections": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "weight": 0.20000000298023224
+              }
+            ],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["sky"]
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.8999999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": true,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "auraId": "north",
+            "connectionTypes": [],
+            "connections": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "weight": 0.20000000298023224
+              }
+            ],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["sky"]
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.8999999761581421
+          },
+          {
+            "activationCount": 2,
+            "auraId": "polar",
+            "connectionTypes": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "kind": "contradicts"
+              }
+            ],
+            "connections": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "weight": 0.800000011920929
+              }
+            ],
+            "level": 2,
+            "record": {
+              "content": "North star",
+              "id": "bbbbbbbbbbbb",
+              "namespace": "lab",
+              "tags": ["sky", "night"]
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.30000001192092896
+          },
+          {
+            "activationCount": 0,
+            "causedById": "bbbbbbbbbbbb",
+            "connectionTypes": [
+              {
+                "id": "bbbbbbbbbbbb",
+                "kind": "causal"
+              }
+            ],
+            "connections": [
+              {
+                "id": "bbbbbbbbbbbb",
+                "weight": 0.4000000059604645
+              }
+            ],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.699999988079071
+          }
+        ]
+      },
+      "name": "closed-writer"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa", "zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 0,
+        "mergedIds": [],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "kind": "weak-CONTRAdiction"
+              }
+            ],
+            "connections": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "weight": 0.10000000149011612
+              }
+            ],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "kind": "weak-CONTRAdiction"
+              }
+            ],
+            "connections": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "weight": 0.10000000149011612
+              }
+            ],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "kind": "weak-CONTRAdiction"
+              }
+            ],
+            "connections": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "weight": 0.10000000149011612
+              }
+            ],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "forward-contradiction"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa", "zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 0,
+        "mergedIds": [],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [
+              {
+                "id": "zzzzzzzzzzzz",
+                "kind": "in-ConFLict-with"
+              }
+            ],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [
+              {
+                "id": "zzzzzzzzzzzz",
+                "kind": "in-ConFLict-with"
+              }
+            ],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [
+              {
+                "id": "zzzzzzzzzzzz",
+                "kind": "in-ConFLict-with"
+              }
+            ],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "reverse-conflict-type-only"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa", "zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 0,
+        "mergedIds": [],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "kind": "pre-REFUTation"
+              }
+            ],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "kind": "pre-REFUTation"
+              }
+            ],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [
+              {
+                "id": "aaaaaaaaaaaa",
+                "kind": "pre-REFUTation"
+              }
+            ],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "forward-refutation-type-only"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab",
+                  "tags": ["consequence-support", "consequence-refute", "CONSEQUENCE-REFUTE"]
+                },
+                "salience": 0.0,
+                "sourceType": "generated",
+                "strength": 0.25
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {
+            "CONSEQUENCE-REFUTE": [],
+            "consequence-refute": ["zzzzzzzzzzzz"],
+            "consequence-support": ["zzzzzzzzzzzz"]
+          }
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["consequence-support", "consequence-refute", "CONSEQUENCE-REFUTE"]
+            },
+            "salience": 0.0,
+            "sourceType": "generated",
+            "strength": 0.25
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["consequence-support", "consequence-refute", "CONSEQUENCE-REFUTE"]
+            },
+            "salience": 0.0,
+            "sourceType": "generated",
+            "strength": 0.25
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["consequence-support", "consequence-refute"]
+            },
+            "salience": 0.0,
+            "sourceType": "generated",
+            "strength": 0.10000000149011612
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "tags": ["CONSEQUENCE-REFUTE"]
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "scar-left"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab",
+                  "tags": ["consequence-support", "consequence-refute", "CONSEQUENCE-REFUTE"]
+                },
+                "salience": 0.0,
+                "sourceType": "generated",
+                "strength": 0.25
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {
+            "CONSEQUENCE-REFUTE": [],
+            "consequence-refute": ["zzzzzzzzzzzz"],
+            "consequence-support": ["zzzzzzzzzzzz"]
+          }
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["consequence-support", "consequence-refute", "CONSEQUENCE-REFUTE"]
+            },
+            "salience": 0.0,
+            "sourceType": "generated",
+            "strength": 0.25
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["consequence-support", "consequence-refute", "CONSEQUENCE-REFUTE"]
+            },
+            "salience": 0.0,
+            "sourceType": "generated",
+            "strength": 0.25
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "tags": ["CONSEQUENCE-REFUTE"]
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["consequence-support", "consequence-refute"]
+            },
+            "salience": 0.0,
+            "sourceType": "generated",
+            "strength": 0.10000000149011612
+          }
+        ]
+      },
+      "name": "scar-right"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa", "zzzzzzzzzzzz"],
+          "tags": {
+            "consequence-refute": ["aaaaaaaaaaaa", "zzzzzzzzzzzz"],
+            "consequence-support": ["zzzzzzzzzzzz"]
+          }
+        },
+        "merged": 0,
+        "mergedIds": [],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "tags": ["consequence-refute"]
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["consequence-support", "consequence-refute"]
+            },
+            "salience": 0.0,
+            "sourceType": "generated",
+            "strength": 0.10000000149011612
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "tags": ["consequence-refute"]
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["consequence-support", "consequence-refute"]
+            },
+            "salience": 0.0,
+            "sourceType": "generated",
+            "strength": 0.10000000149011612
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["consequence-support", "consequence-refute"]
+            },
+            "salience": 0.0,
+            "sourceType": "generated",
+            "strength": 0.10000000149011612
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab",
+              "tags": ["consequence-refute"]
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "both-scars"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa", "zzzzzzzzzzzz"],
+          "tags": {
+            "consequence-refute": ["zzzzzzzzzzzz"],
+            "consequence-support": ["zzzzzzzzzzzz"]
+          }
+        },
+        "merged": 0,
+        "mergedIds": [],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is not reviewed",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is reviewed",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["consequence-support", "consequence-refute"]
+            },
+            "salience": 0.0,
+            "sourceType": "generated",
+            "strength": 0.10000000149011612
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is not reviewed",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is reviewed",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["consequence-support", "consequence-refute"]
+            },
+            "salience": 0.0,
+            "sourceType": "generated",
+            "strength": 0.10000000149011612
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is reviewed",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab",
+              "tags": ["consequence-support", "consequence-refute"]
+            },
+            "salience": 0.0,
+            "sourceType": "generated",
+            "strength": 0.10000000149011612
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is not reviewed",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "scar-does-not-erase-negation"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["zzzzzzzzzzzz"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "aaaaaaaaaaaa",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.3700000047683716
+              }
+            ],
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["zzzzzzzzzzzz"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.3700000047683716
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.3700000047683716
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "retrieved",
+            "strength": 0.8999999761581421
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.10000000149011612
+          }
+        ]
+      },
+      "name": "recorded-beats-retrieved"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["zzzzzzzzzzzz"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "aaaaaaaaaaaa",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "retrieved",
+                "strength": 0.3700000047683716
+              }
+            ],
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["zzzzzzzzzzzz"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "retrieved",
+            "strength": 0.3700000047683716
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "retrieved",
+            "strength": 0.3700000047683716
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "inferred",
+            "strength": 0.8999999761581421
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "retrieved",
+            "strength": 0.10000000149011612
+          }
+        ]
+      },
+      "name": "retrieved-beats-inferred"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["zzzzzzzzzzzz"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "aaaaaaaaaaaa",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "inferred",
+                "strength": 0.3700000047683716
+              }
+            ],
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["zzzzzzzzzzzz"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "inferred",
+            "strength": 0.3700000047683716
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "inferred",
+            "strength": 0.3700000047683716
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "generated",
+            "strength": 0.8999999761581421
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "inferred",
+            "strength": 0.10000000149011612
+          }
+        ]
+      },
+      "name": "inferred-beats-generated"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "retrieved",
+                "strength": 0.9299999475479126
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "retrieved",
+            "strength": 0.9299999475479126
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "retrieved",
+            "strength": 0.9299999475479126
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "retrieved",
+            "strength": 0.8999999761581421
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "RECORDED",
+            "strength": 0.10000000149011612
+          }
+        ]
+      },
+      "name": "unknown-is-retrieved"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["zzzzzzzzzzzz"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "aaaaaaaaaaaa",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "custom",
+                "strength": 0.3700000047683716
+              }
+            ],
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["zzzzzzzzzzzz"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "custom",
+            "strength": 0.3700000047683716
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "custom",
+            "strength": 0.3700000047683716
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "inferred",
+            "strength": 0.8999999761581421
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "custom",
+            "strength": 0.10000000149011612
+          }
+        ]
+      },
+      "name": "unknown-beats-inferred"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab"
+                },
+                "salience": -1.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": -1.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": -1.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": -1.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "salience-lower-clamp"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab"
+                },
+                "salience": 1.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 1.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 1.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 1.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 2.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "salience-upper-clamp"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab"
+                },
+                "salience": 0.5,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.5,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.5,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.5,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.5000002384185791,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "salience-rounded-tie"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["zzzzzzzzzzzz"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "aaaaaaaaaaaa",
+                  "namespace": "lab"
+                },
+                "salience": 0.5000002980232239,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["zzzzzzzzzzzz"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.5000002980232239,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.5000002980232239,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.5,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.5000002980232239,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "salience-next-wins"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 41,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 41,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 41,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 20,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 21,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "activations-capped"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["zzzzzzzzzzzz"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "North star",
+                  "id": "aaaaaaaaaaaa",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6514999866485596
+              },
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "!",
+                  "id": "bbbbbbbbbbbb",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.5
+              }
+            ],
+            "upserts": ["aaaaaaaaaaaa"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["zzzzzzzzzzzz"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6514999866485596
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "!",
+              "id": "bbbbbbbbbbbb",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6514999866485596
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "!",
+              "id": "bbbbbbbbbbbb",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5049999952316284
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [
+              {
+                "id": "zzzzzzzzzzzz",
+                "kind": "related"
+              }
+            ],
+            "connections": [
+              {
+                "id": "zzzzzzzzzzzz",
+                "weight": 0.009999999776482582
+              }
+            ],
+            "level": 1,
+            "record": {
+              "content": "North star",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "!",
+              "id": "bbbbbbbbbbbb",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "one-weak-link-and-unindexed-row"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "in the first week after deployment",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "in the first week after deployment",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "in the first week after deployment",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "in the first week after deployment",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "in the week first after deployment",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "threshold-109-of-128"
+    },
+    {
+      "expected": {
+        "checked": 0,
+        "frames": [],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa", "zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 0,
+        "mergedIds": [],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "in the first week deployment after",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "in the first week after deployment",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "in the first week deployment after",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "in the first week after deployment",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "in the first week after deployment",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "in the first week deployment after",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "threshold-108-of-128"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [
+          {
+            "deletes": ["aaaaaaaaaaaa"],
+            "records": [
+              {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is reviewed",
+                  "id": "zzzzzzzzzzzz",
+                  "namespace": "lab"
+                },
+                "salience": 0.0,
+                "sourceType": "recorded",
+                "strength": 0.6499999761581421
+              }
+            ],
+            "upserts": ["zzzzzzzzzzzz"]
+          }
+        ],
+        "indexes": {
+          "aura": {},
+          "ngram": ["zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 1,
+        "mergedIds": ["aaaaaaaaaaaa"],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is reviewed",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is reviewed",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.6499999761581421
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is reviewed",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "DEPLOYMENT RUNBOOK FACT BENIGN_12_TOKEN STAGING CHECKS PASS BEFORE PRODUCTION ROLLOUT HEALTH GATE STAYS ENABLED ROLLBACK PLAN 12 IS REVIEWED! Reviewed.",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "case-punctuation-repetition"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa", "zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 0,
+        "mergedIds": [],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "foo bar",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "foo_bar",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "foo bar",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "foo_bar",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "foo_bar",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "foo bar",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "identifier"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa", "zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 0,
+        "mergedIds": [],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 13 is reviewed",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is reviewed",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 13 is reviewed",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is reviewed",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is reviewed",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 13 is reviewed",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "number"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa", "zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 0,
+        "mergedIds": [],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is не reviewed",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is reviewed",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is не reviewed",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is reviewed",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is reviewed",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "Deployment runbook fact BENIGN_12_TOKEN staging checks pass before production rollout health gate stays enabled rollback plan 12 is не reviewed",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "cyrillic-negation"
+    },
+    {
+      "expected": {
+        "checked": 1,
+        "frames": [],
+        "indexes": {
+          "aura": {},
+          "ngram": ["aaaaaaaaaaaa", "zzzzzzzzzzzz"],
+          "tags": {}
+        },
+        "merged": 0,
+        "mergedIds": [],
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "i",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "İ",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ],
+        "reopened": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "i",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "İ",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "input": {
+        "closed": false,
+        "namespace": "lab",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "İ",
+              "id": "zzzzzzzzzzzz",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "i",
+              "id": "aaaaaaaaaaaa",
+              "namespace": "lab"
+            },
+            "salience": 0.0,
+            "sourceType": "recorded",
+            "strength": 0.5
+          }
+        ]
+      },
+      "name": "lowercase-after-tokenization"
+    }
+  ],
+  "schemaVersion": 1,
+  "softThreshold": 0.5,
+  "sourceAnchor": "src/consolidation.rs:L12-L190",
+  "threshold": 0.8500000238418579,
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

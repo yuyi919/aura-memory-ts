@@ -343,6 +343,7 @@ export const GraphRecord = Schema.Struct({
   activationCount: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(4294967295)),
   auraId: Schema.optionalKey(Schema.String),
   causedById: Schema.optionalKey(Schema.String),
+  salience: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
   connections: Schema.Array(GraphConnection),
   connectionTypes: Schema.Array(GraphConnectionType),
 });
@@ -363,6 +364,21 @@ export const DecayPreview = Schema.Struct({
   records: Schema.Array(DecayRecord),
 });
 export type DecayPreview = typeof DecayPreview.Type;
+
+export const ConsolidationFailure = Schema.Struct({
+  keepId: Schema.String,
+  removeId: Schema.String,
+  reason: Schema.String,
+});
+export type ConsolidationFailure = typeof ConsolidationFailure.Type;
+
+export const ConsolidationReport = Schema.Struct({
+  checked: RelationCount,
+  merged: RelationCount,
+  mergedIds: Schema.Array(Schema.String),
+  failures: Schema.Array(ConsolidationFailure),
+});
+export type ConsolidationReport = typeof ConsolidationReport.Type;
 
 export const GraphMutationKind = Schema.Literals(["remove", "merge"]);
 export type GraphMutationKind = typeof GraphMutationKind.Type;
