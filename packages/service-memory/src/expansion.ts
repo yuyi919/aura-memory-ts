@@ -1,7 +1,7 @@
 // @aura-source src/record.rs:L35-L91
 // @aura-source src/record.rs:L214-L252
 import { topHits } from "./bm25.ts"
-import type { Hit, MemoryRecord } from "./generated/memory.ts"
+import type { Hit, MemoryRecord, RerankEvidence } from "./generated/memory.ts"
 import { sourceGuard, type EvidenceOrigin } from "./guard.ts"
 import { makeTrustScorer, type TrustEvidence, type TrustSettings } from "./trust.ts"
 import { graphWalk, causalWalk, type WalkNode } from "./walk.ts"
@@ -27,6 +27,7 @@ export type RecallNode = {
 
 export type MultiSignalOptions = {
   readonly nodes?: readonly RecallNode[]
+  readonly rerank?: RerankEvidence
   readonly minStrength?: number
   readonly expandConnections?: boolean
   readonly trust?: TrustSettings

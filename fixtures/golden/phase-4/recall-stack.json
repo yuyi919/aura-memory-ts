@@ -1,0 +1,6783 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f2aaaaa"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r02",
+            "score": "3f2aaaaa"
+          }
+        ],
+        "removed": 0,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f2aaaaa"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [],
+        "documents": [
+          {
+            "content": "radar",
+            "id": "r00",
+            "role": "none"
+          },
+          {
+            "content": "radar pulse",
+            "id": "r01",
+            "role": "none"
+          },
+          {
+            "content": "radar pulse night relay",
+            "id": "r02",
+            "role": "none"
+          }
+        ],
+        "hints": [],
+        "layers": [],
+        "patterns": [],
+        "query": "radar night",
+        "structured": false,
+        "topK": 1
+      },
+      "name": "plain-original-page"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f7d3f4f"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7d3f4f"
+          },
+          {
+            "id": "r02",
+            "score": "3f2aaaaa"
+          }
+        ],
+        "removed": 0,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f7d3f4f"
+          },
+          {
+            "id": "r02",
+            "score": "3f2aaaaa"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [],
+        "documents": [
+          {
+            "content": "radar",
+            "id": "r00",
+            "role": "none"
+          },
+          {
+            "content": "radar pulse",
+            "id": "r01",
+            "role": "none"
+          },
+          {
+            "content": "radar pulse night relay",
+            "id": "r02",
+            "role": "none"
+          }
+        ],
+        "hints": [],
+        "layers": [],
+        "patterns": [],
+        "query": "radar night",
+        "structured": true,
+        "topK": 1
+      },
+      "name": "structured-wide-page"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f7d3f4f"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7d3f4f"
+          },
+          {
+            "id": "r02",
+            "score": "3f2aaaaa"
+          }
+        ],
+        "removed": 0,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f7d3f4f"
+          },
+          {
+            "id": "r02",
+            "score": "3f2aaaaa"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [],
+        "documents": [
+          {
+            "content": "radar",
+            "id": "r00",
+            "role": "none"
+          },
+          {
+            "content": "radar pulse",
+            "id": "r01",
+            "role": "none"
+          },
+          {
+            "content": "radar pulse night relay",
+            "id": "r02",
+            "role": "none"
+          }
+        ],
+        "hints": [],
+        "layers": ["belief", "concept", "causal", "policy"],
+        "patterns": [],
+        "query": "radar night",
+        "structured": false,
+        "topK": 1
+      },
+      "name": "enabled-wide-page"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ],
+        "removed": 0,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": [],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-0000"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f822222"
+          },
+          {
+            "id": "r01",
+            "score": "3f807445"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f822222"
+          },
+          {
+            "id": "r01",
+            "score": "3f807445"
+          },
+          {
+            "id": "r00",
+            "score": "3f733332"
+          },
+          {
+            "id": "r03",
+            "score": "3f6cae15"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-0001"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f80e4db"
+          },
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 0,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f80e4db"
+          },
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r03",
+            "score": "3f7dc28f"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["concept"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-0010"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f8756b2"
+          },
+          {
+            "id": "r01",
+            "score": "3f807445"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f8756b2"
+          },
+          {
+            "id": "r01",
+            "score": "3f807445"
+          },
+          {
+            "id": "r03",
+            "score": "3f7625af"
+          },
+          {
+            "id": "r00",
+            "score": "3f733332"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief", "concept"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-0011"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f8147ad"
+          },
+          {
+            "id": "r02",
+            "score": "3f7f4f29"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 0,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f8147ad"
+          },
+          {
+            "id": "r02",
+            "score": "3f7f4f29"
+          },
+          {
+            "id": "r01",
+            "score": "3f7e63c1"
+          },
+          {
+            "id": "r03",
+            "score": "3f7b51eb"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["causal"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-0100"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f86098e"
+          },
+          {
+            "id": "r01",
+            "score": "3f81bd1d"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f86098e"
+          },
+          {
+            "id": "r01",
+            "score": "3f81bd1d"
+          },
+          {
+            "id": "r00",
+            "score": "3f75a1c9"
+          },
+          {
+            "id": "r03",
+            "score": "3f73c7c8"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief", "causal"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-0101"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f84c2c3"
+          },
+          {
+            "id": "r03",
+            "score": "3f82afb7"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 0,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f84c2c3"
+          },
+          {
+            "id": "r03",
+            "score": "3f82afb7"
+          },
+          {
+            "id": "r00",
+            "score": "3f8147ad"
+          },
+          {
+            "id": "r01",
+            "score": "3f7e63c1"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["concept", "causal"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-0110"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f8b6618"
+          },
+          {
+            "id": "r01",
+            "score": "3f81bd1d"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f8b6618"
+          },
+          {
+            "id": "r01",
+            "score": "3f81bd1d"
+          },
+          {
+            "id": "r03",
+            "score": "3f7d8818"
+          },
+          {
+            "id": "r00",
+            "score": "3f75a1c9"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief", "concept", "causal"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-0111"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r02",
+            "score": "3f7cd49b"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 0,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r02",
+            "score": "3f7cd49b"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r03",
+            "score": "3f78e147"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-1000"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f84bc6a"
+          },
+          {
+            "id": "r01",
+            "score": "3f807445"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f84bc6a"
+          },
+          {
+            "id": "r01",
+            "score": "3f807445"
+          },
+          {
+            "id": "r00",
+            "score": "3f733332"
+          },
+          {
+            "id": "r03",
+            "score": "3f7169e2"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief", "policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-1001"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f8378cb"
+          },
+          {
+            "id": "r03",
+            "score": "3f816ae7"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 0,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f8378cb"
+          },
+          {
+            "id": "r03",
+            "score": "3f816ae7"
+          },
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["concept", "policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-1010"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f8a0ba1"
+          },
+          {
+            "id": "r01",
+            "score": "3f807445"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f8a0ba1"
+          },
+          {
+            "id": "r01",
+            "score": "3f807445"
+          },
+          {
+            "id": "r03",
+            "score": "3f7b11f5"
+          },
+          {
+            "id": "r00",
+            "score": "3f733332"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief", "concept", "policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-1011"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f82352c"
+          },
+          {
+            "id": "r00",
+            "score": "3f8147ad"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 0,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f82352c"
+          },
+          {
+            "id": "r00",
+            "score": "3f8147ad"
+          },
+          {
+            "id": "r03",
+            "score": "3f802c56"
+          },
+          {
+            "id": "r01",
+            "score": "3f7e63c1"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["causal", "policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-1100"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f88b7d3"
+          },
+          {
+            "id": "r01",
+            "score": "3f81bd1d"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f88b7d3"
+          },
+          {
+            "id": "r01",
+            "score": "3f81bd1d"
+          },
+          {
+            "id": "r03",
+            "score": "3f78a7f0"
+          },
+          {
+            "id": "r00",
+            "score": "3f75a1c9"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief", "causal", "policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-1101"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f876a7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f854cd4"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 0,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f876a7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f854cd4"
+          },
+          {
+            "id": "r00",
+            "score": "3f8147ad"
+          },
+          {
+            "id": "r01",
+            "score": "3f7e63c1"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["concept", "causal", "policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-1110"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f8e2fd1"
+          },
+          {
+            "id": "r01",
+            "score": "3f81bd1d"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f8e2fd1"
+          },
+          {
+            "id": "r01",
+            "score": "3f81bd1d"
+          },
+          {
+            "id": "r03",
+            "score": "3f814d16"
+          },
+          {
+            "id": "r00",
+            "score": "3f75a1c9"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief", "concept", "causal", "policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "layers-1111"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 0,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": [],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": true,
+        "topK": 2
+      },
+      "name": "structured-all-off"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f8e2fd1"
+          },
+          {
+            "id": "r01",
+            "score": "3f81bd1d"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f8e2fd1"
+          },
+          {
+            "id": "r01",
+            "score": "3f81bd1d"
+          },
+          {
+            "id": "r03",
+            "score": "3f814d16"
+          },
+          {
+            "id": "r00",
+            "score": "3f75a1c9"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief", "concept", "causal", "policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": true,
+        "topK": 2
+      },
+      "name": "structured-all-on"
+    },
+    {
+      "expected": {
+        "hits": [],
+        "raw": [],
+        "removed": 0,
+        "reranked": []
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief", "concept", "causal", "policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "🪐",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "no-match"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r01",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [],
+        "layers": ["belief"],
+        "patterns": [],
+        "query": "lunar",
+        "structured": false,
+        "topK": 1
+      },
+      "name": "short-loser-winner"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r01",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [],
+        "layers": ["belief"],
+        "patterns": [],
+        "query": "lunar",
+        "structured": false,
+        "topK": 1
+      },
+      "name": "short-winner-loser"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r01",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [],
+        "layers": ["belief"],
+        "patterns": [],
+        "query": "lunar",
+        "structured": false,
+        "topK": 1
+      },
+      "name": "short-loser-unresolved"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [],
+        "layers": ["belief"],
+        "patterns": [],
+        "query": "lunar",
+        "structured": false,
+        "topK": 1
+      },
+      "name": "short-loser-unowned"
+    },
+    {
+      "expected": {
+        "hits": [],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ],
+        "removed": 2,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r01",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [],
+        "layers": ["belief"],
+        "patterns": [],
+        "query": "lunar",
+        "structured": false,
+        "topK": 1
+      },
+      "name": "short-no-refill"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          }
+        ],
+        "hints": [],
+        "layers": ["belief"],
+        "patterns": [],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "three-before-admission"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 0,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "none"
+          }
+        ],
+        "hints": [],
+        "layers": ["belief", "concept", "causal", "policy"],
+        "patterns": [],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "no-evidence"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r03",
+            "score": "3f87f753"
+          },
+          {
+            "id": "r01",
+            "score": "3f84d912"
+          },
+          {
+            "id": "r00",
+            "score": "3f7acd9e"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7a89ce"
+          },
+          {
+            "id": "r02",
+            "score": "3f7934a5"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r03",
+            "score": "3f87f753"
+          },
+          {
+            "id": "r01",
+            "score": "3f84d912"
+          },
+          {
+            "id": "r02",
+            "score": "3f81563a"
+          },
+          {
+            "id": "r00",
+            "score": "3f7acd9e"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "星图",
+            "id": "r00",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "星图 丙",
+            "id": "r01",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r01",
+            "role": "none"
+          },
+          {
+            "content": "星图 极光",
+            "id": "r02",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "星图 海洋 湖泊",
+            "id": "r03",
+            "role": "singleton"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief", "concept", "causal", "policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "星图",
+        "structured": false,
+        "topK": 3
+      },
+      "name": "unicode-before-cut"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r03",
+            "score": "3f801999"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 3,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f733332"
+          },
+          {
+            "id": "r03",
+            "score": "3f801999"
+          },
+          {
+            "id": "r01",
+            "score": "3f6f4704"
+          },
+          {
+            "id": "r02",
+            "score": "3f6b7ab9"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r01",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry",
+            "id": "r04",
+            "role": "none"
+          }
+        ],
+        "hints": [],
+        "layers": ["belief"],
+        "patterns": [],
+        "query": "lunar",
+        "structured": false,
+        "topK": 2
+      },
+      "name": "partial-no-refill"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f8e2fd1"
+          },
+          {
+            "id": "r01",
+            "score": "3f81bd1d"
+          },
+          {
+            "id": "r03",
+            "score": "3f814d16"
+          },
+          {
+            "id": "r41",
+            "score": "3f6cb68f"
+          },
+          {
+            "id": "r20",
+            "score": "3f5c91c6"
+          },
+          {
+            "id": "r13",
+            "score": "3f57a2b7"
+          },
+          {
+            "id": "r22",
+            "score": "3f534235"
+          },
+          {
+            "id": "r15",
+            "score": "3f52ee38"
+          },
+          {
+            "id": "r10",
+            "score": "3f476747"
+          },
+          {
+            "id": "r09",
+            "score": "3f1a4eed"
+          },
+          {
+            "id": "r33",
+            "score": "3f180dae"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          },
+          {
+            "id": "r41",
+            "score": "3f6cb68f"
+          },
+          {
+            "id": "r20",
+            "score": "3f5c91c6"
+          },
+          {
+            "id": "r13",
+            "score": "3f57a2b7"
+          },
+          {
+            "id": "r22",
+            "score": "3f534235"
+          },
+          {
+            "id": "r15",
+            "score": "3f52ee38"
+          },
+          {
+            "id": "r10",
+            "score": "3f476747"
+          },
+          {
+            "id": "r09",
+            "score": "3f1a4eed"
+          },
+          {
+            "id": "r33",
+            "score": "3f180dae"
+          },
+          {
+            "id": "r04",
+            "score": "3f15dd13"
+          },
+          {
+            "id": "r07",
+            "score": "3f13bc64"
+          },
+          {
+            "id": "r37",
+            "score": "3f11aaf7"
+          },
+          {
+            "id": "r40",
+            "score": "3f0df475"
+          },
+          {
+            "id": "r17",
+            "score": "3f0c819b"
+          },
+          {
+            "id": "r31",
+            "score": "3f0bcc13"
+          },
+          {
+            "id": "r14",
+            "score": "3f0aa012"
+          },
+          {
+            "id": "r12",
+            "score": "3f08cb52"
+          },
+          {
+            "id": "r39",
+            "score": "3f0823b6"
+          },
+          {
+            "id": "r30",
+            "score": "3f02ff98"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f8e2fd1"
+          },
+          {
+            "id": "r01",
+            "score": "3f81bd1d"
+          },
+          {
+            "id": "r03",
+            "score": "3f814d16"
+          },
+          {
+            "id": "r00",
+            "score": "3f75a1c9"
+          },
+          {
+            "id": "r41",
+            "score": "3f6cb68f"
+          },
+          {
+            "id": "r20",
+            "score": "3f5c91c6"
+          },
+          {
+            "id": "r13",
+            "score": "3f57a2b7"
+          },
+          {
+            "id": "r22",
+            "score": "3f534235"
+          },
+          {
+            "id": "r15",
+            "score": "3f52ee38"
+          },
+          {
+            "id": "r10",
+            "score": "3f476747"
+          },
+          {
+            "id": "r09",
+            "score": "3f1a4eed"
+          },
+          {
+            "id": "r33",
+            "score": "3f180dae"
+          },
+          {
+            "id": "r04",
+            "score": "3f15dd13"
+          },
+          {
+            "id": "r07",
+            "score": "3f13bc64"
+          },
+          {
+            "id": "r37",
+            "score": "3f11aaf7"
+          },
+          {
+            "id": "r40",
+            "score": "3f0df475"
+          },
+          {
+            "id": "r17",
+            "score": "3f0c819b"
+          },
+          {
+            "id": "r31",
+            "score": "3f0bcc13"
+          },
+          {
+            "id": "r14",
+            "score": "3f0aa012"
+          },
+          {
+            "id": "r12",
+            "score": "3f08cb52"
+          },
+          {
+            "id": "r39",
+            "score": "3f0823b6"
+          },
+          {
+            "id": "r30",
+            "score": "3f02ff98"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 004",
+            "id": "r04",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 005",
+            "id": "r05",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 006",
+            "id": "r06",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 007",
+            "id": "r07",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 008",
+            "id": "r08",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 009",
+            "id": "r09",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 010",
+            "id": "r10",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 011",
+            "id": "r11",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 012",
+            "id": "r12",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 013",
+            "id": "r13",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 014",
+            "id": "r14",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 015",
+            "id": "r15",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 016",
+            "id": "r16",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 017",
+            "id": "r17",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 018",
+            "id": "r18",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 019",
+            "id": "r19",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 020",
+            "id": "r20",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 021",
+            "id": "r21",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 022",
+            "id": "r22",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 023",
+            "id": "r23",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 024",
+            "id": "r24",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 025",
+            "id": "r25",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 026",
+            "id": "r26",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 027",
+            "id": "r27",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 028",
+            "id": "r28",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 029",
+            "id": "r29",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 030",
+            "id": "r30",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 031",
+            "id": "r31",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 032",
+            "id": "r32",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 033",
+            "id": "r33",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 034",
+            "id": "r34",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 035",
+            "id": "r35",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 036",
+            "id": "r36",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 037",
+            "id": "r37",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 038",
+            "id": "r38",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 039",
+            "id": "r39",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 040",
+            "id": "r40",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 041",
+            "id": "r41",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief", "concept", "causal", "policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 11
+      },
+      "name": "wide-k-11"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r02",
+            "score": "3f8e2fd1"
+          },
+          {
+            "id": "r01",
+            "score": "3f81bd1d"
+          },
+          {
+            "id": "r03",
+            "score": "3f814d16"
+          },
+          {
+            "id": "r41",
+            "score": "3f6cb68f"
+          },
+          {
+            "id": "r20",
+            "score": "3f5c91c6"
+          },
+          {
+            "id": "r13",
+            "score": "3f57a2b7"
+          },
+          {
+            "id": "r09",
+            "score": "3f56d5df"
+          },
+          {
+            "id": "r22",
+            "score": "3f534235"
+          },
+          {
+            "id": "r15",
+            "score": "3f52ee38"
+          },
+          {
+            "id": "r33",
+            "score": "3f51e3f7"
+          },
+          {
+            "id": "r04",
+            "score": "3f51b1ea"
+          },
+          {
+            "id": "r07",
+            "score": "3f4ceff7"
+          },
+          {
+            "id": "r17",
+            "score": "3f4b389c"
+          },
+          {
+            "id": "r37",
+            "score": "3f4a3f5f"
+          },
+          {
+            "id": "r14",
+            "score": "3f4897f1"
+          },
+          {
+            "id": "r10",
+            "score": "3f476747"
+          },
+          {
+            "id": "r06",
+            "score": "3f468c1f"
+          },
+          {
+            "id": "r12",
+            "score": "3f46088f"
+          },
+          {
+            "id": "r40",
+            "score": "3f45ed1e"
+          },
+          {
+            "id": "r31",
+            "score": "3f43c4bb"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          },
+          {
+            "id": "r41",
+            "score": "3f6cb68f"
+          },
+          {
+            "id": "r20",
+            "score": "3f5c91c6"
+          },
+          {
+            "id": "r13",
+            "score": "3f57a2b7"
+          },
+          {
+            "id": "r09",
+            "score": "3f56d5df"
+          },
+          {
+            "id": "r22",
+            "score": "3f534235"
+          },
+          {
+            "id": "r15",
+            "score": "3f52ee38"
+          },
+          {
+            "id": "r33",
+            "score": "3f51e3f7"
+          },
+          {
+            "id": "r04",
+            "score": "3f51b1ea"
+          },
+          {
+            "id": "r07",
+            "score": "3f4ceff7"
+          },
+          {
+            "id": "r17",
+            "score": "3f4b389c"
+          },
+          {
+            "id": "r37",
+            "score": "3f4a3f5f"
+          },
+          {
+            "id": "r14",
+            "score": "3f4897f1"
+          },
+          {
+            "id": "r10",
+            "score": "3f476747"
+          },
+          {
+            "id": "r06",
+            "score": "3f468c1f"
+          },
+          {
+            "id": "r12",
+            "score": "3f46088f"
+          },
+          {
+            "id": "r40",
+            "score": "3f45ed1e"
+          },
+          {
+            "id": "r31",
+            "score": "3f43c4bb"
+          },
+          {
+            "id": "r39",
+            "score": "3f3f83ef"
+          },
+          {
+            "id": "r11",
+            "score": "3f3ab68a"
+          },
+          {
+            "id": "r18",
+            "score": "3f3a47f1"
+          },
+          {
+            "id": "r36",
+            "score": "3f38b6ea"
+          },
+          {
+            "id": "r23",
+            "score": "3f387a8e"
+          },
+          {
+            "id": "r34",
+            "score": "3f3829b6"
+          },
+          {
+            "id": "r30",
+            "score": "3f370d3e"
+          },
+          {
+            "id": "r28",
+            "score": "3f364c45"
+          },
+          {
+            "id": "r29",
+            "score": "3f34c149"
+          },
+          {
+            "id": "r27",
+            "score": "3f2e0973"
+          },
+          {
+            "id": "r19",
+            "score": "3f2da607"
+          },
+          {
+            "id": "r05",
+            "score": "3f2c8a61"
+          },
+          {
+            "id": "r32",
+            "score": "3f2aa6db"
+          },
+          {
+            "id": "r24",
+            "score": "3f2a99ad"
+          },
+          {
+            "id": "r26",
+            "score": "3f27a9bc"
+          },
+          {
+            "id": "r21",
+            "score": "3f278089"
+          },
+          {
+            "id": "r08",
+            "score": "3f1fe4ff"
+          },
+          {
+            "id": "r35",
+            "score": "3ef67be6"
+          },
+          {
+            "id": "r38",
+            "score": "3ef3996e"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r02",
+            "score": "3f8e2fd1"
+          },
+          {
+            "id": "r01",
+            "score": "3f81bd1d"
+          },
+          {
+            "id": "r03",
+            "score": "3f814d16"
+          },
+          {
+            "id": "r00",
+            "score": "3f75a1c9"
+          },
+          {
+            "id": "r41",
+            "score": "3f6cb68f"
+          },
+          {
+            "id": "r20",
+            "score": "3f5c91c6"
+          },
+          {
+            "id": "r13",
+            "score": "3f57a2b7"
+          },
+          {
+            "id": "r09",
+            "score": "3f56d5df"
+          },
+          {
+            "id": "r22",
+            "score": "3f534235"
+          },
+          {
+            "id": "r15",
+            "score": "3f52ee38"
+          },
+          {
+            "id": "r33",
+            "score": "3f51e3f7"
+          },
+          {
+            "id": "r04",
+            "score": "3f51b1ea"
+          },
+          {
+            "id": "r07",
+            "score": "3f4ceff7"
+          },
+          {
+            "id": "r17",
+            "score": "3f4b389c"
+          },
+          {
+            "id": "r37",
+            "score": "3f4a3f5f"
+          },
+          {
+            "id": "r14",
+            "score": "3f4897f1"
+          },
+          {
+            "id": "r10",
+            "score": "3f476747"
+          },
+          {
+            "id": "r06",
+            "score": "3f468c1f"
+          },
+          {
+            "id": "r12",
+            "score": "3f46088f"
+          },
+          {
+            "id": "r40",
+            "score": "3f45ed1e"
+          },
+          {
+            "id": "r31",
+            "score": "3f43c4bb"
+          },
+          {
+            "id": "r39",
+            "score": "3f3f83ef"
+          },
+          {
+            "id": "r11",
+            "score": "3f3ab68a"
+          },
+          {
+            "id": "r18",
+            "score": "3f3a47f1"
+          },
+          {
+            "id": "r36",
+            "score": "3f38b6ea"
+          },
+          {
+            "id": "r23",
+            "score": "3f387a8e"
+          },
+          {
+            "id": "r34",
+            "score": "3f3829b6"
+          },
+          {
+            "id": "r30",
+            "score": "3f370d3e"
+          },
+          {
+            "id": "r28",
+            "score": "3f364c45"
+          },
+          {
+            "id": "r29",
+            "score": "3f34c149"
+          },
+          {
+            "id": "r27",
+            "score": "3f2e0973"
+          },
+          {
+            "id": "r19",
+            "score": "3f2da607"
+          },
+          {
+            "id": "r05",
+            "score": "3f2c8a61"
+          },
+          {
+            "id": "r32",
+            "score": "3f2aa6db"
+          },
+          {
+            "id": "r24",
+            "score": "3f2a99ad"
+          },
+          {
+            "id": "r26",
+            "score": "3f27a9bc"
+          },
+          {
+            "id": "r21",
+            "score": "3f278089"
+          },
+          {
+            "id": "r08",
+            "score": "3f1fe4ff"
+          },
+          {
+            "id": "r35",
+            "score": "3ef67be6"
+          },
+          {
+            "id": "r38",
+            "score": "3ef3996e"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 004",
+            "id": "r04",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 005",
+            "id": "r05",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 006",
+            "id": "r06",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 007",
+            "id": "r07",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 008",
+            "id": "r08",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 009",
+            "id": "r09",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 010",
+            "id": "r10",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 011",
+            "id": "r11",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 012",
+            "id": "r12",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 013",
+            "id": "r13",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 014",
+            "id": "r14",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 015",
+            "id": "r15",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 016",
+            "id": "r16",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 017",
+            "id": "r17",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 018",
+            "id": "r18",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 019",
+            "id": "r19",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 020",
+            "id": "r20",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 021",
+            "id": "r21",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 022",
+            "id": "r22",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 023",
+            "id": "r23",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 024",
+            "id": "r24",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 025",
+            "id": "r25",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 026",
+            "id": "r26",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 027",
+            "id": "r27",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 028",
+            "id": "r28",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 029",
+            "id": "r29",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 030",
+            "id": "r30",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 031",
+            "id": "r31",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 032",
+            "id": "r32",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 033",
+            "id": "r33",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 034",
+            "id": "r34",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 035",
+            "id": "r35",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 036",
+            "id": "r36",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 037",
+            "id": "r37",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 038",
+            "id": "r38",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 039",
+            "id": "r39",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 040",
+            "id": "r40",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 041",
+            "id": "r41",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief", "concept", "causal", "policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 20
+      },
+      "name": "wide-k-20"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          },
+          {
+            "id": "r41",
+            "score": "3f6cb68f"
+          },
+          {
+            "id": "r20",
+            "score": "3f5c91c6"
+          },
+          {
+            "id": "r13",
+            "score": "3f57a2b7"
+          },
+          {
+            "id": "r09",
+            "score": "3f56d5df"
+          },
+          {
+            "id": "r22",
+            "score": "3f534235"
+          },
+          {
+            "id": "r15",
+            "score": "3f52ee38"
+          },
+          {
+            "id": "r33",
+            "score": "3f51e3f7"
+          },
+          {
+            "id": "r04",
+            "score": "3f51b1ea"
+          },
+          {
+            "id": "r07",
+            "score": "3f4ceff7"
+          },
+          {
+            "id": "r17",
+            "score": "3f4b389c"
+          },
+          {
+            "id": "r37",
+            "score": "3f4a3f5f"
+          },
+          {
+            "id": "r14",
+            "score": "3f4897f1"
+          },
+          {
+            "id": "r10",
+            "score": "3f476747"
+          },
+          {
+            "id": "r06",
+            "score": "3f468c1f"
+          },
+          {
+            "id": "r12",
+            "score": "3f46088f"
+          },
+          {
+            "id": "r40",
+            "score": "3f45ed1e"
+          },
+          {
+            "id": "r31",
+            "score": "3f43c4bb"
+          },
+          {
+            "id": "r39",
+            "score": "3f3f83ef"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          },
+          {
+            "id": "r41",
+            "score": "3f6cb68f"
+          },
+          {
+            "id": "r20",
+            "score": "3f5c91c6"
+          },
+          {
+            "id": "r13",
+            "score": "3f57a2b7"
+          },
+          {
+            "id": "r09",
+            "score": "3f56d5df"
+          },
+          {
+            "id": "r22",
+            "score": "3f534235"
+          },
+          {
+            "id": "r15",
+            "score": "3f52ee38"
+          },
+          {
+            "id": "r33",
+            "score": "3f51e3f7"
+          },
+          {
+            "id": "r04",
+            "score": "3f51b1ea"
+          },
+          {
+            "id": "r07",
+            "score": "3f4ceff7"
+          },
+          {
+            "id": "r17",
+            "score": "3f4b389c"
+          },
+          {
+            "id": "r37",
+            "score": "3f4a3f5f"
+          },
+          {
+            "id": "r14",
+            "score": "3f4897f1"
+          },
+          {
+            "id": "r10",
+            "score": "3f476747"
+          },
+          {
+            "id": "r06",
+            "score": "3f468c1f"
+          },
+          {
+            "id": "r12",
+            "score": "3f46088f"
+          },
+          {
+            "id": "r40",
+            "score": "3f45ed1e"
+          },
+          {
+            "id": "r31",
+            "score": "3f43c4bb"
+          },
+          {
+            "id": "r39",
+            "score": "3f3f83ef"
+          },
+          {
+            "id": "r11",
+            "score": "3f3ab68a"
+          },
+          {
+            "id": "r18",
+            "score": "3f3a47f1"
+          },
+          {
+            "id": "r36",
+            "score": "3f38b6ea"
+          },
+          {
+            "id": "r23",
+            "score": "3f387a8e"
+          },
+          {
+            "id": "r34",
+            "score": "3f3829b6"
+          },
+          {
+            "id": "r30",
+            "score": "3f370d3e"
+          },
+          {
+            "id": "r28",
+            "score": "3f364c45"
+          },
+          {
+            "id": "r29",
+            "score": "3f34c149"
+          },
+          {
+            "id": "r35",
+            "score": "3f2ec7aa"
+          },
+          {
+            "id": "r27",
+            "score": "3f2e0973"
+          },
+          {
+            "id": "r19",
+            "score": "3f2da607"
+          },
+          {
+            "id": "r38",
+            "score": "3f2cd514"
+          },
+          {
+            "id": "r05",
+            "score": "3f2c8a61"
+          },
+          {
+            "id": "r32",
+            "score": "3f2aa6db"
+          },
+          {
+            "id": "r24",
+            "score": "3f2a99ad"
+          },
+          {
+            "id": "r16",
+            "score": "3f2a8e7d"
+          },
+          {
+            "id": "r26",
+            "score": "3f27a9bc"
+          },
+          {
+            "id": "r21",
+            "score": "3f278089"
+          },
+          {
+            "id": "r25",
+            "score": "3f2450ac"
+          },
+          {
+            "id": "r08",
+            "score": "3f1fe4ff"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          },
+          {
+            "id": "r41",
+            "score": "3f6cb68f"
+          },
+          {
+            "id": "r20",
+            "score": "3f5c91c6"
+          },
+          {
+            "id": "r13",
+            "score": "3f57a2b7"
+          },
+          {
+            "id": "r09",
+            "score": "3f56d5df"
+          },
+          {
+            "id": "r22",
+            "score": "3f534235"
+          },
+          {
+            "id": "r15",
+            "score": "3f52ee38"
+          },
+          {
+            "id": "r33",
+            "score": "3f51e3f7"
+          },
+          {
+            "id": "r04",
+            "score": "3f51b1ea"
+          },
+          {
+            "id": "r07",
+            "score": "3f4ceff7"
+          },
+          {
+            "id": "r17",
+            "score": "3f4b389c"
+          },
+          {
+            "id": "r37",
+            "score": "3f4a3f5f"
+          },
+          {
+            "id": "r14",
+            "score": "3f4897f1"
+          },
+          {
+            "id": "r10",
+            "score": "3f476747"
+          },
+          {
+            "id": "r06",
+            "score": "3f468c1f"
+          },
+          {
+            "id": "r12",
+            "score": "3f46088f"
+          },
+          {
+            "id": "r40",
+            "score": "3f45ed1e"
+          },
+          {
+            "id": "r31",
+            "score": "3f43c4bb"
+          },
+          {
+            "id": "r39",
+            "score": "3f3f83ef"
+          },
+          {
+            "id": "r11",
+            "score": "3f3ab68a"
+          },
+          {
+            "id": "r18",
+            "score": "3f3a47f1"
+          },
+          {
+            "id": "r36",
+            "score": "3f38b6ea"
+          },
+          {
+            "id": "r23",
+            "score": "3f387a8e"
+          },
+          {
+            "id": "r34",
+            "score": "3f3829b6"
+          },
+          {
+            "id": "r30",
+            "score": "3f370d3e"
+          },
+          {
+            "id": "r28",
+            "score": "3f364c45"
+          },
+          {
+            "id": "r29",
+            "score": "3f34c149"
+          },
+          {
+            "id": "r35",
+            "score": "3f2ec7aa"
+          },
+          {
+            "id": "r27",
+            "score": "3f2e0973"
+          },
+          {
+            "id": "r19",
+            "score": "3f2da607"
+          },
+          {
+            "id": "r38",
+            "score": "3f2cd514"
+          },
+          {
+            "id": "r05",
+            "score": "3f2c8a61"
+          },
+          {
+            "id": "r32",
+            "score": "3f2aa6db"
+          },
+          {
+            "id": "r24",
+            "score": "3f2a99ad"
+          },
+          {
+            "id": "r16",
+            "score": "3f2a8e7d"
+          },
+          {
+            "id": "r26",
+            "score": "3f27a9bc"
+          },
+          {
+            "id": "r21",
+            "score": "3f278089"
+          },
+          {
+            "id": "r25",
+            "score": "3f2450ac"
+          },
+          {
+            "id": "r08",
+            "score": "3f1fe4ff"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 004",
+            "id": "r04",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 005",
+            "id": "r05",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 006",
+            "id": "r06",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 007",
+            "id": "r07",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 008",
+            "id": "r08",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 009",
+            "id": "r09",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 010",
+            "id": "r10",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 011",
+            "id": "r11",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 012",
+            "id": "r12",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 013",
+            "id": "r13",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 014",
+            "id": "r14",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 015",
+            "id": "r15",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 016",
+            "id": "r16",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 017",
+            "id": "r17",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 018",
+            "id": "r18",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 019",
+            "id": "r19",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 020",
+            "id": "r20",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 021",
+            "id": "r21",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 022",
+            "id": "r22",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 023",
+            "id": "r23",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 024",
+            "id": "r24",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 025",
+            "id": "r25",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 026",
+            "id": "r26",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 027",
+            "id": "r27",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 028",
+            "id": "r28",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 029",
+            "id": "r29",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 030",
+            "id": "r30",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 031",
+            "id": "r31",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 032",
+            "id": "r32",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 033",
+            "id": "r33",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 034",
+            "id": "r34",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 035",
+            "id": "r35",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 036",
+            "id": "r36",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 037",
+            "id": "r37",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 038",
+            "id": "r38",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 039",
+            "id": "r39",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 040",
+            "id": "r40",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 041",
+            "id": "r41",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief", "concept", "causal", "policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 21
+      },
+      "name": "wide-k-21"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          },
+          {
+            "id": "r41",
+            "score": "3f613b14"
+          },
+          {
+            "id": "r83",
+            "score": "3f5c0a36"
+          },
+          {
+            "id": "r81",
+            "score": "3f538881"
+          },
+          {
+            "id": "r86",
+            "score": "3f4d60d5"
+          },
+          {
+            "id": "r63",
+            "score": "3f4aae5d"
+          },
+          {
+            "id": "r46",
+            "score": "3f45ad39"
+          },
+          {
+            "id": "r85",
+            "score": "3f43b610"
+          },
+          {
+            "id": "r90",
+            "score": "3f41c1d1"
+          },
+          {
+            "id": "r89",
+            "score": "3f3f5133"
+          },
+          {
+            "id": "r57",
+            "score": "3f3d8368"
+          },
+          {
+            "id": "r48",
+            "score": "3f3bed82"
+          },
+          {
+            "id": "r78",
+            "score": "3f3b239a"
+          },
+          {
+            "id": "r54",
+            "score": "3f390749"
+          },
+          {
+            "id": "r91",
+            "score": "3f37b76b"
+          },
+          {
+            "id": "r77",
+            "score": "3f37290f"
+          },
+          {
+            "id": "r65",
+            "score": "3f34fea2"
+          },
+          {
+            "id": "r94",
+            "score": "3f345e00"
+          },
+          {
+            "id": "r09",
+            "score": "3f3040ee"
+          },
+          {
+            "id": "r20",
+            "score": "3f300912"
+          },
+          {
+            "id": "r52",
+            "score": "3f2fc88a"
+          },
+          {
+            "id": "r97",
+            "score": "3f2fbe75"
+          },
+          {
+            "id": "r58",
+            "score": "3f2ed06d"
+          },
+          {
+            "id": "r13",
+            "score": "3f2ae936"
+          },
+          {
+            "id": "r74",
+            "score": "3f28a187"
+          },
+          {
+            "id": "r49",
+            "score": "3f2809e0"
+          },
+          {
+            "id": "r99",
+            "score": "3f263585"
+          },
+          {
+            "id": "r50",
+            "score": "3f2422be"
+          },
+          {
+            "id": "r15",
+            "score": "3f22fce5"
+          },
+          {
+            "id": "r59",
+            "score": "3f213518"
+          },
+          {
+            "id": "r96",
+            "score": "3f205460"
+          },
+          {
+            "id": "r51",
+            "score": "3f1ebaa4"
+          },
+          {
+            "id": "r33",
+            "score": "3f1d0865"
+          },
+          {
+            "id": "r66",
+            "score": "3f1d01aa"
+          },
+          {
+            "id": "r22",
+            "score": "3f1c62fc"
+          },
+          {
+            "id": "r04",
+            "score": "3f1bf9f6"
+          },
+          {
+            "id": "r95",
+            "score": "3f1b6581"
+          },
+          {
+            "id": "r55",
+            "score": "3f1918d5"
+          },
+          {
+            "id": "r17",
+            "score": "3f190a8e"
+          },
+          {
+            "id": "r44",
+            "score": "3f18ae2a"
+          },
+          {
+            "id": "r73",
+            "score": "3f175cd2"
+          },
+          {
+            "id": "r75",
+            "score": "3f173241"
+          },
+          {
+            "id": "r14",
+            "score": "3f16c21c"
+          },
+          {
+            "id": "r40",
+            "score": "3f16587a"
+          },
+          {
+            "id": "r06",
+            "score": "3f156ebd"
+          },
+          {
+            "id": "r12",
+            "score": "3f154591"
+          },
+          {
+            "id": "r36",
+            "score": "3f1432c8"
+          },
+          {
+            "id": "r56",
+            "score": "3f12344f"
+          },
+          {
+            "id": "r07",
+            "score": "3f1223d5"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          },
+          {
+            "id": "r41",
+            "score": "3f613b14"
+          },
+          {
+            "id": "r83",
+            "score": "3f5c0a36"
+          },
+          {
+            "id": "r81",
+            "score": "3f538881"
+          },
+          {
+            "id": "r86",
+            "score": "3f4d60d5"
+          },
+          {
+            "id": "r63",
+            "score": "3f4aae5d"
+          },
+          {
+            "id": "r46",
+            "score": "3f45ad39"
+          },
+          {
+            "id": "r85",
+            "score": "3f43b610"
+          },
+          {
+            "id": "r90",
+            "score": "3f41c1d1"
+          },
+          {
+            "id": "r89",
+            "score": "3f3f5133"
+          },
+          {
+            "id": "r57",
+            "score": "3f3d8368"
+          },
+          {
+            "id": "r48",
+            "score": "3f3bed82"
+          },
+          {
+            "id": "r78",
+            "score": "3f3b239a"
+          },
+          {
+            "id": "r54",
+            "score": "3f390749"
+          },
+          {
+            "id": "r91",
+            "score": "3f37b76b"
+          },
+          {
+            "id": "r77",
+            "score": "3f37290f"
+          },
+          {
+            "id": "r65",
+            "score": "3f34fea2"
+          },
+          {
+            "id": "r94",
+            "score": "3f345e00"
+          },
+          {
+            "id": "r09",
+            "score": "3f3040ee"
+          },
+          {
+            "id": "r20",
+            "score": "3f300912"
+          },
+          {
+            "id": "r52",
+            "score": "3f2fc88a"
+          },
+          {
+            "id": "r97",
+            "score": "3f2fbe75"
+          },
+          {
+            "id": "r58",
+            "score": "3f2ed06d"
+          },
+          {
+            "id": "r13",
+            "score": "3f2ae936"
+          },
+          {
+            "id": "r74",
+            "score": "3f28a187"
+          },
+          {
+            "id": "r49",
+            "score": "3f2809e0"
+          },
+          {
+            "id": "r99",
+            "score": "3f263585"
+          },
+          {
+            "id": "r50",
+            "score": "3f2422be"
+          },
+          {
+            "id": "r15",
+            "score": "3f22fce5"
+          },
+          {
+            "id": "r59",
+            "score": "3f213518"
+          },
+          {
+            "id": "r96",
+            "score": "3f205460"
+          },
+          {
+            "id": "r51",
+            "score": "3f1ebaa4"
+          },
+          {
+            "id": "r33",
+            "score": "3f1d0865"
+          },
+          {
+            "id": "r66",
+            "score": "3f1d01aa"
+          },
+          {
+            "id": "r22",
+            "score": "3f1c62fc"
+          },
+          {
+            "id": "r04",
+            "score": "3f1bf9f6"
+          },
+          {
+            "id": "r95",
+            "score": "3f1b6581"
+          },
+          {
+            "id": "r55",
+            "score": "3f1918d5"
+          },
+          {
+            "id": "r17",
+            "score": "3f190a8e"
+          },
+          {
+            "id": "r44",
+            "score": "3f18ae2a"
+          },
+          {
+            "id": "r73",
+            "score": "3f175cd2"
+          },
+          {
+            "id": "r75",
+            "score": "3f173241"
+          },
+          {
+            "id": "r14",
+            "score": "3f16c21c"
+          },
+          {
+            "id": "r40",
+            "score": "3f16587a"
+          },
+          {
+            "id": "r06",
+            "score": "3f156ebd"
+          },
+          {
+            "id": "r12",
+            "score": "3f154591"
+          },
+          {
+            "id": "r36",
+            "score": "3f1432c8"
+          },
+          {
+            "id": "r56",
+            "score": "3f12344f"
+          },
+          {
+            "id": "r07",
+            "score": "3f1223d5"
+          },
+          {
+            "id": "r37",
+            "score": "3f0f926a"
+          },
+          {
+            "id": "r10",
+            "score": "3f0f17ca"
+          },
+          {
+            "id": "r82",
+            "score": "3f0c5bde"
+          },
+          {
+            "id": "r31",
+            "score": "3f0c04b1"
+          },
+          {
+            "id": "r62",
+            "score": "3f0bdd7a"
+          },
+          {
+            "id": "r60",
+            "score": "3f0a9034"
+          },
+          {
+            "id": "r53",
+            "score": "3f09dba4"
+          },
+          {
+            "id": "r11",
+            "score": "3f08fc4e"
+          },
+          {
+            "id": "r98",
+            "score": "3f08d112"
+          },
+          {
+            "id": "r23",
+            "score": "3f07bce0"
+          },
+          {
+            "id": "r39",
+            "score": "3f07aa08"
+          },
+          {
+            "id": "r79",
+            "score": "3f07766c"
+          },
+          {
+            "id": "r28",
+            "score": "3f06837c"
+          },
+          {
+            "id": "r84",
+            "score": "3f054ff4"
+          },
+          {
+            "id": "r100",
+            "score": "3f047efa"
+          },
+          {
+            "id": "r93",
+            "score": "3f0338ba"
+          },
+          {
+            "id": "r72",
+            "score": "3f0283a3"
+          },
+          {
+            "id": "r68",
+            "score": "3f01c58e"
+          },
+          {
+            "id": "r61",
+            "score": "3f00aebd"
+          },
+          {
+            "id": "r30",
+            "score": "3efe5f49"
+          },
+          {
+            "id": "r18",
+            "score": "3efdc8bb"
+          },
+          {
+            "id": "r34",
+            "score": "3efd90c4"
+          },
+          {
+            "id": "r27",
+            "score": "3efc2aff"
+          },
+          {
+            "id": "r71",
+            "score": "3efae80f"
+          },
+          {
+            "id": "r69",
+            "score": "3ef9a37d"
+          },
+          {
+            "id": "r64",
+            "score": "3ef9911c"
+          },
+          {
+            "id": "r47",
+            "score": "3ef69309"
+          },
+          {
+            "id": "r29",
+            "score": "3ef53477"
+          },
+          {
+            "id": "r45",
+            "score": "3ef485d3"
+          },
+          {
+            "id": "r87",
+            "score": "3ef17d4e"
+          },
+          {
+            "id": "r16",
+            "score": "3eef86d7"
+          },
+          {
+            "id": "r35",
+            "score": "3eee37f2"
+          },
+          {
+            "id": "r92",
+            "score": "3eecc61a"
+          },
+          {
+            "id": "r19",
+            "score": "3ee9f1c3"
+          },
+          {
+            "id": "r88",
+            "score": "3ee72671"
+          },
+          {
+            "id": "r05",
+            "score": "3ee48074"
+          },
+          {
+            "id": "r24",
+            "score": "3ee36bb7"
+          },
+          {
+            "id": "r32",
+            "score": "3ee2d4b4"
+          },
+          {
+            "id": "r26",
+            "score": "3edf2661"
+          },
+          {
+            "id": "r76",
+            "score": "3edb3aa0"
+          },
+          {
+            "id": "r21",
+            "score": "3ed9f511"
+          },
+          {
+            "id": "r25",
+            "score": "3ed7e97a"
+          },
+          {
+            "id": "r80",
+            "score": "3ed6f9fd"
+          },
+          {
+            "id": "r70",
+            "score": "3ed2d640"
+          },
+          {
+            "id": "r08",
+            "score": "3ed07334"
+          },
+          {
+            "id": "r43",
+            "score": "3ecf661d"
+          },
+          {
+            "id": "r67",
+            "score": "3ecd285b"
+          },
+          {
+            "id": "r38",
+            "score": "3ea82ffb"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          },
+          {
+            "id": "r41",
+            "score": "3f613b14"
+          },
+          {
+            "id": "r83",
+            "score": "3f5c0a36"
+          },
+          {
+            "id": "r81",
+            "score": "3f538881"
+          },
+          {
+            "id": "r86",
+            "score": "3f4d60d5"
+          },
+          {
+            "id": "r63",
+            "score": "3f4aae5d"
+          },
+          {
+            "id": "r46",
+            "score": "3f45ad39"
+          },
+          {
+            "id": "r85",
+            "score": "3f43b610"
+          },
+          {
+            "id": "r90",
+            "score": "3f41c1d1"
+          },
+          {
+            "id": "r89",
+            "score": "3f3f5133"
+          },
+          {
+            "id": "r57",
+            "score": "3f3d8368"
+          },
+          {
+            "id": "r48",
+            "score": "3f3bed82"
+          },
+          {
+            "id": "r78",
+            "score": "3f3b239a"
+          },
+          {
+            "id": "r54",
+            "score": "3f390749"
+          },
+          {
+            "id": "r91",
+            "score": "3f37b76b"
+          },
+          {
+            "id": "r77",
+            "score": "3f37290f"
+          },
+          {
+            "id": "r65",
+            "score": "3f34fea2"
+          },
+          {
+            "id": "r94",
+            "score": "3f345e00"
+          },
+          {
+            "id": "r09",
+            "score": "3f3040ee"
+          },
+          {
+            "id": "r20",
+            "score": "3f300912"
+          },
+          {
+            "id": "r52",
+            "score": "3f2fc88a"
+          },
+          {
+            "id": "r97",
+            "score": "3f2fbe75"
+          },
+          {
+            "id": "r58",
+            "score": "3f2ed06d"
+          },
+          {
+            "id": "r13",
+            "score": "3f2ae936"
+          },
+          {
+            "id": "r74",
+            "score": "3f28a187"
+          },
+          {
+            "id": "r49",
+            "score": "3f2809e0"
+          },
+          {
+            "id": "r99",
+            "score": "3f263585"
+          },
+          {
+            "id": "r50",
+            "score": "3f2422be"
+          },
+          {
+            "id": "r15",
+            "score": "3f22fce5"
+          },
+          {
+            "id": "r59",
+            "score": "3f213518"
+          },
+          {
+            "id": "r96",
+            "score": "3f205460"
+          },
+          {
+            "id": "r51",
+            "score": "3f1ebaa4"
+          },
+          {
+            "id": "r33",
+            "score": "3f1d0865"
+          },
+          {
+            "id": "r66",
+            "score": "3f1d01aa"
+          },
+          {
+            "id": "r22",
+            "score": "3f1c62fc"
+          },
+          {
+            "id": "r04",
+            "score": "3f1bf9f6"
+          },
+          {
+            "id": "r95",
+            "score": "3f1b6581"
+          },
+          {
+            "id": "r55",
+            "score": "3f1918d5"
+          },
+          {
+            "id": "r17",
+            "score": "3f190a8e"
+          },
+          {
+            "id": "r44",
+            "score": "3f18ae2a"
+          },
+          {
+            "id": "r73",
+            "score": "3f175cd2"
+          },
+          {
+            "id": "r75",
+            "score": "3f173241"
+          },
+          {
+            "id": "r14",
+            "score": "3f16c21c"
+          },
+          {
+            "id": "r40",
+            "score": "3f16587a"
+          },
+          {
+            "id": "r06",
+            "score": "3f156ebd"
+          },
+          {
+            "id": "r12",
+            "score": "3f154591"
+          },
+          {
+            "id": "r36",
+            "score": "3f1432c8"
+          },
+          {
+            "id": "r56",
+            "score": "3f12344f"
+          },
+          {
+            "id": "r07",
+            "score": "3f1223d5"
+          },
+          {
+            "id": "r37",
+            "score": "3f0f926a"
+          },
+          {
+            "id": "r10",
+            "score": "3f0f17ca"
+          },
+          {
+            "id": "r82",
+            "score": "3f0c5bde"
+          },
+          {
+            "id": "r31",
+            "score": "3f0c04b1"
+          },
+          {
+            "id": "r62",
+            "score": "3f0bdd7a"
+          },
+          {
+            "id": "r60",
+            "score": "3f0a9034"
+          },
+          {
+            "id": "r53",
+            "score": "3f09dba4"
+          },
+          {
+            "id": "r11",
+            "score": "3f08fc4e"
+          },
+          {
+            "id": "r98",
+            "score": "3f08d112"
+          },
+          {
+            "id": "r23",
+            "score": "3f07bce0"
+          },
+          {
+            "id": "r39",
+            "score": "3f07aa08"
+          },
+          {
+            "id": "r79",
+            "score": "3f07766c"
+          },
+          {
+            "id": "r28",
+            "score": "3f06837c"
+          },
+          {
+            "id": "r84",
+            "score": "3f054ff4"
+          },
+          {
+            "id": "r100",
+            "score": "3f047efa"
+          },
+          {
+            "id": "r93",
+            "score": "3f0338ba"
+          },
+          {
+            "id": "r72",
+            "score": "3f0283a3"
+          },
+          {
+            "id": "r68",
+            "score": "3f01c58e"
+          },
+          {
+            "id": "r61",
+            "score": "3f00aebd"
+          },
+          {
+            "id": "r30",
+            "score": "3efe5f49"
+          },
+          {
+            "id": "r18",
+            "score": "3efdc8bb"
+          },
+          {
+            "id": "r34",
+            "score": "3efd90c4"
+          },
+          {
+            "id": "r27",
+            "score": "3efc2aff"
+          },
+          {
+            "id": "r71",
+            "score": "3efae80f"
+          },
+          {
+            "id": "r69",
+            "score": "3ef9a37d"
+          },
+          {
+            "id": "r64",
+            "score": "3ef9911c"
+          },
+          {
+            "id": "r47",
+            "score": "3ef69309"
+          },
+          {
+            "id": "r29",
+            "score": "3ef53477"
+          },
+          {
+            "id": "r45",
+            "score": "3ef485d3"
+          },
+          {
+            "id": "r87",
+            "score": "3ef17d4e"
+          },
+          {
+            "id": "r16",
+            "score": "3eef86d7"
+          },
+          {
+            "id": "r35",
+            "score": "3eee37f2"
+          },
+          {
+            "id": "r92",
+            "score": "3eecc61a"
+          },
+          {
+            "id": "r19",
+            "score": "3ee9f1c3"
+          },
+          {
+            "id": "r88",
+            "score": "3ee72671"
+          },
+          {
+            "id": "r05",
+            "score": "3ee48074"
+          },
+          {
+            "id": "r24",
+            "score": "3ee36bb7"
+          },
+          {
+            "id": "r32",
+            "score": "3ee2d4b4"
+          },
+          {
+            "id": "r26",
+            "score": "3edf2661"
+          },
+          {
+            "id": "r76",
+            "score": "3edb3aa0"
+          },
+          {
+            "id": "r21",
+            "score": "3ed9f511"
+          },
+          {
+            "id": "r25",
+            "score": "3ed7e97a"
+          },
+          {
+            "id": "r80",
+            "score": "3ed6f9fd"
+          },
+          {
+            "id": "r70",
+            "score": "3ed2d640"
+          },
+          {
+            "id": "r08",
+            "score": "3ed07334"
+          },
+          {
+            "id": "r43",
+            "score": "3ecf661d"
+          },
+          {
+            "id": "r67",
+            "score": "3ecd285b"
+          },
+          {
+            "id": "r38",
+            "score": "3ea82ffb"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 004",
+            "id": "r04",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 005",
+            "id": "r05",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 006",
+            "id": "r06",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 007",
+            "id": "r07",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 008",
+            "id": "r08",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 009",
+            "id": "r09",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 010",
+            "id": "r10",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 011",
+            "id": "r11",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 012",
+            "id": "r12",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 013",
+            "id": "r13",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 014",
+            "id": "r14",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 015",
+            "id": "r15",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 016",
+            "id": "r16",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 017",
+            "id": "r17",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 018",
+            "id": "r18",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 019",
+            "id": "r19",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 020",
+            "id": "r20",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 021",
+            "id": "r21",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 022",
+            "id": "r22",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 023",
+            "id": "r23",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 024",
+            "id": "r24",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 025",
+            "id": "r25",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 026",
+            "id": "r26",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 027",
+            "id": "r27",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 028",
+            "id": "r28",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 029",
+            "id": "r29",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 030",
+            "id": "r30",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 031",
+            "id": "r31",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 032",
+            "id": "r32",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 033",
+            "id": "r33",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 034",
+            "id": "r34",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 035",
+            "id": "r35",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 036",
+            "id": "r36",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 037",
+            "id": "r37",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 038",
+            "id": "r38",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 039",
+            "id": "r39",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 040",
+            "id": "r40",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 041",
+            "id": "r41",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 042",
+            "id": "r42",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 043",
+            "id": "r43",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 044",
+            "id": "r44",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 045",
+            "id": "r45",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 046",
+            "id": "r46",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 047",
+            "id": "r47",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 048",
+            "id": "r48",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 049",
+            "id": "r49",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 050",
+            "id": "r50",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 051",
+            "id": "r51",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 052",
+            "id": "r52",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 053",
+            "id": "r53",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 054",
+            "id": "r54",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 055",
+            "id": "r55",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 056",
+            "id": "r56",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 057",
+            "id": "r57",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 058",
+            "id": "r58",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 059",
+            "id": "r59",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 060",
+            "id": "r60",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 061",
+            "id": "r61",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 062",
+            "id": "r62",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 063",
+            "id": "r63",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 064",
+            "id": "r64",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 065",
+            "id": "r65",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 066",
+            "id": "r66",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 067",
+            "id": "r67",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 068",
+            "id": "r68",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 069",
+            "id": "r69",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 070",
+            "id": "r70",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 071",
+            "id": "r71",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 072",
+            "id": "r72",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 073",
+            "id": "r73",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 074",
+            "id": "r74",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 075",
+            "id": "r75",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 076",
+            "id": "r76",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 077",
+            "id": "r77",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 078",
+            "id": "r78",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 079",
+            "id": "r79",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 080",
+            "id": "r80",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 081",
+            "id": "r81",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 082",
+            "id": "r82",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 083",
+            "id": "r83",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 084",
+            "id": "r84",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 085",
+            "id": "r85",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 086",
+            "id": "r86",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 087",
+            "id": "r87",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 088",
+            "id": "r88",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 089",
+            "id": "r89",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 090",
+            "id": "r90",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 091",
+            "id": "r91",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 092",
+            "id": "r92",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 093",
+            "id": "r93",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 094",
+            "id": "r94",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 095",
+            "id": "r95",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 096",
+            "id": "r96",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 097",
+            "id": "r97",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 098",
+            "id": "r98",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 099",
+            "id": "r99",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log entry 100",
+            "id": "r100",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief", "concept", "causal", "policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 51
+      },
+      "name": "wide-k-51"
+    },
+    {
+      "expected": {
+        "hits": [
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "raw": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "r00",
+            "score": "3f7fffff"
+          },
+          {
+            "id": "r01",
+            "score": "3f7bdef7"
+          },
+          {
+            "id": "r02",
+            "score": "3f77df7f"
+          },
+          {
+            "id": "r03",
+            "score": "3f740000"
+          }
+        ]
+      },
+      "input": {
+        "concepts": [
+          {
+            "id": "cluster",
+            "recordIds": ["r02", "r03"],
+            "state": "stable",
+            "strength": "3f6147ae"
+          }
+        ],
+        "documents": [
+          {
+            "content": "lunar",
+            "id": "r00",
+            "role": "loser"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r00",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit",
+            "id": "r01",
+            "role": "singleton"
+          },
+          {
+            "content": "lunar orbit station",
+            "id": "r02",
+            "role": "winner"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r02",
+            "role": "none"
+          },
+          {
+            "content": "lunar orbit station log",
+            "id": "r03",
+            "role": "unresolved"
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-r03",
+            "role": "none"
+          }
+        ],
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["r02"],
+            "id": "track",
+            "state": "Stable",
+            "strength": "3f666666",
+            "supportingRecordIds": ["r02", "r03"]
+          }
+        ],
+        "layers": ["belief", "concept", "causal", "policy"],
+        "patterns": [
+          {
+            "causeRecordIds": ["r00", "r01"],
+            "effectRecordIds": ["r02", "r03"],
+            "id": "orbit",
+            "state": "Stable",
+            "strength": "3f59999a"
+          }
+        ],
+        "query": "lunar",
+        "structured": false,
+        "topK": 100
+      },
+      "name": "wide-k-100"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/aura.rs:L3733-L3784",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

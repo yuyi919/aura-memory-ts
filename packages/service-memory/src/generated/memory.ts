@@ -1760,6 +1760,7 @@ export const RerankEvidence = Schema.Struct({
   at: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
   records: Schema.Array(MemoryRecord),
   beliefs: Schema.optionalKey(Schema.Array(BeliefResolution)),
+  verdicts: Schema.optionalKey(Schema.Array(WinnerVerdict)),
   concepts: Schema.optionalKey(Schema.Array(ConceptCandidate)),
   causal: Schema.optionalKey(RerankCausality),
   hints: Schema.optionalKey(Schema.Array(PolicyHint)),

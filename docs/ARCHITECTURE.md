@@ -39,13 +39,15 @@ createMemory() 或调用方提供的 Effect Layer
 
 [ADR 0016](adr/0016-temporal-recall.md) 允许显式装配 `makeTemporalMemory`。独立内存实例持有写入时间与活动状态。同域索引保留全量统计，`recallAsOf` 只查业务有效性，`recallAt` 再检查系统写入时间并在命中后激活前十条。
 
-[ADR 0017](adr/0017-provenance-credibility.md) 在时态层显式提供来源重排。先按原页激活再调分，已有结果可只读重排。域名信誉独立计算。
+[ADR 0017](adr/0017-provenance-credibility.md) 在时态层显式提供来源重排。先按准入页激活再调分，已有结果可只读重排。域名信誉独立计算。
+
+[ADR 0080](adr/0080-cognitive-recall-admission.md) 允许在多路 Algorithm 上显式传入同域证据。当前召回按信任、信念、概念、因果、策略顺序处理。启用信念层时在截断与激活前移除已决失利者和已证伪赢家。历史检索与宿主完整下推不经过该入口。
 
 [ADR 0018](adr/0018-trusted-write-provenance.md) 允许宿主在时态实例上选配写入渠道。记录与来源同时发布，召回读取写入时保留的两位小数信任值。
 
 [ADR 0019](adr/0019-structural-relations.md) 允许可信宿主将同域家庭和项目关系转换为双向节点快照，检查后交给多路召回。普通写入不构建关系。
 
-[ADR 0020](adr/0020-recall-sessions.md) 允许宿主在同一时态实例内显式跟踪会话。每页只登记重排前激活的前十条，结束或主动清理超时会话时仅在域内配对。
+[ADR 0020](adr/0020-recall-sessions.md) 允许宿主在同一时态实例内显式跟踪会话。每页只登记按来源调分前激活的前十条，结束或主动清理超时会话时仅在域内配对。
 
 [ADR 0021](adr/0021-associative-tags.md) 允许时态实例显式启用共享标签建边。标签热度按实例计数，连接仅在同域生成。默认关闭。
 

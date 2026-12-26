@@ -4,104 +4,17 @@ import {
   previewCognitiveRerank,
   type MemoryRecord,
   type PolicyHint,
-  type PolicyActionKind,
   type CausalPattern,
-  type ConceptCandidate,
   type RerankEvidence,
 } from "../src/index.ts"
 import { f32Hex, readF32 } from "./float-fixture.ts"
+import { signalSources } from "./rerank-evidence.ts"
 import { beliefPage } from "./rerank-page.ts"
 import signalOracle from "../../../fixtures/golden/phase-4/rerank-signals.json" with { type: "json" }
 import rankProblems from "../../../fixtures/golden/phase-4/rerank-issues.json" with { type: "json" }
 
 const signalScope = { namespace: "ops", at: 500 }
-function conceptRow(
-  id: string,
-  strength: number,
-  recordIds: readonly string[],
-  state: ConceptCandidate["state"] = "stable",
-): ConceptCandidate {
-  return {
-    namespace: "ops",
-    id,
-    key: "ops:fact:" + id,
-    semanticType: "fact",
-    beliefIds: ["a", "b"],
-    recordIds,
-    unverifiedBeliefIds: [],
-    tags: [],
-    coreTerms: ["core"],
-    shellTerms: [],
-    supportMass: 1,
-    confidence: 0.8,
-    stability: 3,
-    cohesion: 1,
-    abstractionScore: strength,
-    state,
-  }
-}
-function signalPattern(
-  id: string,
-  strength: number,
-  causeRecordIds: readonly string[],
-  effectRecordIds: readonly string[],
-): CausalPattern {
-  const evidence = {
-    explicitSupport: Math.max(2, causeRecordIds.length, effectRecordIds.length),
-    temporalSupport: 0,
-    temporalWindows: 0,
-    competingSupport: 0,
-    competingOutcomes: 0,
-    effectSignatures: 1,
-    signals: { positive: 0, negative: 0 },
-    normalizedLift: 0.8,
-    strength,
-  }
-  return {
-    id,
-    key: "ops:causal:" + id,
-    namespace: "ops",
-    causeBeliefId: null,
-    effectBeliefId: null,
-    causeRecordIds,
-    effectRecordIds,
-    score: {
-      evidence,
-      assessment: assessCausalEvidence(evidence),
-      temporalConsistency: 0.9,
-      outcomeStability: 0.85,
-    },
-  }
-}
-function signalHint(
-  id: string,
-  actionKind: PolicyActionKind,
-  causeRecordIds: readonly string[],
-  supportingRecordIds: readonly string[],
-  state: PolicyHint["state"] = "Stable",
-  policyStrength = Math.fround(0.82),
-): PolicyHint {
-  return {
-    namespace: "ops",
-    id,
-    key: "ops:hint:" + id,
-    domain: "deploy",
-    actionKind,
-    recommendation: "example",
-    causeRecordIds,
-    supportingRecordIds,
-    triggerCausalIds: ["c-" + id],
-    triggerConceptIds: [],
-    triggerBeliefIds: [],
-    confidence: 0.8,
-    utilityScore: 0.6,
-    riskScore: 0.7,
-    policyStrength,
-    state,
-    lastUpdated: signalScope.at,
-    evidenceSourceFloor: "recorded",
-  }
-}
+const { conceptRow, signalPattern, signalHint } = signalSources(signalScope)
 function replaySignals(rows: readonly { id: string; content: string; score: string }[]) {
   const hits = rows.map(({ id, content, score }) => ({
     record: { id, namespace: "ops", content },

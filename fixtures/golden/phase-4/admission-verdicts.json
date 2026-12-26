@@ -1,0 +1,373 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "applied": true,
+        "hits": [
+          {
+            "id": "a",
+            "score": "3f866666"
+          },
+          {
+            "id": "r2",
+            "score": "3f4ccccd"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "a",
+            "score": "3f866666"
+          },
+          {
+            "id": "other-a",
+            "score": "3f70c49c"
+          },
+          {
+            "id": "r2",
+            "score": "3f4ccccd"
+          },
+          {
+            "id": "r3",
+            "score": "3f333333"
+          }
+        ],
+        "states": ["Resolved", "Refuted", "Candidate"],
+        "winnerActivations": 1
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "lunar launch",
+            "id": "a",
+            "score": "3f800000",
+            "tags": []
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-a",
+            "score": "3f7d70a4",
+            "tags": []
+          },
+          {
+            "content": "lunar entry 2",
+            "id": "r2",
+            "score": "3f4ccccd",
+            "tags": []
+          },
+          {
+            "content": "lunar entry 3",
+            "id": "r3",
+            "score": "3f333333",
+            "tags": []
+          }
+        ],
+        "role": "winner",
+        "topK": 2,
+        "world": "Refuted"
+      },
+      "issue": "UP-139",
+      "name": "world-winner"
+    },
+    {
+      "expected": {
+        "applied": true,
+        "hits": [
+          {
+            "id": "a",
+            "score": "3f866666"
+          },
+          {
+            "id": "r2",
+            "score": "3f4ccccd"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "a",
+            "score": "3f866666"
+          },
+          {
+            "id": "other-a",
+            "score": "3f70c49c"
+          },
+          {
+            "id": "r2",
+            "score": "3f4ccccd"
+          },
+          {
+            "id": "r3",
+            "score": "3f333333"
+          }
+        ],
+        "states": ["Resolved", "Confirmed", "Refuted"],
+        "winnerActivations": 1
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "lunar launch",
+            "id": "a",
+            "score": "3f800000",
+            "tags": ["consequence-support", "consequence-refute"]
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-a",
+            "score": "3f7d70a4",
+            "tags": []
+          },
+          {
+            "content": "lunar entry 2",
+            "id": "r2",
+            "score": "3f4ccccd",
+            "tags": []
+          },
+          {
+            "content": "lunar entry 3",
+            "id": "r3",
+            "score": "3f333333",
+            "tags": []
+          }
+        ],
+        "role": "winner",
+        "topK": 2,
+        "world": "Confirmed"
+      },
+      "issue": "UP-139",
+      "name": "marked-winner"
+    },
+    {
+      "expected": {
+        "applied": false,
+        "hits": [
+          {
+            "id": "a",
+            "score": "3f800000"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "a",
+            "score": "3f800000"
+          },
+          {
+            "id": "other-a",
+            "score": "3f7d70a4"
+          }
+        ],
+        "states": ["Resolved", "Refuted", "Candidate"],
+        "winnerActivations": 1
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "lunar launch",
+            "id": "a",
+            "score": "3f800000",
+            "tags": []
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-a",
+            "score": "3f7d70a4",
+            "tags": []
+          }
+        ],
+        "role": "winner",
+        "topK": 1,
+        "world": "Refuted"
+      },
+      "issue": "UP-139",
+      "name": "short-world-winner"
+    },
+    {
+      "expected": {
+        "applied": false,
+        "hits": [
+          {
+            "id": "a",
+            "score": "3f800000"
+          }
+        ],
+        "removed": 1,
+        "reranked": [
+          {
+            "id": "a",
+            "score": "3f800000"
+          },
+          {
+            "id": "other-a",
+            "score": "3f7d70a4"
+          }
+        ],
+        "states": ["Resolved", "EvidenceDebt", "Refuted"],
+        "winnerActivations": 1
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "lunar launch",
+            "id": "a",
+            "score": "3f800000",
+            "tags": ["consequence-support", "consequence-refute"]
+          },
+          {
+            "content": "Competing observation",
+            "id": "other-a",
+            "score": "3f7d70a4",
+            "tags": []
+          }
+        ],
+        "role": "winner",
+        "topK": 1,
+        "world": "EvidenceDebt"
+      },
+      "issue": "UP-139",
+      "name": "marked-debt"
+    },
+    {
+      "expected": {
+        "applied": true,
+        "hits": [
+          {
+            "id": "a",
+            "score": "3f828f5c"
+          },
+          {
+            "id": "r1",
+            "score": "3f666666"
+          }
+        ],
+        "removed": 0,
+        "reranked": [
+          {
+            "id": "a",
+            "score": "3f828f5c"
+          },
+          {
+            "id": "r1",
+            "score": "3f666666"
+          },
+          {
+            "id": "r2",
+            "score": "3f4ccccd"
+          },
+          {
+            "id": "r3",
+            "score": "3f333333"
+          }
+        ],
+        "states": ["Singleton", "Refuted", "Candidate"],
+        "winnerActivations": 1
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "lunar launch",
+            "id": "a",
+            "score": "3f800000",
+            "tags": []
+          },
+          {
+            "content": "lunar entry 1",
+            "id": "r1",
+            "score": "3f666666",
+            "tags": []
+          },
+          {
+            "content": "lunar entry 2",
+            "id": "r2",
+            "score": "3f4ccccd",
+            "tags": []
+          },
+          {
+            "content": "lunar entry 3",
+            "id": "r3",
+            "score": "3f333333",
+            "tags": []
+          }
+        ],
+        "role": "singleton",
+        "topK": 2,
+        "world": "Refuted"
+      },
+      "issue": "UP-139",
+      "name": "world-singleton"
+    },
+    {
+      "expected": {
+        "applied": true,
+        "hits": [
+          {
+            "id": "a",
+            "score": "3f828f5c"
+          },
+          {
+            "id": "r1",
+            "score": "3f666666"
+          }
+        ],
+        "removed": 0,
+        "reranked": [
+          {
+            "id": "a",
+            "score": "3f828f5c"
+          },
+          {
+            "id": "r1",
+            "score": "3f666666"
+          },
+          {
+            "id": "r2",
+            "score": "3f4ccccd"
+          },
+          {
+            "id": "r3",
+            "score": "3f333333"
+          }
+        ],
+        "states": ["Singleton", "Confirmed", "Refuted"],
+        "winnerActivations": 1
+      },
+      "input": {
+        "hits": [
+          {
+            "content": "lunar launch",
+            "id": "a",
+            "score": "3f800000",
+            "tags": ["consequence-support", "consequence-refute"]
+          },
+          {
+            "content": "lunar entry 1",
+            "id": "r1",
+            "score": "3f666666",
+            "tags": []
+          },
+          {
+            "content": "lunar entry 2",
+            "id": "r2",
+            "score": "3f4ccccd",
+            "tags": []
+          },
+          {
+            "content": "lunar entry 3",
+            "id": "r3",
+            "score": "3f333333",
+            "tags": []
+          }
+        ],
+        "role": "singleton",
+        "topK": 2,
+        "world": "Confirmed"
+      },
+      "issue": "UP-139",
+      "name": "marked-singleton"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/recall.rs:L1976-L2139",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
