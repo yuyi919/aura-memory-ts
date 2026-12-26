@@ -1,11 +1,11 @@
 ---
 id: TASK-4.2
 title: 3.2 实现零 LLM 显著性评分与规则型 Claim 确定性分类 Layer
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:56Z'
-updated_date: '2026-12-26T09:38:48Z'
+updated_date: '2026-12-26T09:53:01Z'
 labels:
   - phase-3
   - salience
@@ -25,6 +25,7 @@ documentation:
   - >-
     backlog/docs/plans/doc-1 -
     Aura-Memory-Pure-TS-Rewrite-Roadmap-and-Source-Position-Manifest.md
+  - docs/adr/0032-experience-confidence-and-overlap.md
 parent_task_id: TASK-4
 priority: medium
 ordinal: 19000
@@ -40,7 +41,7 @@ ordinal: 19000
 <!-- AC:BEGIN -->
 - [x] #1 SalienceScorer Psi 值域严格 clamped 至 [0, 10] 并支持自定义权重
 - [x] #2 默认规则分类器符合 LLM Context 契约且支持多语言 Unicode 词边界
-- [ ] #3 experience.rs 置信度上下界与确认 Tanimoto 阈值常量完整对齐
+- [x] #3 experience.rs 置信度上下界与确认 Tanimoto 阈值常量完整对齐
 <!-- AC:END -->
 
 ## Definition of Done
@@ -64,4 +65,12 @@ TASK-4.13 在扩大独立复核时发现 n=86 幂运算误差，撤回评分项�
 TASK-4.13 按 UP-010 修正 FMA 后复核通过，恢复显著性项验收。保留 TASK-4.2 进行中，等待分类 Layer 与经验阈值。
 
 TASK-4.14 已完成 LLM 单轴显式分类、英语与乌克兰语整词规则、Unicode 18 边界和 Mock 替换。242 + 16 组 Rust 对照及 8 项业务测试双端通过，保留 UP-011 的 5 个上游真实写入观察。显著性和分类满足 DoD。下项核验 experience.rs 数值边界。
+
+TASK-4.15 核验经验置信基准、上限及 Tanimoto 阈值，完成最后一项。High 复审和双端通过。其余事件、入队和维护未进入本轮；保持 experience.rs 部分进度，禁止将高相似度直接当作支持。
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+三个切片完成。TASK-4.13 修正上下文共鸣，TASK-4.14 离线确定性规则与模型替换，TASK-4.15 生成置信和文本重合度边界。各自独立双端实测与复审，原始诊断单独列入上游问题台账。
+<!-- SECTION:FINAL_SUMMARY:END -->
