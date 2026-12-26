@@ -1257,6 +1257,52 @@ export const EpistemicReview = Schema.Struct({
 });
 export type EpistemicReview = typeof EpistemicReview.Type;
 
+export const LifecycleWindow = Schema.Struct({
+  namespace: Schema.String,
+  records: Schema.Array(EpistemicRecord),
+  cycle: Schema.String,
+  levelFixInterval: Schema.optionalKey(Schema.String),
+  decayEnabled: Schema.optionalKey(Schema.Boolean),
+  reflectEnabled: Schema.optionalKey(Schema.Boolean),
+  identityTags: Schema.optionalKey(Schema.Array(Schema.String)),
+  nonIdentityTags: Schema.optionalKey(Schema.Array(Schema.String)),
+});
+export type LifecycleWindow = typeof LifecycleWindow.Type;
+
+export const LevelFixReport = Schema.Struct({
+  totalIdentity: RelationCount,
+  downgraded: RelationCount,
+  kept: RelationCount,
+});
+export type LevelFixReport = typeof LevelFixReport.Type;
+
+export const DecayReport = Schema.Struct({
+  decayed: RelationCount,
+  archived: RelationCount,
+});
+export type DecayReport = typeof DecayReport.Type;
+
+export const ReflectReport = Schema.Struct({
+  promoted: RelationCount,
+  archived: RelationCount,
+  blockedConflict: RelationCount,
+  blockedVolatility: RelationCount,
+  blockedIdentityThreshold: RelationCount,
+  blockedNonIdentity: RelationCount,
+});
+export type ReflectReport = typeof ReflectReport.Type;
+
+export const LifecyclePreview = Schema.Struct({
+  totalRecords: RelationCount,
+  levelFix: Schema.Union([LevelFixReport, Schema.Null]),
+  decay: DecayReport,
+  epistemic: EpistemicPhaseReport,
+  reflect: ReflectReport,
+  removedIds: Schema.Array(Schema.String),
+  records: Schema.Array(EpistemicRecord),
+});
+export type LifecyclePreview = typeof LifecyclePreview.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

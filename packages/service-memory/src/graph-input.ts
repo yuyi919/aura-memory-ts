@@ -1,6 +1,7 @@
 // @aura-source src/graph.rs:L228-L241
 // @aura-source src/graph.rs:L296-L323
 import type { GraphRecord } from "./generated/memory.ts"
+import { ownField } from "./list-input.ts"
 import { hasText } from "./model.ts"
 
 function unit(value: number) {
@@ -17,7 +18,10 @@ function checkKeys(entries: readonly { readonly id: string }[]) {
 }
 
 function validate(row: GraphRecord) {
-  const { auraId, causedById, connections, connectionTypes, sourceType } = row
+  const { connections, connectionTypes, sourceType } = row
+  const auraId = ownField(row, "auraId"),
+    causedById = ownField(row, "causedById"),
+    salience = ownField(row, "salience")
   if (
     (auraId !== undefined && !hasText(auraId)) ||
     (causedById !== undefined && !hasText(causedById)) ||
@@ -26,14 +30,15 @@ function validate(row: GraphRecord) {
   )
     throw new RangeError("invalid graph metadata")
   // @aura-source src/record.rs:L109-L114
-  if (row.salience !== undefined && !Number.isFinite(Math.fround(row.salience)))
+  if (salience !== undefined && !Number.isFinite(Math.fround(salience)))
     throw new RangeError("expected finite f32 salience")
   checkKeys(connections)
   checkKeys(connectionTypes)
   return {
     ...row,
     strength: unit(row.strength),
-    ...(row.salience === undefined ? {} : { salience: Math.fround(row.salience) }),
+    activationCount: row.activationCount || 0,
+    ...(salience === undefined ? {} : { salience: Math.fround(salience) }),
     connections: connections.map(({ id, weight }) => ({ id, weight: unit(weight) })),
   }
 }
@@ -51,10 +56,10 @@ export function graphInput(namespace: string) {
     if (row.record.namespace !== namespace || rows.has(id)) {
       throw new RangeError("mixed namespace or duplicate record")
     }
-    if (row.auraId !== undefined && aliases.has(row.auraId))
-      throw new RangeError("duplicate aura ID")
+    const alias = ownField(row, "auraId")
+    if (alias !== undefined && aliases.has(alias)) throw new RangeError("duplicate aura ID")
     rows.set(id, row)
-    if (row.auraId !== undefined) aliases.set(row.auraId, id)
+    if (alias !== undefined) aliases.set(alias, id)
     return row
   }
   return { rows, aliases, add }

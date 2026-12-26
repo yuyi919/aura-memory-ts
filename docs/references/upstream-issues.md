@@ -700,3 +700,35 @@
 - [record.rs:L132-L136](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L132-L136) 将置信度变化列为波动来源。[record.rs:L601-L619](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L601-L619) 从当前字段读取前值，直到相减都未更新字段，所以对有限值差额恒为零。
 - [原始对照](../../fixtures/golden/phase-4/epistemic-signals.json) 的 `confidence-flip` 先以 0 执行一次更新，再把置信度改为 1。两轮支持和冲突数都为零，后一次仍是 `volatility=00000000`，`updatedRecords=0`。
 - [ADR 0061](../adr/0061-epistemic-signals.md) 宿主有同一记录上一轮的观测时可提供 `previousConfidence`，上例波动率为 f32 的 0.3。未观测时只计可确认的变化。不推断历史，也不为缺少公式的层级变化自行设权重。
+
+## UP-088
+
+### 永久身份标签在较低层级仍会衰减甚至消失
+
+- [trust.rs:L18-L26](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/trust.rs#L18-L26) 对身份标签承诺不衰减、不归档。[background_brain.rs:L678-L701](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L678-L701) 仅在修正已有 Identity 级别时读取这组标签。[record.rs:L408-L431](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L408-L431) 按层级和路径衰减，[guards.rs:L123-L144](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/guards.rs#L123-L144) 另读归档标签。默认的 `user-profile` 出现在 [trust.rs:L38-L41](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/trust.rs#L38-L41)，没有出现在 [trust.rs:L86-L96](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/trust.rs#L86-L96)。
+- [原始对照](../../fixtures/golden/phase-4/maintenance-lifecycle.json) 的 `profile-decay-archive` 让强度 0.06 的低层级用户资料在衰减阶段消失。`profile-reflect-archive` 关闭衰减后仍在晋升阶段删除低于生存线的资料。`identity-tag-decay` 保住了记录，强度却从 0.06 衰减到 `3d449ba6`。`custom-anchor-decay` 复现自定义身份标签失效。
+- [ADR 0062](../adr/0062-maintenance-lifecycle.md) 在单轮维护中单独收集永久身份 ID，两处归档都跳过它们，保持原强度。不改变 `pinned`、宿主标签保护位或原始层级。
+
+## UP-089
+
+### 不应进入身份层的记录可以在降级当轮升回
+
+- [trust.rs:L25-L26](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/trust.rs#L25-L26) 与 [background_brain.rs:L702-L719](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L702-L719) 明确了非身份标签的降级规则。[maintenance_service.rs:L91-L160](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L91-L160) 先修级，后晋升。[background_brain.rs:L977-L1012](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L977-L1012) 仅通过 [record.rs:L446-L490](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L446-L490) 检查晋升资格，忽略刚才使用的标签约束。
+- [原始对照](../../fixtures/golden/phase-4/maintenance-lifecycle.json) 的 `cache-immediate-repromotion` 把带 `cache` 和 `consequence-support` 的记录从 Identity 降到 Domain，强度从 1 衰减至 0.98，随后凭 20 次激活当轮升回。`cache-domain-promotion` 和 `custom-transient-promotion` 表明该问题也存在于非修级轮次和自定义词表。
+- [ADR 0062](../adr/0062-maintenance-lifecycle.md) 保留原版修级优先级，普通门槛全部通过后，非身份标签仍会阻止自动进入 Identity，计入 `blockedNonIdentity`。显式身份标签优先。
+
+## UP-090
+
+### 零修级间隔在首个步骤引发 panic
+
+- [background_brain.rs:L69-L78](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L69-L78) 使用允许零的 `u64`，[maintenance_service.rs:L91-L95](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L91-L95) 直接取余。
+- [原始对照](../../fixtures/golden/phase-4/maintenance-lifecycle.json) `zero-interval` 在 `src/maintenance_service.rs:92:12` 抛出 `attempt to calculate the remainder with a divisor of zero`。生成器只在该例捕获 panic 并核对日志未变化。
+- [ADR 0062](../adr/0062-maintenance-lifecycle.md) 在预演开始前拒绝零间隔。周期编号本身允许零。按十进制无符号 64 位整数精确计算。
+
+## UP-091
+
+### 晋升阶段归档与无权重的类型可能留下悬空关系
+
+- [maintenance_service.rs:L120-L144](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L120-L144) 只遍历权重键清边，且位于晋升之前。[background_brain.rs:L1014-L1025](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1014-L1025) 再次删除死亡记录后没有清理活端。[maintenance_service.rs:L170-L182](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L170-L182) 把这个结果提交给存储。
+- [原始对照](../../fixtures/golden/phase-4/maintenance-lifecycle.json) 的 `reflect-dangling-edge` 关闭衰减后仍归档 `dead`，`live` 的连接和类型都指向它。`decay-dangling-type` 中即使衰减开启，仅有类型的条目也会残留。两组重新读取原版存储结果相同。
+- [ADR 0062](../adr/0062-maintenance-lifecycle.md) 在两处归档结束后，按本轮实际移除的 ID 清掉权重与类型，保留 `causedById` 作为历史来源。未出现在当前授权窗口里的其他目标不据此删除。

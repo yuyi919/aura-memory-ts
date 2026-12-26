@@ -2,7 +2,6 @@ import { Schema } from "effect"
 import { validId } from "./belief-input.ts"
 import { readDecayRows } from "./decay.ts"
 import { InsightWindow, InsightRecord } from "./generated/memory.ts"
-import { captureInsightRow } from "./insights.ts"
 import { compareUtf8 } from "./lexical.ts"
 import { dataFields, dataList } from "./list-input.ts"
 import { hasText } from "./model.ts"
@@ -22,11 +21,7 @@ const decode = Schema.decodeUnknownSync(
 // @aura-issue UP-068 (docs/references/upstream-issues.md#up-068)
 export function readInsightWindow(input: InsightWindow) {
   const fields = dataFields(input)
-  fields.records = dataList(fields.records).map((item) => {
-    const entry = dataFields(item)
-    entry.row = captureInsightRow(entry.row)
-    return entry
-  })
+  fields.records = dataList(fields.records).map(dataFields)
   const { namespace, at, records } = decode(fields)
   if (!validId(namespace)) throw new TypeError("Invalid insight scope")
   const rows = readDecayRows(

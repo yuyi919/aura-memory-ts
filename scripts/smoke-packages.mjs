@@ -58,6 +58,30 @@ try {
     join(stage, "node_modules/effect"),
     "junction",
   )
+  const preload = join(stage, "before-import.mjs")
+  writeFileSync(
+    preload,
+    `
+    import assert from "node:assert/strict"
+    let reads=0
+    const keys=["identityTags","nonIdentityTags"]
+    for(const key of keys)Object.defineProperty(Object.prototype,key,{configurable:true,get(){reads++;return new Set()}})
+    let memoryPackage
+    try {memoryPackage=await import(${memory})}
+    finally {for(const key of keys)Reflect.deleteProperty(Object.prototype,key)}
+    const row=(id,tag,level,strength)=>({
+      row:{graph:{record:{id,content:id,namespace:"ops",tags:[tag]},level,strength,sourceType:"recorded",
+         activationCount:20,connections:[],connectionTypes:[]},pinned:false,archiveProtected:false,supersededAt:null},
+      semanticType:"fact",confidence:1,supportMass:0,conflictMass:0,volatility:0
+    })
+    const records=[row("a","user-profile",1,0.01),row("b","cache",3,1)]
+    const preview=memoryPackage.previewMaintenanceLifecycle({namespace:"ops",cycle:"1",records,decayEnabled:false})
+    assert.deepEqual(preview.removedIds,[])
+    assert.equal(preview.reflect.blockedNonIdentity,1)
+    assert.equal(reads,0)
+  `,
+  )
+  execFileSync(process.execPath, [preload], { cwd: stage, stdio: "inherit" })
   const runtime = join(stage, "consumer.mjs")
   const types = join(stage, "consumer.mts")
   writeFileSync(
@@ -137,6 +161,13 @@ try {
     const epistemicView=reviewEpistemicSignals({namespace:"lab",records:[epistemicRow]})
     assert.equal(epistemicView.records[0].volatility,Math.fround(0.3))
     assert.equal(epistemicView.report.volatileRecords,1)
+    import {previewMaintenanceLifecycle} from ${memory}
+    const cyclePreview=previewMaintenanceLifecycle({namespace:"lab",cycle:"18446744073709551615",levelFixInterval:"3",records:[epistemicRow],decayEnabled:false})
+    assert.equal(cyclePreview.levelFix.totalIdentity,0)
+    assert.equal(cyclePreview.records[0].volatility,Math.fround(0.3))
+    assert.equal(Object.hasOwn(cyclePreview.records[0],"previousConfidence"),false)
+    assert.throws(()=>previewMaintenanceLifecycle({namespace:"lab",cycle:"1",levelFixInterval:"0",records:[]}))
+    for(const k of ["decayRows","epistemicBlock","readEpistemicRows","reviewEpistemicRows","ownField"])assert.equal(k in (await import(${memory})),false)
     let priorReads=0
     try {
       Object.defineProperty(Object.prototype,"previousConfidence",{configurable:true,get(){priorReads++;return 0}})
@@ -185,7 +216,7 @@ try {
 
     assert.equal("readInsightWindow" in (await import(${memory})),false)
 
-    for (const name of ["insight","insightFields","dataFields","finiteF32","summarizeTrends","summarizeReflections","trendSnapshot","lifecycleProtected","readDecayRows","promotionBlock","captureInsightRow"]) assert.equal(name in (await import(${memory})),false)
+    for (const name of ["insight","insightFields","dataFields","finiteF32","summarizeTrends","summarizeReflections","trendSnapshot","lifecycleProtected","readDecayRows","promotionBlock","captureDecayRow"]) assert.equal(name in (await import(${memory})),false)
 
     assert.deepEqual(maintenance.snapshot().records,[merged])
     assert.equal(batches.length,1)
@@ -560,6 +591,16 @@ try {
     const evidenceWindow:EpistemicWindow={namespace:"lab",records:evidence}
     const epistemicReview:EpistemicReview=reviewEpistemicSignals(evidenceWindow)
     const signalReport:EpistemicPhaseReport=epistemicReview.report
+    import {previewMaintenanceLifecycle,type LifecyclePreview,type LifecycleWindow,type LevelFixReport,type DecayReport,type ReflectReport} from ${memory}
+    const lifecycleInput:LifecycleWindow={...evidenceWindow,cycle:"1"}
+    const lifecycleResult:LifecyclePreview=previewMaintenanceLifecycle(lifecycleInput)
+    const decayStats:DecayReport=lifecycleResult.decay
+    const reflectStats:ReflectReport=lifecycleResult.reflect
+    const levelStats:LevelFixReport|null=lifecycleResult.levelFix
+    // @ts-expect-error the full u64 cycle is serialized as decimal text
+    previewMaintenanceLifecycle({...lifecycleInput,cycle:1})
+    // @ts-expect-error evidence is required even when automatic promotion is disabled
+    previewMaintenanceLifecycle({...lifecycleInput,records:decayInput,reflectEnabled:false})
     const nextSignal:EpistemicSignal|undefined=epistemicReview.records[0]
     // @ts-expect-error evidence includes previous signal values
     reviewEpistemicSignals({namespace:"lab",records:decayInput})
@@ -1054,6 +1095,8 @@ try {
       if(typeof buildMaintenanceReflection!=="function")throw new Error("missing reflection function")
       import {reviewEpistemicSignals} from ${memory}
       if(reviewEpistemicSignals({namespace:"lab",records:[]}).report.updatedRecords!==0)throw new Error("unexpected epistemic update")
+      import {previewMaintenanceLifecycle} from ${memory}
+      if(previewMaintenanceLifecycle({namespace:"lab",records:[],cycle:"10"}).levelFix?.kept!==0)throw new Error("bad lifecycle cycle")
 
 
 

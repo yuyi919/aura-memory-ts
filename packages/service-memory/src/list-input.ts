@@ -43,7 +43,14 @@ export function dataFields(value: unknown) {
     const item = Object.getOwnPropertyDescriptor(value, key)
     if (typeof key !== "string" || !item?.enumerable || !Object.hasOwn(item, "value"))
       throw new TypeError("Expected own data fields")
+    // A decoder copying an own field onto {} must not dispatch an inherited setter.
+    if (Object.getOwnPropertyDescriptor(Object.prototype, key)?.set)
+      throw new TypeError("Unsafe host field assignment")
     out[key] = item.value
   }
   return out
+}
+
+export function ownField<T extends object, K extends keyof T>(row: T, key: K): T[K] | undefined {
+  return Object.hasOwn(row, key) ? row[key] : undefined
 }

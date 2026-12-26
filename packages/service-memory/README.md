@@ -1105,3 +1105,11 @@ const history = summarizeMaintenanceHistory({
 `reviewEpistemicSignals({ namespace, records })` 只读处理同域的 `EpistemicRecord[]`。每项提供衰减后的 `row`、`semanticType`、`confidence`、`supportMass`、`conflictMass`、`volatility`。如果有同一记录上一轮的置信度，可另传 `previousConfidence`。下一轮用本轮的当前置信度更新该前值。没有历史就省略。
 
 返回 `report` 和按 ID 字节序排列的 `records`，后者包含信号与 `health`。按 ID 关联回原始记录后再判断晋升。不要按输入位置配对，也不要把超出重叠预算的错误当成零冲突。调用方须在同一授权范围内准备完整快照。不会修改图或保存状态。见 [ADR 0061](../../docs/adr/0061-epistemic-signals.md)。
+
+### 层级与生命周期预演
+
+`previewMaintenanceLifecycle({ namespace, records, cycle })` 用一份完整的 `EpistemicRecord[]` 做一次修级、衰减、信号刷新和受控晋升，按 ID 返回幸存的 `records` 与 `removedIds`。`cycle` 为无前导零的十进制 u64 字符串，`"0"` 也合法。`levelFixInterval` 默认 `"10"`，不能为零。`decayEnabled` 与 `reflectEnabled` 默认开启，两者均关闭也刷新信号。
+
+`identityTags` 和 `nonIdentityTags` 分别替换默认集合，空数组明确清空。各行的 `archiveProtected` 仍由宿主填入。永久身份标签保护强度和存在性，不重写 `pinned`。`previousConfidence` 仅用于当前轮，返回记录不携带该前值。下一次观察置信度有变化时，使用变更前的值重新填入。
+
+预演不提交任何数据。调用方不能按返回位置覆盖输入，不能用部分结果继续晋升。临时标签升入身份层被拦截时查看 `reflect.blockedNonIdentity`。详见 [ADR 0062](../../docs/adr/0062-maintenance-lifecycle.md)。

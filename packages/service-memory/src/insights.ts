@@ -3,21 +3,7 @@ import { lifecycleProtected, readDecayRows } from "./decay.ts"
 import { isAlive, promotionBlock } from "./dynamics.ts"
 import type { DecayRecord, Insight } from "./generated/memory.ts"
 import { compareUtf8 } from "./lexical.ts"
-import { dataFields, dataList } from "./list-input.ts"
 import { textOf } from "./semantic-words.ts"
-
-// @aura-source src/record.rs:L35-L78
-export function captureInsightRow(value: unknown) {
-  const row = dataFields(value)
-  const graph = dataFields(row.graph)
-  const record = dataFields(graph.record)
-  if (Object.hasOwn(record, "tags")) record.tags = dataList(record.tags)
-  graph.connections = dataList(graph.connections).map(dataFields)
-  graph.connectionTypes = dataList(graph.connectionTypes).map(dataFields)
-  graph.record = record
-  row.graph = graph
-  return row
-}
 
 // @aura-source src/insights.rs:L34-L47
 export function insight(
@@ -41,7 +27,7 @@ export function detectHealthInsights(
   input: readonly DecayRecord[],
 ): readonly Insight[] {
   if (!validId(textOf(namespace))) throw new TypeError("Invalid insight scope")
-  return healthRows(readDecayRows(namespace, dataList(input).map(captureInsightRow)))
+  return healthRows(readDecayRows(namespace, input))
 }
 
 export function healthRows(rows: readonly DecayRecord[]): readonly Insight[] {
