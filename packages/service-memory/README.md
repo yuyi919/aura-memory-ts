@@ -1208,3 +1208,9 @@ function inspect(window: PostDiscoveryWindow) {
 `lookup(namespace, token)` 使用已小写的精确键。`projection(namespace)` 返回达到 `minConfidence`（默认 0.3）的有序词对。`project(namespace, text)` 返回一次性派生文本。空表保留原样，非空表先转小写，再对完整词替换一次，保持空白和 ASCII 标点。不能把派生文本作为原始事实写回。
 
 `snapshot(namespace)` 返回不可变状态，可在同域按相同设置恢复。设置和语料授权由宿主持有，不自动写盘或激活召回。与 `WordPairLearner` 的预览之间没有自动转换。详见 [ADR 0075](../../docs/adr/0075-learned-map-projection.md)。
+
+### 批学习的候选证据
+
+`previewLearningCandidates({ namespace, at, headers })` 接受已授权的单域头快照。每个头提供 `record`、分组 `dna`、Unix 秒 `timestamp`、`nextId`（无则 `null`）和严格升序、不重复的 u16 `sdrIndices`。宿主保证记录、分组、链路和编码来自同一版本。未来或不在有效期的记录不参与。空编码只可参与词频和共现。
+
+`cooccurrencePairs` 和 `gapsFound` 是整个可见窗口的统计。`inspected` 只含前 500 个缺口。每个候选都含原始记录 ID、三种支持信号和 SDR 相似度。最高分同词异目标进入 `ambiguous`，其余进入 `candidates`。结果冻结，候选代表共现证据，仍需审核。此调用不会写入 `LearnedCanonicalMap`、修改默认召回或访问存储。参数、计算成本与已知局限见 [ADR 0076](../../docs/adr/0076-learning-gap-evidence.md)。

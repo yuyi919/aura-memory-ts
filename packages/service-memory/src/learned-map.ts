@@ -20,6 +20,10 @@ const decodeBatch = Schema.decodeUnknownSync(LearnedSeedBatch, { onExcessPropert
 // @aura-issue UP-122 (docs/references/upstream-issues.md#up-122)
 const terms = /[^\p{White_Space}\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]+/gu
 
+export function learnedWords(text: string) {
+  return text.matchAll(terms)
+}
+
 // @aura-source src/learner.rs:L463-L469
 // @aura-issue UP-123 (docs/references/upstream-issues.md#up-123)
 function normalized(word: string) {

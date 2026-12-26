@@ -1,0 +1,233 @@
+{
+  "cases": [
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 1326, "gapsFound": 0 },
+      "input": {
+        "dna": "distinct",
+        "empty": false,
+        "links": "none",
+        "minimum": 2,
+        "n": 52,
+        "step": 1.0
+      },
+      "issue": "UP-126",
+      "name": "51 followers"
+    },
+    {
+      "expected": { "active": 0, "candidates": [], "cooccurrencePairs": 3825, "gapsFound": 0 },
+      "input": {
+        "dna": "distinct",
+        "empty": false,
+        "links": "none",
+        "minimum": 2,
+        "n": 101,
+        "step": 1.0
+      },
+      "issue": "UP-126",
+      "name": "100 followers"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          {
+            "canonical": "credit",
+            "confidence": "3dcccccd",
+            "source": "Temporal",
+            "token": "debit"
+          }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "dna": "together",
+        "empty": false,
+        "links": "none",
+        "minimum": 1,
+        "n": 2,
+        "step": 400.0
+      },
+      "issue": "UP-127",
+      "name": "DNA alone"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          {
+            "canonical": "credit",
+            "confidence": "3dcccccd",
+            "source": "Temporal",
+            "token": "debit"
+          }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "dna": "distinct",
+        "empty": false,
+        "links": "none",
+        "minimum": 1,
+        "n": 2,
+        "step": 300.0
+      },
+      "issue": "UP-127",
+      "name": "window alone"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          {
+            "canonical": "credit",
+            "confidence": "3e4ccccd",
+            "source": "Temporal",
+            "token": "debit"
+          }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "dna": "together",
+        "empty": false,
+        "links": "none",
+        "minimum": 2,
+        "n": 2,
+        "step": 1.0
+      },
+      "issue": "UP-127",
+      "name": "DNA plus window"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "candidates": [
+          {
+            "canonical": "credit",
+            "confidence": "3e99999a",
+            "source": "Temporal",
+            "token": "debit"
+          }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "dna": "together",
+        "empty": false,
+        "links": "forward",
+        "minimum": 2,
+        "n": 2,
+        "step": 1.0
+      },
+      "issue": "UP-127",
+      "name": "three sources"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          {
+            "canonical": "credit",
+            "confidence": "3de2c1bb",
+            "source": "Temporal",
+            "token": "debit"
+          }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "dna": "together",
+        "empty": false,
+        "links": "forward",
+        "minimum": 2,
+        "n": 3,
+        "step": 1.0
+      },
+      "issue": "UP-127",
+      "name": "uneven frequency"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          {
+            "canonical": "credit",
+            "confidence": "3e4ccccd",
+            "source": "Temporal",
+            "token": "debit"
+          }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "dna": "together",
+        "empty": true,
+        "links": "none",
+        "minimum": 2,
+        "n": 2,
+        "step": 1.0
+      },
+      "issue": "UP-128",
+      "name": "missing vectors"
+    },
+    {
+      "expected": {
+        "active": 0,
+        "candidates": [
+          {
+            "canonical": "credit",
+            "confidence": "3e4ccccd",
+            "source": "Temporal",
+            "token": "debit"
+          }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "dna": "distinct",
+        "empty": false,
+        "links": "both",
+        "minimum": 2,
+        "n": 2,
+        "step": 500.0
+      },
+      "issue": "UP-129",
+      "name": "reciprocal chain"
+    },
+    {
+      "expected": {
+        "active": 1,
+        "candidates": [
+          {
+            "canonical": "credit",
+            "confidence": "3ecccccd",
+            "source": "Temporal",
+            "token": "debit"
+          }
+        ],
+        "cooccurrencePairs": 1,
+        "gapsFound": 1
+      },
+      "input": {
+        "dna": "together",
+        "empty": false,
+        "links": "both",
+        "minimum": 2,
+        "n": 2,
+        "step": 1.0
+      },
+      "issue": "UP-129",
+      "name": "reciprocal plus two"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/learner.rs:L560-L780",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

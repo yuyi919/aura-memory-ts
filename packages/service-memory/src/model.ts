@@ -53,6 +53,16 @@ const record = Schema.Unknown.check(
 ).pipe(Schema.decodeTo(recordShape))
 export type MemoryRecord = Spec.MemoryRecord
 
+// @aura-source src/learner.rs:L560-L602
+// @aura-source src/storage.rs:L241-L254
+export const decodeLearningWindow = Schema.decodeUnknownSync(
+  Schema.Struct({
+    ...Spec.LearningWindow.fields,
+    headers: Schema.Array(Schema.Struct({ ...Spec.LearningHeader.fields, record })),
+  }),
+  { onExcessProperty: "error" },
+)
+
 // @aura-source src/cortex.rs:L47-L69
 export const decodeReflexPayload = Schema.decodeUnknownSync(
   Schema.Struct({ ...Spec.ReflexPayload.fields, record }),

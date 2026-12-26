@@ -243,6 +243,13 @@ try {
     const replayMap=new LearnedCanonicalMap({namespace:"lab"},learnedMap.snapshot("lab"))
     assert.equal(replayMap.lookup("lab","car"),"auto")
     assert.throws(()=>replayMap.project("unrelated","car"))
+    import {previewLearningCandidates} from ${memory}
+    const learningRows=["credit","debit"].map((content,i)=>({record:{id:String(i),namespace:"lab",content},timestamp:i,dna:"one",sdrIndices:[i],nextId:i===0?"1":null}))
+    const candidateReport=previewLearningCandidates({namespace:"lab",at:3,headers:learningRows})
+    assert.equal(candidateReport.candidates[0].confidence,Math.fround(0.3))
+    assert.equal(candidateReport.candidates[0].source,"multi_source")
+    assert.equal(candidateReport.candidates[0].evidence.support,3)
+    assert.throws(()=>previewLearningCandidates({namespace:"elsewhere",at:3,headers:learningRows}))
     assert.equal("consolidateMaintenance" in (await import(${memory})),false)
     const {salience: ignoredSalience,...missingSalience}=archivalRow.graph
     assert.throws(()=>previewMaintenanceArchival({...archival,records:[{...closed,row:{...archivalRow,graph:missingSalience}}]}),/explicit archival salience/)
@@ -742,6 +749,17 @@ try {
     new LearnedCanonicalMap(learnedSettings,{...learnedCopy,totalCycles:1})
     // @ts-expect-error a namespace is required for each projection
     learnedMap.project("car")
+    import {previewLearningCandidates,type LearningHeader,type LearningWindow,type LearningGap,type LearningCandidate,type LearningConflict,type CandidatePreview} from ${memory}
+    const learningRow:LearningHeader={record:{id:"01",namespace:"lab",content:"first"},dna:"one",timestamp:2,sdrIndices:[0,1],nextId:null}
+    const learningWindow:LearningWindow={namespace:"lab",at:3,headers:[learningRow]}
+    const candidateReport:CandidatePreview=previewLearningCandidates(learningWindow)
+    const inspectedGap:LearningGap|undefined=candidateReport.inspected[0]
+    const withheld:LearningConflict|undefined=candidateReport.ambiguous[0]
+    const learnedCandidate:LearningCandidate|undefined=candidateReport.candidates[0]
+    // @ts-expect-error batch observations can never self-identify as a seed
+    const impossibleEvidence:LearningCandidate["source"]="seed"
+    // @ts-expect-error pass explicit time for the observations
+    previewLearningCandidates({namespace:"lab",headers:[learningRow]})
     import {discoverCrossConnections,type ConnectionWindow,type IndirectConnection} from ${memory}
     const crossInput:ConnectionWindow={namespace:"lab",records:currentGraph.records,limit:3}
     const leads:readonly IndirectConnection[]=discoverCrossConnections(crossInput)
@@ -1317,6 +1335,10 @@ try {
       const learnedMap=new LearnedCanonicalMap({namespace:"lab"})
       learnedMap.seed({namespace:"lab",at:5,pairs:[{token:"foo",canonical:"bar"},{token:"bar",canonical:"baz"}]})
       if(learnedMap.project("lab","FOO food")!=="bar food")throw new Error("bad learned projection")
+      import {previewLearningCandidates} from ${memory}
+      const learningRows=["credit","debit"].map((content,i)=>({record:{id:String(i),namespace:"lab",content},timestamp:i,dna:"one",sdrIndices:[i],nextId:null}))
+      const candidateReport=previewLearningCandidates({namespace:"lab",at:3,headers:learningRows})
+      if(candidateReport.candidates[0]?.evidence.support!==2)throw new Error("bad learning evidence")
       import {discoverCrossConnections} from ${memory}
       if(discoverCrossConnections({namespace:"lab",records:[]}).length)throw new Error("bad indirect connection")
       import {groupMaintenanceClaims} from ${memory}

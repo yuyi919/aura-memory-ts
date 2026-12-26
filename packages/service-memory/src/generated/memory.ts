@@ -1659,6 +1659,64 @@ export const LearnedSeedBatch = Schema.Struct({
 });
 export type LearnedSeedBatch = typeof LearnedSeedBatch.Type;
 
+export const LearningHeader = Schema.Struct({
+  record: MemoryRecord,
+  dna: Schema.String,
+  timestamp: Schema.Number.check(Schema.isFinite()),
+  nextId: Schema.Union([Schema.String, Schema.Null]),
+  sdrIndices: Schema.Array(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(65535))),
+});
+export type LearningHeader = typeof LearningHeader.Type;
+
+export const LearningWindow = Schema.Struct({
+  namespace: Schema.String,
+  at: Schema.Number.check(Schema.isFinite()),
+  headers: Schema.Array(LearningHeader),
+  minCooccurrence: Schema.optionalKey(Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)).check(Schema.isLessThanOrEqualTo(4294967295))),
+  maxSdrTanimotoForGap: Schema.optionalKey(Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1))),
+  temporalWindowSecs: Schema.optionalKey(Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0))),
+  maxTokensPerRecord: Schema.optionalKey(Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)).check(Schema.isLessThanOrEqualTo(500))),
+  minTokenLength: Schema.optionalKey(Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)).check(Schema.isLessThanOrEqualTo(9007199254740991))),
+});
+export type LearningWindow = typeof LearningWindow.Type;
+
+export const LearningGap = Schema.Struct({
+  leftId: Schema.String,
+  rightId: Schema.String,
+  support: Schema.Int,
+  tanimoto: Schema.Number,
+  temporal: Schema.Boolean,
+  dnaLayer: Schema.Boolean,
+  timeWindow: Schema.Boolean,
+});
+export type LearningGap = typeof LearningGap.Type;
+
+export const LearningCandidate = Schema.Struct({
+  token: Schema.String,
+  canonical: Schema.String,
+  confidence: Schema.Number,
+  source: Schema.Literals(["temporal", "dna_layer", "time_window", "multi_source"]),
+  evidence: LearningGap,
+});
+export type LearningCandidate = typeof LearningCandidate.Type;
+
+export const LearningConflict = Schema.Struct({
+  token: Schema.String,
+  alternatives: Schema.Array(LearningCandidate),
+});
+export type LearningConflict = typeof LearningConflict.Type;
+
+export const CandidatePreview = Schema.Struct({
+  namespace: Schema.String,
+  at: Schema.Number,
+  cooccurrencePairs: Schema.Int,
+  gapsFound: Schema.Int,
+  inspected: Schema.Array(LearningGap),
+  ambiguous: Schema.Array(LearningConflict),
+  candidates: Schema.Array(LearningCandidate),
+});
+export type CandidatePreview = typeof CandidatePreview.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

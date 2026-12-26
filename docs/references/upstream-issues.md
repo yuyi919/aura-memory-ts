@@ -1006,3 +1006,43 @@
 - [learner.rs:L68-L69](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L68-L69) 声明上限。[learner.rs:L458-L490](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L458-L490) 没有校验种子容量，[learner.rs:L851-L869](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L851-L869) 裁剪时又排除了手动种子。
 - [容量对照](../../fixtures/golden/phase-4/learned-map-issues.json) 中容量为 0 时添加并启用了 1 对，容量为 1 时添加并启用了 2 对。
 - [ADR 0075](../adr/0075-learned-map-projection.md) 恢复时检查总量，新增时按不同有效键计算余量，超限时整批拒绝。
+
+## UP-126
+
+### 每条时间邻居的上限多算一个
+
+- [learner.rs:L591-L609](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L591-L609) 规定每条最多 50 个后继。索引从 0 开始，但只在 `pairs_from_i > 50` 时停止，同一时间还会依赖头缓存的初始遍历顺序。
+- [Rust 重放](../../fixtures/golden/phase-4/learning-gap-issues.json) 用不同分组、无链、每秒一条的 52 条记录得到 1,326 对，101 条得到 3,825 对。按 50 个后继应分别为 1,325 和 3,775 对。
+- [ADR 0076](../adr/0076-learning-gap-evidence.md) 按原始 f64 时间升序，以 UTF-8 ID 解决平局，每条最多向后查看 50 条，窗口右端仍包含等值。
+
+## UP-127
+
+### 批学习把分组和时间窗口误标为时间链
+
+- [learner.rs:L120-L131](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L120-L131) 定义不同的来源。[learner.rs:L560-L609](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L560-L609) 将信号合并成计数，[learner.rs:L754-L764](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L754-L764) 把少于 5 次的证据统一写成 `Temporal`。两条记录即使相互指向、分组相同且处于同一窗口，最多也只有 4 次。
+- [来源诊断](../../fixtures/golden/phase-4/learning-gap-issues.json) 不建立任何时间链，仅同组、仅近时或两者同时具备均记录为 `Temporal`。三种信号齐备时写入的 f32 置信度为 `3e99999a`，标签仍不变。
+- [ADR 0076](../adr/0076-learning-gap-evidence.md) 按实际链路、分组、时间窗口保留三个位。多种来源同时成立才标多来源。另有 [64 组词频对照](../../fixtures/golden/phase-4/learning-gap-idf.json)，42 条候选和 22 次过滤的数值对齐单列。
+
+## UP-128
+
+### 缺少 SDR 会被当作存在语义差距
+
+- [sdr.rs:L217-L241](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/sdr.rs#L217-L241) 对任一空集合返回 0。[learner.rs:L624-L655](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L624-L655) 直接比较相似度和阈值，因此无法区分未提供编码与两个非空编码完全不相交。
+- [空向量对照](../../fixtures/golden/phase-4/learning-gap-issues.json) 用共同分组和时间窗口的 `credit`、`debit`，两边 SDR 都为空仍产生 1 个缺口和 1 条 f32 为 `3e4ccccd` 的映射，低于启用阈值但已持久化。
+- [ADR 0076](../adr/0076-learning-gap-evidence.md) 保留底层空集结果。记录仍可用于词频与共现，任一端缺少 SDR 时跳过该缺口。
+
+## UP-129
+
+### 双向相邻链把同一种证据算成两次
+
+- [learner.rs:L249-L256](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L249-L256) 对有序键每次递增。[learner.rs:L564-L570](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L564-L570) 逐记录遍历指向关系，互指时同一无向链路会提交两次。
+- [互指诊断](../../fixtures/golden/phase-4/learning-gap-issues.json) 两条记录相隔 500 秒且分组不同，仅互指就达到默认门槛 2。加上同组和近时，置信度达到 0.4。
+- [ADR 0076](../adr/0076-learning-gap-evidence.md) 每个无向对的每种信号只计一次。自指和缺少可见端点的链不参与。两个额外信号均有效时最高支持数为 3。
+
+## UP-130
+
+### 同分且目标不同的学习候选由遍历次序决定
+
+- [learner.rs:L705-L708](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L705-L708) 取两个无序集合的差。[learner.rs:L747-L780](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L747-L780) 每个词只保留严格更高的分数，首个并列项占位。
+- [重放脚本](../../scripts/fixtures/learning-gap-issues.rs) 对 `alpha beta` 和 `gamma` 仅用一条时间链，最低支持数 1。两批各 64 次，`gamma` 分别有 34、37 次被映射到 `alpha`，其余映射到 `beta`。次数只输出到标准错误。
+- [ADR 0076](../adr/0076-learning-gap-evidence.md) 最高分对应不同目标时返回有序备选和证据，排除出无冲突候选列表。同词同目标重复出现时保留最先检查的最高分证据。

@@ -2239,3 +2239,27 @@ for name in learned-map learned-map-issues; do
 done
 pnpm exec vp test run learned-map
 ```
+
+## Phase 4 批学习的候选与证据
+
+[ADR 0076](../../docs/adr/0076-learning-gap-evidence.md) 的三份 Rust 示例均创建独立临时目录，通过 `AuraStorage::update_header` 装入合成记录，再调用 `SemanticLearner::run_cycle` 并读回 `LearnedCanonicalMap`。常规样本中，51 组有 20 组产生仅由时间链支持的候选，其余无候选。仅对有序的公开结果与持久化词对做完整比较，缺口中间状态另测。原版问题用 10 组固定诊断和每批 64 次无序选优实验复现。另有 64 组词频对照，分别比较实际 f32 位型、方向、过滤与激活结果，另查上游误标来源，不合并计数。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in learning-gaps learning-gap-issues learning-gap-idf; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run learning-gaps
+```
