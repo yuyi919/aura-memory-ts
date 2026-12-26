@@ -1717,6 +1717,38 @@ export const CandidatePreview = Schema.Struct({
 });
 export type CandidatePreview = typeof CandidatePreview.Type;
 
+export const LearningReview = Schema.Struct({
+  namespace: Schema.String,
+  at: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  previousCycles: Schema.String,
+  approved: Schema.Array(LearningCandidate),
+  confidenceBoost: Schema.optionalKey(Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1))),
+  confidenceDecay: Schema.optionalKey(Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1))),
+  minConfidence: Schema.optionalKey(Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1))),
+  maxLearnedPairs: Schema.optionalKey(Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(50000))),
+});
+export type LearningReview = typeof LearningReview.Type;
+
+export const LearningDisagreement = Schema.Struct({
+  existing: LearnedPair,
+  proposal: LearningCandidate,
+});
+export type LearningDisagreement = typeof LearningDisagreement.Type;
+
+export const LearningCyclePreview = Schema.Struct({
+  discovery: CandidatePreview,
+  next: LearnedMapSnapshot,
+  newPairs: Schema.Int,
+  confirmedPairs: Schema.Int,
+  decayedPairs: Schema.Int,
+  totalActive: Schema.Int,
+  expired: Schema.Array(Schema.String),
+  evicted: Schema.Array(Schema.String),
+  protectedSeeds: Schema.Array(Schema.String),
+  conflicts: Schema.Array(LearningDisagreement),
+});
+export type LearningCyclePreview = typeof LearningCyclePreview.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

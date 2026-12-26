@@ -2263,3 +2263,28 @@ for name in learning-gaps learning-gap-issues learning-gap-idf; do
 done
 pnpm exec vp test run learning-gaps
 ```
+
+## Phase 4 批学习的审批与衰减
+
+在同级固定 Rust 检出并已有 Cargo 缓存的情况下执行。每一组用新的临时目录和真实 `SemanticLearner::run_cycle`，每一轮重设头缓存。常规样本运行后重新打开词表，检查墙钟范围、报告、项数与 f32 原始位型。TS 侧以递增的显式秒数验证周期边界，绝对墙钟不写入样本。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in learning-cycle learning-cycle-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```
+
+[常规组](../../fixtures/golden/phase-4/learning-cycle.json) 的 `cases` 为 34 组、124 轮。`diagnostics` 单列一个零容量仍留两条种子的三轮实验（UP-125）。[问题组](../../fixtures/golden/phase-4/learning-cycle-issues.json) 的 4 条分别展示相反目标、种子和阈值行为。UP-134 每次额外执行 64 遍同分限容实验，只把观测次数写入 stderr，绝不固定这项频数。见 [ADR 0077](../../docs/adr/0077-approved-learning-cycle.md)。

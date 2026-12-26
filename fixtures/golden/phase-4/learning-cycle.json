@@ -1,0 +1,2877 @@
+{
+  "cases": [
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "1"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [[]]
+      },
+      "name": "empty"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "3"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [[], [], [{ "canonical": "fast", "token": "swift" }]]
+      },
+      "name": "empty-before-first-pair"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "rapid",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "quick"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 2,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "rapid",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "quick"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 2,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "rapid",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "quick"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 2,
+          "totalCycles": "3"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3e99999a",
+        "seeds": [
+          { "canonical": "rapid", "token": "quick" },
+          { "canonical": "small", "token": "tiny" }
+        ],
+        "steps": [[], [], []]
+      },
+      "name": "seeds-only"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "rapid",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "quick"
+            },
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "rapid",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "quick"
+            },
+            {
+              "canonical": "fast",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "rapid",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "quick"
+            },
+            {
+              "canonical": "fast",
+              "confidence": "3e6b851f",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "3"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "rapid",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "quick"
+            },
+            {
+              "canonical": "fast",
+              "confidence": "3e58adac",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "4"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3e99999a",
+        "seeds": [{ "canonical": "rapid", "token": "quick" }],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [],
+          [{ "canonical": "small", "token": "tiny" }]
+        ]
+      },
+      "name": "seed-with-unrelated-observations"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3ecccccd",
+              "observations": 3,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "3"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f0ccccd",
+              "observations": 4,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "4"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f333334",
+              "observations": 5,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "5"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f59999a",
+              "observations": 6,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "6"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f800000",
+              "observations": 7,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "7"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f800000",
+              "observations": 8,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "8"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f800000",
+              "observations": 9,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "9"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }]
+        ]
+      },
+      "name": "default-boost-through-saturation"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dbc6a7f",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dad57bd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "3"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3d9f79ae",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "4"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3d92b7a0",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "5"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3d86fadb",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "6"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3d785cef",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "7"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3d647e76",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "8"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3d5236e8",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "9"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "10"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "11"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "name": "default-decay-through-removal"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dbc6a7f",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e77ceda",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "3"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3ec8b43a",
+              "observations": 3,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "4"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }]
+        ]
+      },
+      "name": "reconfirm-inactive-entry"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 2,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "icy",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "cold"
+            },
+            {
+              "canonical": "fast",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3dbc6a7f",
+              "observations": 1,
+              "source": "temporal",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 2,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "icy",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "cold"
+            },
+            {
+              "canonical": "fast",
+              "confidence": "3e6b851f",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3e77ceda",
+              "observations": 2,
+              "source": "temporal",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "3"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 3,
+          "entries": [
+            {
+              "canonical": "icy",
+              "confidence": "3e6b851f",
+              "observations": 2,
+              "source": "temporal",
+              "token": "cold"
+            },
+            {
+              "canonical": "fast",
+              "confidence": "3e58adac",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3e63fbbf",
+              "observations": 2,
+              "source": "temporal",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "4"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [
+          [
+            { "canonical": "small", "token": "tiny" },
+            { "canonical": "fast", "token": "swift" }
+          ],
+          [
+            { "canonical": "icy", "token": "cold" },
+            { "canonical": "fast", "token": "swift" }
+          ],
+          [
+            { "canonical": "small", "token": "tiny" },
+            { "canonical": "icy", "token": "cold" }
+          ],
+          []
+        ]
+      },
+      "name": "new-confirmed-and-decayed-together"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "icy",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "cold"
+            },
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 3,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 3,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "icy",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "cold"
+            },
+            {
+              "canonical": "fast",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 3,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "icy",
+              "confidence": "3ecccccd",
+              "observations": 3,
+              "source": "temporal",
+              "token": "cold"
+            },
+            {
+              "canonical": "fast",
+              "confidence": "3ecccccd",
+              "observations": 3,
+              "source": "temporal",
+              "token": "swift"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3ecccccd",
+              "observations": 3,
+              "source": "temporal",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 3,
+          "totalCycles": "3"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [
+          [
+            { "canonical": "icy", "token": "cold" },
+            { "canonical": "fast", "token": "swift" },
+            { "canonical": "small", "token": "tiny" }
+          ],
+          [
+            { "canonical": "small", "token": "tiny" },
+            { "canonical": "icy", "token": "cold" },
+            { "canonical": "fast", "token": "swift" }
+          ],
+          [
+            { "canonical": "fast", "token": "swift" },
+            { "canonical": "small", "token": "tiny" },
+            { "canonical": "icy", "token": "cold" }
+          ]
+        ]
+      },
+      "name": "reordered-independent-pairs"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            },
+            {
+              "canonical": "cat",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "кіт"
+            },
+            {
+              "canonical": "peak",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "﨑"
+            },
+            {
+              "canonical": "letter",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "𐐨"
+            }
+          ],
+          "newPairs": 4,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 2,
+          "decayedPairs": 2,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            },
+            {
+              "canonical": "cat",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "кіт"
+            },
+            {
+              "canonical": "peak",
+              "confidence": "3dbc6a7f",
+              "observations": 1,
+              "source": "temporal",
+              "token": "﨑"
+            },
+            {
+              "canonical": "letter",
+              "confidence": "3dbc6a7f",
+              "observations": 1,
+              "source": "temporal",
+              "token": "𐐨"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "2"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [
+          [
+            { "canonical": "letter", "token": "𐐨" },
+            { "canonical": "peak", "token": "﨑" },
+            { "canonical": "cat", "token": "кіт" },
+            { "canonical": "fast", "token": "swift" }
+          ],
+          [
+            { "canonical": "fast", "token": "swift" },
+            { "canonical": "cat", "token": "кіт" }
+          ]
+        ]
+      },
+      "name": "utf8-order"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dbc6a7f",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "2"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "00000000",
+        "seeds": [],
+        "steps": [[{ "canonical": "fast", "token": "swift" }], []]
+      },
+      "name": "zero-threshold"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "rapid",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "quick"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "rapid",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "quick"
+            },
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "rapid",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "quick"
+            },
+            {
+              "canonical": "fast",
+              "confidence": "3dbc6a7f",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "3"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3f666666",
+        "seeds": [{ "canonical": "rapid", "token": "quick" }],
+        "steps": [[], [{ "canonical": "fast", "token": "swift" }], []]
+      },
+      "name": "inactive-seed"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "1"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3dcccccc",
+        "seeds": [],
+        "steps": [[{ "canonical": "fast", "token": "swift" }]]
+      },
+      "name": "threshold-ulp-below-new"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dbc6a7f",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e77ceda",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "3"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3dcccccd",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [],
+          [{ "canonical": "fast", "token": "swift" }]
+        ]
+      },
+      "name": "threshold-at-new"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "2"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3dccccce",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }]
+        ]
+      },
+      "name": "threshold-ulp-above-new"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e6b851f",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "3"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3ec28f5c",
+              "observations": 3,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "4"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3e800000",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [],
+          [{ "canonical": "fast", "token": "swift" }]
+        ]
+      },
+      "name": "threshold-at-first-boost"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3ecccccd",
+              "observations": 3,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "3"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f0ccccd",
+              "observations": 4,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "4"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f333334",
+              "observations": 5,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "5"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f59999a",
+              "observations": 6,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "6"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f800000",
+              "observations": 7,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "7"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f800000",
+              "observations": 8,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "8"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f6b851f",
+              "observations": 8,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "9"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f800000",
+              "observations": 9,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "10"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3f800000",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [],
+          [{ "canonical": "fast", "token": "swift" }]
+        ]
+      },
+      "name": "threshold-at-saturation"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 3,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "3"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dbc6a7f",
+              "observations": 3,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "4"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "00000000",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          []
+        ]
+      },
+      "name": "zero-boost-still-counts-observations"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 3,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "3"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dbc6a7f",
+              "observations": 3,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "4"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "31000000",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          []
+        ]
+      },
+      "name": "boost-below-half-ulp"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f800000",
+              "observations": 3,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "3"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3f6b851f",
+              "observations": 3,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "4"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3f800000",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          []
+        ]
+      },
+      "name": "unit-boost-clamps"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "3"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "4"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "00000000",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3d4ccccd",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [],
+          [{ "canonical": "fast", "token": "swift" }]
+        ]
+      },
+      "name": "zero-decay-rediscovery"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "3"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "4"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f800000",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3d4ccccd",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [],
+          [],
+          [{ "canonical": "fast", "token": "swift" }]
+        ]
+      },
+      "name": "unit-decay-still-counted"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "2"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3effffff",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3d4ccccd",
+        "seeds": [],
+        "steps": [[{ "canonical": "fast", "token": "swift" }], []]
+      },
+      "name": "decay-factor-ulp-below-half"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3d4ccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "3"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f000000",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3d4ccccd",
+        "seeds": [],
+        "steps": [[{ "canonical": "fast", "token": "swift" }], [], []]
+      },
+      "name": "decay-to-exact-floor"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3d4ccccf",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "2"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f000001",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3d4ccccd",
+        "seeds": [],
+        "steps": [[{ "canonical": "fast", "token": "swift" }], []]
+      },
+      "name": "decay-factor-ulp-above-half"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3d4ccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e4ccccd",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "3"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f000000",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3d4ccccd",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [],
+          [{ "canonical": "fast", "token": "swift" }]
+        ]
+      },
+      "name": "reconfirm-at-floor"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 2,
+          "totalActive": 2,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3d4ccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 2,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 2,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e000000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "3"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3d800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 1,
+          "totalCycles": "4"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f000000",
+        "maxLearnedPairs": 50000,
+        "minConfidence": "3d4ccccd",
+        "seeds": [],
+        "steps": [
+          [
+            { "canonical": "fast", "token": "swift" },
+            { "canonical": "small", "token": "tiny" }
+          ],
+          [{ "canonical": "fast", "token": "swift" }],
+          [],
+          []
+        ]
+      },
+      "name": "remove-and-retain-in-same-cycle"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "3"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 0,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          []
+        ]
+      },
+      "name": "no-capacity"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "rapid",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "quick"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "rapid",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "quick"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "2"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 1,
+        "minConfidence": "3e99999a",
+        "seeds": [{ "canonical": "rapid", "token": "quick" }],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }]
+        ]
+      },
+      "name": "seed-takes-only-slot"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "small",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "3"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 1,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "small", "token": "tiny" }],
+          [{ "canonical": "fast", "token": "swift" }]
+        ]
+      },
+      "name": "replace-weaker-decayed-entry"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e6b851f",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "3"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 1,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "small", "token": "tiny" }]
+        ]
+      },
+      "name": "keep-stronger-decayed-entry"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e6b851f",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "3"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 1,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [
+            { "canonical": "small", "token": "tiny" },
+            { "canonical": "fast", "token": "swift" }
+          ],
+          [{ "canonical": "small", "token": "tiny" }]
+        ]
+      },
+      "name": "evict-new-after-confirmation"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 2,
+          "totalActive": 0,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "fast",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3dbc6a7f",
+              "observations": 1,
+              "source": "temporal",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 0,
+          "totalActive": 0,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 2,
+          "entries": [
+            {
+              "canonical": "icy",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "cold"
+            },
+            {
+              "canonical": "fast",
+              "confidence": "3e6b851f",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "3"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "icy",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "cold"
+            },
+            {
+              "canonical": "fast",
+              "confidence": "3e58adac",
+              "observations": 2,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 0,
+          "totalCycles": "4"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 2,
+        "minConfidence": "3e99999a",
+        "seeds": [],
+        "steps": [
+          [
+            { "canonical": "fast", "token": "swift" },
+            { "canonical": "small", "token": "tiny" }
+          ],
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "icy", "token": "cold" }],
+          [
+            { "canonical": "small", "token": "tiny" },
+            { "canonical": "icy", "token": "cold" }
+          ]
+        ]
+      },
+      "name": "evict-weakest-of-three"
+    },
+    {
+      "expected": [
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "rapid",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "quick"
+            },
+            {
+              "canonical": "fast",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "swift"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "1"
+        },
+        {
+          "confirmedPairs": 0,
+          "decayedPairs": 1,
+          "entries": [
+            {
+              "canonical": "rapid",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "quick"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3dcccccd",
+              "observations": 1,
+              "source": "temporal",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "2"
+        },
+        {
+          "confirmedPairs": 1,
+          "decayedPairs": 0,
+          "entries": [
+            {
+              "canonical": "rapid",
+              "confidence": "3f4ccccd",
+              "observations": 1,
+              "source": "seed",
+              "token": "quick"
+            },
+            {
+              "canonical": "small",
+              "confidence": "3e800000",
+              "observations": 2,
+              "source": "temporal",
+              "token": "tiny"
+            }
+          ],
+          "newPairs": 1,
+          "totalActive": 1,
+          "totalCycles": "3"
+        }
+      ],
+      "input": {
+        "confidenceBoost": "3e19999a",
+        "confidenceDecay": "3f6b851f",
+        "maxLearnedPairs": 2,
+        "minConfidence": "3e99999a",
+        "seeds": [{ "canonical": "rapid", "token": "quick" }],
+        "steps": [
+          [{ "canonical": "fast", "token": "swift" }],
+          [{ "canonical": "small", "token": "tiny" }],
+          [
+            { "canonical": "small", "token": "tiny" },
+            { "canonical": "fast", "token": "swift" }
+          ]
+        ]
+      },
+      "name": "eviction-with-seed"
+    }
+  ],
+  "diagnostics": [
+    {
+      "issue": "UP-125",
+      "sample": {
+        "expected": [
+          {
+            "confirmedPairs": 0,
+            "decayedPairs": 0,
+            "entries": [
+              {
+                "canonical": "rapid",
+                "confidence": "3f4ccccd",
+                "observations": 1,
+                "source": "seed",
+                "token": "quick"
+              },
+              {
+                "canonical": "small",
+                "confidence": "3f4ccccd",
+                "observations": 1,
+                "source": "seed",
+                "token": "tiny"
+              }
+            ],
+            "newPairs": 0,
+            "totalActive": 2,
+            "totalCycles": "1"
+          },
+          {
+            "confirmedPairs": 0,
+            "decayedPairs": 0,
+            "entries": [
+              {
+                "canonical": "rapid",
+                "confidence": "3f4ccccd",
+                "observations": 1,
+                "source": "seed",
+                "token": "quick"
+              },
+              {
+                "canonical": "small",
+                "confidence": "3f4ccccd",
+                "observations": 1,
+                "source": "seed",
+                "token": "tiny"
+              }
+            ],
+            "newPairs": 1,
+            "totalActive": 2,
+            "totalCycles": "2"
+          },
+          {
+            "confirmedPairs": 0,
+            "decayedPairs": 0,
+            "entries": [
+              {
+                "canonical": "rapid",
+                "confidence": "3f4ccccd",
+                "observations": 1,
+                "source": "seed",
+                "token": "quick"
+              },
+              {
+                "canonical": "small",
+                "confidence": "3f4ccccd",
+                "observations": 1,
+                "source": "seed",
+                "token": "tiny"
+              }
+            ],
+            "newPairs": 0,
+            "totalActive": 2,
+            "totalCycles": "3"
+          }
+        ],
+        "input": {
+          "confidenceBoost": "3e19999a",
+          "confidenceDecay": "3f6b851f",
+          "maxLearnedPairs": 0,
+          "minConfidence": "3e99999a",
+          "seeds": [
+            { "canonical": "rapid", "token": "quick" },
+            { "canonical": "small", "token": "tiny" }
+          ],
+          "steps": [[], [{ "canonical": "fast", "token": "swift" }], []]
+        },
+        "name": "seeds-exceed-capacity"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/learner.rs:L787-L875",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

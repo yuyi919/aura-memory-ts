@@ -1046,3 +1046,35 @@
 - [learner.rs:L705-L708](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L705-L708) 取两个无序集合的差。[learner.rs:L747-L780](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L747-L780) 每个词只保留严格更高的分数，首个并列项占位。
 - [重放脚本](../../scripts/fixtures/learning-gap-issues.rs) 对 `alpha beta` 和 `gamma` 仅用一条时间链，最低支持数 1。两批各 64 次，`gamma` 分别有 34、37 次被映射到 `alpha`，其余映射到 `beta`。次数只输出到标准错误。
 - [ADR 0076](../adr/0076-learning-gap-evidence.md) 最高分对应不同目标时返回有序备选和证据，排除出无冲突候选列表。同词同目标重复出现时保留最先检查的最高分证据。
+
+## UP-131
+
+### 不同目标也会为原有词义增加置信度
+
+- [learner.rs:L793-L815](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L793-L815) 只以 token 找已有条目并增加观察次数及置信度，未核对 canonical。[learner.rs:L832-L846](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L832-L846) 也按 token 跳过衰减。
+- [冲突重放](../../fixtures/golden/phase-4/learning-cycle-issues.json) 先让 `gamma` 指向 `alpha`，随后两次有证据指向 `beta`。旧目标没有再出现，却从 f32 的 0.1 升至 0.25 和 0.4，越过 0.3 启用门槛。手工种子也受影响。
+- [ADR 0077](../adr/0077-approved-learning-cycle.md) 对比键和目标，冲突单独返回。即使批准冲突候选也不加分、不替换。原有普通项继续按未确认处理。
+
+## UP-132
+
+### 确认同义词会使手工种子失去保护
+
+- [learner.rs:L797-L812](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L797-L812) 把不同来源合为 `MultiSource`，覆盖 `Seed`。[learner.rs:L832-L868](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L832-L868) 用来源来判断衰减和回收豁免，导致受保护条目变为可删除。
+- [种子实验](../../fixtures/golden/phase-4/learning-cycle-issues.json) 中同一词对得到一次相同目标的时间链确认，种子置信度变为 `3f733334`。此后空周期第 14 次已不活跃，第 36 次被删除。
+- [ADR 0077](../adr/0077-approved-learning-cycle.md) 手工种子同目标审批只记在 `protectedSeeds`，原始来源、强度、计数和时间全部不动。
+
+## UP-133
+
+### 启用阈值被注释写成了保存阈值
+
+- [learner.rs:L62-L63](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L62-L63) 将 `min_confidence` 描述为最低持久化分数。实际 [learner.rs:L815-L845](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L815-L845) 接受低分新项，仅对未确认项在衰减后按 0.05 清除。[learner.rs:L523-L541](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L523-L541) 保存词表，[learner.rs:L202-L227](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L202-L227) 以此配置筛选启用项。
+- [落盘读回](../../fixtures/golden/phase-4/learning-cycle-issues.json) 默认阈值 0.3 时能恢复置信度 `3dcccccd` 的未启用新项，报告 active 为 0。
+- [ADR 0077](../adr/0077-approved-learning-cycle.md) 保留实际累积语义，明确区分快照内容与投影门槛。需要彻底去除未批准证据时应避免写入快照。
+
+## UP-134
+
+### 同置信度的词表裁剪结果取决于哈希表顺序
+
+- [learner.rs:L854-L868](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/learner.rs#L854-L868) 只按置信度排序，未给来源为非种子的并列键指定次序，裁剪沿用无序表迭代先后。
+- [重放脚本](../../scripts/fixtures/learning-cycle-issues.rs) 同时产生 `bravo → alpha` 和 `delta → charlie`，置信度均为 f32 的 0.1，容量为 1。1 和 4 线程的两批 64 次重放分别有 33、27 次留下 `bravo`，其余留下 `delta`。频数只输出到标准错误。
+- [ADR 0077](../adr/0077-approved-learning-cycle.md) 并列时先保留旧项，再优先保留 UTF-8 字节序较小的键。种子从不参与淘汰。

@@ -146,6 +146,12 @@ export type {
 } from "./generated/memory.ts"
 export { cortexSignature } from "./cortex-signature.ts"
 export { ActiveCortex } from "./cortex.ts"
+export { previewLearningCycle } from "./learning-cycle.ts"
+export type {
+  LearningReview,
+  LearningDisagreement,
+  LearningCyclePreview,
+} from "./generated/memory.ts"
 export { previewLearningCandidates } from "./learning-gaps.ts"
 export type {
   LearningHeader,

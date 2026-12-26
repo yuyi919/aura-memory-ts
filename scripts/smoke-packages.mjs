@@ -250,6 +250,13 @@ try {
     assert.equal(candidateReport.candidates[0].source,"multi_source")
     assert.equal(candidateReport.candidates[0].evidence.support,3)
     assert.throws(()=>previewLearningCandidates({namespace:"elsewhere",at:3,headers:learningRows}))
+    import {previewLearningCycle} from ${memory}
+    const learningState=new LearnedCanonicalMap({namespace:"lab"}).snapshot("lab")
+    const reviewResult=previewLearningCycle({namespace:"lab",at:3,headers:learningRows},learningState,{namespace:"lab",at:3,approved:[],previousCycles:"0"})
+    assert.equal(reviewResult.newPairs,0)
+    assert.equal(reviewResult.next.totalCycles,"1")
+    assert.equal(reviewResult.discovery.candidates.length,1)
+    assert.throws(()=>previewLearningCycle({namespace:"lab",at:3,headers:learningRows},reviewResult.next,{namespace:"lab",at:3,approved:candidateReport.candidates,previousCycles:"0"}))
     assert.equal("consolidateMaintenance" in (await import(${memory})),false)
     const {salience: ignoredSalience,...missingSalience}=archivalRow.graph
     assert.throws(()=>previewMaintenanceArchival({...archival,records:[{...closed,row:{...archivalRow,graph:missingSalience}}]}),/explicit archival salience/)
@@ -760,6 +767,14 @@ try {
     const impossibleEvidence:LearningCandidate["source"]="seed"
     // @ts-expect-error pass explicit time for the observations
     previewLearningCandidates({namespace:"lab",headers:[learningRow]})
+    import {previewLearningCycle,type LearningReview,type LearningCyclePreview,type LearningDisagreement} from ${memory}
+    const learningReview:LearningReview={namespace:"lab",at:3,previousCycles:learnedCopy.totalCycles,approved:[]}
+    const learningResult:LearningCyclePreview=previewLearningCycle(learningWindow,learnedCopy,learningReview)
+    const stalePair:LearningDisagreement|undefined=learningResult.conflicts[0]
+    // @ts-expect-error an explicit approval list is required, even when empty
+    previewLearningCycle(learningWindow,learnedCopy,{namespace:"lab",at:3,previousCycles:"0"})
+    // @ts-expect-error the candidate snapshot is immutable
+    learningResult.next.totalCycles="2"
     import {discoverCrossConnections,type ConnectionWindow,type IndirectConnection} from ${memory}
     const crossInput:ConnectionWindow={namespace:"lab",records:currentGraph.records,limit:3}
     const leads:readonly IndirectConnection[]=discoverCrossConnections(crossInput)
@@ -1339,6 +1354,9 @@ try {
       const learningRows=["credit","debit"].map((content,i)=>({record:{id:String(i),namespace:"lab",content},timestamp:i,dna:"one",sdrIndices:[i],nextId:null}))
       const candidateReport=previewLearningCandidates({namespace:"lab",at:3,headers:learningRows})
       if(candidateReport.candidates[0]?.evidence.support!==2)throw new Error("bad learning evidence")
+      import {previewLearningCycle} from ${memory}
+      const cycleCheck=previewLearningCycle({namespace:"lab",at:6,headers:learningRows},learnedMap.snapshot("lab"),{namespace:"lab",at:6,previousCycles:"0",approved:[]})
+      if(cycleCheck.next.totalCycles!=="1"||cycleCheck.totalActive!==2||cycleCheck.newPairs!==0)throw new Error("bad learning review")
       import {discoverCrossConnections} from ${memory}
       if(discoverCrossConnections({namespace:"lab",records:[]}).length)throw new Error("bad indirect connection")
       import {groupMaintenanceClaims} from ${memory}
