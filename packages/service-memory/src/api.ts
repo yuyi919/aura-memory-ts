@@ -80,6 +80,34 @@ export function memoryWriteStamp(
   return program.memoryWriteStamp(namespace, id)
 }
 
+// @aura-source src/aura.rs:L11081-L11133
+/** Apply one trusted vote to an existing record. Missing keys return false. */
+export function recordFeedback(
+  namespace: string,
+  id: string,
+  useful: boolean,
+): Effect.Effect<boolean, InputError | program.StorageError, program.AuraFeedback> {
+  if (!validKey(namespace, id) || typeof useful !== "boolean")
+    return Effect.fail(new InputError({ reason: "Expected a namespace, id and boolean feedback" }))
+  return program.recordFeedback(namespace, id, useful)
+}
+
+// @aura-source src/aura.rs:L11100-L11105
+// @aura-source src/aura.rs:L11135-L11153
+/** Feedback counts and the last feedback timestamp in decimal Unix seconds. */
+export function memoryFeedback(
+  namespace: string,
+  id: string,
+): Effect.Effect<
+  Option.Option<program.MemoryFeedback>,
+  InputError | program.StorageError,
+  program.AuraFeedback
+> {
+  if (!validKey(namespace, id))
+    return Effect.fail(new InputError({ reason: "Expected a namespace and id" }))
+  return program.memoryFeedback(namespace, id)
+}
+
 // @aura-source src/aura.rs:L3165-L3198
 export function memoryActivity(
   namespace: string,

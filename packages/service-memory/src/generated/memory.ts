@@ -68,6 +68,14 @@ export const MemoryActivity = Schema.Struct({
 });
 export type MemoryActivity = typeof MemoryActivity.Type;
 
+export const MemoryFeedback = Schema.Struct({
+  positive: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(4294967295)),
+  negative: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(4294967295)),
+  net: Schema.Int.check(Schema.isGreaterThanOrEqualTo(-2147483648)).check(Schema.isLessThanOrEqualTo(2147483647)),
+  last: Schema.Union([Schema.String, Schema.Null]),
+});
+export type MemoryFeedback = typeof MemoryFeedback.Type;
+
 export const MemoryDynamicsInput = Schema.Struct({
   level: Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)).check(Schema.isLessThanOrEqualTo(4)),
   pinned: Schema.Boolean,
@@ -423,6 +431,14 @@ export class AuraProvenance extends Context.Service<
   }
 >()("AuraProvenance") {}
 
+export class AuraFeedback extends Context.Service<
+  AuraFeedback,
+  {
+    readonly submit: (arg0: string, arg1: string, arg2: boolean) => Effect.Effect<boolean, StorageError>;
+    readonly stats: (arg0: string, arg1: string) => Effect.Effect<Option.Option<MemoryFeedback>, StorageError>;
+  }
+>()("AuraFeedback") {}
+
 export class AuraTimeline extends Context.Service<
   AuraTimeline,
   {
@@ -511,6 +527,25 @@ export const cleanupStaleSessions = (): Effect.Effect<void, StorageError, AuraTi
   Effect.gen(function* () {
     const auraTimeline = yield* AuraTimeline;
     return yield* auraTimeline.cleanupStaleSessions();
+  });
+
+export const recordFeedback = (
+  scope: string,
+  id: string,
+  useful: boolean,
+): Effect.Effect<boolean, StorageError, AuraFeedback> =>
+  Effect.gen(function* () {
+    const auraFeedback = yield* AuraFeedback;
+    return yield* auraFeedback.submit(scope, id, useful);
+  });
+
+export const memoryFeedback = (
+  scope: string,
+  id: string,
+): Effect.Effect<Option.Option<MemoryFeedback>, StorageError, AuraFeedback> =>
+  Effect.gen(function* () {
+    const auraFeedback = yield* AuraFeedback;
+    return yield* auraFeedback.stats(scope, id);
   });
 
 export const memoryActivity = (

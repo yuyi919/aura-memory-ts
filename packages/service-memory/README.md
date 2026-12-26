@@ -198,6 +198,38 @@ try {
 
 默认按 `family` 融合，开启关系扩散和信任，最低强度为 0.1。`recall` 与 `contextCapsule` 在此装配上仍只读。召回按当前的同域统计量和关系权重计算，事后新增记录可能改变过去时点的分数。命名空间的访问控制由宿主负责。排名后、激活前可以取消。即使单独运行 `recallAt`，在状态已发布、结果尚未送达时仍可能收到中断，已完成的激活不会回滚。重试前可检查 `memoryActivity`。并发时计数无法唯一标识某次调用，避免盲目重试。释放实例后无历史恢复。详见 [ADR 0016](../../docs/adr/0016-temporal-recall.md)。
 
+## 反馈怎样改变下一次召回
+
+复用同一个 `makeTemporalMemory` 实例。宿主先校验当前调用者对该域和记录的反馈权限。`recordFeedback` 立即调整强度，`memoryFeedback` 读取正负计数、有符号净分和最后一次反馈时间。下面的负反馈会阻止下次激活加强该记录。
+
+```ts
+import { Effect, Layer, Option } from "effect"
+import {
+  DefaultNoopLlmLayer,
+  makeTemporalMemory,
+  memoryActivity,
+  memoryFeedback,
+  recallAt,
+  recordFeedback,
+  remember,
+} from "@aura-memory/service-memory"
+
+const program = Effect.gen(function* () {
+  yield* remember({ namespace: "lab", id: "m1", content: "ledger" })
+  yield* recordFeedback("lab", "m1", false)
+  const before = Option.getOrThrow(yield* memoryActivity("lab", "m1"))
+  yield* recallAt({ namespace: "lab", query: "ledger", at: before.createdAt, limit: 1 })
+  const after = Option.getOrThrow(yield* memoryActivity("lab", "m1"))
+  console.log(after.strength === before.strength, after.activationCount) // true, 1
+  console.log(Option.getOrThrow(yield* memoryFeedback("lab", "m1")).net) // -1
+})
+await Effect.runPromise(
+  program.pipe(Effect.provide(makeTemporalMemory().pipe(Layer.provide(DefaultNoopLlmLayer)))),
+)
+```
+
+投票本身不激活。负反馈占优时，即使记忆仍能命中，激活也只更新时间、次数、速度与关联。平票后恢复增强。缺失记录的反馈写入返回 `false`，读取返回 `None`。已有记录初始计数为零，`last` 由 `null` 更新为带三位小数的 Unix 秒字符串。重复提交会累计，释放实例后丢失。详见 [ADR 0026](../../docs/adr/0026-temporal-feedback.md)。
+
 ## 跨查询强化关联
 
 在同一时态实例内，用宿主分配的键绑定 `makeRecallSession`。`recallAt` 与 `recallProvenanceRanked` 将激活的前十条加入会话。来源重排不改变成员。普通查询和只读回看不加入会话。下面两条记录分别命中，结束时形成一对关联。

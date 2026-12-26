@@ -1,0 +1,901 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "initial": {
+          "activity": {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "createdAt": 0.0,
+            "lastActivated": 0.0,
+            "strength": 0.25
+          },
+          "feedback": {
+            "last": null,
+            "negative": 0,
+            "net": 0,
+            "positive": 0
+          }
+        },
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.25
+            },
+            "feedback": {
+              "last": null,
+              "negative": 0,
+              "net": 0,
+              "positive": 0
+            },
+            "result": [0.10624999552965164]
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.09999999403953552
+            },
+            "feedback": {
+              "last": "0.062",
+              "negative": 1,
+              "net": -1,
+              "positive": 0
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.09999999403953552
+            },
+            "feedback": {
+              "last": "0.062",
+              "negative": 1,
+              "net": -1,
+              "positive": 0
+            },
+            "result": []
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.09999999403953552
+            },
+            "feedback": {
+              "last": "0.062",
+              "negative": 1,
+              "net": -1,
+              "positive": 0
+            },
+            "result": []
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.19999998807907104
+            },
+            "feedback": {
+              "last": "0.188",
+              "negative": 1,
+              "net": 0,
+              "positive": 1
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 0.0,
+              "lastActivated": 0.188,
+              "strength": 0.3999999761581421
+            },
+            "feedback": {
+              "last": "0.188",
+              "negative": 1,
+              "net": 0,
+              "positive": 1
+            },
+            "result": [0.08499999344348907]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "steps": [
+          {
+            "action": "asOf",
+            "ms": 0.0
+          },
+          {
+            "action": "negative",
+            "ms": 62.5
+          },
+          {
+            "action": "asOf",
+            "ms": 63.0
+          },
+          {
+            "action": "at",
+            "ms": 64.0
+          },
+          {
+            "action": "positive",
+            "ms": 187.5
+          },
+          {
+            "action": "at",
+            "ms": 188.0
+          }
+        ],
+        "strength": 0.25
+      },
+      "name": "negative just below minimum"
+    },
+    {
+      "expected": {
+        "initial": {
+          "activity": {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "createdAt": 0.0,
+            "lastActivated": 0.0,
+            "strength": 0.2500000298023224
+          },
+          "feedback": {
+            "last": null,
+            "negative": 0,
+            "net": 0,
+            "positive": 0
+          }
+        },
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.2500000298023224
+            },
+            "feedback": {
+              "last": null,
+              "negative": 0,
+              "net": 0,
+              "positive": 0
+            },
+            "result": [0.10625000298023224]
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.10000002384185791
+            },
+            "feedback": {
+              "last": "0.062",
+              "negative": 1,
+              "net": -1,
+              "positive": 0
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.10000002384185791
+            },
+            "feedback": {
+              "last": "0.062",
+              "negative": 1,
+              "net": -1,
+              "positive": 0
+            },
+            "result": [0.04250000789761543]
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 0.0,
+              "lastActivated": 0.064,
+              "strength": 0.10000002384185791
+            },
+            "feedback": {
+              "last": "0.062",
+              "negative": 1,
+              "net": -1,
+              "positive": 0
+            },
+            "result": [0.04250000789761543]
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 0.0,
+              "lastActivated": 0.064,
+              "strength": 0.20000001788139343
+            },
+            "feedback": {
+              "last": "0.188",
+              "negative": 1,
+              "net": 0,
+              "positive": 1
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 51.000003814697266,
+              "createdAt": 0.0,
+              "lastActivated": 0.188,
+              "strength": 0.40000003576278687
+            },
+            "feedback": {
+              "last": "0.188",
+              "negative": 1,
+              "net": 0,
+              "positive": 1
+            },
+            "result": [0.08500000089406967]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "steps": [
+          {
+            "action": "asOf",
+            "ms": 0.0
+          },
+          {
+            "action": "negative",
+            "ms": 62.5
+          },
+          {
+            "action": "asOf",
+            "ms": 63.0
+          },
+          {
+            "action": "at",
+            "ms": 64.0
+          },
+          {
+            "action": "positive",
+            "ms": 187.5
+          },
+          {
+            "action": "at",
+            "ms": 188.0
+          }
+        ],
+        "strength": 0.2500000298023224
+      },
+      "name": "negative just above minimum"
+    },
+    {
+      "expected": {
+        "initial": {
+          "activity": {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "createdAt": 0.0,
+            "lastActivated": 0.0,
+            "strength": 0.5
+          },
+          "feedback": {
+            "last": null,
+            "negative": 0,
+            "net": 0,
+            "positive": 0
+          }
+        },
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.3499999940395355
+            },
+            "feedback": {
+              "last": "1.118",
+              "negative": 1,
+              "net": -1,
+              "positive": 0
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.3499999940395355
+            },
+            "feedback": {
+              "last": "1.118",
+              "negative": 1,
+              "net": -1,
+              "positive": 0
+            },
+            "result": [0.14874999225139618]
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 0.0,
+              "lastActivated": 1.347,
+              "strength": 0.3499999940395355
+            },
+            "feedback": {
+              "last": "1.118",
+              "negative": 1,
+              "net": -1,
+              "positive": 0
+            },
+            "result": [0.14874999225139618]
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 21.30000114440918,
+              "createdAt": 0.0,
+              "lastActivated": 86401.347,
+              "strength": 0.3499999940395355
+            },
+            "feedback": {
+              "last": "1.118",
+              "negative": 1,
+              "net": -1,
+              "positive": 0
+            },
+            "result": [0.14874999225139618]
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 21.30000114440918,
+              "createdAt": 0.0,
+              "lastActivated": 86401.347,
+              "strength": 0.44999998807907104
+            },
+            "feedback": {
+              "last": "86401.348",
+              "negative": 1,
+              "net": 0,
+              "positive": 1
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 21.30000114440918,
+              "createdAt": 0.0,
+              "lastActivated": 86401.347,
+              "strength": 0.44999998807907104
+            },
+            "feedback": {
+              "last": "86401.348",
+              "negative": 1,
+              "net": 0,
+              "positive": 1
+            },
+            "result": [0.19124998152256012]
+          },
+          {
+            "activity": {
+              "activationCount": 3,
+              "activationVelocity": 15.210000991821289,
+              "createdAt": 0.0,
+              "lastActivated": 172801.347,
+              "strength": 0.6499999761581421
+            },
+            "feedback": {
+              "last": "86401.348",
+              "negative": 1,
+              "net": 0,
+              "positive": 1
+            },
+            "result": [0.19124998152256012]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "steps": [
+          {
+            "action": "negative",
+            "ms": 1118.0
+          },
+          {
+            "action": "asOf",
+            "ms": 1128.0
+          },
+          {
+            "action": "at",
+            "ms": 1347.0
+          },
+          {
+            "action": "at",
+            "ms": 86401347.0
+          },
+          {
+            "action": "positive",
+            "ms": 86401348.0
+          },
+          {
+            "action": "asOf",
+            "ms": 86401349.0
+          },
+          {
+            "action": "at",
+            "ms": 172801347.0
+          }
+        ],
+        "strength": 0.5
+      },
+      "name": "suppressed activations and recovery at a tie"
+    },
+    {
+      "expected": {
+        "initial": {
+          "activity": {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "createdAt": 0.0,
+            "lastActivated": 0.0,
+            "strength": 0.125
+          },
+          "feedback": {
+            "last": null,
+            "negative": 0,
+            "net": 0,
+            "positive": 0
+          }
+        },
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.0
+            },
+            "feedback": {
+              "last": "0.000",
+              "negative": 1,
+              "net": -1,
+              "positive": 0
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.0
+            },
+            "feedback": {
+              "last": "0.001",
+              "negative": 2,
+              "net": -2,
+              "positive": 0
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.0
+            },
+            "feedback": {
+              "last": "0.001",
+              "negative": 2,
+              "net": -2,
+              "positive": 0
+            },
+            "result": []
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.10000000149011612
+            },
+            "feedback": {
+              "last": "0.003",
+              "negative": 2,
+              "net": -1,
+              "positive": 1
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 0.0,
+              "lastActivated": 0.004,
+              "strength": 0.10000000149011612
+            },
+            "feedback": {
+              "last": "0.003",
+              "negative": 2,
+              "net": -1,
+              "positive": 1
+            },
+            "result": [0.042500000447034836]
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 0.0,
+              "lastActivated": 0.004,
+              "strength": 0.20000000298023224
+            },
+            "feedback": {
+              "last": "0.005",
+              "negative": 2,
+              "net": 0,
+              "positive": 2
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 51.000003814697266,
+              "createdAt": 0.0,
+              "lastActivated": 0.006,
+              "strength": 0.4000000059604645
+            },
+            "feedback": {
+              "last": "0.005",
+              "negative": 2,
+              "net": 0,
+              "positive": 2
+            },
+            "result": [0.08500000089406967]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "steps": [
+          {
+            "action": "negative",
+            "ms": 0.0
+          },
+          {
+            "action": "negative",
+            "ms": 1.0
+          },
+          {
+            "action": "at",
+            "ms": 2.0
+          },
+          {
+            "action": "positive",
+            "ms": 3.0
+          },
+          {
+            "action": "at",
+            "ms": 4.0
+          },
+          {
+            "action": "positive",
+            "ms": 5.0
+          },
+          {
+            "action": "at",
+            "ms": 6.0
+          }
+        ],
+        "strength": 0.125
+      },
+      "name": "lower clamp and return at the minimum"
+    },
+    {
+      "expected": {
+        "initial": {
+          "activity": {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "createdAt": 0.0,
+            "lastActivated": 0.0,
+            "strength": 0.875
+          },
+          "feedback": {
+            "last": null,
+            "negative": 0,
+            "net": 0,
+            "positive": 0
+          }
+        },
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.9750000238418579
+            },
+            "feedback": {
+              "last": "1.000",
+              "negative": 0,
+              "net": 1,
+              "positive": 1
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 1.0
+            },
+            "feedback": {
+              "last": "1.000",
+              "negative": 0,
+              "net": 2,
+              "positive": 2
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 1.0
+            },
+            "feedback": {
+              "last": "1.000",
+              "negative": 0,
+              "net": 3,
+              "positive": 3
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 0,
+              "activationVelocity": 0.0,
+              "createdAt": 0.0,
+              "lastActivated": 0.0,
+              "strength": 0.8500000238418579
+            },
+            "feedback": {
+              "last": "1.001",
+              "negative": 1,
+              "net": 2,
+              "positive": 3
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 30.000001907348633,
+              "createdAt": 0.0,
+              "lastActivated": 1.002,
+              "strength": 1.0
+            },
+            "feedback": {
+              "last": "1.001",
+              "negative": 1,
+              "net": 2,
+              "positive": 3
+            },
+            "result": [0.36124998331069946]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "steps": [
+          {
+            "action": "positive",
+            "ms": 999.5
+          },
+          {
+            "action": "positive",
+            "ms": 1000.0
+          },
+          {
+            "action": "positive",
+            "ms": 1000.0
+          },
+          {
+            "action": "negative",
+            "ms": 1001.0
+          },
+          {
+            "action": "at",
+            "ms": 1002.0
+          }
+        ],
+        "strength": 0.875
+      },
+      "name": "upper clamp and negative vote with positive balance"
+    },
+    {
+      "expected": {
+        "initial": {
+          "activity": {
+            "activationCount": 0,
+            "activationVelocity": 0.0,
+            "createdAt": 0.0,
+            "lastActivated": 0.0,
+            "strength": 0.5
+          },
+          "feedback": {
+            "last": null,
+            "negative": 0,
+            "net": 0,
+            "positive": 0
+          }
+        },
+        "steps": [
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 0.000015247059309331235,
+              "createdAt": 0.0,
+              "lastActivated": 1700000000.118,
+              "strength": 0.699999988079071
+            },
+            "feedback": {
+              "last": null,
+              "negative": 0,
+              "net": 0,
+              "positive": 0
+            },
+            "result": [0.21249999105930328]
+          },
+          {
+            "activity": {
+              "activationCount": 1,
+              "activationVelocity": 0.000015247059309331235,
+              "createdAt": 0.0,
+              "lastActivated": 1700000000.118,
+              "strength": 0.5499999523162842
+            },
+            "feedback": {
+              "last": "1700000000.119",
+              "negative": 1,
+              "net": -1,
+              "positive": 0
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 30.00001335144043,
+              "createdAt": 0.0,
+              "lastActivated": 1.9100000000000001,
+              "strength": 0.5499999523162842
+            },
+            "feedback": {
+              "last": "1700000000.119",
+              "negative": 1,
+              "net": -1,
+              "positive": 0
+            },
+            "result": [0.23374995589256287]
+          },
+          {
+            "activity": {
+              "activationCount": 2,
+              "activationVelocity": 30.00001335144043,
+              "createdAt": 0.0,
+              "lastActivated": 1.9100000000000001,
+              "strength": 0.6499999761581421
+            },
+            "feedback": {
+              "last": "1.118",
+              "negative": 1,
+              "net": 0,
+              "positive": 1
+            },
+            "result": true
+          },
+          {
+            "activity": {
+              "activationCount": 3,
+              "activationVelocity": 51.0000114440918,
+              "createdAt": 0.0,
+              "lastActivated": 1.1179999999999999,
+              "strength": 0.8499999642372131
+            },
+            "feedback": {
+              "last": "1.118",
+              "negative": 1,
+              "net": 0,
+              "positive": 1
+            },
+            "result": [0.2762499749660492]
+          }
+        ]
+      },
+      "input": {
+        "content": "quartz",
+        "namespace": "lab",
+        "steps": [
+          {
+            "action": "at",
+            "ms": 1700000000118.0
+          },
+          {
+            "action": "negative",
+            "ms": 1700000000119.0
+          },
+          {
+            "action": "at",
+            "ms": 1910.0
+          },
+          {
+            "action": "positive",
+            "ms": 1118.0
+          },
+          {
+            "action": "at",
+            "ms": 1118.0
+          }
+        ],
+        "strength": 0.5
+      },
+      "name": "clock reversal after activation"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/aura.rs:L11081-L11153",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

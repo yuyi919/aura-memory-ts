@@ -537,3 +537,37 @@ RS
 run_decay > "$work/full.json"
 cmp "$work/1.json" "$work/full.json"
 ```
+
+## Phase 3 反馈与激活
+
+[反馈生成器](feedback.rs)先调用 `store_temporal` 和 `update`，再交错调用 `feedback`、`feedback_stats`、`recall_at` 和 `recall_as_of`。输入为毫秒数，临时归档的[测试时钟](clocks/mod.rs)改用微秒以支持 62.5 和 187.5 毫秒。除时钟来源外使用固定提交原始代码。`last` 来自 `feedback_last` 元数据。每步读取真实强度、速度、次数、时间和反馈统计，查询步另比较完整分数列表。固定单域单条记录、关闭图扩展和额外时效加分。跨域隔离和双记录共召回另由 TS 边界测试覆盖。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+sed 's/Duration::from_millis/Duration::from_micros/' scripts/fixtures/clocks/mod.rs > "$work/src/clocks.rs"
+printf '\npub mod clocks;\n' >> "$work/src/lib.rs"
+for file in record consequence recall; do
+  path="$work/src/$file.rs"
+  sed 's/^use std::time::{SystemTime, UNIX_EPOCH};$/use crate::clocks::SystemTime; use std::time::UNIX_EPOCH;/' "$path" > "$path.new"
+  grep -q '^use crate::clocks::SystemTime;' "$path.new"
+  mv "$path.new" "$path"
+done
+path="$work/src/aura.rs"
+sed '11100s/std::time::SystemTime::now()/crate::clocks::SystemTime::now()/' "$path" > "$path.new"
+sed -n '11100p' "$path.new" | grep -F 'crate::clocks::SystemTime::now()'
+mv "$path.new" "$path"
+cp scripts/fixtures/feedback.rs "$work/examples/"
+for run in 1 2; do
+  CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+    --frozen --locked --no-default-features --example feedback \
+    > "$work/$run.json" 2> "$work/$run.log" || { cat "$work/$run.log"; exit 1; }
+  if grep -F 'failed to close on drop' "$work/$run.log"; then exit 1; fi
+done
+cmp "$work/1.json" "$work/2.json"
+fixture=fixtures/golden/phase-3/feedback.json
+pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/1.json" > "$work/formatted.json"
+cmp "$work/formatted.json" "$fixture"
+```

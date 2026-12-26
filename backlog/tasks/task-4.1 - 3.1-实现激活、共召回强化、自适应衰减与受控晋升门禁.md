@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:56Z'
-updated_date: '2026-12-26T06:53:53Z'
+updated_date: '2026-12-26T07:05:21Z'
 labels:
   - phase-3
   - decay
@@ -28,6 +28,7 @@ documentation:
     Aura-Memory-Pure-TS-Rewrite-Roadmap-and-Source-Position-Manifest.md
   - docs/adr/0024-record-dynamics.md
   - docs/adr/0025-maintenance-decay.md
+  - docs/adr/0026-temporal-feedback.md
 parent_task_id: TASK-4
 priority: high
 ordinal: 18000
@@ -43,13 +44,13 @@ ordinal: 18000
 <!-- AC:BEGIN -->
 - [x] #1 严格拆分 apply_decay()（L361-L371）与 apply_route_state_decay()（L413-L424），维护循环默认调用 apply_route_state_decay()，禁止将两者公式混写
 - [x] #2 pinned、Identity 与 Refuted 伤疤记录衰减保留率严格为 1.0 且维护期不被归档删除（L112 保护）
-- [ ] #3 activate() 在 feedback_negative > feedback_positive 时不提升 strength（L348）；维护期删除 <0.05 或指向归档节点的边并将存活边乘以 0.99（L116-L129）
+- [x] #3 activate() 在 feedback_negative > feedback_positive 时不提升 strength（L348）；维护期删除 <0.05 或指向归档节点的边并将存活边乘以 0.99（L116-L129）
 - [x] #4 晋升至 Domain/Identity 时对 contradiction / conflict_mass>0 / volatility>=0.20 实施硬拦截；晋升至 Identity 额外校验 activation_count>=20 && strength>=0.9
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 补充时间推进模拟测试与晋升拦截边界测试
+- [x] #1 补充时间推进模拟测试与晋升拦截边界测试
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -66,4 +67,6 @@ ordinal: 18000
 TASK-4.5 已对齐两种独立的单步衰减及当前晋升门禁。Working 晋升不被冲突拦截，Domain、Identity 防线及其原因顺序经相邻 f32 样本复核。批量维护、归档与边衰减验收仍开放。
 
 TASK-4.6 以固定 Rust 维护段和完整初始流程交叉验证批量路由衰减、生命保护、归档集合与边清理。AC3 边衰减已对齐，反馈部分将进一步通过时序 Layer 端到端复核。consolidation、gates、retention 还需专门验收。
+
+TASK-4.6 的维护边处理和 TASK-4.7 的反馈激活合并满足 AC3。TASK-4.5 晋升边界、时间推进及当前反馈测试覆盖 DoD。完整子任务仍待 consolidation、gates、retention 补齐。
 <!-- SECTION:NOTES:END -->
