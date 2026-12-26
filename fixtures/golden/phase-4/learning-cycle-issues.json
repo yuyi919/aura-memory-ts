@@ -1,0 +1,581 @@
+{
+  "cases": [
+    {
+      "expected": [
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 0,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "observations": 1,
+            "source": "Temporal"
+          },
+          "new": 1
+        },
+        {
+          "active": 0,
+          "confirmed": 1,
+          "decayed": 0,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3e800000",
+            "observations": 2,
+            "source": "Temporal"
+          },
+          "new": 0
+        },
+        {
+          "active": 1,
+          "confirmed": 1,
+          "decayed": 0,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3ecccccd",
+            "observations": 3,
+            "source": "Temporal"
+          },
+          "new": 0
+        }
+      ],
+      "input": { "seed": false, "targets": ["alpha", "beta", "beta"] },
+      "issue": "UP-131",
+      "name": "opposing confirmations"
+    },
+    {
+      "expected": [
+        {
+          "active": 1,
+          "confirmed": 1,
+          "decayed": 0,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3f733334",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 1,
+          "confirmed": 1,
+          "decayed": 0,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3f800000",
+            "observations": 3,
+            "source": "MultiSource"
+          },
+          "new": 0
+        }
+      ],
+      "input": { "seed": true, "targets": ["beta", "beta"] },
+      "issue": "UP-131",
+      "name": "opposing a seed"
+    },
+    {
+      "expected": [
+        {
+          "active": 1,
+          "confirmed": 1,
+          "decayed": 0,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3f733334",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 1,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3f5fbe78",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 1,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3f4dd831",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 1,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3f3d607f",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 1,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3f2e3a0f",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 1,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3f2049e5",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 1,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3f13772f",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 1,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3f07ab17",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 1,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3ef9a135",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 1,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3ee5a8cb",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 1,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3ed3495f",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 1,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3ec26239",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 1,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3eb2d53f",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 1,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3ea486bf",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3e975d3f",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3e8b414f",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3e801d5d",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3e6bbb26",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3e58df61",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3e4785d4",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3e378f9a",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3e28e046",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3e1b5db1",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3e0eefcc",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3e038074",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3df1f698",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3dde9b30",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3dcccc37",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3dbc69f5",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3dad573e",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3d9f7939",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3d92b735",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3d86fa79",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3d785c3b",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3d647dd0",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 1,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3d52364f",
+            "observations": 2,
+            "source": "MultiSource"
+          },
+          "new": 0
+        },
+        { "active": 0, "confirmed": 0, "decayed": 1, "item": null, "new": 0 }
+      ],
+      "input": {
+        "seed": true,
+        "targets": [
+          "alpha",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "issue": "UP-132",
+      "name": "seed changed then expired"
+    },
+    {
+      "expected": [
+        {
+          "active": 0,
+          "confirmed": 0,
+          "decayed": 0,
+          "item": {
+            "canonical": "alpha",
+            "confidence": "3dcccccd",
+            "observations": 1,
+            "source": "Temporal"
+          },
+          "new": 1
+        }
+      ],
+      "input": { "seed": false, "targets": ["alpha"] },
+      "issue": "UP-133",
+      "name": "below persistence threshold"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/learner.rs:L787-L875",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

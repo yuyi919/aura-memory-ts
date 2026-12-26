@@ -1214,3 +1214,9 @@ function inspect(window: PostDiscoveryWindow) {
 `previewLearningCandidates({ namespace, at, headers })` 接受已授权的单域头快照。每个头提供 `record`、分组 `dna`、Unix 秒 `timestamp`、`nextId`（无则 `null`）和严格升序、不重复的 u16 `sdrIndices`。宿主保证记录、分组、链路和编码来自同一版本。未来或不在有效期的记录不参与。空编码只可参与词频和共现。
 
 `cooccurrencePairs` 和 `gapsFound` 是整个可见窗口的统计。`inspected` 只含前 500 个缺口。每个候选都含原始记录 ID、三种支持信号和 SDR 相似度。最高分同词异目标进入 `ambiguous`，其余进入 `candidates`。结果冻结，候选代表共现证据，仍需审核。此调用不会写入 `LearnedCanonicalMap`、修改默认召回或访问存储。参数、计算成本与已知局限见 [ADR 0076](../../docs/adr/0076-learning-gap-evidence.md)。
+
+### 审批后预览学习周期
+
+使用 `previewLearningCycle(window, previous, review)`。初始 `previous` 可由 `new LearnedCanonicalMap({ namespace }).snapshot(namespace)` 建立。`review` 传同域、同一 Unix 秒 `at`、`previousCycles: previous.totalCycles` 和经授权者逐条审查的完整 `approved` 候选数组。候选来自 `previewLearningCandidates(window)`。不要自动批准整批。即使审批列表为空，提交此周期仍会让已有非种子项衰减。只想查看时直接调用候选预览。
+
+函数按同一窗口重算证据，截断、歧义审批、重复审批或计数过期都会拒绝。`conflicts` 列出与已有映射目标不同的建议，`protectedSeeds` 列出获准但未改写的手动种子。`next` 是新的冻结快照，含低于启用门槛的已批准项。`totalActive` 只计达到门槛者。确认业务条件后，宿主自行以相同配置恢复下一状态。授权、记录版本、事件去重、并发提交和撤销由宿主负责。不会自动改写关联记录或切换检索。见 [ADR 0077](../../docs/adr/0077-approved-learning-cycle.md)。
