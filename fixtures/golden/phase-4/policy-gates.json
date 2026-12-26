@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "causalState": "Candidate",
+        "causeHex": null,
+        "confidenceHex": "3f800000",
+        "edges": 1,
+        "effectHex": null,
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "hints": 1,
+        "liftHex": "3ecccccd",
+        "negative": 0,
+        "policyHex": "3f403e70",
+        "positive": 2,
+        "recordHex": "3f800000",
+        "seeds": 1,
+        "stabilityHex": "3f000000",
+        "state": "Stable",
+        "strengthHex": "3f12fb88",
+        "temporalHex": "3f800000"
+      },
+      "input": {
+        "ids": ["c0", "e0"],
+        "mode": "ExplicitTrusted",
+        "sameTime": false,
+        "secondaryLink": false
+      },
+      "issue": "UP-055",
+      "name": "trusted-one"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "causalState": "Candidate",
+        "causeHex": "3f800000",
+        "confidenceHex": "3f800000",
+        "edges": 2,
+        "effectHex": "3f800000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "hints": 1,
+        "liftHex": "3ecccccd",
+        "negative": 0,
+        "policyHex": "3f30e1be",
+        "positive": 2,
+        "recordHex": "3f800000",
+        "seeds": 1,
+        "stabilityHex": "3f800000",
+        "state": "Candidate",
+        "strengthHex": "3f12fa02",
+        "temporalHex": "3f19999a"
+      },
+      "input": {
+        "ids": ["c0", "c1", "e0", "e1"],
+        "mode": "ExplicitTrusted",
+        "sameTime": true,
+        "secondaryLink": false
+      },
+      "issue": "UP-055",
+      "name": "trusted-weak"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "causalState": "Candidate",
+        "causeHex": "00000000",
+        "confidenceHex": "3eaaaaab",
+        "edges": 2,
+        "effectHex": null,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "hints": 1,
+        "liftHex": "3f19999a",
+        "negative": 0,
+        "policyHex": "3f1da39f",
+        "positive": 2,
+        "recordHex": "3eaaaaab",
+        "seeds": 1,
+        "stabilityHex": "3f000000",
+        "state": "Candidate",
+        "strengthHex": "3f2a0440",
+        "temporalHex": "3f800000"
+      },
+      "input": {
+        "ids": ["c0", "c1", "e0"],
+        "mode": "StrictRepeatedWindows",
+        "sameTime": false,
+        "secondaryLink": true
+      },
+      "issue": "UP-056",
+      "name": "zero-confidence"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/policy.rs:L286-L435",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

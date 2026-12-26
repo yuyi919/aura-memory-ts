@@ -995,3 +995,9 @@ const removed = topology.weakenEdge(right, shared, 0.5, 0.1) // 2 条有向边
 需要跨轮保留撤销时，为单个授权上下文创建 `new CausalHistory(namespace)`，重复调用 `history.discover(window, beliefs, mode, topology)`。用返回的模式作为目标调用 `history.invalidate(pattern, at, reason)` 或 `history.retract(pattern, at)`。`at` 是 Unix 秒。`history.active()` 列出未人工失效的引用，其中可能有被证据门槛拒绝的模式。`history.invalidations()` 返回含来源和原因的失效项。
 
 撤销后重新发现以取得最新报告。明确删除记录时调用 `history.removeRecordProvenance({ namespace, recordId, beliefIds })`，并在后续输入中移除记录和受影响的信念。无边重算不会清除撤销。已替换的历史来源被删除时，仅移除相关旧引用。返回值只包含完全清理的模式 ID。丢弃内存对象会丢失这些标记，无历史的纯计算函数也不会读取它们。见 [ADR 0050](../../docs/adr/0050-causal-history.md)。
+
+## 单个模式的策略证据
+
+`assessPolicyEvidence(input, mode = "StrictRepeatedWindows")` 只接受已核实的模式统计。需提供 `causal`、`temporalConsistency`、`outcomeStability`、`causeConfidence`、`effectConfidence`、`recordConfidence` 与 `evidenceSourceFloor`。两侧信念置信度用 `null` 表示缺失，0 是实际值。`recordConfidence` 是来源记录去重后的均值，`evidenceSourceFloor` 是其中最低的有效来源等级。
+
+没有生成资格时返回 `null`。有评分的结果仍可能是 `Rejected`，或因来源受限而只能 `VerifyFirst`。本函数不核实授权、记录是否存在或失效标记，不会直接发出建议。见 [ADR 0051](../../docs/adr/0051-policy-evidence.md)。

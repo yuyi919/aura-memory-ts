@@ -1410,3 +1410,36 @@ for name in causal-history causal-gap causal-renewal; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 4 策略证据
+
+[单模式对照](policy-evidence.rs)将单个已评分模式交给原版 `PolicyEngine::discover`，效果信号来自真实标签和元数据。单独控制强度、支持、极性与竞争，观察策略门槛。因果状态按强度设置，不用下层门控提前丢掉反例。50 组按位核对置信、效用、风险与策略分，同时核对有无提示、行动类别与状态。[三组端到端观测](policy-gates.rs)由记录、信念和关系先生成因果模式，再经过完整策略发现，见 [UP-055](../../docs/references/upstream-issues.md#up-055) 和 [UP-056](../../docs/references/upstream-issues.md#up-056)。
+
+[数值扫描](policy-scan.mjs)使用同一个单模式构造器。三组各 4,096 个相邻 f32 输入，分别改变强度 0.65、置信度 0.95 和 0.8 附近的位值，后两组将策略分推到 0.5 和 0.75 附近。输出 2,048 个未生成、6,139 个候选、2,048 个拒绝、2,053 个稳定。不提交扫描数据。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in policy-evidence policy-gates; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+for threads in 1 4; do
+  RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+    --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+    --example policy-evidence -- scan > "$work/scan-$threads.json"
+done
+cmp "$work/scan-1.json" "$work/scan-4.json"
+pnpm run build:packages
+node scripts/fixtures/policy-scan.mjs < "$work/scan-1.json"
+```

@@ -157,6 +157,13 @@ export { scoreCausalPattern } from "./causal-score.ts"
 export { extractCausalEdges, type CausalTopology } from "./causal-edges.ts"
 export { discoverCausalPatterns } from "./causal-discovery.ts"
 export { CausalHistory } from "./causal-history.ts"
+export { assessPolicyEvidence } from "./policy-evidence.ts"
+export type {
+  PolicyEvidence,
+  PolicyPolarity,
+  PolicyActionKind,
+  PolicyAssessment,
+} from "./generated/memory.ts"
 export type {
   CausalReference,
   CausalRemoval,

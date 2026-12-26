@@ -435,3 +435,19 @@
 - [causal.rs:L617-L645](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L617-L645) 在缓存命中时对所有模式求平均，包含沿用旧分数的失效模式。[causal.rs:L690-L703](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L690-L703) 在重建时跳过失效模式的评分，[causal.rs:L739-L759](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/causal.rs#L739-L759) 又将默认零分和数量计入均值。
 - [原版双模式实验](../../scripts/fixtures/causal-gap.rs)令两个稳定模式都为 `3f6774e3`，撤销其一时命中缓存仍报该值。仅将所有记录向后平移一秒触发重建，剩余模式的原始分数不变，报告均值变为一半，即 `3ee774e3`。
 - [ADR 0050](../adr/0050-causal-history.md) 将人工失效项从模式列表、门控计数与均值中一起排除。原始抽边与同因反证保留，防止撤销某项后让原先受反证拦截的另一项自动晋级。
+
+## UP-055
+
+### 显式信任能让单次观察或低强度模式生成建议
+
+- [policy.rs:L28-L31](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L28-L31) 定义最低强度和支持数。[policy.rs:L286-L346](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L286-L346) 明确允许 `ExplicitTrusted` 模式下的显式关系绕过这两项和原因信念门槛。这是原版有意放宽的设计，与 TASK-5.3 规定的准入下限冲突。和 [UP-040](#up-040) 的因果发现入口需要分别防护。
+- [原版公开调用](../../scripts/fixtures/policy-gates.rs)先发现再生成策略。一对记录、一条边，效果标签和元数据各有一票正向，强度约 0.574151，却产生稳定的 `Recommend`。另外两条同刻显式边的强度约 0.574127，仍产生候选 `Recommend`。第一组只有一次观察，两个信号不能当作两条支持。
+- [ADR 0051](../adr/0051-policy-evidence.md) 对所有模式应用 f32 的 0.65 及两条支持下限。显式信任选项仍可放宽重复条件和原因信念要求，不能放宽来源可信度或绕过竞争。
+
+## UP-056
+
+### 信念置信度为零时回退到更高的记录均值
+
+- [policy.rs:L659-L682](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L659-L682) 对已决或单例信念取平均，无信念时也返回 0。[policy.rs:L573-L590](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L573-L590) 用均值大于零判断是否有信念，混淆了两个状态。
+- [原始对照](../../fixtures/golden/phase-4/policy-gates.json)的 `zero-confidence` 中，两条原因记录的置信度都为 0，同属一个单例信念，指向一条置信度为 1 的效果记录。信念置信度为 0，原版回退成 1/3，策略分为 `3f1da39f`。
+- [ADR 0051](../adr/0051-policy-evidence.md) 只有两侧置信度都缺失时才取记录均值。保留 0 后策略分为 `3f084e4a`。该例仍为候选，不能由这组分差推断已发生状态晋级。

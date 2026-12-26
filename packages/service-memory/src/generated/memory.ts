@@ -880,6 +880,34 @@ export const CausalRemoval = Schema.Struct({
 });
 export type CausalRemoval = typeof CausalRemoval.Type;
 
+export const PolicyActionKind = Schema.Literals(["Prefer", "Recommend", "VerifyFirst", "Avoid", "Warn"]);
+export type PolicyActionKind = typeof PolicyActionKind.Type;
+
+export const PolicyPolarity = Schema.Literals(["Positive", "Neutral", "Negative"]);
+export type PolicyPolarity = typeof PolicyPolarity.Type;
+
+export const PolicyEvidence = Schema.Struct({
+  causal: CausalEvidence,
+  temporalConsistency: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+  outcomeStability: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+  causeConfidence: Schema.Union([Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)), Schema.Null]),
+  effectConfidence: Schema.Union([Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)), Schema.Null]),
+  recordConfidence: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+  evidenceSourceFloor: Schema.String,
+});
+export type PolicyEvidence = typeof PolicyEvidence.Type;
+
+export const PolicyAssessment = Schema.Struct({
+  polarity: PolicyPolarity,
+  actionKind: PolicyActionKind,
+  confidence: Schema.Number,
+  utilityScore: Schema.Number,
+  riskScore: Schema.Number,
+  policyStrength: Schema.Number,
+  state: Schema.Literals(["Stable", "Candidate", "Rejected"]),
+});
+export type PolicyAssessment = typeof PolicyAssessment.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 
