@@ -2095,3 +2095,32 @@ for name in discovery-round discovery-volatility; do
   cmp "$work/formatted.json" "$fixture"
 done
 ```
+
+## Phase 4 维护末段
+
+[常规样本生成器](post-discovery.rs) 和[当前提示对照](post-discovery-issues.rs) 在临时归档中仅调整维护入口可见性和三个读时钟的位置。所有时钟指向 `2026-02-28T12:00:00Z`。调用完整 `run_post_discovery_phases`，包含真实内存索引和临时 `CognitiveStore`，每次刷新后回读，与内存记录表逐条比对。测试单域 `ops`、Working、`fact`、`recorded`、创建与最后激活时间 10，不通过宿主写入入口。每组常规输入从空存储重建 4 次，对照组 8 次。常规比较存活记录、合并归档数量、移除 ID、两跳数量与提醒原文。上游两跳取样和方向的单独边界见 [ADR 0064](../../docs/adr/0064-maintenance-connections.md)。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+export CARGO_TARGET_DIR="$work/target"
+sed -i 's/^mod maintenance_service;$/pub mod maintenance_service;/' "$work/src/lib.rs"
+sed -i '53,59s/pub(crate)/pub/;69s/pub(crate)/pub/;518s/pub(crate)/pub/' "$work/src/maintenance_service.rs"
+sed -i '1103s/chrono::Utc::now()/fixture_clock()/;1179s/chrono::Utc::now/fixture_clock/;1188s/chrono::Utc::now()/fixture_clock()/' "$work/src/background_brain.rs"
+printf '\nfn fixture_clock() -> chrono::DateTime<chrono::Utc> {\n  chrono::DateTime::parse_from_rfc3339("2026-02-28T12:00:00Z").unwrap().to_utc()\n}\n' >> "$work/src/background_brain.rs"
+test "$(grep -c fixture_clock "$work/src/background_brain.rs")" -eq 4
+for name in post-discovery post-discovery-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+```

@@ -205,6 +205,13 @@ try {
     assert.deepEqual(previewMaintenanceArchival(archival).missingCompletionIds,["p"])
     assert.deepEqual(previewMaintenanceArchival({...archival,records:[{...closed,completedAt:"2025-01-01T00:00:00Z"}]}).removedIds,["p"])
     assert.throws(()=>previewMaintenanceArchival({...archival,at:""}))
+    import {previewPostDiscovery} from ${memory}
+    const scheduledSource={...epistemicRow,row:archivalRow}
+    const postRecord={evidence:{record:scheduledSource,createdAt:0},status:"done",completedAt:null,createdAtMetadata:null,timestamp:null,lastActivated:0,activationVelocity:0,description:null,dueDate:null,completed:null}
+    const postInput={namespace:"lab",at:archival.at,records:[postRecord],contradictions:[]}
+    assert.deepEqual(previewPostDiscovery(postInput).missingCompletionIds,["p"])
+    assert.throws(()=>previewPostDiscovery({...postInput,at:"invalid"}))
+    assert.equal("consolidateMaintenance" in (await import(${memory})),false)
     const {salience: ignoredSalience,...missingSalience}=archivalRow.graph
     assert.throws(()=>previewMaintenanceArchival({...archival,records:[{...closed,row:{...archivalRow,graph:missingSalience}}]}),/explicit archival salience/)
     for (const key of ["identityLabels","pruneRemovedEdges","timestampParts"])assert.equal(key in (await import(${memory})),false)
@@ -651,6 +658,14 @@ try {
     const completionRule:CompletedArchivalRule={tag:"task",maxAgeDays:3}
     const archivalInput:ArchivalWindow={namespace:"lab",at:"2026-02-28T00:00:00Z",records:archivalRows,rules:[ageRule],completedRules:[completionRule]}
     const plan:ArchivalPreview=previewMaintenanceArchival(archivalInput)
+    import {previewPostDiscovery,type PostDiscoveryWindow,type PostDiscoveryPreview,type MaintenanceRecord} from ${memory}
+    const postInput:PostDiscoveryWindow={...archivalInput,records:[],contradictions:[]}
+    const postReport:PostDiscoveryPreview=previewPostDiscovery(postInput)
+    const postRows:readonly MaintenanceRecord[]=postReport.records
+    // @ts-expect-error the preview requires explicit contradiction evidence
+    previewPostDiscovery({namespace:"lab",at:archivalInput.at,records:postRows})
+    // @ts-expect-error an archival row alone cannot authorize a safe merge
+    previewPostDiscovery({...postInput,records:archivalRows})
     import {discoverCrossConnections,type ConnectionWindow,type IndirectConnection} from ${memory}
     const crossInput:ConnectionWindow={namespace:"lab",records:currentGraph.records,limit:3}
     const leads:readonly IndirectConnection[]=discoverCrossConnections(crossInput)
@@ -1207,6 +1222,8 @@ try {
       if(previewMaintenanceLifecycle({namespace:"lab",records:[],cycle:"10"}).levelFix?.kept!==0)throw new Error("bad lifecycle cycle")
       import {previewMaintenanceArchival} from ${memory}
       if(previewMaintenanceArchival({namespace:"lab",at:"2026-01-01T00:00:00Z",records:[]}).archived!==0)throw new Error("bad archival window")
+      import {previewPostDiscovery} from ${memory}
+      if(previewPostDiscovery({namespace:"lab",at:"2026-02-28T12:00:00Z",records:[],contradictions:[]}).removedIds.length)throw new Error("bad post-discovery window")
       import {discoverCrossConnections} from ${memory}
       if(discoverCrossConnections({namespace:"lab",records:[]}).length)throw new Error("bad indirect connection")
       import {groupMaintenanceClaims} from ${memory}

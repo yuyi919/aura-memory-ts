@@ -3,6 +3,7 @@ import { importance, routeStateOf } from "./dynamics.ts"
 import type { GraphRecord } from "./generated/memory.ts"
 import { sourceTypeRank } from "./guard.ts"
 import { tokenize } from "./lexical.ts"
+import { ownField } from "./list-input.ts"
 import { isConsequenceTag } from "./model.ts"
 
 export type MergePolicy = "safe" | "compat"
@@ -18,7 +19,7 @@ function score(row: GraphRecord) {
     strength: row.strength,
     activationCount: row.activationCount,
     connectionCount: row.connections.length,
-    salience: row.salience ?? 0,
+    salience: ownField(row, "salience") ?? 0,
   })
 }
 
@@ -45,7 +46,10 @@ function equivalent(left: string, right: string) {
 // @aura-source src/graph.rs:L305-L393
 function linkedIds(rows: Iterable<GraphRecord>) {
   const protectedIds = new Set<string>()
-  for (const { record, connections, connectionTypes, causedById, auraId } of rows) {
+  for (const row of rows) {
+    const { record, connections, connectionTypes } = row
+    const causedById = ownField(row, "causedById"),
+      auraId = ownField(row, "auraId")
     if (
       connections.length ||
       connectionTypes.length ||
@@ -69,19 +73,25 @@ export function safeMergeGuard(rows: Iterable<GraphRecord>) {
     const a = left.record
     const b = right.record
     // @aura-issue UP-003 (docs/references/upstream-issues.md#up-003)
-    if (a.pinned !== false || b.pinned !== false) return false
+    if (ownField(a, "pinned") !== false || ownField(b, "pinned") !== false) return false
     // @aura-issue UP-002 (docs/references/upstream-issues.md#up-002)
-    if (a.validFrom !== b.validFrom || a.validUntil !== b.validUntil) return false
+    if (
+      ownField(a, "validFrom") !== ownField(b, "validFrom") ||
+      ownField(a, "validUntil") !== ownField(b, "validUntil")
+    )
+      return false
+    const aTags = ownField(a, "tags"),
+      bTags = ownField(b, "tags")
     return (
       a.content === b.content &&
       !linked.has(a.id) &&
       !linked.has(b.id) &&
       left.level === right.level &&
-      left.salience === right.salience &&
+      ownField(left, "salience") === ownField(right, "salience") &&
       left.sourceType === right.sourceType &&
       sources.has(left.sourceType) &&
-      a.tags?.length === b.tags?.length &&
-      (a.tags ?? []).every((tag, i) => tag === b.tags?.[i] && !isConsequenceTag(tag))
+      aTags?.length === bTags?.length &&
+      (aTags ?? []).every((tag, i) => tag === bTags?.[i] && !isConsequenceTag(tag))
     )
   }
 }
@@ -92,8 +102,8 @@ export function selectMerge(left: GraphRecord, right: GraphRecord) {
   const a = left.record
   const b = right.record
   if (conflicts(left, b.id) || conflicts(right, a.id)) return undefined
-  const leftScar = routeStateOf(a.tags ?? []) === "Refuted"
-  const rightScar = routeStateOf(b.tags ?? []) === "Refuted"
+  const leftScar = routeStateOf(ownField(a, "tags") ?? []) === "Refuted"
+  const rightScar = routeStateOf(ownField(b, "tags") ?? []) === "Refuted"
   if (leftScar && rightScar) return undefined
 
   if (!equivalent(a.content, b.content)) return undefined

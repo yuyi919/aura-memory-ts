@@ -1153,3 +1153,9 @@ const history = summarizeMaintenanceHistory({
 `new DiscoveryRound(input, decide, previous?)` 从完整的授权域快照计算当前 `belief`、`concept`、`causal`、`policy`、`feedback` 与 `stability`。`DiscoveryInput` 沿用信念轮次的时点、记录和显式冲突，记录可另带 `metadataOutcome`、`claimCertainty` 和 `relayedByModel`。同步回调 `decide(currentBeliefRound)` 必须为每个当前赢家返回一份真实判定。回调请保持只读。`surfacePolicyHints(limit?)` 使用与审计相同的输入。
 
 可在输入中传入 `retractions` 和 `invalidations`，每项为 `{target, reason}`。从紧邻前轮的活动提示摘取 `{namespace, id, key, lastUpdated}`，从活动因果模式摘取 `{namespace, id, key}`。先撤回提示，再使模式失效。用 `policyRetractions()`、`invalidations()` 查看记录。仅在成功后接收新实例，丢弃前轮会失去纠错和连续性。请在宿主侧保留外部判定及纠错，不向未授权调用方暴露完整证据。详见 [ADR 0070](../../docs/adr/0070-discovery-round.md)。
+
+### 发现后的去重、归档和当前提示
+
+`previewPostDiscovery(input)` 在同一授权域内只读计算。`PostDiscoveryWindow` 要求 `namespace`、RFC3339 时点 `at`、完整 `records` 和 `contradictions`。每条 `MaintenanceRecord` 包含 `evidence: DiscoveryRecord`、激活时点与速度、任务和归档元数据。没有的元数据显式填 `null`，图中必须提供显著性。非负 Unix 时点需能无跨秒舍入地投影到记录使用的 f64。
+
+`consolidationEnabled`、`archivalEnabled`、`synthesisEnabled` 默认开启。安全合并只考虑明确未固定、无引用且语义和元数据相同的孤立副本。宿主无法确认其他字段可互换时，请关闭合并。任务或带缓存标签的记录若不应按年龄归档，请设置 `archiveProtected` 或调整 `rules`。`records` 是完整幸存投影，可能包含失效记录。当前 `tasks` 和 `connections` 只从有效幸存者计算。`consolidation.mergedIds`、`archivedIds` 及 `removedIds` 分别给出去重、归档和全部移除项。预演结果不能直接作为并发删除授权。详见 [ADR 0071](../../docs/adr/0071-post-discovery.md)。

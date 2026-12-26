@@ -184,3 +184,82 @@ test("a failed safe write preserves both facts for a later retry", async () => {
   open = true
   expect((await Effect.runPromise(pass)).mergedIds).toStrictEqual(["b"])
 })
+
+test("inherited merge fields never authorize either a manual or batch write", () => {
+  for (const key of ["validFrom", "tags"]) {
+    const right =
+      key === "validFrom" ? row("b", { validFrom: 9 }) : row("b", { tags: ["separate"] })
+    const { graph, journal } = batch([a, right])
+    let manual, pass
+    expect(Object.hasOwn(Object.prototype, key)).toBe(false)
+    try {
+      Object.defineProperty(Object.prototype, key, {
+        value: key === "validFrom" ? 9 : ["separate"],
+        writable: true,
+        configurable: true,
+      })
+      manual = Effect.runSyncExit(graph.apply(merge))
+      pass = Effect.runSync(graph.consolidate())
+    } finally {
+      Reflect.deleteProperty(Object.prototype, key)
+    }
+    expect(manual._tag).toBe("Failure")
+    expect(pass.merged).toBe(0)
+    expect(journal).toHaveLength(0)
+    expect(graph.snapshot().records).toStrictEqual([a, right])
+  }
+})
+
+test("a missing explicit survivor cannot be supplied by a prototype", () => {
+  const { graph, journal } = batch([a, b])
+  expect(Object.hasOwn(Object.prototype, "keepId")).toBe(false)
+  let outcome
+  try {
+    Object.defineProperty(Object.prototype, "keepId", {
+      value: "a",
+      writable: true,
+      configurable: true,
+    })
+    // @ts-expect-error runtime boundary for an untyped caller
+    outcome = Effect.runSyncExit(graph.apply({ kind: "merge", removeId: "b" }))
+  } finally {
+    Reflect.deleteProperty(Object.prototype, "keepId")
+  }
+  expect(outcome._tag).toBe("Failure")
+  expect(journal).toHaveLength(0)
+  expect(graph.snapshot().records).toHaveLength(2)
+})
+
+test("a host setter installed after graph creation cannot strip frame and snapshot fields", () => {
+  for (const key of ["validFrom", "content", "tags"]) {
+    const props = { tags: ["gate"], validFrom: 9 }
+    const { graph, journal } = batch([row("a", props), row("b", props)])
+    let result,
+      snapshot,
+      calls = 0
+    expect(Object.hasOwn(Object.prototype, key)).toBe(false)
+    try {
+      Object.defineProperty(Object.prototype, key, {
+        set() {
+          calls++
+        },
+        configurable: true,
+      })
+      result = Effect.runSync(graph.consolidate())
+      snapshot = graph.snapshot()
+    } finally {
+      Reflect.deleteProperty(Object.prototype, key)
+    }
+    expect(result.merged).toBe(1)
+    expect(calls).toBe(0)
+    expect(snapshot.records).toStrictEqual(graph.snapshot().records)
+    expect(journal).toStrictEqual([
+      { namespace, deletes: ["b"], upserts: graph.snapshot().records },
+    ])
+    const record = journal[0]?.upserts[0]?.record
+    if (!record?.tags) throw new Error("Lost graph frame")
+    Reflect.set(record.tags, 0, "edited")
+    expect(graph.snapshot().records[0]?.record.tags).toStrictEqual(["gate"])
+    expect(snapshot.records[0]?.record.tags).toStrictEqual(["gate"])
+  }
+})

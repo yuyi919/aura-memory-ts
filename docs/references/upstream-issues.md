@@ -894,3 +894,11 @@
 - [belief.rs:L363-L388](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L363-L388) 把波动初值设为零。[belief.rs:L1534-L1545](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1534-L1545) 复用组键对应的信念，[belief.rs:L456-L524](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L456-L524) 重算赢家、稳定性和分数却保留原波动。[belief.rs:L1978-L1996](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1978-L1996) 在原波动上累积新的反馈。
 - [四组各跑 16 次](../../fixtures/golden/phase-4/discovery-volatility.json)。首轮单条被拒的显式边使两端波动升至约 0.03（`3cf5c28f`）。第二轮移除该边，反馈数为零。维持原证据、把正 300 改成负 300、把来源从 `recorded` 改成 `inferred`、交换两条竞争证据的置信度使赢家从 a 变成 b，四种情形均沿用同一信念 ID 和原波动。
 - [ADR 0070](../adr/0070-discovery-round.md) 在版本或赢家变化时从零开始。同一证据和赢家保留原值，未改变的结果端不受影响。上游也可能期望记录整组的争议历史。TS 优先隔离新事实，保留原始实验供复查。
+
+## UP-112
+
+### 维护报告仍可带出已失效或刚移除的任务及两跳提示
+
+- [maintenance_service.rs:L559-L617](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/maintenance_service.rs#L559-L617) 在归档前生成两个提示。[background_brain.rs:L1048-L1099](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1048-L1099) 与 [background_brain.rs:L1101-L1162](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1101-L1162) 均未调用 [record.rs:L286-L303](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/record.rs#L286-L303) 的有效期检查。归档会清理记录和残边，但 [aura.rs:L6536-L6542](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L6536-L6542) 取得的提醒仍由 [aura.rs:L6624-L6630](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/aura.rs#L6624-L6630) 直接返回。
+- [六组真实维护与日志回读](../../fixtures/golden/phase-4/post-discovery-issues.json) 固定 `2026-02-28T12:00:00Z`。任务恰好生效、恰好失效、晚一秒生效、中间节点恰好失效、任务或中间节点因缓存标签被归档，原版均输出同一句当天提醒和同一条两跳提示。后两组回读确认对应节点已移除。
+- [ADR 0071](../adr/0071-post-discovery.md) 在归档后按半开有效期选择可见端点，重新计算提醒和两跳路径。仅中间节点失效或移除时仍保留任务自身的有效提醒。独立的缓存年龄规则与完成规则不变。

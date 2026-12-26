@@ -4,6 +4,7 @@ import {
   DiscoveryInput,
   DiscoveryRecord,
   type CausalLinks,
+  type DecayRecord,
   type CausalRecord,
   type PolicyOrigin,
 } from "./generated/memory.ts"
@@ -19,7 +20,7 @@ const parse = Schema.decodeUnknownSync(
 )
 
 // @aura-source src/maintenance_service.rs:L314-L364
-export function readDiscovery(input: DiscoveryInput) {
+export function readDiscovery(input: unknown, check?: (row: DecayRecord) => void) {
   const fields = dataFields(input)
   fields.records = dataList(fields.records).map(dataFields)
   fields.contradictions = dataList(fields.contradictions).map(dataFields)
@@ -33,7 +34,10 @@ export function readDiscovery(input: DiscoveryInput) {
   }
   const snapshot = parse(fields)
   const { records, namespace, at } = snapshot
-  const rows = decodeEpistemicRows({ namespace, records: records.map((item) => item.record) })
+  const rows = decodeEpistemicRows(
+    { namespace, records: records.map((item) => item.record) },
+    check,
+  )
   return {
     ...snapshot,
     records: rows.map((record, i): DiscoveryRecord => {
@@ -50,19 +54,16 @@ export function readDiscovery(input: DiscoveryInput) {
 
 // @aura-source src/aura.rs:L6452-L6476
 // @aura-source src/record.rs:L286-L303
+export function visibleEvidence(item: DiscoveryRecord, at: number) {
+  const { record } = item.record.row.graph
+  const from = ownField(record, "validFrom"),
+    until = ownField(record, "validUntil")
+  return (from === undefined || from <= at) && (until === undefined || at < until)
+}
+
 // @aura-source src/causal.rs:L805-L835
 export function discoverySources({ records: rows, namespace, at }: DiscoveryInput) {
-  const visible = rows.filter(
-    ({
-      record: {
-        row: { graph },
-      },
-    }) => {
-      const from = ownField(graph.record, "validFrom"),
-        until = ownField(graph.record, "validUntil")
-      return (from === undefined || from <= at) && (until === undefined || at < until)
-    },
-  )
+  const visible = rows.filter((row) => visibleEvidence(row, at))
   const ids = new Set(visible.map((item) => item.record.row.graph.record.id))
   const records: CausalRecord[] = [],
     links: CausalLinks[] = [],
