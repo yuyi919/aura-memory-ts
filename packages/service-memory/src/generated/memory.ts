@@ -1422,6 +1422,32 @@ export const FeedbackReview = Schema.Struct({
 });
 export type FeedbackReview = typeof FeedbackReview.Type;
 
+export const BeliefEvidenceRecord = Schema.Struct({
+  record: EpistemicRecord,
+  createdAt: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+});
+export type BeliefEvidenceRecord = typeof BeliefEvidenceRecord.Type;
+
+export const BeliefRoundInput = Schema.Struct({
+  namespace: Schema.String,
+  at: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  records: Schema.Array(BeliefEvidenceRecord),
+  contradictions: Schema.Array(ContradictionEdge),
+});
+export type BeliefRoundInput = typeof BeliefRoundInput.Type;
+
+export const BeliefRoundReport = Schema.Struct({
+  beliefsCreated: Schema.Int,
+  beliefsPruned: Schema.Int,
+  revisions: Schema.Int,
+  resolved: Schema.Int,
+  unresolved: Schema.Int,
+  totalBeliefs: Schema.Int,
+  totalHypotheses: Schema.Int,
+  churnRate: Schema.Number,
+});
+export type BeliefRoundReport = typeof BeliefRoundReport.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

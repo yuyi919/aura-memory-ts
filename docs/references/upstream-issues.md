@@ -838,3 +838,11 @@
 - [belief.rs:L1986-L1988](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1986-L1988) 在两项变化都严格小于 f32 的 EPSILON 时才跳过。[belief.rs:L2014-L2024](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L2014-L2024) 只在请求总量的绝对值严格大于 EPSILON 时计算比例，避免在接近相消时除以极小的数。
 - [边界实测](../../fixtures/golden/phase-4/layer-feedback.json) 中 `confidence-epsilon-at` 单来源净变化为 `34000000`，来源分摊为 0。`volatility-epsilon-at` 的波动变化为 `b4000000`，来源分摊也为 0。
 - [ADR 0066](../adr/0066-layer-feedback.md) 将此项作为数值边界保留，兼容性检查覆盖阈值两侧。报告按目标的前后值和净变化核账，来源分摊仅供解释。
+
+## UP-105
+
+### 改写正文后原先的外部确认和连续胜出次数仍然有效
+
+- [belief.rs:L233-L252](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L233-L252) 只用信念 ID 与成员 ID 确定假设，[belief.rs:L1534-L1545](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1534-L1545) 按分组键复用信念。[belief.rs:L456-L481](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L456-L481) 与 [belief.rs:L503-L524](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L503-L524) 用赢家 ID 判断连续性。[belief.rs:L394-L408](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L394-L408) 的外部确认属于整个信念，重建假设没有核对事实版本。
+- [未改动时钟和算法的引擎实验](../../scripts/fixtures/belief-version.rs) 中，同一组的两条证据在第二轮得到外部确认，第三轮把正 300 分改为负 300 分。每次都从当前正文重算 SDR，排除了 [UP-096](#up-096) 的旧缓存因素。[五条原始轨迹](../../fixtures/golden/phase-4/belief-version.json) 在正负反转、主客体互换、来源、有效起点和创建时间变更后仍保留 `Confirmed`，稳定次数 2 变 3，修订数为 0。
+- [ADR 0067](../adr/0067-belief-round.md) 将正文、来源类型、创建时点和有效区间绑定到同域成员版本，任一字段改变就结束旧身份。新目标从第一次胜出起算，旧确认事件不能跨目标应用。保留旧目标的证伪记录，参见 [ADR 0036](../adr/0036-scoped-world-verdict.md)。该轮只产出共识，不自动转移外部结论。

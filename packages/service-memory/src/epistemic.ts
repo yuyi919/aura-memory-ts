@@ -26,6 +26,12 @@ const decode = Schema.decodeUnknownSync(
 
 // @aura-source src/background_brain.rs:L744-L800
 export function readEpistemicRows(input: unknown): EpistemicRecord[] {
+  return decodeEpistemicRows(input).sort((a, b) =>
+    compareUtf8(a.row.graph.record.id, b.row.graph.record.id),
+  )
+}
+
+export function decodeEpistemicRows(input: unknown): EpistemicRecord[] {
   const fields = dataFields(input)
   fields.records = dataList(fields.records).map(dataFields)
   const { namespace, records } = decode(fields)
@@ -34,21 +40,19 @@ export function readEpistemicRows(input: unknown): EpistemicRecord[] {
     namespace,
     records.map((r) => r.row),
   )
-  return rows
-    .map((row, i) => {
-      const entry = records[i]
-      if (!entry || !validId(row.graph.record.id)) throw new TypeError("Invalid epistemic record")
-      return {
-        ...entry,
-        row,
-        semanticType: textOf(entry.semanticType),
-        confidence: f32(entry.confidence),
-        supportMass: entry.supportMass || 0,
-        conflictMass: entry.conflictMass || 0,
-        volatility: f32(entry.volatility),
-      }
-    })
-    .sort((a, b) => compareUtf8(a.row.graph.record.id, b.row.graph.record.id))
+  return rows.map((row, i) => {
+    const entry = records[i]
+    if (!entry || !validId(row.graph.record.id)) throw new TypeError("Invalid epistemic record")
+    return {
+      ...entry,
+      row,
+      semanticType: textOf(entry.semanticType),
+      confidence: f32(entry.confidence),
+      supportMass: entry.supportMass || 0,
+      conflictMass: entry.conflictMass || 0,
+      volatility: f32(entry.volatility),
+    }
+  })
 }
 
 // @aura-source src/background_brain.rs:L744-L800
