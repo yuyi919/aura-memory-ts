@@ -805,3 +805,33 @@ const reopened = previewRefutationClear(observed.next, {
 ```
 
 `observed.next.worldVerdict` 为 `Refuted`，普通支持不能解除证伪。显式撤销后 `reopened.next.worldVerdict` 为 `EvidenceDebt`。`needsVerification` 仅表示待验证，不能把 `false` 当作已确认。结果和目标的域或信念 ID 不同、已知方向与信任值相反时同步抛错。详见 [ADR 0036](../../docs/adr/0036-scoped-world-verdict.md)。
+
+## 从有效信念发现概念
+
+`discoverConcepts` 接收同一授权域、同一业务时点的记录与信念投影。`recordIds` 使用信念关联的原型记录 ID。信念 `tags` 对应标准键中的主标签，不得为空或包含冒号、逗号。记录自身的 `tags` 用于比较主题。`semanticType` 可带 `#数字` 子簇后缀。由调用方提供真实的共识指标和外部判定。
+
+```ts
+import { discoverConcepts, type ConceptBelief } from "@aura-memory/service-memory"
+
+const records = ["north", "south"].map((id) => ({
+  namespace: "lab",
+  id,
+  content: "The " + id + " orchard gate opens every Monday",
+  tags: ["orchard", id],
+}))
+const beliefs = records.map((row): ConceptBelief => ({
+  namespace: row.namespace,
+  beliefId: "gate-" + row.id,
+  tags: row.tags,
+  semanticType: "fact",
+  state: "singleton",
+  worldVerdict: "EvidenceDebt",
+  stability: 3,
+  confidence: 0.9,
+  supportMass: 2,
+  recordIds: [row.id],
+}))
+const discovery = discoverConcepts({ namespace: "lab", at: 100, records, beliefs })
+```
+
+`discovery.candidates[0]?.unverifiedBeliefIds` 保留两个尚未核实的来源。将任一信念改为 `Refuted`，就只剩一个可用种子，无法组成概念。结果包含供检查的 `rejected` 项，`stable` 只说明抽象分达到阈值。每个语义分区至多保留 80 个种子，`seedsCapped` 表示剔除数。证据不完整、任一记录跨域或不在有效期、两个簇生成相同 ID 时同步抛错。只读计算，不更新记忆或召回。见 [ADR 0037](../../docs/adr/0037-scoped-concept-discovery.md)。

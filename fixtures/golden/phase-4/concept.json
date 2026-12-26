@@ -1,0 +1,4017 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 0,
+        "seedsCapped": 0,
+        "seedsFound": 0
+      },
+      "input": { "at": 100.0, "beliefs": [], "namespace": "lab", "records": [] },
+      "name": "empty"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 0,
+        "seedsCapped": 0,
+        "seedsFound": 1
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [{ "content": "orchard", "id": "a", "namespace": "lab", "tags": [] }]
+      },
+      "name": "single-seed"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 0,
+        "seedsCapped": 0,
+        "seedsFound": 1
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "empty",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": [],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "empty",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "pending",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "unresolved",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "Confirmed"
+          },
+          {
+            "beliefId": "singleton",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#2",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [{ "content": "orchard", "id": "a", "namespace": "lab", "tags": [] }]
+      },
+      "name": "excluded-states"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.7674999833106995,
+            "beliefIds": ["above", "at"],
+            "cohesion": 1.0,
+            "confidence": 0.5500000715255737,
+            "coreTerms": ["orchard"],
+            "id": "c-cde84a37e38e374d",
+            "key": "lab:policy:fact:orchard:aaf6695c",
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": 2.0,
+            "state": "stable",
+            "supportMass": 2.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "zero",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 0,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "warmup",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#1",
+            "stability": 1,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "Confirmed"
+          },
+          {
+            "beliefId": "below",
+            "confidence": 0.5499999523162842,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#2",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "at",
+            "confidence": 0.550000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#3",
+            "stability": 2,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "above",
+            "confidence": 0.5500000715255737,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#4",
+            "stability": 2,
+            "state": "resolved",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "Confirmed"
+          }
+        ],
+        "namespace": "lab",
+        "records": [{ "content": "orchard", "id": "a", "namespace": "lab", "tags": [] }]
+      },
+      "name": "standard-seed-gates"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.8500000238418579,
+            "beliefIds": ["d19", "d2"],
+            "cohesion": 1.0,
+            "confidence": 0.800000011920929,
+            "coreTerms": ["orchard"],
+            "id": "c-679f7dbb5e658575",
+            "key": "lab:policy:decision:orchard:aaf6695c",
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "decision",
+            "shellTerms": [],
+            "stability": 3.0,
+            "state": "stable",
+            "supportMass": 2.0,
+            "tags": ["policy"]
+          },
+          {
+            "abstractionScore": 0.8500000238418579,
+            "beliefIds": ["f", "f3"],
+            "cohesion": 1.0,
+            "confidence": 0.800000011920929,
+            "coreTerms": ["orchard"],
+            "id": "c-cde84a37e38e374d",
+            "key": "lab:policy:fact:orchard:aaf6695c",
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": 3.0,
+            "state": "stable",
+            "supportMass": 2.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 2,
+        "pairwiseComparisons": 2,
+        "seedsCapped": 0,
+        "seedsFound": 5
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "d19",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "decision#19",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "f",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "d2",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "decision#2",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "f3",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#3",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "e",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "event",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [{ "content": "orchard", "id": "a", "namespace": "lab", "tags": [] }]
+      },
+      "name": "semantic-partitions-and-suffixes"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "canary", "id": "a", "namespace": "lab", "tags": ["a"] },
+          { "content": "canary", "id": "b", "namespace": "lab", "tags": ["b"] }
+        ]
+      },
+      "name": "disjoint-record-tags"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "canary", "id": "a", "namespace": "lab", "tags": ["OPS"] },
+          { "content": "canary", "id": "b", "namespace": "lab", "tags": ["ops"] }
+        ]
+      },
+      "name": "case-sensitive-tag-barrier"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.8500000238418579,
+            "beliefIds": ["left", "right"],
+            "cohesion": 1.0,
+            "confidence": 0.800000011920929,
+            "coreTerms": ["canary"],
+            "id": "c-f411bd103cb933d6",
+            "key": "lab:policy:fact:canary:1945a751",
+            "namespace": "lab",
+            "recordIds": ["a", "b"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": 3.0,
+            "state": "stable",
+            "supportMass": 2.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "canary", "id": "a", "namespace": "lab", "tags": ["a"] },
+          { "content": "canary", "id": "b", "namespace": "lab", "tags": [] }
+        ]
+      },
+      "name": "one-sided-record-tag"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.6511905193328857,
+            "beliefIds": ["left", "right"],
+            "cohesion": 0.0059523810632526875,
+            "confidence": 0.800000011920929,
+            "coreTerms": [],
+            "id": "c-f78bc417a110fef",
+            "key": "lab:policy:fact::438f9a92",
+            "namespace": "lab",
+            "recordIds": ["a", "b"],
+            "semanticType": "fact",
+            "shellTerms": ["canary", "orchard"],
+            "stability": 3.0,
+            "state": "candidate",
+            "supportMass": 2.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "canary", "id": "a", "namespace": "lab", "tags": ["x"] },
+          { "content": "orchard", "id": "b", "namespace": "lab", "tags": ["x"] }
+        ]
+      },
+      "name": "tags-only-overlap"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.6500000357627869,
+            "beliefIds": ["left", "right"],
+            "cohesion": 0.0,
+            "confidence": 0.800000011920929,
+            "coreTerms": [],
+            "id": "c-d82ba01d812c5c08",
+            "key": "lab:policy:fact::31dc0107",
+            "namespace": "lab",
+            "recordIds": ["a", "b"],
+            "semanticType": "fact",
+            "shellTerms": ["orchard"],
+            "stability": 3.0,
+            "state": "candidate",
+            "supportMass": 2.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "the", "id": "a", "namespace": "lab", "tags": ["ORCHARD"] },
+          { "content": "orchard", "id": "b", "namespace": "lab", "tags": [] }
+        ]
+      },
+      "name": "lowercase-tag-as-token"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "canary", "id": "a", "namespace": "lab", "tags": [] },
+          { "content": "orchard", "id": "b", "namespace": "lab", "tags": [] }
+        ]
+      },
+      "name": "no-shared-token"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 0,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "should THE a", "id": "a", "namespace": "lab", "tags": [] },
+          { "content": "orchard", "id": "b", "namespace": "lab", "tags": [] }
+        ]
+      },
+      "name": "empty-canonical-set"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 0,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "the", "id": "a", "namespace": "lab", "tags": [] },
+          { "content": "and", "id": "b", "namespace": "lab", "tags": [] }
+        ]
+      },
+      "name": "two-empty-canonical-sets"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.7178571820259094,
+            "beliefIds": ["left", "right"],
+            "cohesion": 0.3392857015132904,
+            "confidence": 0.800000011920929,
+            "coreTerms": [],
+            "id": "c-d838850cc392af2e",
+            "key": "lab:policy:fact::ed4ee311",
+            "namespace": "lab",
+            "recordIds": ["a", "b"],
+            "semanticType": "fact",
+            "shellTerms": ["deployment", "deploys", "monitored", "monitors", "mysql", "postgresql"],
+            "stability": 3.0,
+            "state": "candidate",
+            "supportMass": 2.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "PostgreSQL deploys monitored", "id": "a", "namespace": "lab", "tags": [] },
+          { "content": "MySQL deployment monitors", "id": "b", "namespace": "lab", "tags": [] }
+        ]
+      },
+      "name": "canonical-equivalents"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.7191943526268005,
+            "beliefIds": ["left", "right"],
+            "cohesion": 0.34597155451774597,
+            "confidence": 0.800000011920929,
+            "coreTerms": [],
+            "id": "c-58f171c2a42ba795",
+            "key": "lab:policy:fact::692c4217",
+            "namespace": "lab",
+            "recordIds": ["a", "b"],
+            "semanticType": "fact",
+            "shellTerms": ["config", "configuredly"],
+            "stability": 3.0,
+            "state": "candidate",
+            "supportMass": 2.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "configuredly", "id": "a", "namespace": "lab", "tags": [] },
+          { "content": "config", "id": "b", "namespace": "lab", "tags": [] }
+        ]
+      },
+      "name": "stem-then-lookup"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.7428469657897949,
+            "beliefIds": ["left", "right"],
+            "cohesion": 0.4642346203327179,
+            "confidence": 0.800000011920929,
+            "coreTerms": ["a", "café", "deploy-test", "i̇σος", "λαβα", "文", "正", "﨑", "𐐨"],
+            "id": "c-cf80c3e43e6e7ce3",
+            "key": "lab:policy:fact:a,café,deploy-test,i̇σος,λαβα:192012df",
+            "namespace": "lab",
+            "recordIds": ["a", "b"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": 3.0,
+            "state": "candidate",
+            "supportMass": 2.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "content": "(a) A. the 正 文 﨑 𐐀 İΣΟΣΛΑΒΑ (Café) deploy-test",
+            "id": "a",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "content": "(a) a. and 正 文 﨑 𐐨 İΣΟΣ　ΛΑΒΑ CAFÉ! deploy-test",
+            "id": "b",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "utf8-and-core-key-limit"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.6500000357627869,
+            "beliefIds": ["a", "b", "c"],
+            "cohesion": 0.0,
+            "confidence": 0.800000011920929,
+            "coreTerms": [],
+            "id": "c-682e0f1e38631ead",
+            "key": "lab:beta,gamma:fact::0ed2d2ed",
+            "namespace": "lab",
+            "recordIds": ["a", "b", "c"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": 3.0,
+            "state": "candidate",
+            "supportMass": 3.0,
+            "tags": ["beta", "gamma"]
+          }
+        ],
+        "pairwiseAboveThreshold": 2,
+        "pairwiseComparisons": 3,
+        "seedsCapped": 0,
+        "seedsFound": 3
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "a",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["alpha", "beta"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["beta", "gamma"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "c",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["c"],
+            "semanticType": "fact#2",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["delta", "gamma"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "x", "id": "a", "namespace": "lab", "tags": ["east"] },
+          { "content": "y", "id": "b", "namespace": "lab", "tags": ["east", "west"] },
+          { "content": "z", "id": "c", "namespace": "lab", "tags": ["west"] }
+        ]
+      },
+      "name": "transitive-tag-chain"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.7166666984558105,
+            "beliefIds": ["both", "left", "right"],
+            "cohesion": 0.3333333432674408,
+            "confidence": 0.800000011920929,
+            "coreTerms": [],
+            "id": "c-9d93261c1ff39f71",
+            "key": "lab:policy:fact::052b9e1e",
+            "namespace": "lab",
+            "recordIds": ["a", "b"],
+            "semanticType": "fact",
+            "shellTerms": ["elm", "oak"],
+            "stability": 3.0,
+            "state": "candidate",
+            "supportMass": 3.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 2,
+        "pairwiseComparisons": 3,
+        "seedsCapped": 0,
+        "seedsFound": 3
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "both",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a", "b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#2",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "oak", "id": "a", "namespace": "lab", "tags": [] },
+          { "content": "elm", "id": "b", "namespace": "lab", "tags": [] }
+        ]
+      },
+      "name": "canonical-token-chain"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.8500000238418579,
+            "beliefIds": ["﨑", "𐐀"],
+            "cohesion": 1.0,
+            "confidence": 0.800000011920929,
+            "coreTerms": ["shared"],
+            "id": "c-332ed9c8fb9f0909",
+            "key": "lab:﨑,𐐀:fact:shared:d161941d",
+            "namespace": "lab",
+            "recordIds": ["﨑", "𐐀"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": 3.0,
+            "state": "stable",
+            "supportMass": 2.0,
+            "tags": ["﨑", "𐐀"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "𐐀",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["𐐀"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["𐐀"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "﨑",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["﨑"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["﨑"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "shared", "id": "𐐀", "namespace": "lab", "tags": ["signal"] },
+          { "content": "shared", "id": "﨑", "namespace": "lab", "tags": ["signal"] }
+        ]
+      },
+      "name": "utf8-ids-and-labels"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.5060592889785767,
+            "beliefIds": ["r", "s"],
+            "cohesion": 0.3067227005958557,
+            "confidence": 0.75,
+            "coreTerms": [],
+            "id": "c-212b00d9e5e0bfa8",
+            "key": "lab:policy:fact::4d785180",
+            "namespace": "lab",
+            "recordIds": ["a", "b", "c"],
+            "semanticType": "fact",
+            "shellTerms": ["cedar", "fern", "forest"],
+            "stability": 4.5,
+            "state": "candidate",
+            "supportMass": 0.48000001907348633,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "r",
+            "confidence": 0.625,
+            "namespace": "lab",
+            "recordIds": ["c", "b", "b"],
+            "semanticType": "fact#0",
+            "stability": 2,
+            "state": "singleton",
+            "supportMass": 0.15000000596046448,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "s",
+            "confidence": 0.875,
+            "namespace": "lab",
+            "recordIds": ["b", "a"],
+            "semanticType": "fact#1",
+            "stability": 7,
+            "state": "singleton",
+            "supportMass": 0.33000001311302185,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "forest cedar", "id": "a", "namespace": "lab", "tags": [] },
+          { "content": "forest", "id": "b", "namespace": "lab", "tags": [] },
+          { "content": "fern", "id": "c", "namespace": "lab", "tags": [] }
+        ]
+      },
+      "name": "repeated-evidence"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.7288260459899902,
+            "beliefIds": ["one", "two"],
+            "cohesion": 0.39412999153137207,
+            "confidence": 0.800000011920929,
+            "coreTerms": ["core"],
+            "id": "c-4dd57e3dc45c6400",
+            "key": "lab:policy:fact:core:096ad13d",
+            "namespace": "lab",
+            "recordIds": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"],
+            "semanticType": "fact",
+            "shellTerms": ["edge", "middle"],
+            "stability": 3.0,
+            "state": "candidate",
+            "supportMass": 2.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "one",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a", "b", "c", "d", "e", "f", "g"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "two",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["c", "h", "i", "j"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "core middle edge noise noise", "id": "a", "namespace": "lab", "tags": [] },
+          { "content": "core middle edge", "id": "b", "namespace": "lab", "tags": [] },
+          { "content": "core middle", "id": "c", "namespace": "lab", "tags": [] },
+          { "content": "core middle", "id": "d", "namespace": "lab", "tags": [] },
+          { "content": "core middle", "id": "e", "namespace": "lab", "tags": [] },
+          { "content": "core middle", "id": "f", "namespace": "lab", "tags": [] },
+          { "content": "core", "id": "g", "namespace": "lab", "tags": [] },
+          { "content": "the", "id": "h", "namespace": "lab", "tags": [] },
+          { "content": "and", "id": "i", "namespace": "lab", "tags": [] },
+          { "content": "but", "id": "j", "namespace": "lab", "tags": [] }
+        ]
+      },
+      "name": "term-frequency-by-unique-record"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.8500000238418579,
+            "beliefIds": ["four", "three"],
+            "cohesion": 1.0,
+            "confidence": 0.800000011920929,
+            "coreTerms": ["elm"],
+            "id": "c-f3fdea13e79ae8ec",
+            "key": "lab:﨑:fact:elm:1c473b4f",
+            "namespace": "lab",
+            "recordIds": ["c", "d"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": 3.0,
+            "state": "stable",
+            "supportMass": 2.0,
+            "tags": ["﨑"]
+          },
+          {
+            "abstractionScore": 0.8500000238418579,
+            "beliefIds": ["one", "two"],
+            "cohesion": 1.0,
+            "confidence": 0.800000011920929,
+            "coreTerms": ["oak"],
+            "id": "c-ac69c4b10ab2bc90",
+            "key": "lab:𐐀:fact:oak:049f79d1",
+            "namespace": "lab",
+            "recordIds": ["a", "b"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": 3.0,
+            "state": "stable",
+            "supportMass": 2.0,
+            "tags": ["𐐀"]
+          }
+        ],
+        "pairwiseAboveThreshold": 2,
+        "pairwiseComparisons": 6,
+        "seedsCapped": 0,
+        "seedsFound": 4
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "one",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["𐐀"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "two",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["𐐀"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "three",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["c"],
+            "semanticType": "fact#2",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["﨑"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "four",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["d"],
+            "semanticType": "fact#3",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["﨑"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "oak", "id": "a", "namespace": "lab", "tags": [] },
+          { "content": "oak", "id": "b", "namespace": "lab", "tags": [] },
+          { "content": "elm", "id": "c", "namespace": "lab", "tags": [] },
+          { "content": "elm", "id": "d", "namespace": "lab", "tags": [] }
+        ]
+      },
+      "name": "two-components-one-partition"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.8375000357627869,
+            "beliefIds": [
+              "b00",
+              "b01",
+              "b02",
+              "b03",
+              "b04",
+              "b05",
+              "b06",
+              "b07",
+              "b08",
+              "b09",
+              "b10",
+              "b11",
+              "b12",
+              "b13",
+              "b14",
+              "b15",
+              "b16",
+              "b17",
+              "b18",
+              "b19",
+              "b20",
+              "b21",
+              "b22",
+              "b23",
+              "b24",
+              "b25",
+              "b26",
+              "b27",
+              "b28",
+              "b29",
+              "b30",
+              "b31",
+              "b32",
+              "b33",
+              "b34",
+              "b35",
+              "b36",
+              "b37",
+              "b38",
+              "b39",
+              "b40",
+              "b41",
+              "b42",
+              "b43",
+              "b44",
+              "b45",
+              "b46",
+              "b47",
+              "b48",
+              "b49",
+              "b50",
+              "b51",
+              "b52",
+              "b53",
+              "b54",
+              "b55",
+              "b56",
+              "b57",
+              "b58",
+              "b59",
+              "b60",
+              "b61",
+              "b62",
+              "b63",
+              "b64",
+              "b65",
+              "b66",
+              "b67",
+              "b68",
+              "b69",
+              "b70",
+              "b71",
+              "b72",
+              "b73",
+              "b74",
+              "b75",
+              "b76",
+              "b77",
+              "b78",
+              "b79"
+            ],
+            "cohesion": 1.0,
+            "confidence": 0.75,
+            "coreTerms": ["pipeline", "validation"],
+            "id": "c-f84ca707e90dd0a1",
+            "key": "lab:policy:fact:pipeline,validation:10c8bbea",
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": 3.0,
+            "state": "stable",
+            "supportMass": 80.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 3160,
+        "pairwiseComparisons": 3160,
+        "seedsCapped": 0,
+        "seedsFound": 80
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "b79",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b78",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b77",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#2",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b76",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#3",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b75",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#4",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b74",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#5",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b73",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#6",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b72",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#7",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b71",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#8",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b70",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#9",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b69",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#10",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b68",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#11",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b67",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#12",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b66",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#13",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b65",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#14",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b64",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#15",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b63",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#16",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b62",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#17",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b61",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#18",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b60",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#19",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b59",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#20",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b58",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#21",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b57",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#22",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b56",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#23",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b55",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#24",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b54",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#25",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b53",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#26",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b52",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#27",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b51",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#28",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b50",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#29",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b49",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#30",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b48",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#31",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b47",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#32",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b46",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#33",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b45",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#34",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b44",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#35",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b43",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#36",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b42",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#37",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b41",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#38",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b40",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#39",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b39",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#40",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b38",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#41",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b37",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#42",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b36",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#43",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b35",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#44",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b34",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#45",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b33",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#46",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b32",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#47",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b31",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#48",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b30",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#49",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b29",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#50",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b28",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#51",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b27",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#52",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b26",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#53",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b25",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#54",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b24",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#55",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b23",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#56",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b22",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#57",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b21",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#58",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b20",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#59",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b19",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#60",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b18",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#61",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b17",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#62",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b16",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#63",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b15",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#64",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b14",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#65",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b13",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#66",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b12",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#67",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b11",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#68",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b10",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#69",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b09",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#70",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b08",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#71",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b07",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#72",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b06",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#73",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b05",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#74",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b04",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#75",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b03",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#76",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b02",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#77",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b01",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#78",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b00",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#79",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "pipeline validation", "id": "shared", "namespace": "lab", "tags": [] }
+        ]
+      },
+      "name": "partition-80"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.9374971389770508,
+            "beliefIds": [
+              "b00",
+              "b01",
+              "b02",
+              "b03",
+              "b04",
+              "b05",
+              "b06",
+              "b07",
+              "b08",
+              "b09",
+              "b10",
+              "b11",
+              "b12",
+              "b13",
+              "b14",
+              "b15",
+              "b16",
+              "b17",
+              "b18",
+              "b19",
+              "b20",
+              "b21",
+              "b22",
+              "b23",
+              "b24",
+              "b25",
+              "b26",
+              "b27",
+              "b28",
+              "b29",
+              "b30",
+              "b31",
+              "b32",
+              "b33",
+              "b34",
+              "b35",
+              "b36",
+              "b37",
+              "b38",
+              "b39",
+              "b40",
+              "b41",
+              "b42",
+              "b43",
+              "b44",
+              "b45",
+              "b46",
+              "b47",
+              "b48",
+              "b49",
+              "b50",
+              "b51",
+              "b52",
+              "b53",
+              "b54",
+              "b55",
+              "b56",
+              "b57",
+              "b58",
+              "b59",
+              "b60",
+              "b61",
+              "b62",
+              "b63",
+              "b64",
+              "b65",
+              "b66",
+              "b67",
+              "b68",
+              "b69",
+              "b70",
+              "b71",
+              "b72",
+              "b73",
+              "b74",
+              "b75",
+              "b76",
+              "b77",
+              "b78",
+              "b80"
+            ],
+            "cohesion": 1.0,
+            "confidence": 0.75,
+            "coreTerms": ["pipeline", "validation"],
+            "id": "c-f84ca707e90dd0a1",
+            "key": "lab:policy:fact:pipeline,validation:10c8bbea",
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": 209719.15625,
+            "state": "stable",
+            "supportMass": 16777216.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 3160,
+        "pairwiseComparisons": 3160,
+        "seedsCapped": 1,
+        "seedsFound": 81
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "b80",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#0",
+            "stability": 16777216,
+            "state": "singleton",
+            "supportMass": 0.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b79",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b78",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#2",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b77",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#3",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b76",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#4",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b75",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#5",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b74",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#6",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b73",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#7",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b72",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#8",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b71",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#9",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b70",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#10",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b69",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#11",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b68",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#12",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b67",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#13",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b66",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#14",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b65",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#15",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b64",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#16",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b63",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#17",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b62",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#18",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b61",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#19",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b60",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#20",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b59",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#21",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b58",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#22",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b57",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#23",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b56",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#24",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b55",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#25",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b54",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#26",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b53",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#27",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b52",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#28",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b51",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#29",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b50",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#30",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b49",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#31",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b48",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#32",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b47",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#33",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b46",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#34",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b45",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#35",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b44",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#36",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b43",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#37",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b42",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#38",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b41",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#39",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b40",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#40",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b39",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#41",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b38",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#42",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b37",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#43",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b36",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#44",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b35",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#45",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b34",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#46",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b33",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#47",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b32",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#48",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b31",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#49",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b30",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#50",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b29",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#51",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b28",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#52",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b27",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#53",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b26",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#54",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b25",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#55",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b24",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#56",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b23",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#57",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b22",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#58",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b21",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#59",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b20",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#60",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b19",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#61",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b18",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#62",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b17",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#63",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b16",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#64",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b15",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#65",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b14",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#66",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b13",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#67",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b12",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#68",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b11",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#69",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b10",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#70",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b09",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#71",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b08",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#72",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b07",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#73",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b06",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#74",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b05",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#75",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b04",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#76",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b03",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#77",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b02",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#78",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b01",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#79",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "b00",
+            "confidence": 0.75,
+            "namespace": "lab",
+            "recordIds": ["shared"],
+            "semanticType": "fact#80",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 16777216.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "pipeline validation", "id": "shared", "namespace": "lab", "tags": [] }
+        ]
+      },
+      "name": "partition-81"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.6989796161651611,
+            "beliefIds": ["left", "right"],
+            "cohesion": 0.2448979616165161,
+            "confidence": 0.800000011920929,
+            "coreTerms": ["term11", "term12", "term13"],
+            "id": "c-d9fa234ae0bfb551",
+            "key": "lab:policy:fact:term11,term12,term13:ddd16cff",
+            "namespace": "lab",
+            "recordIds": ["a", "b"],
+            "semanticType": "fact",
+            "shellTerms": [
+              "term00",
+              "term01",
+              "term02",
+              "term03",
+              "term04",
+              "term05",
+              "term06",
+              "term07",
+              "term08",
+              "term09",
+              "term10",
+              "term14",
+              "term15",
+              "term16",
+              "term17",
+              "term18",
+              "term19",
+              "term20",
+              "term21",
+              "term22",
+              "term23"
+            ],
+            "stability": 3.0,
+            "state": "candidate",
+            "supportMass": 2.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "content": "term00 term01 term02 term03 term04 term05 term06 term07 term08 term09 term10 term11 term12 term13",
+            "id": "a",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "content": "term11 term12 term13 term14 term15 term16 term17 term18 term19 term20 term21 term22 term23",
+            "id": "b",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "jaccard-3-of-24"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.6973274946212769,
+            "beliefIds": ["left", "right"],
+            "cohesion": 0.23663726449012756,
+            "confidence": 0.800000011920929,
+            "coreTerms": ["term11", "term12", "term13"],
+            "id": "c-523c7ed8ae43477b",
+            "key": "lab:policy:fact:term11,term12,term13:c17c0eac",
+            "namespace": "lab",
+            "recordIds": ["a", "b"],
+            "semanticType": "fact",
+            "shellTerms": [
+              "term00",
+              "term01",
+              "term02",
+              "term03",
+              "term04",
+              "term05",
+              "term06",
+              "term07",
+              "term08",
+              "term09",
+              "term10",
+              "term14",
+              "term15",
+              "term16",
+              "term17",
+              "term18",
+              "term19",
+              "term20",
+              "term21",
+              "term22",
+              "term23",
+              "term24"
+            ],
+            "stability": 3.0,
+            "state": "candidate",
+            "supportMass": 2.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "content": "term00 term01 term02 term03 term04 term05 term06 term07 term08 term09 term10 term11 term12 term13",
+            "id": "a",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "content": "term11 term12 term13 term14 term15 term16 term17 term18 term19 term20 term21 term22 term23 term24",
+            "id": "b",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "jaccard-3-of-25"
+    },
+    {
+      "expected": {
+        "candidates": [],
+        "pairwiseAboveThreshold": 0,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          {
+            "content": "term00 term01 term02 term03 term04 term05 term06 term07 term08 term09 term10 term11 term12 term13",
+            "id": "a",
+            "namespace": "lab",
+            "tags": []
+          },
+          {
+            "content": "term11 term12 term13 term14 term15 term16 term17 term18 term19 term20 term21 term22 term23 term24 term25",
+            "id": "b",
+            "namespace": "lab",
+            "tags": []
+          }
+        ]
+      },
+      "name": "jaccard-3-of-26"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.4999999403953552,
+            "beliefIds": ["left", "right"],
+            "cohesion": 1.0,
+            "confidence": 0.7999998331069946,
+            "coreTerms": [],
+            "id": "c-44bd59a260eddf16",
+            "key": "lab:policy:fact::5ea6c37e",
+            "namespace": "lab",
+            "recordIds": ["a", "b"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": 3.0,
+            "state": "rejected",
+            "supportMass": 0.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.7999998331069946,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 0.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.7999998331069946,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 0.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "x", "id": "a", "namespace": "lab", "tags": ["lab"] },
+          { "content": "x", "id": "b", "namespace": "lab", "tags": ["lab"] }
+        ]
+      },
+      "name": "below-candidate"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.5,
+            "beliefIds": ["left", "right"],
+            "cohesion": 1.0,
+            "confidence": 0.800000011920929,
+            "coreTerms": [],
+            "id": "c-44bd59a260eddf16",
+            "key": "lab:policy:fact::5ea6c37e",
+            "namespace": "lab",
+            "recordIds": ["a", "b"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": 3.0,
+            "state": "candidate",
+            "supportMass": 0.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 0.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.800000011920929,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 3,
+            "state": "singleton",
+            "supportMass": 0.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "x", "id": "a", "namespace": "lab", "tags": ["lab"] },
+          { "content": "x", "id": "b", "namespace": "lab", "tags": ["lab"] }
+        ]
+      },
+      "name": "at-candidate"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.7499998807907104,
+            "beliefIds": ["left", "right"],
+            "cohesion": 0.0,
+            "confidence": 0.9999997615814209,
+            "coreTerms": [],
+            "id": "c-8a2fed5176f32530",
+            "key": "lab:policy:fact::724d63b6",
+            "namespace": "lab",
+            "recordIds": ["a", "b"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": 9.0,
+            "state": "candidate",
+            "supportMass": 2.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 0.9999997615814209,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 9,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 0.9999997615814209,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 9,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "x", "id": "a", "namespace": "lab", "tags": ["lab"] },
+          { "content": "y", "id": "b", "namespace": "lab", "tags": ["lab"] }
+        ]
+      },
+      "name": "below-stable"
+    },
+    {
+      "expected": {
+        "candidates": [
+          {
+            "abstractionScore": 0.75,
+            "beliefIds": ["left", "right"],
+            "cohesion": 0.0,
+            "confidence": 1.0,
+            "coreTerms": [],
+            "id": "c-8a2fed5176f32530",
+            "key": "lab:policy:fact::724d63b6",
+            "namespace": "lab",
+            "recordIds": ["a", "b"],
+            "semanticType": "fact",
+            "shellTerms": [],
+            "stability": 9.0,
+            "state": "stable",
+            "supportMass": 2.0,
+            "tags": ["policy"]
+          }
+        ],
+        "pairwiseAboveThreshold": 1,
+        "pairwiseComparisons": 1,
+        "seedsCapped": 0,
+        "seedsFound": 2
+      },
+      "input": {
+        "at": 100.0,
+        "beliefs": [
+          {
+            "beliefId": "left",
+            "confidence": 1.0,
+            "namespace": "lab",
+            "recordIds": ["a"],
+            "semanticType": "fact#0",
+            "stability": 9,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          },
+          {
+            "beliefId": "right",
+            "confidence": 1.0,
+            "namespace": "lab",
+            "recordIds": ["b"],
+            "semanticType": "fact#1",
+            "stability": 9,
+            "state": "singleton",
+            "supportMass": 1.0,
+            "tags": ["policy"],
+            "worldVerdict": "EvidenceDebt"
+          }
+        ],
+        "namespace": "lab",
+        "records": [
+          { "content": "x", "id": "a", "namespace": "lab", "tags": ["lab"] },
+          { "content": "y", "id": "b", "namespace": "lab", "tags": ["lab"] }
+        ]
+      },
+      "name": "at-stable"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/concept.rs:L357-L731",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

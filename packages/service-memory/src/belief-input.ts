@@ -8,19 +8,27 @@ const parseBelief = Schema.decodeUnknownSync(BeliefInput, { onExcessProperty: "e
 
 // @aura-source src/belief.rs:L238-L249
 // @aura-issue UP-018 (docs/references/upstream-issues.md#up-018)
-function validId(id: string) {
+export function validId(id: string) {
   return hasText(id) && !id.includes("\0")
 }
 
 // Capture data fields before evaluating any getter on the same object.
 export function captureFields(
   value: unknown,
-  target?: { readonly namespace: string; readonly beliefId: string },
+  rules?: {
+    readonly target?: { readonly namespace: string; readonly beliefId: string }
+    readonly optional?: readonly string[]
+  },
 ) {
   if (!value || typeof value !== "object" || Array.isArray(value))
     throw new TypeError("Expected a record")
 
   const descriptors = Object.getOwnPropertyDescriptors(value)
+  for (const key of rules?.optional ?? []) {
+    if (Object.hasOwn(descriptors, key) ? !descriptors[key]?.enumerable : key in value)
+      throw new TypeError("Expected own enumerable " + key)
+  }
+  const target = rules?.target
   const fields: Record<PropertyKey, unknown> = {}
   Object.setPrototypeOf(fields, null)
   function read(key: PropertyKey) {
@@ -40,7 +48,7 @@ export function captureFields(
   return fields
 }
 
-function captureList(rows: unknown, copy: (item: unknown) => unknown) {
+export function captureList(rows: unknown, copy: (item: unknown) => unknown) {
   if (!Array.isArray(rows)) throw new TypeError("Expected an array")
   const result: unknown[] = []
   const length = rows.length
@@ -55,15 +63,9 @@ function captureList(rows: unknown, copy: (item: unknown) => unknown) {
 
 function captureGroup(input: unknown) {
   const copy = captureFields(input)
-  copy.evidence = captureList(copy.evidence, (row) => {
-    if (!row || typeof row !== "object") throw new TypeError("Invalid evidence")
-    const fields = captureFields(row)
-    for (const key of ["lastActivated", "validFrom", "validUntil"]) {
-      if (key in row && !Object.hasOwn(fields, key))
-        throw new TypeError("Expected own evidence fields")
-    }
-    return fields
-  })
+  copy.evidence = captureList(copy.evidence, (row) =>
+    captureFields(row, { optional: ["lastActivated", "validFrom", "validUntil"] }),
+  )
   return copy
 }
 
@@ -119,8 +121,7 @@ const parseInspection = Schema.decodeUnknownSync(BeliefInspectionInput, {
 // @aura-source src/epistemic_runtime.rs:L297-L339
 // @aura-issue UP-022 (docs/references/upstream-issues.md#up-022)
 export function decodeInspection(input: BeliefInspectionInput) {
-  const copy = captureFields(input)
-  if ("limit" in input && !Object.hasOwn(copy, "limit")) throw new TypeError("Expected own limit")
+  const copy = captureFields(input, { optional: ["limit"] })
   copy.records = captureList(copy.records, (item) => {
     const row = captureFields(item)
     row.tags = captureList(row.tags, (tag) => tag)

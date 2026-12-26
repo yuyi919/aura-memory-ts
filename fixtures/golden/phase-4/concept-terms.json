@@ -1,0 +1,527 @@
+{
+  "cases": [
+    {
+      "expected": { "adjacentJaccard": [], "coreTerms": [], "shellTerms": [], "tokens": [] },
+      "input": { "contents": [] },
+      "name": "no-documents"
+    },
+    {
+      "expected": {
+        "adjacentJaccard": [0.0, 0.0, 0.0, 0.0],
+        "coreTerms": [],
+        "shellTerms": ["deploy"],
+        "tokens": [[], [], [], ["deploy"], []]
+      },
+      "input": { "contents": ["", "... ___ !!!", "the and", "deploy", ""] },
+      "name": "empty-sets"
+    },
+    {
+      "expected": {
+        "adjacentJaccard": [0.0, 0.0],
+        "coreTerms": [],
+        "shellTerms": [
+          "123",
+          "a-b",
+          "a__b",
+          "blue-green",
+          "db",
+          "foo...bar",
+          "left/right",
+          "post-deploy",
+          "roll-out",
+          "vi",
+          "x",
+          "½a",
+          "é",
+          "ⅰ",
+          "中",
+          "𐐨"
+        ],
+        "tokens": [
+          ["中", "𐐨"],
+          ["123", "a-b", "a__b", "½a", "ⅰ"],
+          ["bluegreen", "deploy", "foo...bar", "left/right", "rollout"]
+        ]
+      },
+      "input": {
+        "contents": [
+          "A AB db vi (X) db! _vi_ _é_ É 中 𐐀",
+          "a-b _a__b_ _x_ 123 ½ ½a Ⅰ",
+          "“__Blue-Green__” __roll-out__ __post-deploy__ ---left/right--- foo...bar"
+        ]
+      },
+      "name": "byte-length-before-or-after-trim"
+    },
+    {
+      "expected": {
+        "adjacentJaccard": [0.0, 0.0],
+        "coreTerms": [],
+        "shellTerms": [
+          "a.ς",
+          "aς",
+          "aσ́b",
+          "i",
+          "i̇.a",
+          "ɷx",
+          "ͅa",
+          "ις",
+          "σς",
+          "՘a",
+          "丁﻿戊",
+          "丙",
+          "中",
+          "乙",
+          "甲",
+          "ａ",
+          "𐐨",
+          "𝽁"
+        ],
+        "tokens": [
+          ["a.ς", "aς", "aσ́b", "i̇.a", "ις", "σς"],
+          ["丁﻿戊", "丙", "乙", "甲"],
+          ["ɷx", "ͅa", "՘a", "中", "ａ", "𐐨", "𝽁"]
+        ]
+      },
+      "input": { "contents": ["AΣ́B A.Σ AΣ ΙΣ İ İ.A ΣΣ", "甲乙 丙 丁﻿戊", "՘a ꟝x 𝽀 Ａ 𐐀 中 ͅA"] },
+      "name": "whole-string-lowercase-and-scalar-order"
+    },
+    {
+      "expected": {
+        "adjacentJaccard": [0.0, 0.0, 0.0],
+        "coreTerms": [],
+        "shellTerms": [
+          "already",
+          "always",
+          "before",
+          "between",
+          "both",
+          "closely",
+          "during",
+          "every",
+          "least",
+          "much",
+          "need",
+          "others",
+          "per",
+          "set",
+          "since",
+          "still",
+          "through",
+          "using",
+          "via",
+          "while"
+        ],
+        "tokens": [[], [], [], ["close", "other"]]
+      },
+      "input": {
+        "contents": [
+          "the and for are but not you all can had her was one our out has his how its may new now old see way who did get let say she too use",
+          "with this that have from they been will into when what which their than each make like just over such take also some could them only other very after most then more should would there about these where being does",
+          "much every always using during before between through while since both still need set via per least already",
+          "THE! USING! others closely"
+        ]
+      },
+      "name": "stopwords"
+    },
+    {
+      "expected": {
+        "adjacentJaccard": [
+          0.7857142686843872, 0.7272727489471436, 0.625, 0.6000000238418579, 0.3333333432674408, 1.0
+        ],
+        "coreTerms": [],
+        "shellTerms": [],
+        "tokens": [
+          [
+            "bluegreen",
+            "canary",
+            "deploy",
+            "downtime",
+            "environment",
+            "production",
+            "promote",
+            "region",
+            "release",
+            "rollback",
+            "rollout",
+            "smoke",
+            "staging",
+            "validate"
+          ],
+          [
+            "canary",
+            "deploy",
+            "environment",
+            "production",
+            "promote",
+            "region",
+            "release",
+            "rollback",
+            "rollout",
+            "staging",
+            "validate"
+          ],
+          [
+            "deploy",
+            "environment",
+            "promote",
+            "region",
+            "release",
+            "rollout",
+            "staging",
+            "validate"
+          ],
+          ["deploy", "promote", "release", "rollout", "validate"],
+          ["deploy", "promote", "validate"],
+          ["deploy"],
+          ["deploy"]
+        ]
+      },
+      "input": {
+        "contents": [
+          "deploy rollout rollback release canary staging production blue-green downtime promote validate region environment smoke",
+          "deploys rollouts rollbacks releases canaries staged prod promotes validates regions environments",
+          "deployed roll-out released stage promoted validated regional env",
+          "deploying rolling releasing promoting validating",
+          "deployment promotion validation",
+          "deployments",
+          "post-deploy"
+        ]
+      },
+      "name": "deployment"
+    },
+    {
+      "expected": {
+        "adjacentJaccard": [1.0, 0.7272727489471436, 0.6666666865348816, 0.2857142984867096, 0.5],
+        "coreTerms": [],
+        "shellTerms": [],
+        "tokens": [
+          [
+            "backup",
+            "connection",
+            "database",
+            "index",
+            "migration",
+            "partition",
+            "pool",
+            "query",
+            "replica",
+            "schema",
+            "table"
+          ],
+          [
+            "backup",
+            "connection",
+            "database",
+            "index",
+            "migration",
+            "partition",
+            "pool",
+            "query",
+            "replica",
+            "schema",
+            "table"
+          ],
+          ["backup", "connection", "index", "migration", "partition", "pool", "query", "replica"],
+          ["connection", "database", "index", "migration", "partition", "query", "replica"],
+          ["database", "index"],
+          ["database"]
+        ]
+      },
+      "input": {
+        "contents": [
+          "database query index schema migration backup replica connection pool table partition",
+          "databases queries indexes schemas migrations backups replicas connections pools tables partitions",
+          "db querying indices migrating backed replication connecting pooling partitioning",
+          "postgresql queried indexed migrate replicate connect partitioned",
+          "postgres indexing",
+          "mysql"
+        ]
+      },
+      "name": "database"
+    },
+    {
+      "expected": {
+        "adjacentJaccard": [0.9285714030265808, 0.23076923191547394, 0.3333333432674408],
+        "coreTerms": [],
+        "shellTerms": [
+          "auto",
+          "automated",
+          "automatic",
+          "binding",
+          "bindings",
+          "container",
+          "containers",
+          "dark",
+          "darker",
+          "editor",
+          "editors",
+          "extension",
+          "extensions",
+          "feature",
+          "features",
+          "flag",
+          "flags",
+          "font",
+          "fonts",
+          "health",
+          "healthy",
+          "keybinding",
+          "keybindings",
+          "mode",
+          "modes",
+          "registries",
+          "registry",
+          "theme",
+          "themed",
+          "themes",
+          "vim"
+        ],
+        "tokens": [
+          [
+            "automated",
+            "container",
+            "dark",
+            "editor",
+            "extension",
+            "feature",
+            "flag",
+            "font",
+            "health",
+            "keybinding",
+            "mode",
+            "registry",
+            "theme",
+            "vim"
+          ],
+          [
+            "automated",
+            "container",
+            "dark",
+            "editor",
+            "extension",
+            "feature",
+            "flag",
+            "font",
+            "health",
+            "keybinding",
+            "mode",
+            "registry",
+            "theme"
+          ],
+          ["automated", "keybinding", "theme"],
+          ["keybinding"]
+        ]
+      },
+      "input": {
+        "contents": [
+          "editor theme dark mode font keybinding vim extension feature flag container registry healthy automated",
+          "editors themes darker modes fonts keybindings vi extensions features flags containers registries health automatic",
+          "themed binding auto",
+          "bindings"
+        ]
+      },
+      "name": "editor-and-general"
+    },
+    {
+      "expected": {
+        "adjacentJaccard": [1.0, 0.5, 1.0, 0.3333333432674408, 0.3333333432674408],
+        "coreTerms": [],
+        "shellTerms": [],
+        "tokens": [
+          [
+            "approval",
+            "artifact",
+            "config",
+            "credential",
+            "error",
+            "log",
+            "metric",
+            "monitor",
+            "performance",
+            "pipeline",
+            "review",
+            "scan",
+            "security",
+            "service",
+            "strategy",
+            "test",
+            "timeout",
+            "version"
+          ],
+          [
+            "approval",
+            "artifact",
+            "config",
+            "credential",
+            "error",
+            "log",
+            "metric",
+            "monitor",
+            "performance",
+            "pipeline",
+            "review",
+            "scan",
+            "security",
+            "service",
+            "strategy",
+            "test",
+            "timeout",
+            "version"
+          ],
+          ["approval", "config", "log", "monitor", "review", "scan", "security", "test", "version"],
+          ["approval", "config", "log", "monitor", "review", "scan", "security", "test", "version"],
+          ["config", "review", "scan"],
+          ["config"]
+        ]
+      },
+      "input": {
+        "contents": [
+          "test monitor config review approval pipeline security scan strategy artifact version timeout credential error metric service log performance",
+          "tests monitors configuration reviews approve pipelines secure scans strategies artifacts versions timeouts credentials errors metrics services logs perf",
+          "testing monitoring configurations reviewing approved secured scanning versioned logging",
+          "tested monitored configure reviewed approving securing scanned versioning logged",
+          "configured reviewer scanner",
+          "configuring"
+        ]
+      },
+      "name": "workflow"
+    },
+    {
+      "expected": {
+        "adjacentJaccard": [0.0, 0.0, 0.0, 0.0],
+        "coreTerms": [],
+        "shellTerms": [
+          "abments",
+          "across",
+          "acting",
+          "aments",
+          "apples",
+          "augment",
+          "autos",
+          "babies",
+          "baker",
+          "biking",
+          "boxes",
+          "calmly",
+          "checkinged",
+          "copied",
+          "cried",
+          "dancing",
+          "dbation",
+          "farmer",
+          "flies",
+          "foxes",
+          "fragment",
+          "gazed",
+          "glass",
+          "goodness",
+          "horses",
+          "keys",
+          "nation",
+          "nations",
+          "post-deploys",
+          "rolling",
+          "rollingly",
+          "sadly",
+          "sadness",
+          "securely",
+          "station",
+          "stations",
+          "validationly",
+          "viations",
+          "walked",
+          "writing",
+          "éation",
+          "éations",
+          "中ies",
+          "中文ing",
+          "中文s"
+        ],
+        "tokens": [
+          ["ab", "ament", "augment", "frag", "good", "nation", "sadness", "st"],
+          [
+            "acting",
+            "baby",
+            "biking",
+            "calm",
+            "copy",
+            "cried",
+            "danc",
+            "flies",
+            "gazed",
+            "sadly",
+            "walk",
+            "writ"
+          ],
+          ["across", "appl", "autos", "baker", "boxes", "farm", "foxes", "glass", "hors", "keys"],
+          ["database", "vim", "é", "中y", "中文"],
+          ["checking", "deploy", "rollout", "security", "validate"]
+        ]
+      },
+      "input": {
+        "contents": [
+          "nations stations nation station aments abments augment fragment sadness goodness",
+          "acting writing biking dancing cried copied flies babies gazed walked sadly calmly",
+          "foxes boxes horses baker farmer keys autos apples glass across",
+          "éations éation 中文ing 中ies 中文s dbation viations",
+          "ROLLING rollingly post-deploys securely validationly checkinged"
+        ]
+      },
+      "name": "suffix-order-and-minimum-bytes"
+    },
+    {
+      "expected": {
+        "adjacentJaccard": [0.3333333432674408, 1.0, 0.0],
+        "coreTerms": [],
+        "shellTerms": ["alpha", "beta", "deploy", "deployed", "deployment", "deployments", "gamma"],
+        "tokens": [["alpha", "deploy"], ["beta", "deploy"], ["beta", "deploy"], ["gamma"]]
+      },
+      "input": {
+        "contents": [
+          "DEPLOY deployments alpha",
+          "deployment beta",
+          "beta deployed deployed",
+          "gamma"
+        ]
+      },
+      "name": "jaccard-and-alias-deduplication"
+    },
+    {
+      "expected": {
+        "adjacentJaccard": [0.75, 0.6666666865348816, 1.0, 1.0, 1.0, 0.5, 0.0, 0.0, 0.0],
+        "coreTerms": ["core"],
+        "shellTerms": ["edge", "middle"],
+        "tokens": [
+          ["core", "edge", "middle", "rare"],
+          ["core", "edge", "middle"],
+          ["core", "middle"],
+          ["core", "middle"],
+          ["core", "middle"],
+          ["core", "middle"],
+          ["core"],
+          [],
+          [],
+          []
+        ]
+      },
+      "input": {
+        "contents": [
+          "core middle edge rare rare rare rare",
+          "core middle edge",
+          "core middle",
+          "core middle",
+          "core middle",
+          "core middle",
+          "core",
+          "",
+          "",
+          ""
+        ]
+      },
+      "name": "document-frequency-boundaries"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/concept.rs:L1770-L1790",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

@@ -140,3 +140,15 @@ test("an ID getter cannot remove or extend the expiry of the same row", () => {
     expect(() => preview(row)).toThrow()
   }
 })
+
+test("validate hidden evidence boundaries before reading an accessor", () => {
+  const row = {
+    ...sample,
+    get id() {
+      Reflect.deleteProperty(this, "validUntil")
+      return "a"
+    },
+  }
+  Object.defineProperty(row, "validUntil", { value: at, configurable: true })
+  expect(() => preview(row)).toThrow()
+})

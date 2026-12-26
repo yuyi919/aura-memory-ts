@@ -935,3 +935,38 @@ for name in verdict upstream-issues; do
 done
 pnpm exec vp test run verdict
 ```
+
+## Phase 4 概念发现
+
+[发现](concept.rs)向原始 `ConceptEngine::new().discover` 传入显式投影、原型记录和由 `SDRInterpreter::default().text_to_sdr(content, false)` 得到的位。31 组仅对照发现接口，共 227 个信念、66 条记录与 24 个候选。省略运行时间，候选按键排序、来源 ID 按 UTF-8 升序，`f32` 展开到 `f64`。数据避免依赖散列表顺序，81 个信念时还核对实际截断的排序和舍入次序。TS 单独验证未确认来源 ID，另将每组输入反序重放。
+
+[词项](concept-terms.rs)有 12 组共 57 篇文档，含 46 次相邻 Jaccard。直接调用公开规范词项与相似度，按固定行截取原版私有展示词逻辑。两套词项对长度阈值和标点的处理顺序不同。
+
+[问题观察](concept-issues.rs)走公开分组和发现路径。四次分别比较未核实、已确认、一个来源被证伪、全部来源被证伪。原始信念 ID 每次随机生成，输入用稳定信念键代指。另加 `--collision` 从 20 条同文记录形成独立的两组链，样本由公开 `Record` 显式构造，未通过持久化写入。两侧各有五个信念，分别依赖 `0-1` 至 `4-5` 相邻标签。两侧都获得同一概念键，每次重建返回的来源不固定。两组诊断见 [UP-026 和 UP-027](../../docs/references/upstream-issues.md#up-026)，不并入 43 组兼容性样本。
+
+```sh
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+mkdir -p "$work/examples/fixed"
+sed -n '29p;33p;1311,1350p;1453,1530p' "$work/src/concept.rs" > "$work/examples/fixed/concept-terms.rs"
+for name in concept concept-terms concept-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+exe="${CARGO_TARGET_DIR:-$work/target}/debug/examples/concept-issues"
+for i in $(seq 1 32); do
+  "$exe" | cmp "$work/concept-issues-1.json" -
+done
+for i in $(seq 1 64); do "$exe" --collision; done | sort | uniq -c
+pnpm exec vp test run concept
+```

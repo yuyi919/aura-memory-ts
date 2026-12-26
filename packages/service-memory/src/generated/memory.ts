@@ -599,6 +599,60 @@ export const ConsequencePreview = Schema.Struct({
 });
 export type ConsequencePreview = typeof ConsequencePreview.Type;
 
+export const ConceptBelief = Schema.Struct({
+  namespace: Schema.String,
+  beliefId: Schema.String,
+  semanticType: Schema.String,
+  tags: Schema.Array(Schema.String),
+  state: BeliefState,
+  worldVerdict: WorldVerdict,
+  stability: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(16777216)),
+  confidence: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)).check(Schema.isLessThanOrEqualTo(1)),
+  supportMass: Schema.Number.check(Schema.isFinite()).check(Schema.isGreaterThanOrEqualTo(0)),
+  recordIds: Schema.Array(Schema.String),
+});
+export type ConceptBelief = typeof ConceptBelief.Type;
+
+export const ConceptInput = Schema.Struct({
+  namespace: Schema.String,
+  at: Schema.Number.check(Schema.isFinite()),
+  beliefs: Schema.Array(ConceptBelief),
+  records: Schema.Array(MemoryRecord),
+});
+export type ConceptInput = typeof ConceptInput.Type;
+
+export const ConceptState = Schema.Literals(["stable", "candidate", "rejected"]);
+export type ConceptState = typeof ConceptState.Type;
+
+export const ConceptCandidate = Schema.Struct({
+  id: Schema.String,
+  key: Schema.String,
+  namespace: Schema.String,
+  semanticType: Schema.String,
+  beliefIds: Schema.Array(Schema.String),
+  recordIds: Schema.Array(Schema.String),
+  unverifiedBeliefIds: Schema.Array(Schema.String),
+  coreTerms: Schema.Array(Schema.String),
+  shellTerms: Schema.Array(Schema.String),
+  tags: Schema.Array(Schema.String),
+  supportMass: Schema.Number,
+  confidence: Schema.Number,
+  stability: Schema.Number,
+  cohesion: Schema.Number,
+  abstractionScore: Schema.Number,
+  state: ConceptState,
+});
+export type ConceptCandidate = typeof ConceptCandidate.Type;
+
+export const ConceptDiscovery = Schema.Struct({
+  seedsFound: Schema.Int,
+  seedsCapped: Schema.Int,
+  pairwiseComparisons: Schema.Int,
+  pairwiseAboveThreshold: Schema.Int,
+  candidates: Schema.Array(ConceptCandidate),
+});
+export type ConceptDiscovery = typeof ConceptDiscovery.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 
