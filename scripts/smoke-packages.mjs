@@ -79,6 +79,16 @@ try {
     const pairs = findSimilarMemoryPairs("lab", scoped.map(({record}) => record),1)
     assert.deepEqual(pairs,[{left:"m",right:"p",score:1}])
     assert.throws(()=>findSimilarMemoryPairs("other",scoped.map(({record})=>record),1))
+    import { describeMemoryLevel, inspectMemoryDynamics } from ${memory}
+    assert.equal(describeMemoryLevel(3).tier,"core")
+    assert.equal(describeMemoryLevel(4).next,null)
+    const review = {level:3,pinned:false,activationCount:20,connectionCount:0,strength:0.9,
+      salience:0,tags:["consequence-refute"],volatility:0.2,conflictMass:0,semanticType:"fact"}
+    const assessment = inspectMemoryDynamics(review)
+    assert.equal(assessment.autoPromotionBlock,"high_volatility")
+    assert.equal(assessment.routeStrength,Math.fround(0.9))
+    assert.equal(inspectMemoryDynamics({...review,volatility:0}).canAutoPromote,true)
+    assert.throws(()=>inspectMemoryDynamics({...review,level:0}))
     const batches = []
     const maintenance = makeMaintenanceGraph("lab",scoped.map(({record})=>({
       record,level:1,sourceType:"recorded",strength:0.5,activationCount:1,connections:[],connectionTypes:[],
@@ -244,6 +254,17 @@ try {
     // @ts-expect-error each alias needs both endpoints
     findSimilarMemoryPairs("lab",[],1,[{left:"start"}])
     import { makeMaintenanceGraph, type GraphFrame, type GraphRecord, type GraphSnapshot, type GraphChange } from ${memory}
+    import { inspectMemoryDynamics, describeMemoryLevel, type MemoryDynamicsInput, type MemoryDynamics, type MemoryLevel, type PromotionBlock, type RouteStateClass } from ${memory}
+    const trusted: MemoryDynamicsInput = {level:1,activationCount:5,strength:1,connectionCount:0,
+      tags:[],pinned:false,volatility:0,semanticType:"fact",salience:0,conflictMass:0}
+    const level: MemoryLevel | null = describeMemoryLevel(trusted.level)
+    const info: MemoryDynamics = inspectMemoryDynamics(trusted)
+    const block: PromotionBlock | null = info.autoPromotionBlock
+    const route: RouteStateClass = info.routeState
+    // @ts-expect-error the decision requires a trusted conflict count
+    inspectMemoryDynamics({...trusted,conflictMass:undefined})
+    // @ts-expect-error memory levels use numeric input
+    describeMemoryLevel("IDENTITY")
     const documents: readonly GraphRecord[] = []
     const maintenance = makeMaintenanceGraph("lab",documents,(frame:GraphFrame)=>Effect.void)
     const deletion: GraphChange = {kind:"remove",removeId:"p"}
@@ -367,6 +388,9 @@ try {
       await createMemory(MultiSignalMemory).close()
       import { Layer, Effect } from "effect"
       findSimilarMemoryPairs("lab",[{namespace:"lab",id:"p",content:"start"}],1,[{left:"start",right:"begin"}])
+      import { describeMemoryLevel, inspectMemoryDynamics } from ${memory}
+      if (!inspectMemoryDynamics({level:describeMemoryLevel().value,pinned:false,strength:1,activationCount:5,
+        connectionCount:0,tags:[],salience:0,semanticType:"fact",conflictMass:0,volatility:0}).canAutoPromote) throw new Error("promotion")
       const maintenance = makeMaintenanceGraph("lab",[],()=>Effect.void)
       await Effect.runPromise(maintenance.apply({kind:"remove",removeId:"missing"}))
       const {nodes} = makeStructuralGraph("lab",[])

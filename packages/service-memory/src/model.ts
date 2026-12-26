@@ -38,6 +38,21 @@ const record = Spec.MemoryRecord.check(
 export type MemoryRecord = Spec.MemoryRecord
 export const decodeRecord = decoder(record, "Invalid record, text or validity interval")
 
+// @aura-source src/record.rs:L35-L51
+// @aura-source src/record.rs:L93-L139
+export const decodeDynamics = Schema.decodeUnknownSync(
+  Spec.MemoryDynamicsInput.check(
+    Schema.makeFilter(
+      ({ tags, semanticType, salience }) =>
+        (!/[\ud800-\udfff]/u.test(semanticType) &&
+          tags.every((tag) => !/[\ud800-\udfff]/u.test(tag)) &&
+          Number.isFinite(Math.fround(salience))) ||
+        "Expected Unicode text and finite f32 salience",
+    ),
+  ),
+  { onExcessProperty: "error" },
+)
+
 // @aura-source src/graph.rs:L228-L236
 // @aura-source src/graph.rs:L296-L304
 const graphRecord = Schema.Struct({ ...Spec.GraphRecord.fields, record })

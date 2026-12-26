@@ -1,0 +1,96 @@
+{
+  "cases": [
+    {
+      "expected": null,
+      "input": {
+        "value": 0
+      },
+      "name": "zero"
+    },
+    {
+      "expected": {
+        "cognitive": true,
+        "core": false,
+        "decayRate": 0.800000011920929,
+        "dna": "general",
+        "identitySdr": false,
+        "name": "WORKING",
+        "next": 2,
+        "tier": "cognitive",
+        "value": 1
+      },
+      "input": {
+        "value": 1
+      },
+      "name": "default-working"
+    },
+    {
+      "expected": {
+        "cognitive": true,
+        "core": false,
+        "decayRate": 0.8999999761581421,
+        "dna": "general",
+        "identitySdr": false,
+        "name": "DECISIONS",
+        "next": 3,
+        "tier": "cognitive",
+        "value": 2
+      },
+      "input": {
+        "value": 2
+      },
+      "name": "decisions"
+    },
+    {
+      "expected": {
+        "cognitive": false,
+        "core": true,
+        "decayRate": 0.949999988079071,
+        "dna": "user_core",
+        "identitySdr": true,
+        "name": "DOMAIN",
+        "next": 4,
+        "tier": "core",
+        "value": 3
+      },
+      "input": {
+        "value": 3
+      },
+      "name": "domain"
+    },
+    {
+      "expected": {
+        "cognitive": false,
+        "core": true,
+        "decayRate": 0.9900000095367432,
+        "dna": "user_core",
+        "identitySdr": true,
+        "name": "IDENTITY",
+        "next": null,
+        "tier": "core",
+        "value": 4
+      },
+      "input": {
+        "value": 4
+      },
+      "name": "identity"
+    },
+    {
+      "expected": null,
+      "input": {
+        "value": 5
+      },
+      "name": "above-identity"
+    },
+    {
+      "expected": null,
+      "input": {
+        "value": 255
+      },
+      "name": "max-u8"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/levels.rs:L18-L120",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
