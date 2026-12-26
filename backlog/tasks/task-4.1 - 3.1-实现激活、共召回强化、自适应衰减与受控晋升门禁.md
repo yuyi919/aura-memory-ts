@@ -1,10 +1,11 @@
 ---
 id: TASK-4.1
 title: 3.1 实现激活、共召回强化、自适应衰减与受控晋升门禁
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-19T21:27:56Z'
-updated_date: '2026-12-21T06:05:58Z'
+updated_date: '2026-12-26T06:32:14Z'
 labels:
   - phase-3
   - decay
@@ -48,6 +49,12 @@ ordinal: 18000
 <!-- DOD:BEGIN -->
 - [ ] #1 补充时间推进模拟测试与晋升拦截边界测试
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+先以授权的记录快照复现 Level、importance、独立的两条衰减和晋升原因。第二步复核激活反馈，按维护阶段原顺序推进归档、边清理和晋升。另对照 consolidation、gates 与 retention。保持原公共契约及 doc-1 不变，按步骤验收。
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
