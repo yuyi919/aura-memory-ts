@@ -1,9 +1,11 @@
 ---
 id: TASK-5.4
 title: 4.4 接入 4 层有界认知重排栈并验证召回稳定性
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-19T21:27:58Z'
+updated_date: '2026-12-26T21:08:26Z'
 labels:
   - phase-4
   - rerank
@@ -40,3 +42,9 @@ ordinal: 26000
 <!-- DOD:BEGIN -->
 - [ ] #1 补充 ±2 位移护栏属性测试与回归对比测试
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+按 TASK-5.48 先落信念与通用位移保护，保留真实 Rust 超限对照，普通路径逐位核对。再以独立切片核对概念、因果与策略的成员归属、阈值和冲突。最后通过 Algorithm 的可选配置按信任评分后的实际页面顺序串联四层，默认全部关闭，对比现有多路页面、关闭模式及作用域隔离，逐层验证位移与产品修正，不改公开服务签名。
+<!-- SECTION:PLAN:END -->
