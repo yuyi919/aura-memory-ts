@@ -1,0 +1,110 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "expanded": "Car auto automobile vehicle auto",
+        "synonyms": ["auto", "automobile", "vehicle", "auto", "coach"]
+      },
+      "input": {
+        "defaults": true,
+        "groups": [],
+        "limit": 4,
+        "pairs": [
+          ["car", "AUTO"],
+          ["car", "coach"]
+        ],
+        "word": "Car"
+      },
+      "issue": "UP-033",
+      "name": "default-repeated"
+    },
+    {
+      "expected": {
+        "expanded": "DOG dog",
+        "synonyms": ["dog", "hound", "dog", "hound"]
+      },
+      "input": {
+        "defaults": false,
+        "groups": [["Dog", "dog", "hound"]],
+        "limit": 1,
+        "pairs": [],
+        "word": "DOG"
+      },
+      "issue": "UP-033",
+      "name": "case-alias"
+    },
+    {
+      "expected": {
+        "expanded": "alpha beta beta",
+        "synonyms": ["beta", "beta", "gamma"]
+      },
+      "input": {
+        "defaults": false,
+        "groups": [["alpha", "beta", "beta", "gamma"]],
+        "limit": 2,
+        "pairs": [],
+        "word": "alpha"
+      },
+      "issue": "UP-033",
+      "name": "repeated-peer"
+    },
+    {
+      "expected": {
+        "expanded": "alpha beta beta",
+        "synonyms": ["beta", "beta", "gamma"]
+      },
+      "input": {
+        "defaults": false,
+        "groups": [
+          ["alpha", "beta"],
+          ["alpha", "beta", "gamma"]
+        ],
+        "limit": 2,
+        "pairs": [],
+        "word": "alpha"
+      },
+      "issue": "UP-033",
+      "name": "overlap"
+    },
+    {
+      "expected": {
+        "expanded": "A a",
+        "synonyms": ["a", "a", "b"]
+      },
+      "input": {
+        "defaults": false,
+        "groups": [],
+        "limit": 1,
+        "pairs": [
+          ["A", "a"],
+          ["a", "b"]
+        ],
+        "word": "A"
+      },
+      "issue": "UP-033",
+      "name": "self-pair"
+    },
+    {
+      "expected": {
+        "expanded": "a b b",
+        "synonyms": ["b", "b", "c"]
+      },
+      "input": {
+        "defaults": false,
+        "groups": [],
+        "limit": 2,
+        "pairs": [
+          ["a", "b"],
+          ["B", "A"],
+          ["a", "c"]
+        ],
+        "word": "a"
+      },
+      "issue": "UP-033",
+      "name": "reverse-pair"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/semantic/synonym.rs:L156-L213",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

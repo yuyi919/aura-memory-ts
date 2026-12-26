@@ -1,7 +1,8 @@
 import { Schema } from "effect"
-import { captureFields, captureList, validId } from "./belief-input.ts"
+import { captureFields, validId } from "./belief-input.ts"
 import { ConceptInput, type ConceptBelief, type MemoryRecord } from "./generated/memory.ts"
 import { compareUtf8, isVisible } from "./lexical.ts"
+import { captureList } from "./list-input.ts"
 import { hasText } from "./model.ts"
 
 const parse = Schema.decodeUnknownSync(ConceptInput, { onExcessProperty: "error" })

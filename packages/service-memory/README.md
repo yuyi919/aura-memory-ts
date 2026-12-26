@@ -865,3 +865,18 @@ const weight = query.date === null ? null : temporalRecencyWeight(query.date, qu
 ```
 
 `resolved` 是解析后的英文查询，`date` 来自其中首个形如日期的片段，`dates` 展开首个滚动区间。示例中首日是昨天，区间为明天起的 7 天，权重以今天为基准计算。时间解析失败返回 `InputError`，权重函数要求有效 `YYYY-MM-DD` 和有限正半衰期，传错时同步抛出 `RangeError`。不改变默认召回。见 [ADR 0039](../../docs/adr/0039-semantic-calendar.md)。
+
+## 按词扩展同义词
+
+`SemanticSynonyms` 默认加载 93 个英文组。传入 `[]` 创建空词典，或提供独立的自定义组。每个实例可以追加组和双向词对。第二个参数限制每个原词的不同邻居数。
+
+```ts
+import { SemanticSynonyms } from "@aura-memory/service-memory"
+
+const vocabulary = new SemanticSynonyms()
+vocabulary.addPair("car", "AUTO")
+vocabulary.addPair("car", "coach")
+const text = vocabulary.expandText("Car", 4) // Car auto automobile vehicle coach
+```
+
+`words()` 按 UTF-8 顺序返回词头，`getSynonyms(word)` 保留直接邻居的登记顺序。`areSynonyms(a, b)` 也接受小写后相同的词。文本按空白拆分，保留标点和原词重复，不自动改写已有召回。具体取舍见 [ADR 0040](../../docs/adr/0040-semantic-synonyms.md)。

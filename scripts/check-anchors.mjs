@@ -172,6 +172,8 @@ const inventory = [
   "phase-4/concept-window.json",
   "phase-4/semantic-temporal.json",
   "phase-4/semantic-recency.json",
+  "phase-4/semantic-synonym.json",
+  "phase-4/semantic-duplicates.json",
 ]
 const goldenRoot = resolve(root, "fixtures/golden")
 for (const path of globSync("**/*.json", { cwd: goldenRoot })) {
