@@ -1,0 +1,2312 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "averageHex": "00000000",
+        "hints": [],
+        "rejected": 0,
+        "stable": 0,
+        "suppressed": 0
+      },
+      "input": { "beliefs": [], "extraLinks": [], "mode": "StrictRepeatedWindows", "records": [] },
+      "name": "empty"
+    },
+    {
+      "expected": {
+        "averageHex": "00000000",
+        "hints": [],
+        "rejected": 0,
+        "stable": 0,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["consequence-support"]
+          }
+        ]
+      },
+      "name": "one-edge-two-votes"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-4d7a69c1778b18c5",
+            "key": "one:prefer:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Prefer: 'Run a migration' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "positive"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-eafe0271ed51b13b",
+            "key": "one:avoid:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Avoid: 'Run a migration' in domain [deploy] has been associated with negative outcomes.",
+            "riskHex": "3f1c7e47",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "negative"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "Warn",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-fcfdf2b628e59de7",
+            "key": "one:warn:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Warning: 'Run a migration' in domain [deploy] has a strong causal pattern but unclear polarity.",
+            "riskHex": "3e6abd6b",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "no-signals"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "Warn",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-fcfdf2b628e59de7",
+            "key": "one:warn:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Warning: 'Run a migration' in domain [deploy] has a strong causal pattern but unclear polarity.",
+            "riskHex": "3e6abd6b",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "pending",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "pending",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "unknown-outcome"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "Warn",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-fcfdf2b628e59de7",
+            "key": "one:warn:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Warning: 'Run a migration' in domain [deploy] has a strong causal pattern but unclear polarity.",
+            "riskHex": "3e6abd6b",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "one-vote"
+    },
+    {
+      "expected": {
+        "averageHex": "3f5995f7",
+        "hints": [
+          {
+            "actionKind": "Recommend",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-d06652b7374743e3",
+            "key": "one:recommend:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f5995f7",
+            "recommendation": "Recommend: 'Run a migration' in domain [deploy] has shown positive signals.",
+            "riskHex": "00000000",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f400000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3ec00000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f200000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "variable-positive"
+    },
+    {
+      "expected": {
+        "averageHex": "3f5995f7",
+        "hints": [
+          {
+            "actionKind": "VerifyFirst",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-bd56232bf3624646",
+            "key": "one:verify:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f5995f7",
+            "recommendation": "Verify first: 'Run a migration' in domain [deploy] has shown risk signals — check before proceeding.",
+            "riskHex": "3f1240d7",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f400000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3ec00000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f200000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "variable-negative"
+    },
+    {
+      "expected": {
+        "averageHex": "00000000",
+        "hints": [],
+        "rejected": 0,
+        "stable": 0,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [{ "beliefId": "E", "recordIds": ["e0", "e1"] }],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3dcccccd",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f19999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f666666",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "missing-cause"
+    },
+    {
+      "expected": {
+        "averageHex": "3f5adda5",
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f400000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-c897aa6985c68212",
+            "key": "one:prefer:one:orphan:c0→E",
+            "namespace": "one",
+            "policyHex": "3f5adda5",
+            "recommendation": "Prefer: 'Run a migration' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["E"],
+            "triggerCausalIds": ["ca-19626a487516e25"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [{ "beliefId": "E", "recordIds": ["e0", "e1"] }],
+        "extraLinks": [],
+        "mode": "ExplicitTrusted",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3dcccccd",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f19999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f666666",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "trusted-effect-only"
+    },
+    {
+      "expected": {
+        "averageHex": "3f36dda5",
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3e400000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-eafe0271ed51b13b",
+            "key": "one:avoid:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f36dda5",
+            "recommendation": "Avoid: 'Run a migration' in domain [deploy] has been associated with negative outcomes.",
+            "riskHex": "3f1c7e47",
+            "state": "Candidate",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 0,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3e000000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3e4ccccd",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3e99999a",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "unequal-belief-sizes"
+    },
+    {
+      "expected": {
+        "averageHex": "00000000",
+        "hints": [],
+        "rejected": 0,
+        "stable": 0,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3c23d70a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3c23d70a",
+            "content": "Migration completed",
+            "createdAt": 0.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3c23d70a",
+            "content": "Migration completed",
+            "createdAt": 0.0,
+            "id": "e1",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "below-causal-floor"
+    },
+    {
+      "expected": {
+        "averageHex": "3efc21b2",
+        "hints": [
+          {
+            "actionKind": "Recommend",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3c23d70a",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-d06652b7374743e3",
+            "key": "one:recommend:one:C→E",
+            "namespace": "one",
+            "policyHex": "3efc21b2",
+            "recommendation": "Recommend: 'Run a migration' in domain [deploy] has shown positive signals.",
+            "riskHex": "00000000",
+            "state": "Rejected",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f19999a"
+          }
+        ],
+        "rejected": 1,
+        "stable": 0,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3c23d70a",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3c23d70a",
+            "content": "Migration completed",
+            "createdAt": 0.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3c23d70a",
+            "content": "Migration completed",
+            "createdAt": 0.0,
+            "id": "e1",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Independent event",
+            "createdAt": 0.0,
+            "id": "x",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["other"]
+          }
+        ]
+      },
+      "name": "low-policy-strength"
+    },
+    {
+      "expected": {
+        "averageHex": "3f304e4a",
+        "hints": [
+          {
+            "actionKind": "Recommend",
+            "causeRecordIds": ["c0", "c1"],
+            "confidenceHex": "3f200000",
+            "domain": "deploy/发布",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-875f0b952e2d52dc",
+            "key": "one:recommend:one:C→orphan:e0",
+            "namespace": "one",
+            "policyHex": "3f304e4a",
+            "recommendation": "Recommend: 'Run a migration' in domain [deploy/发布] has shown positive signals.",
+            "riskHex": "00000000",
+            "state": "Candidate",
+            "supportingRecordIds": ["c0", "c1", "e0"],
+            "triggerBeliefIds": ["C"],
+            "triggerCausalIds": ["ca-be0ed8ed0bb67d48"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f000000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 0,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [{ "beliefId": "C", "recordIds": ["c0", "c1"] }],
+        "extraLinks": [{ "causeId": "c1", "effectId": "e0" }],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy", "发布"]
+          },
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3e800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c1",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["consequence-support"]
+          }
+        ]
+      },
+      "name": "two-domain-tags-cause-only"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-4d7a69c1778b18c5",
+            "key": "one:prefer:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Prefer: 'Run a migration' in domain [] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": []
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "empty-domain"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "VerifyFirst",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "retrieved",
+            "id": "p-bd56232bf3624646",
+            "key": "one:verify:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Verify first: 'Run a migration' in domain [deploy] has shown risk signals — check before proceeding.",
+            "riskHex": "3f1c7e47",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": true,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "relayed-cause"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "VerifyFirst",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "inferred",
+            "id": "p-bd56232bf3624646",
+            "key": "one:verify:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Verify first: 'Run a migration' in domain [deploy] has shown risk signals — check before proceeding.",
+            "riskHex": "3f1c7e47",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": "hearsay",
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "hearsay-effect"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "VerifyFirst",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "inferred",
+            "id": "p-bd56232bf3624646",
+            "key": "one:verify:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Verify first: 'Run a migration' in domain [deploy] has shown risk signals — check before proceeding.",
+            "riskHex": "3f1c7e47",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": "speculative",
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "negative",
+            "relayedByModel": true,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "relayed-speculation"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "VerifyFirst",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "generated",
+            "id": "p-bd56232bf3624646",
+            "key": "one:verify:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Verify first: 'Run a migration' in domain [deploy] has shown risk signals — check before proceeding.",
+            "riskHex": "3f1c7e47",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": "hearsay",
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": true,
+            "sourceType": "generated",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "generated-cause"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "VerifyFirst",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "retrieved",
+            "id": "p-bd56232bf3624646",
+            "key": "one:verify:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Verify first: 'Run a migration' in domain [deploy] has shown risk signals — check before proceeding.",
+            "riskHex": "3f1c7e47",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "retrieved",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "retrieved-effect"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-eafe0271ed51b13b",
+            "key": "one:avoid:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Avoid: 'Run a migration' in domain [deploy] has been associated with negative outcomes.",
+            "riskHex": "3f1c7e47",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": "hedged",
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "recorded-hedge"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-4d7a69c1778b18c5",
+            "key": "one:prefer:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Prefer: '界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界é' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界é",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "unicode-79"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-4d7a69c1778b18c5",
+            "key": "one:prefer:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Prefer: '界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界é🚀' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界é🚀",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "unicode-80"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-4d7a69c1778b18c5",
+            "key": "one:prefer:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Prefer: '界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界é🚀...' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界é🚀末",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "unicode-81"
+    },
+    {
+      "expected": {
+        "averageHex": "00000000",
+        "hints": [],
+        "rejected": 0,
+        "stable": 0,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 60.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 120.0,
+            "id": "e1",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "one-window"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-4d7a69c1778b18c5",
+            "key": "one:prefer:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Prefer: 'Run a migration' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "TemporalClusterRecovery",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 60.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 120.0,
+            "id": "e1",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "cluster-recovery"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6adda5",
+        "hints": [
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-4d7a69c1778b18c5",
+            "key": "one:prefer:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f6adda5",
+            "recommendation": "Prefer: 'Run a migration' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 0
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] }
+        ],
+        "extraLinks": [],
+        "mode": "StrictRepeatedWindows",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 60.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 86500.0,
+            "id": "e1",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "two-windows"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6b68e8",
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f200000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-16de0e5186460ca4",
+            "key": "one:avoid:one:C→F",
+            "namespace": "one",
+            "policyHex": "3f5f68e9",
+            "recommendation": "Avoid: 'Run a migration' in domain [deploy] has been associated with negative outcomes.",
+            "riskHex": "3f392a4f",
+            "state": "Suppressed",
+            "supportingRecordIds": ["c0", "f0", "f1"],
+            "triggerBeliefIds": ["C", "F"],
+            "triggerCausalIds": ["ca-90520f29ca9f7fcd"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          },
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-4d7a69c1778b18c5",
+            "key": "one:prefer:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'Run a migration' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 1
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] },
+          { "beliefId": "F", "recordIds": ["f0", "f1"] }
+        ],
+        "extraLinks": [],
+        "mode": "ExplicitTrusted",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3e800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "f0",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3e800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "f1",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "weaker-negative"
+    },
+    {
+      "expected": {
+        "averageHex": "3f6b68e8",
+        "hints": [
+          {
+            "actionKind": "Avoid",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-16de0e5186460ca4",
+            "key": "one:avoid:one:C→F",
+            "namespace": "one",
+            "policyHex": "3f7768e8",
+            "recommendation": "Avoid: 'Run a migration' in domain [deploy] has been associated with negative outcomes.",
+            "riskHex": "3f392a4f",
+            "state": "Stable",
+            "supportingRecordIds": ["c0", "f0", "f1"],
+            "triggerBeliefIds": ["C", "F"],
+            "triggerCausalIds": ["ca-90520f29ca9f7fcd"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          },
+          {
+            "actionKind": "Prefer",
+            "causeRecordIds": ["c0"],
+            "confidenceHex": "3f200000",
+            "domain": "deploy",
+            "evidenceSourceFloor": "recorded",
+            "id": "p-4d7a69c1778b18c5",
+            "key": "one:prefer:one:C→E",
+            "namespace": "one",
+            "policyHex": "3f5f68e9",
+            "recommendation": "Prefer: 'Run a migration' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "Suppressed",
+            "supportingRecordIds": ["c0", "e0", "e1"],
+            "triggerBeliefIds": ["C", "E"],
+            "triggerCausalIds": ["ca-96d8c9ef266d002e"],
+            "triggerConceptIds": [],
+            "utilityHex": "3f800000"
+          }
+        ],
+        "rejected": 0,
+        "stable": 1,
+        "suppressed": 1
+      },
+      "input": {
+        "beliefs": [
+          { "beliefId": "C", "recordIds": ["c0"] },
+          { "beliefId": "E", "recordIds": ["e0", "e1"] },
+          { "beliefId": "F", "recordIds": ["f0", "f1"] }
+        ],
+        "extraLinks": [],
+        "mode": "ExplicitTrusted",
+        "records": [
+          {
+            "causedById": null,
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Run a migration",
+            "createdAt": 0.0,
+            "id": "c0",
+            "metadataOutcome": null,
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["deploy"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3e800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e0",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3e800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "e1",
+            "metadataOutcome": "positive",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "f0",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          },
+          {
+            "causedById": "c0",
+            "claimCertainty": null,
+            "confidenceHex": "3f800000",
+            "content": "Migration completed",
+            "createdAt": 800000.0,
+            "id": "f1",
+            "metadataOutcome": "negative",
+            "relayedByModel": false,
+            "sourceType": "recorded",
+            "strengthHex": "3f000000",
+            "tags": ["result"]
+          }
+        ]
+      },
+      "name": "weaker-positive"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/policy.rs:L270-L435",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

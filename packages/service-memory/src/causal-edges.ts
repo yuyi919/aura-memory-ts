@@ -201,7 +201,7 @@ function extract(
   }
 }
 
-export function readCausalWindow(input: CausalWindow, topology?: CausalTopology) {
+export function readCausalWindow(input: unknown, topology?: CausalTopology) {
   const fields = captureFields(input, { lists: ["records", "links"] })
   if (!Array.isArray(fields.records) || !Array.isArray(fields.links))
     throw new TypeError("Invalid causal window")

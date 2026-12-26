@@ -11,14 +11,22 @@ import {
   type CausalInvalidation,
   type CausalPattern,
   type CausalWindow,
+  type PolicyDiscovery,
+  type PolicyInput,
 } from "./generated/memory.ts"
 import { compareUtf8 } from "./lexical.ts"
+import { readPolicyInput } from "./policy-input.ts"
+import { buildPolicyHints } from "./policy-hints.ts"
 import { textOf } from "./semantic-words.ts"
 
 const decodeReference = Schema.decodeUnknownSync(CausalReference)
 const decodeRemoval = Schema.decodeUnknownSync(CausalRemoval, { onExcessProperty: "error" })
 type Source = Omit<CausalInvalidation, "reason" | "invalidatedAt">
 type Veto = { audit: CausalInvalidation; latest: Source }
+
+function sameIds(a: readonly string[], b: readonly string[]) {
+  return a.length === b.length && a.every((id, i) => id === b[i])
+}
 
 // @aura-source src/causal.rs:L278-L294
 function rememberSource(pattern: CausalPattern): Source {
@@ -40,6 +48,7 @@ export class CausalHistory {
   readonly #namespace: string
   #current = new Map<string, Source>()
   readonly #invalid = new Map<string, Veto>()
+  #mode: CausalEvidenceMode = "StrictRepeatedWindows"
   #busy = false
 
   constructor(namespace: string) {
@@ -92,7 +101,31 @@ export class CausalHistory {
         if (veto) veto.latest = source
       }
       this.#current = next
+      this.#mode = found.mode
       return result
+    })
+  }
+
+  // @aura-source src/policy.rs:L270-L348
+  // @aura-issue UP-053 (docs/references/upstream-issues.md#up-053)
+  policyHints(input: PolicyInput, topology?: CausalTopology): PolicyDiscovery {
+    return this.#update(() => {
+      const snapshot = readPolicyInput(input, this.#mode, topology)
+      this.#checkScope(snapshot.namespace)
+      if (snapshot.patterns.length !== this.#current.size)
+        throw new TypeError("Refresh causal discovery before requesting hints")
+      const active = snapshot.patterns.filter((p) => {
+        const source = this.#current.get(p.id)
+        if (
+          !source ||
+          source.key !== p.key ||
+          !sameIds(p.causeRecordIds, source.causeRecordIds) ||
+          !sameIds(p.effectRecordIds, source.effectRecordIds)
+        )
+          throw new TypeError("Mismatched causal sources for policy")
+        return !this.#invalid.has(p.id)
+      })
+      return buildPolicyHints(snapshot, active)
     })
   }
 

@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "expected": [
+        {
+          "action": "VerifyFirst",
+          "domain": "daily",
+          "floor": "generated",
+          "negative": 0,
+          "positive": 2,
+          "riskHex": "00000000",
+          "text": "Verify first: 'c' in domain [daily] has shown risk signals — check before proceeding."
+        }
+      ],
+      "input": { "attempts": 1, "kind": "trust" },
+      "issue": "UP-057",
+      "name": "trust"
+    },
+    {
+      "expected": [
+        {
+          "action": "Prefer",
+          "domain": "a/z",
+          "floor": "recorded",
+          "negative": 0,
+          "positive": 2,
+          "riskHex": "00000000",
+          "text": "Prefer: 'c' in domain [a/z] has consistently led to positive outcomes."
+        },
+        {
+          "action": "Prefer",
+          "domain": "z/a",
+          "floor": "recorded",
+          "negative": 0,
+          "positive": 2,
+          "riskHex": "00000000",
+          "text": "Prefer: 'c' in domain [z/a] has consistently led to positive outcomes."
+        }
+      ],
+      "input": { "attempts": 64, "kind": "tags" },
+      "issue": "UP-058",
+      "name": "tags"
+    },
+    {
+      "expected": [
+        { "remaining": "Avoid", "strengthHex": "3f7768e8" },
+        { "remaining": "Prefer", "strengthHex": "3f7768e8" }
+      ],
+      "input": { "attempts": 64, "kind": "conflict" },
+      "issue": "UP-059",
+      "name": "conflict"
+    },
+    {
+      "expected": [
+        {
+          "action": "Prefer",
+          "causeHex": "3f200000",
+          "confidenceHex": "3f500000",
+          "floor": "recorded",
+          "recordIds": ["c", "p0", "p1"]
+        }
+      ],
+      "input": { "attempts": 1, "kind": "member" },
+      "issue": "UP-060",
+      "name": "member"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/policy.rs:L501-L793",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

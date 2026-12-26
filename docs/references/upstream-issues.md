@@ -451,3 +451,35 @@
 - [policy.rs:L659-L682](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L659-L682) 对已决或单例信念取平均，无信念时也返回 0。[policy.rs:L573-L590](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L573-L590) 用均值大于零判断是否有信念，混淆了两个状态。
 - [原始对照](../../fixtures/golden/phase-4/policy-gates.json)的 `zero-confidence` 中，两条原因记录的置信度都为 0，同属一个单例信念，指向一条置信度为 1 的效果记录。信念置信度为 0，原版回退成 1/3，策略分为 `3f1da39f`。
 - [ADR 0051](../adr/0051-policy-evidence.md) 只有两侧置信度都缺失时才取记录均值。保留 0 后策略分为 `3f084e4a`。该例仍为候选，不能由这组分差推断已发生状态晋级。
+
+## UP-057
+
+### 低可信正向证据被写成已有风险信号
+
+- [policy.rs:L546-L560](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L546-L560) 把所有低可信来源的行动降为 `VerifyFirst`。[policy.rs:L598-L611](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L598-L611) 仍按原极性计算风险，[policy.rs:L685-L725](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L685-L725) 却对这个动作一律宣称观察到风险信号。
+- [原始对照](../../fixtures/golden/phase-4/policy-ambiguity.json) 的 `trust` 有两个正信号、零个负信号，风险位为 `00000000`。一条效果记录为 `generated`，提示却出现 `has shown risk signals`。
+- [ADR 0052](../adr/0052-policy-hints.md) 保留核验要求。仅负向极性使用风险文案，正向和中立改为请核验来源。没有从低可信推断负面结果。
+
+## UP-058
+
+### 标签同频会改变提示所属域和文案
+
+- [policy.rs:L636-L657](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L636-L657) 使用哈希表统计标签，仅按出现次数排序，取前两个拼接。[policy.rs:L732-L757](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L732-L757) 用域名决定是否冲突，[policy.rs:L1018-L1046](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L1018-L1046) 也用它分配名额。
+- [原版重放](../../scripts/fixtures/policy-ambiguity.rs) 的 `tags` 在相同原因记录上带 `z` 与 `a`。64 次重建中实测 `a/z` 与 `z/a` 两种排列，一次追踪中分别出现 30 和 34 次。频次每轮会变。
+- [ADR 0052](../adr/0052-policy-hints.md) 先按频次降序，再按 UTF-8 升序取前两项。单标签内的 `%` 和 `/` 先转义，避免一个标签与两个标签共用同一域名。
+
+## UP-059
+
+### 同分冲突能随机改变建议方向
+
+- [policy.rs:L732-L791](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L732-L791) 枚举哈希表中的提示对。在同域、方向相反且原因重叠时，严格小于才抑制前者，平分便抑制后者。
+- [原始冲突](../../fixtures/golden/phase-4/policy-ambiguity.json) 的 `conflict` 由同一原因指向两个正向和两个负向效果，`ExplicitTrusted` 下两条策略分均为 `3f7768e8`。64 次重建的一轮观测中，36 次只剩 `Avoid`，28 次只剩 `Prefer`。
+- [ADR 0052](../adr/0052-policy-hints.md) 保持分数优先。同分时抑制正向建议，固定保留非正向一方。两条提示与抑制状态都能追溯，审计结果不直接分发。
+
+## UP-060
+
+### 加入信念均值的模型记录没有进入建议来源
+
+- [belief.rs:L252-L278](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L252-L278) 汇总假设成员置信度，[policy.rs:L659-L682](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L659-L682) 再使用信念均值。[policy.rs:L528-L560](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/policy.rs#L528-L560) 只对因果边两端的记录计算来源下限，遗漏同一胜出假设中未参与边的记录。
+- [公开引擎重放](../../scripts/fixtures/policy-ambiguity.rs) 的 `member` 中，直接原因置信度 0.25，额外 `generated` 记录置信度 1，同属信念 C。原因信念升至 0.625，与效果信念平均得 0.8125。原版只列 `c`、`p0` 和 `p1`，仍标 `recorded` 并给出 `Prefer`。
+- [ADR 0052](../adr/0052-policy-hints.md) 将胜出假设全部成员计入支持记录和最低信任度。这组仍为 0.8125，行动降至 `VerifyFirst`。冲突判断继续使用实际原因记录，额外成员不能凭空制造重叠。

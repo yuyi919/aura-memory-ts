@@ -1443,3 +1443,32 @@ cmp "$work/scan-1.json" "$work/scan-4.json"
 pnpm run build:packages
 node scripts/fixtures/policy-scan.mjs < "$work/scan-1.json"
 ```
+
+## Phase 4 策略提示
+
+[policy-hints.rs](policy-hints.rs) 从实际记录、单例信念及关系运行未修改的 `CausalEngine::discover` 和 `PolicyEngine::discover`。30 组逐项比对包含键、标识、文案、来源、f32 分数、冲突及报告。来源与原因记录 ID 是集合，两侧按 UTF-8 排序。原版的系统时钟不参与字节比较，TS 另验显式时间。原版概念引擎为空，稳定概念关联由[独立测试](../../packages/service-memory/tests/policy-hint-safety.test.ts)验证。
+
+[policy-ambiguity.rs](policy-ambiguity.rs) 单独观察 [UP-057 至 UP-060](../../docs/references/upstream-issues.md#up-057)。`tags`、`conflict` 各重建引擎 64 次，按规范 JSON 文本排序保留去重结果。每次频次不同，极低概率只见一种结果。`trust`、`member` 各保留一次。追加 `trace` 可观察每次实际输出。四组都不计为等价样本。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in policy-hints policy-ambiguity; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+RAYON_NUM_THREADS=1 CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+  --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+  --example policy-ambiguity -- trace > "$work/result.json" 2> "$work/trace.log"
+grep -E '^(tags|conflict) ' "$work/trace.log" | sort | uniq -c
+```

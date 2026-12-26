@@ -313,6 +313,11 @@ try {
     assert.equal(assessPolicyEvidence(policyBasis).actionKind,"Warn")
     assert.equal(assessPolicyEvidence({...policyBasis,evidenceSourceFloor:"inferred"}).actionKind,"VerifyFirst")
     assert.equal(assessPolicyEvidence({...policyBasis,causal:{...edgeEvidence,explicitSupport:1}},"ExplicitTrusted"),null)
+    const policySnapshot={at:2,window:causalHistory,beliefs:[],concepts:[],origins:causalHistory.records.map(({id,namespace})=>({namespace,id,confidence:1,sourceType:"recorded"}))}
+    assert.deepEqual(ledger.policyHints(policySnapshot).hints,[])
+    assert.throws(()=>ledger.policyHints({...policySnapshot,origins:[]}))
+    for(const internal of ["buildPolicyHints","readPolicyInput","readCausalSnapshot","readCandidate","matchesConcept"]) assert.equal(internal in (await import(${memory})),false)
+
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -696,6 +701,16 @@ try {
     const actionable:PolicyAssessment=assessPolicyEvidence(policyBasis)
     // @ts-expect-error explicit null distinguishes absent confidence from zero
     assessPolicyEvidence({...policyBasis,causeConfidence:undefined})
+    import { type PolicyDiscovery, type PolicyHint, type PolicyOrigin, type PolicyInput } from ${memory}
+    const origins:readonly PolicyOrigin[]=causalHistory.records.map(({id,namespace})=>({namespace,id,confidence:1,sourceType:"recorded"}))
+    const policySnapshot:PolicyInput={at:2,window:causalHistory,origins,beliefs:[],concepts:[]}
+    const policyReport:PolicyDiscovery=ledger.policyHints(policySnapshot)
+    const firstHint:PolicyHint|undefined=policyReport.hints[0]
+    // @ts-expect-error inputs must identify their evidence
+    ledger.policyHints({window:causalHistory,at:2,beliefs:[],concepts:[]})
+    // @ts-expect-error hints cannot change the evidence list
+    if(firstHint) firstHint.supportingRecordIds.push("extra")
+
     // @ts-expect-error edge snapshots are read-only
     if(links[0]) links[0].weight=1
     // @ts-expect-error require an explicit world verdict even when consensus is strong
@@ -863,6 +878,9 @@ try {
       import { assessPolicyEvidence } from ${memory}
       const policyBasis={causal:edgeEvidence,temporalConsistency:1,outcomeStability:1,causeConfidence:1,effectConfidence:null,recordConfidence:0.5,evidenceSourceFloor:"recorded"}
       if(assessPolicyEvidence(policyBasis)?.actionKind!=="Warn")throw new Error("policy scoring")
+      const policySnapshot={at:1,window:{namespace:"work",records:edgeRows,links:[]},origins:edgeRows.map(({id,namespace})=>({id,namespace,confidence:1,sourceType:"recorded"})),beliefs:[],concepts:[]}
+      if(ledger.policyHints(policySnapshot).hints.length) throw new Error("revoked policy evidence")
+
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")

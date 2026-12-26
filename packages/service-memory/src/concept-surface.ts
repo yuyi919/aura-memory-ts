@@ -29,7 +29,7 @@ function identities(ids: readonly string[]) {
 
 // @aura-source src/concept.rs:L182-L215
 // @aura-issue UP-026 (docs/references/upstream-issues.md#up-026)
-function readCandidate(value: unknown) {
+export function readCandidate(value: unknown) {
   const copy = captureFields(value, {
     lists: ["beliefIds", "recordIds", "unverifiedBeliefIds", "coreTerms", "shellTerms", "tags"],
   })

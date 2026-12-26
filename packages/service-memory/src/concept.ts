@@ -2,6 +2,7 @@
 import { prepareConcepts } from "./concept-input.ts"
 import { canonicalTokens, extractTerms, jaccard } from "./concept-terms.ts"
 import type {
+  BeliefResolution,
   ConceptBelief,
   ConceptCandidate,
   ConceptDiscovery,
@@ -112,11 +113,14 @@ function cohesionOf(group: Seed[]) {
 
 // @aura-source src/concept.rs:L41-L48
 // @aura-source src/concept.rs:L647-L672
-function metrics(group: Seed[]) {
+function metrics(
+  group: readonly Pick<ConceptBelief, "confidence" | "supportMass" | "stability">[],
+  cohesion: number,
+) {
   let supportMass = 0
   let confidence = 0
   let stability = 0
-  for (const { belief } of group) {
+  for (const belief of group) {
     supportMass = f32(supportMass + belief.supportMass)
     confidence = f32(confidence + belief.confidence)
     stability = f32(stability + belief.stability)
@@ -125,7 +129,6 @@ function metrics(group: Seed[]) {
   confidence = f32(confidence / group.length)
   stability = f32(stability / group.length)
   const support = Math.min(1, idfLog(f32(1 + supportMass)))
-  const cohesion = cohesionOf(group)
   const normalized = f32(stability / f32(stability + 3))
   let score = f32(f32(0.35) * support)
   score = f32(score + f32(0.25 * confidence))
@@ -156,6 +159,54 @@ function signature(group: Seed[]) {
   return BigInt.asUintN(32, xxh3(bytes)).toString(16).padStart(8, "0")
 }
 
+// @aura-source src/concept.rs:L674-L716
+function conceptId(key: string) {
+  return "c-" + tieKey(key).toString(16).padStart(12, "0")
+}
+
+function conceptKey(
+  row: Pick<ConceptCandidate, "namespace" | "tags" | "semanticType" | "coreTerms">,
+  fingerprint: string,
+) {
+  return [
+    row.namespace,
+    row.tags.join(","),
+    row.semanticType,
+    row.coreTerms.slice(0, 5).join(","),
+    fingerprint,
+  ].join(":")
+}
+
+// @aura-source src/concept.rs:L460-L499
+// @aura-source src/concept.rs:L647-L716
+export function matchesConcept(row: ConceptCandidate, beliefs: readonly BeliefResolution[]) {
+  const fingerprint = row.key.slice(-8)
+  if (
+    !/^[a-f0-9]{8}$/u.test(fingerprint) ||
+    conceptKey(row, fingerprint) !== row.key ||
+    conceptId(row.key) !== row.id
+  )
+    return false
+  if (
+    beliefs.length < 2 ||
+    beliefs.length > 80 ||
+    beliefs.some((b) => b.stability < 2 || b.confidence < f32(0.55))
+  )
+    return false
+  function matches(order: readonly BeliefResolution[]) {
+    const result = metrics(order, row.cohesion)
+    return (
+      result.state === row.state &&
+      result.abstractionScore === row.abstractionScore &&
+      result.confidence === row.confidence &&
+      result.stability === row.stability &&
+      result.supportMass === row.supportMass
+    )
+  }
+  const byId = beliefs.toSorted((a, b) => compareUtf8(a.beliefId, b.beliefId))
+  return matches(byId) || matches(byId.sort((a, b) => b.stability - a.stability))
+}
+
 // @aura-source src/concept.rs:L573-L644
 // @aura-source src/concept.rs:L674-L716
 // @aura-issue UP-026 (docs/references/upstream-issues.md#up-026)
@@ -171,15 +222,9 @@ function candidate(group: Seed[], records: ReadonlyMap<string, MemoryRecord>): C
   })
   const { coreTerms, shellTerms } = extractTerms(contents)
   const tags = stableTags(group)
-  const key = [
-    namespace,
-    tags.join(","),
-    semanticType,
-    coreTerms.slice(0, 5).join(","),
-    signature(group),
-  ].join(":")
+  const key = conceptKey({ namespace, tags, semanticType, coreTerms }, signature(group))
   return {
-    id: "c-" + tieKey(key).toString(16).padStart(12, "0"),
+    id: conceptId(key),
     key,
     namespace,
     semanticType,
@@ -192,7 +237,10 @@ function candidate(group: Seed[], records: ReadonlyMap<string, MemoryRecord>): C
     coreTerms,
     shellTerms,
     tags,
-    ...metrics(group),
+    ...metrics(
+      group.map((seed) => seed.belief),
+      cohesionOf(group),
+    ),
   }
 }
 
