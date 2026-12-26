@@ -308,6 +308,11 @@ try {
     assert.equal(ledger.discover(causalHistory).patterns.length,2)
     assert.equal(ledger.invalidations()[0].reason,"manual_retraction")
     assert.equal("summarizeCausalPatterns" in (await import(${memory})),false)
+    import { assessPolicyEvidence } from ${memory}
+    const policyBasis={causal:edgeEvidence,temporalConsistency:1,outcomeStability:1,causeConfidence:1,effectConfidence:null,recordConfidence:0.5,evidenceSourceFloor:"recorded"}
+    assert.equal(assessPolicyEvidence(policyBasis).actionKind,"Warn")
+    assert.equal(assessPolicyEvidence({...policyBasis,evidenceSourceFloor:"inferred"}).actionKind,"VerifyFirst")
+    assert.equal(assessPolicyEvidence({...policyBasis,causal:{...edgeEvidence,explicitSupport:1}},"ExplicitTrusted"),null)
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -682,6 +687,15 @@ try {
     ledger.removeRecordProvenance(removal)
     // @ts-expect-error corrections require both the full key and namespace
     ledger.retract({id:"target"},0)
+    import { assessPolicyEvidence, type PolicyAssessment, type PolicyEvidence, type PolicyActionKind, type PolicyPolarity } from ${memory}
+    const policyBasis:PolicyEvidence={causal:edgeEvidence,temporalConsistency:1,outcomeStability:1,causeConfidence:1,effectConfidence:null,recordConfidence:0.5,evidenceSourceFloor:"recorded"}
+    const policyScore:PolicyAssessment|null=assessPolicyEvidence(policyBasis)
+    const decisionKind:PolicyActionKind|undefined=policyScore?.actionKind
+    const decisionPolarity:PolicyPolarity|undefined=policyScore?.polarity
+    // @ts-expect-error an unqualified seed has no policy score
+    const actionable:PolicyAssessment=assessPolicyEvidence(policyBasis)
+    // @ts-expect-error explicit null distinguishes absent confidence from zero
+    assessPolicyEvidence({...policyBasis,causeConfidence:undefined})
     // @ts-expect-error edge snapshots are read-only
     if(links[0]) links[0].weight=1
     // @ts-expect-error require an explicit world verdict even when consensus is strong
@@ -846,6 +860,9 @@ try {
       const ledger=new CausalHistory("work")
       const oneLink=ledger.discover({namespace:"work",records:edgeRows,links:[]})
       if(!ledger.invalidate(oneLink.patterns[0],1)||ledger.active().length) throw new Error("causal history")
+      import { assessPolicyEvidence } from ${memory}
+      const policyBasis={causal:edgeEvidence,temporalConsistency:1,outcomeStability:1,causeConfidence:1,effectConfidence:null,recordConfidence:0.5,evidenceSourceFloor:"recorded"}
+      if(assessPolicyEvidence(policyBasis)?.actionKind!=="Warn")throw new Error("policy scoring")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")

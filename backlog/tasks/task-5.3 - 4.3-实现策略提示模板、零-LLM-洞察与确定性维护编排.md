@@ -1,9 +1,11 @@
 ---
 id: TASK-5.3
 title: 4.3 实现策略提示模板、零 LLM 洞察与确定性维护编排
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-19T21:27:58Z'
+updated_date: '2026-12-26T14:12:43Z'
 labels:
   - phase-4
   - policy
@@ -46,3 +48,9 @@ ordinal: 25000
 <!-- DOD:BEGIN -->
 - [ ] #1 补充完整维护周期集成测试与浮现配额校验（总 10 / 单域 3）
 <!-- DOD:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+先用 TASK-5.21 固定策略准入与评分。再复用带来源和撤销信息的发现，实现可核验的文案、冲突抑制与按域浮现。之后对照三期洞察检测，最后由 Effect 组织单次确定性维护，并核验全周期只读结果及配额。各片保留上游真实重放、产品不变量、完整 verify 和独立 High 审查。
+<!-- SECTION:PLAN:END -->

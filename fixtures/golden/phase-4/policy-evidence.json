@@ -1,0 +1,1345 @@
+{
+  "cases": [
+    {
+      "expected": null,
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f266665",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "seed-below"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f54a3d7",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f266666",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "seed-equal"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f54a3d7",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f266667",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "seed-above"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f5d9999",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f3fffff",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "positive-below"
+    },
+    {
+      "expected": {
+        "actionKind": "Prefer",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f5d9999",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f400000",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "positive-equal"
+    },
+    {
+      "expected": {
+        "actionKind": "Prefer",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f5d999a",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f400001",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "positive-above"
+    },
+    {
+      "expected": {
+        "actionKind": "VerifyFirst",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f5d9999",
+        "riskHex": "3f199999",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 2,
+        "positive": 0,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f3fffff",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "negative-below"
+    },
+    {
+      "expected": {
+        "actionKind": "Avoid",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f5d9999",
+        "riskHex": "3f19999a",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 2,
+        "positive": 0,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f400000",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "negative-equal"
+    },
+    {
+      "expected": {
+        "actionKind": "Avoid",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f5d999a",
+        "riskHex": "3f19999b",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 2,
+        "positive": 0,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f400001",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "negative-above"
+    },
+    {
+      "expected": null,
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "one-edge-two-votes"
+    },
+    {
+      "expected": null,
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 1,
+        "temporalWindows": 1
+      },
+      "name": "one-of-each"
+    },
+    {
+      "expected": {
+        "actionKind": "Prefer",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f62147b",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 1,
+        "floor": "recorded",
+        "mode": "ExplicitTrusted",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 1,
+        "temporalWindows": 1
+      },
+      "name": "trusted-one-of-each"
+    },
+    {
+      "expected": null,
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "name": "single-window"
+    },
+    {
+      "expected": {
+        "actionKind": "Warn",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f62147b",
+        "riskHex": "3e75c290",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "floor": "recorded",
+        "mode": "TemporalClusterRecovery",
+        "negative": 0,
+        "positive": 1,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "name": "cluster-one-vote"
+    },
+    {
+      "expected": null,
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "floor": "recorded",
+        "mode": "TemporalClusterRecovery",
+        "negative": 0,
+        "positive": 0,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "name": "cluster-no-votes"
+    },
+    {
+      "expected": null,
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "floor": "recorded",
+        "mode": "TemporalClusterRecovery",
+        "negative": 1,
+        "positive": 1,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "name": "cluster-negative"
+    },
+    {
+      "expected": null,
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 2,
+        "explicitSupport": 0,
+        "floor": "recorded",
+        "mode": "TemporalClusterRecovery",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "name": "cluster-diverse"
+    },
+    {
+      "expected": null,
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 1,
+        "competingSupport": 1,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "floor": "recorded",
+        "mode": "TemporalClusterRecovery",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 2,
+        "temporalWindows": 1
+      },
+      "name": "cluster-competition"
+    },
+    {
+      "expected": {
+        "actionKind": "Avoid",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f62147b",
+        "riskHex": "3f23d70b",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "floor": "recorded",
+        "mode": "TemporalClusterRecovery",
+        "negative": 2,
+        "positive": 0,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 2,
+        "temporalWindows": 2
+      },
+      "name": "recovery-strict-path"
+    },
+    {
+      "expected": {
+        "actionKind": "Prefer",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f62147b",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 1,
+        "competingSupport": 2,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 2,
+        "temporalWindows": 2
+      },
+      "name": "competition-half"
+    },
+    {
+      "expected": null,
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 1,
+        "competingSupport": 3,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 2,
+        "temporalWindows": 2
+      },
+      "name": "competition-excess"
+    },
+    {
+      "expected": {
+        "actionKind": "Prefer",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f62147b",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 2,
+        "competingSupport": 2,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "ExplicitTrusted",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "trusted-competition-half"
+    },
+    {
+      "expected": null,
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 2,
+        "competingSupport": 3,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "ExplicitTrusted",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "trusted-competition-excess"
+    },
+    {
+      "expected": null,
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 2,
+        "competingSupport": 3,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 7,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 7,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "dominance-equal"
+    },
+    {
+      "expected": {
+        "actionKind": "Prefer",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f62147b",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 2,
+        "competingSupport": 3,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 8,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 8,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "dominance-above"
+    },
+    {
+      "expected": null,
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 2,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "diverse"
+    },
+    {
+      "expected": {
+        "actionKind": "Prefer",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f62147b",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 2,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "ExplicitTrusted",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "trusted-diverse"
+    },
+    {
+      "expected": null,
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "ExplicitTrusted",
+        "negative": 1,
+        "positive": 1,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "trusted-mixed"
+    },
+    {
+      "expected": null,
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 1,
+        "competingSupport": 1,
+        "effectHex": "3f600000",
+        "effectSignatures": 2,
+        "explicitSupport": 4,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 2,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "diverse-dominant-mixed"
+    },
+    {
+      "expected": {
+        "actionKind": "Prefer",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f62147b",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 1,
+        "competingSupport": 1,
+        "effectHex": "3f600000",
+        "effectSignatures": 2,
+        "explicitSupport": 4,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 1,
+        "positive": 3,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "diverse-dominant"
+    },
+    {
+      "expected": null,
+      "input": {
+        "causeHex": null,
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "missing-cause"
+    },
+    {
+      "expected": null,
+      "input": {
+        "causeHex": null,
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "floor": "recorded",
+        "mode": "ExplicitTrusted",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 2,
+        "temporalWindows": 2
+      },
+      "name": "trusted-temporal-missing-cause"
+    },
+    {
+      "expected": {
+        "actionKind": "Prefer",
+        "confidenceHex": "3f600000",
+        "policyHex": "3f66147b",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": null,
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "ExplicitTrusted",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "trusted-effect-only"
+    },
+    {
+      "expected": {
+        "actionKind": "Prefer",
+        "confidenceHex": "3f300000",
+        "policyHex": "3f5a147b",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": null,
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": null,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "ExplicitTrusted",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f300000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "trusted-record-mean"
+    },
+    {
+      "expected": {
+        "actionKind": "Prefer",
+        "confidenceHex": "3e9c28f6",
+        "policyHex": "3f419999",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "00000000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f1c28f6",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "zero-cause-nonzero-effect"
+    },
+    {
+      "expected": {
+        "actionKind": "Warn",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f62147b",
+        "riskHex": "3e75c290",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 0,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "no-votes"
+    },
+    {
+      "expected": {
+        "actionKind": "Warn",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f62147b",
+        "riskHex": "3e75c290",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 0,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 1,
+        "positive": 0,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 2,
+        "temporalWindows": 2
+      },
+      "name": "two-windows-one-negative"
+    },
+    {
+      "expected": {
+        "actionKind": "Warn",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f62147b",
+        "riskHex": "3e75c290",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 2,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "equal-weight"
+    },
+    {
+      "expected": {
+        "actionKind": "Avoid",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f62147b",
+        "riskHex": "3f23d70b",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 2,
+        "positive": 1,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "negative-majority"
+    },
+    {
+      "expected": {
+        "actionKind": "VerifyFirst",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f62147b",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "retrieved",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "retrieved-prefer"
+    },
+    {
+      "expected": {
+        "actionKind": "VerifyFirst",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f591eb8",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "inferred",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f333333",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "inferred-recommend"
+    },
+    {
+      "expected": {
+        "actionKind": "VerifyFirst",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f62147b",
+        "riskHex": "3f23d70b",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "generated",
+        "mode": "StrictRepeatedWindows",
+        "negative": 2,
+        "positive": 0,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "generated-avoid"
+    },
+    {
+      "expected": {
+        "actionKind": "VerifyFirst",
+        "confidenceHex": "3f500000",
+        "policyHex": "3f62147b",
+        "riskHex": "3e75c290",
+        "state": "Stable",
+        "utilityHex": "3f800000"
+      },
+      "input": {
+        "causeHex": "3f400000",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f600000",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "unknown",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 0,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f800000",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f800000",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "unknown-warn"
+    },
+    {
+      "expected": {
+        "actionKind": "Prefer",
+        "confidenceHex": "3f251eb8",
+        "policyHex": "3f3799c4",
+        "riskHex": "00000000",
+        "state": "Candidate",
+        "utilityHex": "3f2652bd"
+      },
+      "input": {
+        "causeHex": "3f35c28f",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": "3f147ae1",
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f63d70a",
+        "strengthHex": "3f4ccccd",
+        "temporalHex": "3f3ae148",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "fractional-utility"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "confidenceHex": "3e999997",
+        "policyHex": "3effffff",
+        "riskHex": "00000000",
+        "state": "Rejected",
+        "utilityHex": "3e99999a"
+      },
+      "input": {
+        "causeHex": "3e999997",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": null,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f000000",
+        "strengthHex": "3f333333",
+        "temporalHex": "3f19999a",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "policy-candidate-below"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "confidenceHex": "3e99999a",
+        "policyHex": "3f000000",
+        "riskHex": "00000000",
+        "state": "Candidate",
+        "utilityHex": "3e99999a"
+      },
+      "input": {
+        "causeHex": "3e99999a",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": null,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f000000",
+        "strengthHex": "3f333333",
+        "temporalHex": "3f19999a",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "policy-candidate-equal"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "confidenceHex": "3e9999a0",
+        "policyHex": "3f000001",
+        "riskHex": "00000000",
+        "state": "Candidate",
+        "utilityHex": "3e99999a"
+      },
+      "input": {
+        "causeHex": "3e9999a0",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": null,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f000000",
+        "strengthHex": "3f333333",
+        "temporalHex": "3f19999a",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "policy-candidate-above"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "confidenceHex": "3f666663",
+        "policyHex": "3f3fffff",
+        "riskHex": "00000000",
+        "state": "Candidate",
+        "utilityHex": "3f19999a"
+      },
+      "input": {
+        "causeHex": "3f666663",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": null,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f400000",
+        "strengthHex": "3f333333",
+        "temporalHex": "3f4ccccd",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "policy-stable-below"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "confidenceHex": "3f666666",
+        "policyHex": "3f400000",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f19999a"
+      },
+      "input": {
+        "causeHex": "3f666666",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": null,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f400000",
+        "strengthHex": "3f333333",
+        "temporalHex": "3f4ccccd",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "policy-stable-equal"
+    },
+    {
+      "expected": {
+        "actionKind": "Recommend",
+        "confidenceHex": "3f666667",
+        "policyHex": "3f400001",
+        "riskHex": "00000000",
+        "state": "Stable",
+        "utilityHex": "3f19999a"
+      },
+      "input": {
+        "causeHex": "3f666667",
+        "competingOutcomes": 0,
+        "competingSupport": 0,
+        "effectHex": null,
+        "effectSignatures": 1,
+        "explicitSupport": 2,
+        "floor": "recorded",
+        "mode": "StrictRepeatedWindows",
+        "negative": 0,
+        "positive": 2,
+        "recordHex": "3f000000",
+        "stabilityHex": "3f400000",
+        "strengthHex": "3f333333",
+        "temporalHex": "3f4ccccd",
+        "temporalSupport": 0,
+        "temporalWindows": 0
+      },
+      "name": "policy-stable-above"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/policy.rs:L286-L435",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
