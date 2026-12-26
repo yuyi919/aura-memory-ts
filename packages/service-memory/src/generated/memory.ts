@@ -1344,6 +1344,21 @@ export const ArchivalPreview = Schema.Struct({
 });
 export type ArchivalPreview = typeof ArchivalPreview.Type;
 
+export const ConnectionWindow = Schema.Struct({
+  namespace: Schema.String,
+  records: Schema.Array(GraphRecord),
+  limit: Schema.optionalKey(RelationCount),
+});
+export type ConnectionWindow = typeof ConnectionWindow.Type;
+
+export const IndirectConnection = Schema.Struct({
+  sourceId: Schema.String,
+  viaId: Schema.String,
+  targetId: Schema.String,
+  message: Schema.String,
+});
+export type IndirectConnection = typeof IndirectConnection.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 

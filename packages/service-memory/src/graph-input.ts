@@ -1,8 +1,19 @@
 // @aura-source src/graph.rs:L228-L241
 // @aura-source src/graph.rs:L296-L323
 import type { GraphRecord } from "./generated/memory.ts"
-import { ownField } from "./list-input.ts"
+import { dataFields, dataList, ownField } from "./list-input.ts"
 import { hasText } from "./model.ts"
+
+// @aura-source src/record.rs:L35-L78
+export function captureGraph(value: unknown) {
+  const graph = dataFields(value)
+  const record = dataFields(graph.record)
+  if (Object.hasOwn(record, "tags")) record.tags = dataList(record.tags)
+  graph.connections = dataList(graph.connections).map(dataFields)
+  graph.connectionTypes = dataList(graph.connectionTypes).map(dataFields)
+  graph.record = record
+  return graph
+}
 
 function unit(value: number) {
   if (value < 0 || value > 1) throw new RangeError("expected a value in [0, 1]")

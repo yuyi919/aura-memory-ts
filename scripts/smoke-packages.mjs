@@ -168,6 +168,11 @@ try {
     assert.equal(epistemicView.report.volatileRecords,1)
     import {previewMaintenanceLifecycle} from ${memory}
     const cyclePreview=previewMaintenanceLifecycle({namespace:"lab",cycle:"18446744073709551615",levelFixInterval:"3",records:[epistemicRow],decayEnabled:false})
+    import {discoverCrossConnections} from ${memory}
+    const directed=(id,targets)=>({...atRisk.graph,record:{namespace:"lab",id,content:id},connections:targets.map(id=>({id,weight:1})),connectionTypes:[]})
+    const linkWindow={namespace:"lab",records:[directed("x",["y"]),directed("y",["z"]),directed("z",[])]}
+    assert.deepEqual(discoverCrossConnections(linkWindow),[{sourceId:"x",viaId:"y",targetId:"z",message:"x → y → z (indirect connection)"}])
+    assert.throws(()=>discoverCrossConnections({...linkWindow,namespace:"other"}))
     assert.equal(cyclePreview.levelFix.totalIdentity,0)
     assert.equal(cyclePreview.records[0].volatility,Math.fround(0.3))
     assert.equal(Object.hasOwn(cyclePreview.records[0],"previousConfidence"),false)
@@ -618,6 +623,11 @@ try {
     const completionRule:CompletedArchivalRule={tag:"task",maxAgeDays:3}
     const archivalInput:ArchivalWindow={namespace:"lab",at:"2026-02-28T00:00:00Z",records:archivalRows,rules:[ageRule],completedRules:[completionRule]}
     const plan:ArchivalPreview=previewMaintenanceArchival(archivalInput)
+    import {discoverCrossConnections,type ConnectionWindow,type IndirectConnection} from ${memory}
+    const crossInput:ConnectionWindow={namespace:"lab",records:currentGraph.records,limit:3}
+    const leads:readonly IndirectConnection[]=discoverCrossConnections(crossInput)
+    // @ts-expect-error a graph window needs an authorized namespace
+    discoverCrossConnections({records:currentGraph.records})
     // @ts-expect-error age rules require a retention quota
     previewMaintenanceArchival({...archivalInput,rules:[completionRule]})
     // @ts-expect-error raw decay rows lack lifecycle timestamps
@@ -1124,6 +1134,8 @@ try {
       if(previewMaintenanceLifecycle({namespace:"lab",records:[],cycle:"10"}).levelFix?.kept!==0)throw new Error("bad lifecycle cycle")
       import {previewMaintenanceArchival} from ${memory}
       if(previewMaintenanceArchival({namespace:"lab",at:"2026-01-01T00:00:00Z",records:[]}).archived!==0)throw new Error("bad archival window")
+      import {discoverCrossConnections} from ${memory}
+      if(discoverCrossConnections({namespace:"lab",records:[]}).length)throw new Error("bad indirect connection")
 
 
 

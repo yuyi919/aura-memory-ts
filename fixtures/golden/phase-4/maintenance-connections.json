@@ -1,0 +1,2285 @@
+{
+  "cases": [
+    {
+      "expected": { "messages": [] },
+      "input": { "limit": 3, "namespace": "ops", "records": [] },
+      "name": "empty"
+    },
+    {
+      "expected": { "messages": [] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "isolated"
+    },
+    {
+      "expected": { "messages": [] },
+      "input": {
+        "limit": 0,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "zero-limit"
+    },
+    {
+      "expected": { "messages": [] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "A", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "self-only"
+    },
+    {
+      "expected": { "messages": [] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "A", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "return-to-start"
+    },
+    {
+      "expected": { "messages": [] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "missing-via"
+    },
+    {
+      "expected": { "messages": [] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "missing-target"
+    },
+    {
+      "expected": { "messages": [] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "B", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "B", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "triangle"
+    },
+    {
+      "expected": { "messages": [] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "B", "weight": "3f800000" },
+              { "id": "C", "weight": "00000000" }
+            ],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "zero-weight-direct"
+    },
+    {
+      "expected": { "messages": ["A ← B → C (indirect connection)"] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "B", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "reverse-direct-only"
+    },
+    {
+      "expected": { "messages": ["A ← B → C (indirect connection)"] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "B", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "B", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "self-loops-with-valid-path"
+    },
+    {
+      "expected": { "messages": ["A ← B → C (indirect connection)"] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "B", "weight": "3f800000" },
+              { "id": "absent", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" },
+              { "id": "missing", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "dangling-with-valid-path"
+    },
+    {
+      "expected": { "messages": [] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [{ "id": "B", "kind": "associative" }],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "type-only-first"
+    },
+    {
+      "expected": { "messages": [] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [{ "id": "C", "kind": "associative" }],
+            "connections": [{ "id": "A", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "type-only-second"
+    },
+    {
+      "expected": { "messages": ["A ← B → C (indirect connection)"] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [{ "id": "C", "kind": "associative" }],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "type-only-direct"
+    },
+    {
+      "expected": { "messages": [] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3d4ccccc"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "start-below"
+    },
+    {
+      "expected": { "messages": ["A ← B → C (indirect connection)"] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3d4ccccd"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "start-at"
+    },
+    {
+      "expected": { "messages": ["A ← B → C (indirect connection)"] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3d4cccce"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "start-above"
+    },
+    {
+      "expected": { "messages": ["A ← B → C (indirect connection)"] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "00000000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "dead-via"
+    },
+    {
+      "expected": { "messages": ["A ← B → C (indirect connection)"] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "00000000"
+          }
+        ]
+      },
+      "name": "dead-target"
+    },
+    {
+      "expected": { "messages": ["C ← B → A (indirect connection)"] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 4,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "00000000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 2,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "00000000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 3,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "only-last-alive"
+    },
+    {
+      "expected": { "messages": ["A ← B → C (indirect connection)"] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [{ "id": "B", "kind": "coactivation" }],
+            "connections": [{ "id": "B", "weight": "00000000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [
+              { "id": "A", "kind": "associative" },
+              { "id": "C", "kind": "causal" }
+            ],
+            "connections": [
+              { "id": "A", "weight": "00000000" },
+              { "id": "C", "weight": "00000000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "zero-weight-typed-path"
+    },
+    {
+      "expected": {
+        "messages": ["A ← B → C (indirect connection)", "A ← B → D (indirect connection)"]
+      },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "00000001" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "00000000" },
+              { "id": "D", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "D", "id": "D", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "mixed-weights"
+    },
+    {
+      "expected": { "messages": ["z ← bridge → leaf (indirect connection)"] },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "a", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "a", "id": "a", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "b", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "b", "id": "b", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "leaf", "weight": "3f800000" },
+              { "id": "z", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "bridge", "id": "bridge", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "00000000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "c", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "c", "id": "c", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "d", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "d", "id": "d", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "e", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "e", "id": "e", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "f", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "f", "id": "f", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "free", "id": "free", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "g", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "g", "id": "g", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "h", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "h", "id": "h", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "i", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "i", "id": "i", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "leaf", "id": "leaf", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "bridge", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "z", "id": "z", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "ten-connected-alive"
+    },
+    {
+      "expected": { "messages": ["A ← B → C (indirect connection)"] },
+      "input": {
+        "limit": 1,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "single"
+    },
+    {
+      "expected": {
+        "messages": ["A ← B → C (indirect connection)", "C ← B → A (indirect connection)"]
+      },
+      "input": {
+        "limit": 2,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "symmetric"
+    },
+    {
+      "expected": {
+        "messages": ["A ← B → C (indirect connection)", "A ← B → D (indirect connection)"]
+      },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" },
+              { "id": "D", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "D", "id": "D", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "two-targets"
+    },
+    {
+      "expected": {
+        "messages": ["A ← B → D (indirect connection)", "A ← C → D (indirect connection)"]
+      },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "B", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "D", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "00000000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "D", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "00000000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "D", "id": "D", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "two-routes"
+    },
+    {
+      "expected": {
+        "messages": ["A ← B →  (indirect connection)", "A ← B → 𐀀 (indirect connection)"]
+      },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "", "weight": "3f800000" },
+              { "id": "𐀀", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "", "id": "", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "𐀀", "id": "𐀀", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "utf8-id-and-message-order"
+    },
+    {
+      "expected": {
+        "messages": ["A ← bridge → D (indirect connection)", "A ← bridge → D (indirect connection)"]
+      },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "B", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "D", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "bridge", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "00000000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "D", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "bridge", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "00000000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "D", "id": "D", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "same-via-text"
+    },
+    {
+      "expected": {
+        "messages": [
+          "endpoint ← B → endpoint (indirect connection)",
+          "endpoint ← B → endpoint (indirect connection)"
+        ]
+      },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "endpoint", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "endpoint", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "same-endpoint-text"
+    },
+    {
+      "expected": { "messages": ["endpoint ← B → endpoint (indirect connection)"] },
+      "input": {
+        "limit": 1,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "endpoint", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "endpoint", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "same-endpoint-text-capped"
+    },
+    {
+      "expected": {
+        "messages": [
+          "A ← B → C (indirect connection)",
+          "A ← B → D (indirect connection)",
+          "A ← B → E (indirect connection)"
+        ]
+      },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" },
+              { "id": "D", "weight": "3f800000" },
+              { "id": "E", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "D", "id": "D", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "E", "id": "E", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "three-targets"
+    },
+    {
+      "expected": {
+        "messages": [
+          "A ← B → C (indirect connection)",
+          "A ← B → D (indirect connection)",
+          "C ← B → A (indirect connection)",
+          "C ← B → D (indirect connection)",
+          "D ← B → A (indirect connection)",
+          "D ← B → C (indirect connection)"
+        ]
+      },
+      "input": {
+        "limit": 6,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" },
+              { "id": "D", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "D", "id": "D", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "symmetric-star"
+    },
+    {
+      "expected": {
+        "messages": [
+          "Обговорено та заплановано  ← Зв'язаний запис  → Третій запис — ще один кири (indirect connection)",
+          "Третій запис — ще один кири ← Зв'язаний запис  → Обговорено та заплановано  (indirect connection)"
+        ]
+      },
+      "input": {
+        "limit": 5,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 3,
+            "record": {
+              "content": "Обговорено та заплановано триденне SEO-дослідження для проєкту. До пам'яті збережено графік завдань.",
+              "id": "A",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 3,
+            "record": {
+              "content": "Зв'язаний запис із кириличним текстом номер два",
+              "id": "B",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 3,
+            "record": {
+              "content": "Третій запис — ще один кириличний текст для тесту",
+              "id": "C",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "upstream-cyrillic"
+    },
+    {
+      "expected": {
+        "messages": [
+          "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA ← BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB → CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC (indirect connection)"
+        ]
+      },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": {
+              "content": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "id": "A",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": {
+              "content": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+              "id": "B",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+              "id": "C",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "ascii-exact"
+    },
+    {
+      "expected": {
+        "messages": [
+          "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA ← BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB → CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC (indirect connection)"
+        ]
+      },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": {
+              "content": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA!",
+              "id": "A",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": {
+              "content": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBB!",
+              "id": "B",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC!",
+              "id": "C",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "ascii-over"
+    },
+    {
+      "expected": {
+        "messages": [
+          "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA🦋 ← BBBBBBBBBBBBBBBBBBBBBBBBBB🦋 → CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC🦋 (indirect connection)"
+        ]
+      },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": {
+              "content": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA🦋",
+              "id": "A",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "BBBBBBBBBBBBBBBBBBBBBBBBBB🦋", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC🦋",
+              "id": "C",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "emoji-exact"
+    },
+    {
+      "expected": {
+        "messages": [
+          "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA ← BBBBBBBBBBBBBBBBBBBBBBBBBBB → CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC (indirect connection)"
+        ]
+      },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": {
+              "content": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA🦋",
+              "id": "A",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "BBBBBBBBBBBBBBBBBBBBBBBBBBB🦋", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC🦋",
+              "id": "C",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "emoji-split"
+    },
+    {
+      "expected": {
+        "messages": [
+          "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA ← BBBBBBBBBBBBBBBBBBBBBBBBBBBB → CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC (indirect connection)"
+        ]
+      },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": {
+              "content": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA界",
+              "id": "A",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": {
+              "content": "BBBBBBBBBBBBBBBBBBBBBBBBBBBB界",
+              "id": "B",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC界",
+              "id": "C",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "han-split"
+    },
+    {
+      "expected": {
+        "messages": [
+          "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAe ← BBBBBBBBBBBBBBBBBBBBBBBBBBBBe → CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCe (indirect connection)"
+        ]
+      },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": {
+              "content": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAé",
+              "id": "A",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBé", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCé",
+              "id": "C",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "combining-split"
+    },
+    {
+      "expected": {
+        "messages": [
+          "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA👩‍ ← BBBBBBBBBBBBBBBBBBBBBBB👩‍ → CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC👩‍ (indirect connection)"
+        ]
+      },
+      "input": {
+        "limit": 3,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": {
+              "content": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA👩‍💻",
+              "id": "A",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "BBBBBBBBBBBBBBBBBBBBBBB👩‍💻", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": {
+              "content": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC👩‍💻",
+              "id": "C",
+              "namespace": "ops"
+            },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "name": "zwj-split"
+    }
+  ],
+  "observations": [
+    {
+      "expected": { "outcomes": [[], ["A ← B → C (indirect connection)"]] },
+      "input": {
+        "limit": 1,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "00000000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "D", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "D", "id": "D", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "E", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "E", "id": "E", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "F", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "F", "id": "F", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "G", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "G", "id": "G", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "H", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "H", "id": "H", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "I", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "I", "id": "I", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "J", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "J", "id": "J", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "K", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "K", "id": "K", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "L", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "L", "id": "L", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "M", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "M", "id": "M", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "issue": "UP-094",
+      "name": "eleven-starts"
+    },
+    {
+      "expected": {
+        "outcomes": [["A ← B → C (indirect connection)"], ["C ← B → A (indirect connection)"]]
+      },
+      "input": {
+        "limit": 1,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "issue": "UP-094",
+      "name": "limited-start"
+    },
+    {
+      "expected": {
+        "outcomes": [["A ← B → C (indirect connection)"], ["A ← B → D (indirect connection)"]]
+      },
+      "input": {
+        "limit": 1,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" },
+              { "id": "D", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "D", "id": "D", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "issue": "UP-094",
+      "name": "limited-target"
+    },
+    {
+      "expected": {
+        "outcomes": [["A ← B → D (indirect connection)"], ["A ← C → D (indirect connection)"]]
+      },
+      "input": {
+        "limit": 1,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "B", "weight": "3f800000" },
+              { "id": "C", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "D", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "00000000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [
+              { "id": "A", "weight": "3f800000" },
+              { "id": "D", "weight": "3f800000" }
+            ],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "00000000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "D", "id": "D", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "issue": "UP-094",
+      "name": "limited-via"
+    },
+    {
+      "expected": { "outcomes": [["A ← B → C (indirect connection)"]] },
+      "input": {
+        "limit": 1,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [{ "id": "B", "kind": "causal" }],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [{ "id": "C", "kind": "causal" }],
+            "connections": [{ "id": "C", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "issue": "UP-095",
+      "name": "typed-one-way"
+    },
+    {
+      "expected": { "outcomes": [["A ← B → C (indirect connection)"]] },
+      "input": {
+        "limit": 1,
+        "namespace": "ops",
+        "records": [
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "B", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "A", "id": "A", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [{ "id": "C", "weight": "3f800000" }],
+            "level": 1,
+            "record": { "content": "B", "id": "B", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          },
+          {
+            "activationCount": 0,
+            "connectionTypes": [],
+            "connections": [],
+            "level": 1,
+            "record": { "content": "C", "id": "C", "namespace": "ops" },
+            "sourceType": "recorded",
+            "strength": "3f800000"
+          }
+        ]
+      },
+      "issue": "UP-095",
+      "name": "untyped-one-way"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/background_brain.rs:L1036-L1099",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

@@ -1,7 +1,7 @@
 // @aura-source src/maintenance_service.rs:L97-L145
 import { isAlive, routeStateOf, routeStrength } from "./dynamics.ts"
 import type { DecayPreview, DecayRecord, GraphRecord } from "./generated/memory.ts"
-import { graphInput } from "./graph-input.ts"
+import { captureGraph, graphInput } from "./graph-input.ts"
 import { dataFields, dataList, ownField } from "./list-input.ts"
 import { decodeDecayRecords } from "./model.ts"
 
@@ -53,13 +53,7 @@ function decayEdges(graph: GraphRecord, archived: ReadonlySet<string>): GraphRec
 // @aura-source src/record.rs:L35-L78
 function captureDecayRow(value: unknown) {
   const row = dataFields(value)
-  const graph = dataFields(row.graph)
-  const record = dataFields(graph.record)
-  if (Object.hasOwn(record, "tags")) record.tags = dataList(record.tags)
-  graph.connections = dataList(graph.connections).map(dataFields)
-  graph.connectionTypes = dataList(graph.connectionTypes).map(dataFields)
-  graph.record = record
-  row.graph = graph
+  row.graph = captureGraph(row.graph)
   return row
 }
 
