@@ -257,3 +257,11 @@
 - [semantic/temporal.rs:L254-L268](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/temporal.rs#L254-L268) 注明结果在 0 到 1 之间，未校验除数。用时差除以半衰期再以 2 为底计算幂，零天除零得到非数，负半衰期反转衰减。
 - [原版观测值](../../fixtures/golden/phase-4/semantic-recency.json)中，当天传入 0 天得到 `NaN`，7 天前传入 −7 天得到 2。用字符串保存原始打印值。
 - [ADR 0039](../adr/0039-semantic-calendar.md) 先校验两个日期和有限正半衰期，再判断未来日和计算权重。合法输入保留固定版二进制双精度结果。
+
+## UP-033
+
+**配额遗漏 · 重复同义词和原词自身挤掉不同的邻居**
+
+- [semantic/synonym.rs:L156-L180](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/synonym.rs#L156-L180) 在小写归一前按原拼写排除自身，并直接向向量追加，双向添加也未排重。[semantic/synonym.rs:L196-L213](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/semantic/synonym.rs#L196-L213) 对向量前几项直接截断。
+- [6 组原版样本](../../fixtures/golden/phase-4/semantic-duplicates.json)中，默认词表追加 `car / AUTO` 和 `car / coach`，限四个邻居时输出 `Car auto automobile vehicle auto`，没有 `coach`。登记 `Dog / dog / hound`，上限一时得到 `DOG dog`。重复成员、重叠分组、同名词对和反向重复添加同样占用名额。问题由这些新增映射触发，固定默认词表本身未检出重复邻居。
+- [ADR 0040](../adr/0040-semantic-synonyms.md) 先归一并去重，再按首次登记顺序取直接邻居。原查询自身的重复词保留。Phase 2 的 `src/synonym.rs` 语义不变。

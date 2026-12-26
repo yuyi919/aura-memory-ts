@@ -1037,3 +1037,30 @@ rustc --edition 2021 -O scripts/fixtures/recency-float.rs -o "$work/probe"
 "$work/probe" | node scripts/fixtures/recency-float.mjs
 "$work/probe" | node --no-use-std-math-pow scripts/fixtures/recency-float.mjs
 ```
+
+## Phase 4 语义同义词
+
+先核对从固定 Git 对象提取的 93 个默认组。再用未修改的 `aura::semantic::SynonymExpander` 独立导出[完整词表与行为](semantic-synonym.rs)及 [UP-033](semantic-duplicates.rs) 的 6 组原始输出。仅对 Rust 散列表的词头排序，同义词列表保持原有次序。依赖已缓存的锁定 Cargo 环境。
+
+```bash
+set -euo pipefail
+lexicon=packages/service-memory/src/semantic-lexicon.ts
+node scripts/fixtures/semantic-lexicon.mjs ../aura-memory | pnpm exec vp fmt --stdin-filepath="$lexicon" | cmp - "$lexicon"
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in semantic-synonym semantic-duplicates; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run synonym
+```

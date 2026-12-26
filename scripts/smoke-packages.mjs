@@ -233,6 +233,14 @@ try {
     assert.equal(calendar.resolved, calendar.today + " morning")
     assert.equal(temporalRecencyWeight("2024-02-21","2024-02-29",3),0.15749013123685915)
     assert.throws(()=>temporalRecencyWeight("2024-02-21","2024-02-29",0))
+    import { SemanticSynonyms } from ${memory}
+    const vocabulary=new SemanticSynonyms()
+    assert.equal(vocabulary.size,316)
+    vocabulary.addPair("car","auto")
+    vocabulary.addPair("car","coach")
+    assert.equal(vocabulary.expandText("Car",4),"Car auto automobile vehicle coach")
+    assert.equal(new SemanticSynonyms([]).isEmpty(),true)
+    assert.throws(()=>vocabulary.expandText("car",-1))
     assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
     assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
     assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
@@ -524,6 +532,14 @@ try {
     resolveTemporal("today","+08:00")
     // @ts-expect-error date can be absent
     temporalRecencyWeight(calendar.date,calendar.today,7)
+    import { SemanticSynonyms } from ${memory}
+    const vocabulary=new SemanticSynonyms([["map","chart"]])
+    const aliases:readonly string[]=vocabulary.getSynonyms("map")
+    const words:string=vocabulary.expandText("map",1)
+    // @ts-expect-error per-word limit is explicit
+    vocabulary.expandText("map")
+    // @ts-expect-error lists are read-only snapshots
+    aliases.push("other")
     // @ts-expect-error require an explicit world verdict even when consensus is strong
     discoverConcepts({...conceptInput,beliefs:[{...seedInput,worldVerdict:undefined}]})
     // @ts-expect-error a single view requires an explicit time
@@ -653,6 +669,8 @@ try {
       import { resolveTemporal, temporalRecencyWeight } from ${memory}
       const calendar = Effect.runSync(resolveTemporal("snow today"))
       if(calendar.resolved !== "snow " + calendar.today || temporalRecencyWeight("2024-01-01","2024-01-08",7)!==0.5) throw new Error("semantic calendar")
+      import { SemanticSynonyms } from ${memory}
+      if(new SemanticSynonyms().expandText("Car",2)!=="Car auto automobile")throw new Error("semantic synonyms")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")

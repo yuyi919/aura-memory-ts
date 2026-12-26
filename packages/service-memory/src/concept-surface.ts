@@ -1,12 +1,13 @@
 // @aura-source src/concept.rs:L1834-L1888
 import { Schema } from "effect"
-import { captureFields, captureList, validId } from "./belief-input.ts"
+import { captureFields, validId } from "./belief-input.ts"
 import {
   ConceptCandidate,
   ConceptSurfaceOptions,
   type SurfacedConcept,
 } from "./generated/memory.ts"
 import { compareUtf8 } from "./lexical.ts"
+import { captureList } from "./list-input.ts"
 import { hasText } from "./model.ts"
 
 const optionsFor = Schema.decodeUnknownSync(ConceptSurfaceOptions, { onExcessProperty: "error" })
