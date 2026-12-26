@@ -1472,3 +1472,29 @@ RAYON_NUM_THREADS=1 CARGO_PROFILE_DEV_DEBUG=0 cargo run \
   --example policy-ambiguity -- trace > "$work/result.json" 2> "$work/trace.log"
 grep -E '^(tags|conflict) ' "$work/trace.log" | sort | uniq -c
 ```
+
+## Phase 4 策略浮现
+
+[policy-surface.rs](policy-surface.rs) 按上游单测形状注入评分已知的提示，调用公开 `surface_policy_hints_filtered`。32 组共 80 条输入和 55 条输出，覆盖 f32 候选双阈值相邻值、零置信度稳定项、缺失证据、异域、去重、配额、短名及排序。输入只测展示原语，不经过信念和策略生成。
+
+[policy-presentation.rs](policy-presentation.rs) 从实际记录和已解析信念顺序运行因果、策略、展示三个公开入口。9 组比对原始输出，另在 `observations` 保留 [UP-062](../../docs/references/upstream-issues.md#up-062) 与 [UP-063](../../docs/references/upstream-issues.md#up-063)。各组同一时刻写入原因，800000 秒后登记显式效果，隔开时间抽边窗口。只对记录 ID 集合排序，保留提示顺序、信念顺序、动作和 f32 位值。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in policy-surface policy-presentation; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run policy-surface policy-presentation
+```

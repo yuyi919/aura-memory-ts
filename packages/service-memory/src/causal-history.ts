@@ -13,10 +13,12 @@ import {
   type CausalWindow,
   type PolicyDiscovery,
   type PolicyInput,
+  type SurfacedPolicyHint,
 } from "./generated/memory.ts"
 import { compareUtf8 } from "./lexical.ts"
 import { readPolicyInput } from "./policy-input.ts"
 import { buildPolicyHints } from "./policy-hints.ts"
+import { selectPolicyHints, policyLimit } from "./policy-surface.ts"
 import { textOf } from "./semantic-words.ts"
 
 const decodeReference = Schema.decodeUnknownSync(CausalReference)
@@ -108,7 +110,11 @@ export class CausalHistory {
 
   // @aura-source src/policy.rs:L270-L348
   // @aura-issue UP-053 (docs/references/upstream-issues.md#up-053)
-  policyHints(input: PolicyInput, topology?: CausalTopology): PolicyDiscovery {
+  #policies(
+    input: PolicyInput,
+    topology: CausalTopology | undefined,
+    view: "audit" | "surface",
+  ): PolicyDiscovery {
     return this.#update(() => {
       const snapshot = readPolicyInput(input, this.#mode, topology)
       this.#checkScope(snapshot.namespace)
@@ -125,8 +131,24 @@ export class CausalHistory {
           throw new TypeError("Mismatched causal sources for policy")
         return !this.#invalid.has(p.id)
       })
-      return buildPolicyHints(snapshot, active)
+      return buildPolicyHints(snapshot, active, view)
     })
+  }
+
+  policyHints(input: PolicyInput, topology?: CausalTopology): PolicyDiscovery {
+    return this.#policies(input, topology, "audit")
+  }
+
+  // @aura-source src/epistemic_runtime.rs:L811-L817
+  // @aura-source src/aura.rs:L9704-L9725
+  surfacePolicyHints(
+    input: PolicyInput,
+    limit = policyLimit,
+    topology?: CausalTopology,
+  ): readonly SurfacedPolicyHint[] {
+    if (!Number.isSafeInteger(limit) || limit < 0) throw new RangeError("Invalid policy limit")
+    const { hints } = this.#policies(input, topology, "surface")
+    return selectPolicyHints(hints, this.#namespace, limit)
   }
 
   active(): readonly CausalReference[] {

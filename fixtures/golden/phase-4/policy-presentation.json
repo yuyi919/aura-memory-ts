@@ -1,0 +1,657 @@
+{
+  "cases": [
+    {
+      "expected": { "hints": [], "unique": 0 },
+      "input": { "count": 0, "layout": "single", "limit": null },
+      "name": "no-rows"
+    },
+    {
+      "expected": { "hints": [], "unique": 1 },
+      "input": { "count": 1, "layout": "single", "limit": 0 },
+      "name": "no-budget"
+    },
+    {
+      "expected": {
+        "hints": [
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C00", "E00"],
+            "causal": ["ca-7aa4f300bdeeca74"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "floor": "recorded",
+            "id": "p-f20df5232b47a7db",
+            "policyHex": "3f6adda5",
+            "recommendation": "Prefer: 'inspect 00' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c00", "e00-0", "e00-1"],
+            "untrusted": false
+          }
+        ],
+        "unique": 1
+      },
+      "input": { "count": 1, "layout": "single", "limit": null },
+      "name": "one"
+    },
+    {
+      "expected": {
+        "hints": [
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C00", "E00"],
+            "causal": ["ca-7aa4f300bdeeca74"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "floor": "recorded",
+            "id": "p-f20df5232b47a7db",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c00", "e00-0", "e00-1"],
+            "untrusted": false
+          }
+        ],
+        "unique": 1
+      },
+      "input": { "count": 6, "layout": "identical", "limit": null },
+      "name": "duplicate"
+    },
+    {
+      "expected": {
+        "hints": [
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C00", "E00"],
+            "causal": ["ca-7aa4f300bdeeca74"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "floor": "recorded",
+            "id": "p-f20df5232b47a7db",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 00' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c00", "e00-0", "e00-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C01", "E01"],
+            "causal": ["ca-b96c99aeaa4b7fa4"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "floor": "recorded",
+            "id": "p-a4ec0f481941efd2",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 01' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c01", "e01-0", "e01-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C02", "E02"],
+            "causal": ["ca-ba23c1f1accc6194"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "floor": "recorded",
+            "id": "p-9627b69c0b757301",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 02' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c02", "e02-0", "e02-1"],
+            "untrusted": false
+          }
+        ],
+        "unique": 6
+      },
+      "input": { "count": 6, "layout": "single", "limit": null },
+      "name": "domain-ceiling"
+    },
+    {
+      "expected": {
+        "hints": [
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C00", "E00"],
+            "causal": ["ca-7aa4f300bdeeca74"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "floor": "recorded",
+            "id": "p-f20df5232b47a7db",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 00' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c00", "e00-0", "e00-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C01", "E01"],
+            "causal": ["ca-b96c99aeaa4b7fa4"],
+            "confidenceHex": "3f800000",
+            "domain": "deploy",
+            "floor": "recorded",
+            "id": "p-a4ec0f481941efd2",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 01' in domain [deploy] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c01", "e01-0", "e01-1"],
+            "untrusted": false
+          }
+        ],
+        "unique": 6
+      },
+      "input": { "count": 6, "layout": "single", "limit": 2 },
+      "name": "first-two"
+    },
+    {
+      "expected": {
+        "hints": [
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C00", "E00"],
+            "causal": ["ca-7aa4f300bdeeca74"],
+            "confidenceHex": "3f800000",
+            "domain": "d00",
+            "floor": "recorded",
+            "id": "p-f20df5232b47a7db",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 00' in domain [d00] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c00", "e00-0", "e00-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C01", "E01"],
+            "causal": ["ca-b96c99aeaa4b7fa4"],
+            "confidenceHex": "3f800000",
+            "domain": "d01",
+            "floor": "recorded",
+            "id": "p-a4ec0f481941efd2",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 01' in domain [d01] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c01", "e01-0", "e01-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C02", "E02"],
+            "causal": ["ca-ba23c1f1accc6194"],
+            "confidenceHex": "3f800000",
+            "domain": "d02",
+            "floor": "recorded",
+            "id": "p-9627b69c0b757301",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 02' in domain [d02] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c02", "e02-0", "e02-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C03", "E03"],
+            "causal": ["ca-a5005afb793ac0ad"],
+            "confidenceHex": "3f800000",
+            "domain": "d03",
+            "floor": "recorded",
+            "id": "p-7cd92460a28f2df0",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 03' in domain [d03] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c03", "e03-0", "e03-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C04", "E04"],
+            "causal": ["ca-fbe53f6b418b133a"],
+            "confidenceHex": "3f800000",
+            "domain": "d04",
+            "floor": "recorded",
+            "id": "p-d9dacb37ba5d0c51",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 04' in domain [d04] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c04", "e04-0", "e04-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C05", "E05"],
+            "causal": ["ca-bedc5d9c61f0fe2b"],
+            "confidenceHex": "3f800000",
+            "domain": "d05",
+            "floor": "recorded",
+            "id": "p-69ce65c40affda18",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 05' in domain [d05] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c05", "e05-0", "e05-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C06", "E06"],
+            "causal": ["ca-ae53275f9936b64b"],
+            "confidenceHex": "3f800000",
+            "domain": "d06",
+            "floor": "recorded",
+            "id": "p-55df01aabaa802d0",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 06' in domain [d06] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c06", "e06-0", "e06-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C07", "E07"],
+            "causal": ["ca-4c67ba9b2978fd0f"],
+            "confidenceHex": "3f800000",
+            "domain": "d07",
+            "floor": "recorded",
+            "id": "p-1c31a6ecbf3ed884",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 07' in domain [d07] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c07", "e07-0", "e07-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C08", "E08"],
+            "causal": ["ca-caab8dc6b343365"],
+            "confidenceHex": "3f800000",
+            "domain": "d08",
+            "floor": "recorded",
+            "id": "p-d5f987f766f2859f",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 08' in domain [d08] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c08", "e08-0", "e08-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C09", "E09"],
+            "causal": ["ca-7ff17f8894d98859"],
+            "confidenceHex": "3f800000",
+            "domain": "d09",
+            "floor": "recorded",
+            "id": "p-5bc2c5ae021b2e24",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 09' in domain [d09] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c09", "e09-0", "e09-1"],
+            "untrusted": false
+          }
+        ],
+        "unique": 12
+      },
+      "input": { "count": 12, "layout": "distinct", "limit": null },
+      "name": "total-ceiling"
+    },
+    {
+      "expected": {
+        "hints": [
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C00", "E00"],
+            "causal": ["ca-7aa4f300bdeeca74"],
+            "confidenceHex": "3f800000",
+            "domain": "d0",
+            "floor": "recorded",
+            "id": "p-f20df5232b47a7db",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 00' in domain [d0] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c00", "e00-0", "e00-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C01", "E01"],
+            "causal": ["ca-b96c99aeaa4b7fa4"],
+            "confidenceHex": "3f800000",
+            "domain": "d0",
+            "floor": "recorded",
+            "id": "p-a4ec0f481941efd2",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 01' in domain [d0] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c01", "e01-0", "e01-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C02", "E02"],
+            "causal": ["ca-ba23c1f1accc6194"],
+            "confidenceHex": "3f800000",
+            "domain": "d0",
+            "floor": "recorded",
+            "id": "p-9627b69c0b757301",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 02' in domain [d0] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c02", "e02-0", "e02-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C04", "E04"],
+            "causal": ["ca-fbe53f6b418b133a"],
+            "confidenceHex": "3f800000",
+            "domain": "d1",
+            "floor": "recorded",
+            "id": "p-d9dacb37ba5d0c51",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 04' in domain [d1] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c04", "e04-0", "e04-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C05", "E05"],
+            "causal": ["ca-bedc5d9c61f0fe2b"],
+            "confidenceHex": "3f800000",
+            "domain": "d1",
+            "floor": "recorded",
+            "id": "p-69ce65c40affda18",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 05' in domain [d1] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c05", "e05-0", "e05-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C06", "E06"],
+            "causal": ["ca-ae53275f9936b64b"],
+            "confidenceHex": "3f800000",
+            "domain": "d1",
+            "floor": "recorded",
+            "id": "p-55df01aabaa802d0",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 06' in domain [d1] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c06", "e06-0", "e06-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C08", "E08"],
+            "causal": ["ca-caab8dc6b343365"],
+            "confidenceHex": "3f800000",
+            "domain": "d2",
+            "floor": "recorded",
+            "id": "p-d5f987f766f2859f",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 08' in domain [d2] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c08", "e08-0", "e08-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C09", "E09"],
+            "causal": ["ca-7ff17f8894d98859"],
+            "confidenceHex": "3f800000",
+            "domain": "d2",
+            "floor": "recorded",
+            "id": "p-5bc2c5ae021b2e24",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 09' in domain [d2] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c09", "e09-0", "e09-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C10", "E10"],
+            "causal": ["ca-a9a4cfd347b0b0f4"],
+            "confidenceHex": "3f800000",
+            "domain": "d2",
+            "floor": "recorded",
+            "id": "p-1827b555385536b5",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 10' in domain [d2] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c10", "e10-0", "e10-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C12", "E12"],
+            "causal": ["ca-25827eecfbf8bfc5"],
+            "confidenceHex": "3f800000",
+            "domain": "d3",
+            "floor": "recorded",
+            "id": "p-5ee58e2ee6a16273",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 12' in domain [d3] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c12", "e12-0", "e12-1"],
+            "untrusted": false
+          }
+        ],
+        "unique": 16
+      },
+      "input": { "count": 16, "layout": "batches", "limit": 99 },
+      "name": "two-ceilings"
+    },
+    {
+      "expected": {
+        "hints": [
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C00", "E00"],
+            "causal": ["ca-7aa4f300bdeeca74"],
+            "confidenceHex": "3f800000",
+            "domain": "d0",
+            "floor": "recorded",
+            "id": "p-f20df5232b47a7db",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 00' in domain [d0] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c00", "e00-0", "e00-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C01", "E01"],
+            "causal": ["ca-b96c99aeaa4b7fa4"],
+            "confidenceHex": "3f800000",
+            "domain": "d0",
+            "floor": "recorded",
+            "id": "p-a4ec0f481941efd2",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 01' in domain [d0] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c01", "e01-0", "e01-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C02", "E02"],
+            "causal": ["ca-ba23c1f1accc6194"],
+            "confidenceHex": "3f800000",
+            "domain": "d0",
+            "floor": "recorded",
+            "id": "p-9627b69c0b757301",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 02' in domain [d0] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c02", "e02-0", "e02-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C04", "E04"],
+            "causal": ["ca-fbe53f6b418b133a"],
+            "confidenceHex": "3f800000",
+            "domain": "d1",
+            "floor": "recorded",
+            "id": "p-d9dacb37ba5d0c51",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 04' in domain [d1] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c04", "e04-0", "e04-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C05", "E05"],
+            "causal": ["ca-bedc5d9c61f0fe2b"],
+            "confidenceHex": "3f800000",
+            "domain": "d1",
+            "floor": "recorded",
+            "id": "p-69ce65c40affda18",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 05' in domain [d1] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c05", "e05-0", "e05-1"],
+            "untrusted": false
+          }
+        ],
+        "unique": 12
+      },
+      "input": { "count": 12, "layout": "batches", "limit": 5 },
+      "name": "stop-in-next-domain"
+    }
+  ],
+  "observations": [
+    {
+      "expected": {
+        "hints": [
+          {
+            "actionKind": "verify",
+            "beliefs": ["C00", "E00"],
+            "causal": ["ca-7aa4f300bdeeca74"],
+            "confidenceHex": "3f800000",
+            "domain": "🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧0",
+            "floor": "generated",
+            "id": "p-f5443716d7a2f31d",
+            "policyHex": "3f7768e8",
+            "recommendation": "Verify first: 'inspect' in domain [🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧...",
+            "riskHex": "3f392a4f",
+            "state": "stable",
+            "supporting": ["c00", "e00-0", "e00-1"],
+            "untrusted": true
+          },
+          {
+            "actionKind": "verify",
+            "beliefs": ["C01", "E01"],
+            "causal": ["ca-b96c99aeaa4b7fa4"],
+            "confidenceHex": "3f800000",
+            "domain": "🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧1",
+            "floor": "generated",
+            "id": "p-1252a7bb7ea621b6",
+            "policyHex": "3f7768e8",
+            "recommendation": "Verify first: 'inspect' in domain [🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧🔧...",
+            "riskHex": "3f392a4f",
+            "state": "stable",
+            "supporting": ["c01", "e01-0", "e01-1"],
+            "untrusted": true
+          }
+        ],
+        "unique": 2
+      },
+      "input": { "count": 2, "layout": "long", "limit": null },
+      "issue": "UP-062",
+      "name": "long-domains"
+    },
+    {
+      "expected": {
+        "hints": [
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C00", "E00"],
+            "causal": ["ca-7aa4f300bdeeca74"],
+            "confidenceHex": "3f800000",
+            "domain": "part' in domain [d",
+            "floor": "recorded",
+            "id": "p-f20df5232b47a7db",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 00' in domain [part' in domain [d] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c00", "e00-0", "e00-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C01", "E01"],
+            "causal": ["ca-b96c99aeaa4b7fa4"],
+            "confidenceHex": "3f800000",
+            "domain": "part' in domain [d",
+            "floor": "recorded",
+            "id": "p-a4ec0f481941efd2",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 01' in domain [part' in domain [d] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c01", "e01-0", "e01-1"],
+            "untrusted": false
+          },
+          {
+            "actionKind": "prefer",
+            "beliefs": ["C02", "E02"],
+            "causal": ["ca-ba23c1f1accc6194"],
+            "confidenceHex": "3f800000",
+            "domain": "part' in domain [d",
+            "floor": "recorded",
+            "id": "p-9627b69c0b757301",
+            "policyHex": "3f7768e8",
+            "recommendation": "Prefer: 'inspect 02' in domain [part' in domain [d] has consistently led to positive outcomes.",
+            "riskHex": "00000000",
+            "state": "stable",
+            "supporting": ["c02", "e02-0", "e02-1"],
+            "untrusted": false
+          }
+        ],
+        "unique": 4
+      },
+      "input": { "count": 5, "layout": "full", "limit": null },
+      "issue": "UP-063",
+      "name": "over-cap-text"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/policy.rs:L953-L1072",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}
