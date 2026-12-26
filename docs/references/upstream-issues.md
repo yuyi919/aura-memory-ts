@@ -1136,3 +1136,11 @@
 - [belief.rs:L52-L67](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L52-L67) 将块和批次设为 4,096 行和 512 行。标准分组在 [belief.rs:L1437-L1477](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L1437-L1477) 进入 [belief.rs:L866-L953](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L866-L953) 的连通分量算法。[belief.rs:L954-L1056](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/belief.rs#L954-L1056) 给每个共同位上的每对记录累加一次交集。某一位有 d 个成员就产生 `d × (d − 1) / 2` 次累加，分块只改变每次需要驻留的行数。
 - [实验](../../scripts/fixtures/claim-pressure.rs) 在同一标签下先放八条互异正文，再输入编号不同的相同模板。用原版 `SDRInterpreter` 编码并用 `BeliefEngine` 求实际成员。[256、512、1,024 条](../../fixtures/golden/phase-4/claim-pressure.json) 分别对应 10,254,700、41,903,863、168,572,412 次共享位配对。数字按真实位频率推导，未在 Rust 内插桩。旧 TS 预选八个代表，在这个顺序上也逐项触发相同访问量。这里记录资源风险，未发现这些样本误分组。
 - [ADR 0082](../adr/0082-bounded-claim-postings.md) 先利用每个位最近的成员证明部分连通，再对尚未证实连通的分量做完整匹配，保留跨块桥。倒排预算不足即明确失败，不交付片段化的信念。
+
+## UP-142
+
+### 重复归档规则反复扫描不变的记录集
+
+- [background_brain.rs:L1191-L1229](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1191-L1229) 每条年龄规则各自遍历记录，按域收集匹配项并按需重排。[background_brain.rs:L1232-L1257](https://github.com/teolex2020/aura-memory/blob/739081e6d9c5ed3b1411f97ac27ea663be36e29f/src/background_brain.rs#L1232-L1257) 每条完成规则再次遍历。重复标签没有共享扫描进度。若 n 条记录全程保留，两类规则各 n 条，两段外层过滤共检查 `2n²` 条记录，尚未计算时间解析或排序。
+- [固定时钟实验](../../scripts/fixtures/archival-pressure.rs) 设置同一标签、已完成、远期保留，实际执行上游归档并核实每条记录不变。[三组观察](../../fixtures/golden/phase-4/archival-pressure.json) 的 128、256、512 条记录均零删除，对应 32,768、131,072、524,288 次记录访问。访问量按循环与存留数推导，未给 Rust 插桩。这里发现的是资源开销，实验中没有误删。
+- [ADR 0083](../adr/0083-ordered-archival-quotas.md) 保留年龄规则的原始次序，按每个标签最老存活项的名次推进。逐个校验完成规则，再合并同一标签的截止时刻。

@@ -1,0 +1,3138 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "archived": 3,
+        "removedIds": ["new", "repeat", ""],
+        "retainedIds": ["old", "🪸"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-1-a-first-false-pinned-0"
+    },
+    {
+      "expected": {
+        "archived": 4,
+        "removedIds": ["new", "old", "repeat", "🪸"],
+        "retainedIds": [""]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-1-a-first-false-pinned-2"
+    },
+    {
+      "expected": {
+        "archived": 4,
+        "removedIds": ["old", "repeat", "", "🪸"],
+        "retainedIds": ["new"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-1-a-first-false-pinned-4"
+    },
+    {
+      "expected": {
+        "archived": 2,
+        "removedIds": ["new", ""],
+        "retainedIds": ["old", "repeat", "🪸"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 2, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 2, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-2-a-first-false-pinned-0"
+    },
+    {
+      "expected": {
+        "archived": 3,
+        "removedIds": ["new", "old", "repeat"],
+        "retainedIds": ["", "🪸"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 2, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 2, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-2-a-first-false-pinned-2"
+    },
+    {
+      "expected": {
+        "archived": 3,
+        "removedIds": ["old", "repeat", ""],
+        "retainedIds": ["new", "🪸"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 2, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 2, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-2-a-first-false-pinned-4"
+    },
+    {
+      "expected": {
+        "archived": 2,
+        "removedIds": ["new", ""],
+        "retainedIds": ["old", "repeat", "🪸"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 3, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 3, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-3-a-first-false-pinned-0"
+    },
+    {
+      "expected": {
+        "archived": 2,
+        "removedIds": ["new", "old"],
+        "retainedIds": ["repeat", "", "🪸"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 3, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 3, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-3-a-first-false-pinned-2"
+    },
+    {
+      "expected": {
+        "archived": 2,
+        "removedIds": ["old", ""],
+        "retainedIds": ["new", "repeat", "🪸"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 3, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 3, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-3-a-first-false-pinned-4"
+    },
+    {
+      "expected": {
+        "archived": 3,
+        "removedIds": ["both", "exact", "past"],
+        "retainedIds": ["now"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [
+          { "maxAgeDays": 30, "tag": "a" },
+          { "maxAgeDays": 2, "tag": "b" },
+          { "maxAgeDays": 0, "tag": "a" },
+          { "maxAgeDays": 7, "tag": "a" }
+        ],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2026-02-27T11:59:59.999999999Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "both",
+                  "id": "both",
+                  "namespace": "ops",
+                  "tags": ["a", "b"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-27T13:00:00+01:00",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "exact", "id": "exact", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-28T12:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "now", "id": "now", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-20T13:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "past", "id": "past", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ],
+        "rules": []
+      },
+      "name": "completed-0-reverse-false"
+    },
+    {
+      "expected": {
+        "archived": 2,
+        "removedIds": ["both", "past"],
+        "retainedIds": ["exact", "now"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [
+          { "maxAgeDays": 30, "tag": "a" },
+          { "maxAgeDays": 2, "tag": "b" },
+          { "maxAgeDays": 1, "tag": "a" },
+          { "maxAgeDays": 7, "tag": "a" }
+        ],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2026-02-27T11:59:59.999999999Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "both",
+                  "id": "both",
+                  "namespace": "ops",
+                  "tags": ["a", "b"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-27T13:00:00+01:00",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "exact", "id": "exact", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-28T12:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "now", "id": "now", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-20T13:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "past", "id": "past", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ],
+        "rules": []
+      },
+      "name": "completed-1-reverse-false"
+    },
+    {
+      "expected": {
+        "archived": 1,
+        "removedIds": ["past"],
+        "retainedIds": ["both", "exact", "now"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [
+          { "maxAgeDays": 30, "tag": "a" },
+          { "maxAgeDays": 2, "tag": "b" },
+          { "maxAgeDays": 14, "tag": "a" },
+          { "maxAgeDays": 7, "tag": "a" }
+        ],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2026-02-27T11:59:59.999999999Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "both",
+                  "id": "both",
+                  "namespace": "ops",
+                  "tags": ["a", "b"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-27T13:00:00+01:00",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "exact", "id": "exact", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-28T12:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "now", "id": "now", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-20T13:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "past", "id": "past", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ],
+        "rules": []
+      },
+      "name": "completed-14-reverse-false"
+    },
+    {
+      "expected": {
+        "archived": 4,
+        "removedIds": ["new", "repeat", "", "🪸"],
+        "retainedIds": ["old"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-1-a-first-true-pinned-0"
+    },
+    {
+      "expected": {
+        "archived": 4,
+        "removedIds": ["new", "old", "repeat", "🪸"],
+        "retainedIds": [""]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-1-a-first-true-pinned-2"
+    },
+    {
+      "expected": {
+        "archived": 4,
+        "removedIds": ["old", "repeat", "", "🪸"],
+        "retainedIds": ["new"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 1, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-1-a-first-true-pinned-4"
+    },
+    {
+      "expected": {
+        "archived": 4,
+        "removedIds": ["new", "repeat", "", "🪸"],
+        "retainedIds": ["old"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 2, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 2, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-2-a-first-true-pinned-0"
+    },
+    {
+      "expected": {
+        "archived": 4,
+        "removedIds": ["new", "old", "repeat", "🪸"],
+        "retainedIds": [""]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 2, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 2, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-2-a-first-true-pinned-2"
+    },
+    {
+      "expected": {
+        "archived": 4,
+        "removedIds": ["old", "repeat", "", "🪸"],
+        "retainedIds": ["new"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 2, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 2, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-2-a-first-true-pinned-4"
+    },
+    {
+      "expected": {
+        "archived": 3,
+        "removedIds": ["new", "repeat", ""],
+        "retainedIds": ["old", "🪸"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 3, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 3, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-3-a-first-true-pinned-0"
+    },
+    {
+      "expected": {
+        "archived": 3,
+        "removedIds": ["new", "old", "repeat"],
+        "retainedIds": ["", "🪸"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 3, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 3, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-3-a-first-true-pinned-2"
+    },
+    {
+      "expected": {
+        "archived": 3,
+        "removedIds": ["old", "repeat", ""],
+        "retainedIds": ["new", "🪸"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": null,
+            "createdAt": 4.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "new", "id": "new", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": true,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 1.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "old", "id": "old", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 2.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "repeat",
+                  "id": "repeat",
+                  "namespace": "ops",
+                  "tags": ["a", "a"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "", "id": "", "namespace": "ops", "tags": ["a", "b"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          },
+          {
+            "completedAt": null,
+            "createdAt": 3.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "🪸", "id": "🪸", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": null,
+            "timestamp": null
+          }
+        ],
+        "rules": [
+          { "keepRecent": 3, "maxAgeDays": 1, "tag": "a" },
+          { "keepRecent": 0, "maxAgeDays": 1, "tag": "b" },
+          { "keepRecent": 3, "maxAgeDays": 1, "tag": "a" }
+        ]
+      },
+      "name": "rank-3-a-first-true-pinned-4"
+    },
+    {
+      "expected": {
+        "archived": 3,
+        "removedIds": ["both", "exact", "past"],
+        "retainedIds": ["now"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [
+          { "maxAgeDays": 7, "tag": "a" },
+          { "maxAgeDays": 0, "tag": "a" },
+          { "maxAgeDays": 2, "tag": "b" },
+          { "maxAgeDays": 30, "tag": "a" }
+        ],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2026-02-27T11:59:59.999999999Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "both",
+                  "id": "both",
+                  "namespace": "ops",
+                  "tags": ["a", "b"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-27T13:00:00+01:00",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "exact", "id": "exact", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-28T12:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "now", "id": "now", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-20T13:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "past", "id": "past", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ],
+        "rules": []
+      },
+      "name": "completed-0-reverse-true"
+    },
+    {
+      "expected": {
+        "archived": 2,
+        "removedIds": ["both", "past"],
+        "retainedIds": ["exact", "now"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [
+          { "maxAgeDays": 7, "tag": "a" },
+          { "maxAgeDays": 1, "tag": "a" },
+          { "maxAgeDays": 2, "tag": "b" },
+          { "maxAgeDays": 30, "tag": "a" }
+        ],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2026-02-27T11:59:59.999999999Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "both",
+                  "id": "both",
+                  "namespace": "ops",
+                  "tags": ["a", "b"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-27T13:00:00+01:00",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "exact", "id": "exact", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-28T12:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "now", "id": "now", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-20T13:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "past", "id": "past", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ],
+        "rules": []
+      },
+      "name": "completed-1-reverse-true"
+    },
+    {
+      "expected": {
+        "archived": 1,
+        "removedIds": ["past"],
+        "retainedIds": ["both", "exact", "now"]
+      },
+      "input": {
+        "at": "2026-02-28T12:00:00Z",
+        "completedRules": [
+          { "maxAgeDays": 7, "tag": "a" },
+          { "maxAgeDays": 14, "tag": "a" },
+          { "maxAgeDays": 2, "tag": "b" },
+          { "maxAgeDays": 30, "tag": "a" }
+        ],
+        "namespace": "ops",
+        "records": [
+          {
+            "completedAt": "2026-02-27T11:59:59.999999999Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": {
+                  "content": "both",
+                  "id": "both",
+                  "namespace": "ops",
+                  "tags": ["a", "b"]
+                },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-27T13:00:00+01:00",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "exact", "id": "exact", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-28T12:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "now", "id": "now", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          },
+          {
+            "completedAt": "2026-02-20T13:00:00Z",
+            "createdAt": 10.0,
+            "createdAtMetadata": null,
+            "row": {
+              "archiveProtected": false,
+              "graph": {
+                "activationCount": 0,
+                "connectionTypes": [],
+                "connections": [],
+                "level": 1,
+                "record": { "content": "past", "id": "past", "namespace": "ops", "tags": ["a"] },
+                "salience": "00000000",
+                "sourceType": "recorded",
+                "strength": "3f800000"
+              },
+              "pinned": false,
+              "supersededAt": null
+            },
+            "status": "done",
+            "timestamp": null
+          }
+        ],
+        "rules": []
+      },
+      "name": "completed-14-reverse-true"
+    }
+  ],
+  "observations": [
+    {
+      "expected": { "archived": 0, "recordVisits": 32768, "retained": 128 },
+      "input": { "n": 128 },
+      "issue": "UP-142"
+    },
+    {
+      "expected": { "archived": 0, "recordVisits": 131072, "retained": 256 },
+      "input": { "n": 256 },
+      "issue": "UP-142"
+    },
+    {
+      "expected": { "archived": 0, "recordVisits": 524288, "retained": 512 },
+      "input": { "n": 512 },
+      "issue": "UP-142"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/background_brain.rs:L1191-L1258",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

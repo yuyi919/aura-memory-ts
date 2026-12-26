@@ -2512,3 +2512,32 @@ console.log("Both budgets rejected the full batch, no verdict requested")
 JS
 )
 ```
+
+## Phase 4 重叠归档规则
+
+沿用[归档实验](#phase-4-归档)的取时方式，仅替换当前时钟。先在本地备好锁定依赖。[生成器](archival-pressure.rs) 调用原版归档，检验保留行的完整内容，给出 24 组 ID 对照和 3 组 [UP-142](../../docs/references/upstream-issues.md#up-142) 观察。观察中的 `recordVisits` 由两类完整遍历次数乘以各轮不变的行数推导。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+mkdir -p "$work/examples/archival"
+sed -n '1164,1260p' "$work/src/background_brain.rs" | sed 's/chrono::Utc::now/fixture_now/g' > "$work/examples/archival/methods.rs"
+cp scripts/fixtures/maintenance-archival.rs "$work/examples/"
+for name in archival-pressure; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run archival-pressure maintenance-archival post-discovery maintenance-cycle
+```
+
+[压力测试](../../packages/service-memory/tests/archival-pressure.test.ts) 在同步调用内只统计参数为 `stress-` 前缀 ID 的 `Set.has`，退出时还原。1,024 行在 `eca4026` 为 2,097,152 次，当前为 1,024 次。不把墙钟时间作为门禁。

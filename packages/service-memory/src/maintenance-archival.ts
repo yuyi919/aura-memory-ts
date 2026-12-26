@@ -25,6 +25,7 @@ const decode = Schema.decodeUnknownSync(
   { onExcessProperty: "error" },
 )
 
+// @aura-source src/background_brain.rs:L25-L32
 // @aura-source src/background_brain.rs:L88-L162
 const ageDefaults: readonly ArchivalRule[] = [
   { tag: "web-search-cache", maxAgeDays: 1, keepRecent: 0 },
@@ -38,6 +39,7 @@ const ageDefaults: readonly ArchivalRule[] = [
   { tag: "research-project", maxAgeDays: 90, keepRecent: 50 },
   { tag: "feedback-signal", maxAgeDays: 14, keepRecent: 50 },
 ]
+// @aura-source src/background_brain.rs:L50-L53
 const completionDefaults: readonly CompletedArchivalRule[] = [
   { tag: "todo-item", maxAgeDays: 30 },
   { tag: "scheduled-task", maxAgeDays: 30 },
@@ -106,7 +108,8 @@ function readRecords(
     .sort((a, b) => compareUtf8(a.row.graph.record.id, b.row.graph.record.id))
 }
 
-type Match = { id: string; time: Instant; protected: boolean }
+type Match = { id: string; time: Instant; protected: boolean; labels: ReadonlySet<string> }
+type Quota = { entries: Match[]; oldestRank: number }
 type Completed = { id: string; time: Instant | undefined }
 const terminal = new Set(["completed", "done", "cancelled", "archived"])
 
@@ -122,16 +125,18 @@ function prepare(input: ArchivalWindow) {
   if (!at) throw new RangeError("Invalid archival clock")
   const identity = identityLabels(ownField(config, "identityTags"))
   const records = readRecords(config.namespace, config.records)
-  const ages = new Map<string, Match[]>()
-  const tasks = new Map<string, Completed[]>()
+  const ages = new Map<string, Quota>()
+  const tasks = new Map<string, { entries: Completed[]; until: Instant }>()
   const rules = (ownField(config, "rules") ?? ageDefaults).map((rule) => {
-    ages.set(rule.tag, [])
-    return { ...rule, until: cutoff(at, rule) }
+    const group = ages.get(rule.tag) ?? { entries: [], oldestRank: 0 }
+    ages.set(rule.tag, group)
+    return { group, keepRecent: rule.keepRecent, until: cutoff(at, rule) }
   })
-  const completedRules = (ownField(config, "completedRules") ?? completionDefaults).map((rule) => {
-    tasks.set(rule.tag, [])
-    return { ...rule, until: cutoff(at, rule) }
-  })
+  for (const rule of ownField(config, "completedRules") ?? completionDefaults) {
+    const until = cutoff(at, rule)
+    const previous = tasks.get(rule.tag)
+    if (!previous || compare(previous.until, until) < 0) tasks.set(rule.tag, { entries: [], until })
+  }
   for (const entry of records) {
     const { row, status, completedAt } = entry
     const { graph } = row
@@ -146,40 +151,52 @@ function prepare(input: ArchivalWindow) {
     const finished = !guarded && status !== null && terminal.has(status)
     let age: Match | undefined
     let done: Completed | undefined
-    for (const tag of new Set(tags)) {
+    const labels = new Set(tags)
+    for (const tag of labels) {
       const group = ages.get(tag)
       if (live && group) {
-        age ??= { id, time: recordedAt(entry, at), protected: guarded }
-        group.push(age)
+        age ??= { id, time: recordedAt(entry, at), protected: guarded, labels }
+        group.entries.push(age)
+        group.oldestRank++
       }
       const completions = tasks.get(tag)
       if (finished && completions) {
         done ??= { id, time: completedAt === null ? undefined : timestampParts(completedAt) }
-        completions.push(done)
+        completions.entries.push(done)
       }
     }
   }
   for (const group of ages.values())
-    group.sort((a, b) => compare(b.time, a.time) || compareUtf8(a.id, b.id))
-  return { records, ages, tasks, rules, completedRules }
+    group.entries.sort((a, b) => compare(b.time, a.time) || compareUtf8(a.id, b.id))
+  return { records, ages, tasks, rules }
 }
 
 // @aura-source src/background_brain.rs:L1183-L1260
 // @aura-source src/maintenance_service.rs:L574-L604
 export function previewMaintenanceArchival(input: ArchivalWindow): ArchivalPreview {
-  const { records, ages, tasks, rules, completedRules } = prepare(input)
+  const { records, ages, tasks, rules } = prepare(input)
   const removed = new Set<string>()
   const missing = new Set<string>()
-  for (const { tag, keepRecent, until } of rules) {
-    let count = 0
-    for (const entry of ages.get(tag) ?? []) {
+  // @aura-issue UP-142 (docs/references/upstream-issues.md#up-142)
+  for (const { group, keepRecent, until } of rules) {
+    while (group.oldestRank > keepRecent) {
+      const entry = group.entries.at(-1)
+      if (!entry || compare(entry.time, until) >= 0) break
+      group.entries.pop()
       if (removed.has(entry.id)) continue
-      if (++count <= keepRecent || entry.protected || compare(entry.time, until) >= 0) continue
+      if (entry.protected) {
+        group.oldestRank--
+        continue
+      }
       removed.add(entry.id)
+      for (const label of entry.labels) {
+        const affected = ages.get(label)
+        if (affected) affected.oldestRank--
+      }
     }
   }
-  for (const { tag, until } of completedRules) {
-    for (const { id, time } of tasks.get(tag) ?? []) {
+  for (const { entries, until } of tasks.values()) {
+    for (const { id, time } of entries) {
       if (removed.has(id)) continue
       // @aura-issue UP-092 (docs/references/upstream-issues.md#up-092)
       if (!time) missing.add(id)
