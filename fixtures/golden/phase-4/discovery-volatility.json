@@ -1,0 +1,391 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "steps": [
+          { "retained": false, "touched": 2, "volatility": "3cf5c28f", "winner": ["a"] },
+          { "retained": true, "touched": 0, "volatility": "3cf5c28f", "winner": ["a"] }
+        ]
+      },
+      "input": {
+        "steps": [
+          {
+            "contradictions": [{ "left": "a", "right": "b" }],
+            "records": [
+              {
+                "causedById": null,
+                "confidence": "3f7d70a4",
+                "content": "The rating is positive 300 points.",
+                "createdAt": 0.0,
+                "id": "a",
+                "sourceType": "recorded",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3c23d70a",
+                "content": "The rating is positive 300 points.",
+                "createdAt": 0.0,
+                "id": "b",
+                "sourceType": "recorded",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": "a",
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "c",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "d",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              }
+            ]
+          },
+          {
+            "contradictions": [{ "left": "a", "right": "b" }],
+            "records": [
+              {
+                "causedById": null,
+                "confidence": "3f7d70a4",
+                "content": "The rating is positive 300 points.",
+                "createdAt": 0.0,
+                "id": "a",
+                "sourceType": "recorded",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3c23d70a",
+                "content": "The rating is positive 300 points.",
+                "createdAt": 0.0,
+                "id": "b",
+                "sourceType": "recorded",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "c",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "d",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              }
+            ]
+          }
+        ]
+      },
+      "issue": "UP-111",
+      "name": "same"
+    },
+    {
+      "expected": {
+        "steps": [
+          { "retained": false, "touched": 2, "volatility": "3cf5c28f", "winner": ["a"] },
+          { "retained": true, "touched": 0, "volatility": "3cf5c28f", "winner": ["a"] }
+        ]
+      },
+      "input": {
+        "steps": [
+          {
+            "contradictions": [{ "left": "a", "right": "b" }],
+            "records": [
+              {
+                "causedById": null,
+                "confidence": "3f7d70a4",
+                "content": "The rating is positive 300 points.",
+                "createdAt": 0.0,
+                "id": "a",
+                "sourceType": "recorded",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3c23d70a",
+                "content": "The rating is positive 300 points.",
+                "createdAt": 0.0,
+                "id": "b",
+                "sourceType": "recorded",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": "a",
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "c",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "d",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              }
+            ]
+          },
+          {
+            "contradictions": [{ "left": "a", "right": "b" }],
+            "records": [
+              {
+                "causedById": null,
+                "confidence": "3f7d70a4",
+                "content": "The rating is negative 300 points.",
+                "createdAt": 0.0,
+                "id": "a",
+                "sourceType": "recorded",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3c23d70a",
+                "content": "The rating is negative 300 points.",
+                "createdAt": 0.0,
+                "id": "b",
+                "sourceType": "recorded",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "c",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "d",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              }
+            ]
+          }
+        ]
+      },
+      "issue": "UP-111",
+      "name": "sign"
+    },
+    {
+      "expected": {
+        "steps": [
+          { "retained": false, "touched": 2, "volatility": "3cf5c28f", "winner": ["a"] },
+          { "retained": true, "touched": 0, "volatility": "3cf5c28f", "winner": ["a"] }
+        ]
+      },
+      "input": {
+        "steps": [
+          {
+            "contradictions": [{ "left": "a", "right": "b" }],
+            "records": [
+              {
+                "causedById": null,
+                "confidence": "3f7d70a4",
+                "content": "The rating is positive 300 points.",
+                "createdAt": 0.0,
+                "id": "a",
+                "sourceType": "recorded",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3c23d70a",
+                "content": "The rating is positive 300 points.",
+                "createdAt": 0.0,
+                "id": "b",
+                "sourceType": "recorded",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": "a",
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "c",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "d",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              }
+            ]
+          },
+          {
+            "contradictions": [{ "left": "a", "right": "b" }],
+            "records": [
+              {
+                "causedById": null,
+                "confidence": "3f7d70a4",
+                "content": "The rating is positive 300 points.",
+                "createdAt": 0.0,
+                "id": "a",
+                "sourceType": "inferred",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3c23d70a",
+                "content": "The rating is positive 300 points.",
+                "createdAt": 0.0,
+                "id": "b",
+                "sourceType": "inferred",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "c",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "d",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              }
+            ]
+          }
+        ]
+      },
+      "issue": "UP-111",
+      "name": "source"
+    },
+    {
+      "expected": {
+        "steps": [
+          { "retained": false, "touched": 2, "volatility": "3cf5c28f", "winner": ["a"] },
+          { "retained": true, "touched": 0, "volatility": "3cf5c28f", "winner": ["b"] }
+        ]
+      },
+      "input": {
+        "steps": [
+          {
+            "contradictions": [{ "left": "a", "right": "b" }],
+            "records": [
+              {
+                "causedById": null,
+                "confidence": "3f7d70a4",
+                "content": "The rating is positive 300 points.",
+                "createdAt": 0.0,
+                "id": "a",
+                "sourceType": "recorded",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3c23d70a",
+                "content": "The rating is positive 300 points.",
+                "createdAt": 0.0,
+                "id": "b",
+                "sourceType": "recorded",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": "a",
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "c",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "d",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              }
+            ]
+          },
+          {
+            "contradictions": [{ "left": "a", "right": "b" }],
+            "records": [
+              {
+                "causedById": null,
+                "confidence": "3c23d70a",
+                "content": "The rating is positive 300 points.",
+                "createdAt": 0.0,
+                "id": "a",
+                "sourceType": "recorded",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3f7d70a4",
+                "content": "The rating is positive 300 points.",
+                "createdAt": 0.0,
+                "id": "b",
+                "sourceType": "recorded",
+                "tags": ["deploy"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "c",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              },
+              {
+                "causedById": null,
+                "confidence": "3f59999a",
+                "content": "Migration completed",
+                "createdAt": 800000.0,
+                "id": "d",
+                "sourceType": "recorded",
+                "tags": ["result"]
+              }
+            ]
+          }
+        ]
+      },
+      "issue": "UP-111",
+      "name": "winner"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/belief.rs:L1978-L1996",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

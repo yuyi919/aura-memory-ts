@@ -187,6 +187,12 @@ try {
     assert.throws(()=>priorRound.discoverConcepts([]))
     assert.equal(new BeliefRound(roundInput,priorRound).beliefs[0].stability,2)
     assert.throws(()=>new BeliefRound(roundInput,{...priorRound}))
+    import {DiscoveryRound} from ${memory}
+    const combinedRound=new DiscoveryRound(roundInput,()=>approvedWinners)
+    assert.equal(new DiscoveryRound(roundInput,()=>approvedWinners,combinedRound).stability.belief.retained,1)
+    assert.deepEqual(combinedRound.surfacePolicyHints(),[])
+    assert.throws(()=>new DiscoveryRound(roundInput,()=>[]))
+    assert.equal("readDiscovery" in (await import(${memory})),false)
     assert.equal("groupClaimRows" in (await import(${memory})),false)
     assert.equal("clusterSdr" in (await import(${memory})),false)
     assert.equal(cyclePreview.levelFix.totalIdentity,0)
@@ -664,6 +670,15 @@ try {
     priorRound.discoverConcepts([{namespace:"lab",beliefId:"b",worldVerdict:"Confirmed"}])
     // @ts-expect-error a plain copy cannot provide continuity
     new BeliefRound(roundInput,{...priorRound})
+    import {DiscoveryRound,type DiscoveryInput,type LayerStability,type LayerDelta} from ${memory}
+    const discoveryWindow:DiscoveryInput=roundInput
+    const combinedRound=new DiscoveryRound(discoveryWindow,()=>externalVotes)
+    const changes:LayerStability=combinedRound.stability
+    const churned:LayerDelta=changes.belief
+    // @ts-expect-error all resolved winners need an explicit verdict
+    new DiscoveryRound(discoveryWindow)
+    // @ts-expect-error discovery history must retain the prior causal decisions
+    new DiscoveryRound(discoveryWindow,()=>externalVotes,priorRound)
     // @ts-expect-error belief round counters are immutable
     roundReport.totalBeliefs=0
     // @ts-expect-error grouping needs an evaluation instant
@@ -1198,6 +1213,9 @@ try {
       if(groupMaintenanceClaims({namespace:"lab",records:[],at:0}).length)throw new Error("bad claim window")
       import {BeliefRound} from ${memory}
       if(new BeliefRound({namespace:"lab",records:[],at:0,contradictions:[]}).report.churnRate!==0) throw new Error("bad initial belief history")
+      import {DiscoveryRound} from ${memory}
+      const dRound=new DiscoveryRound({namespace:"lab",records:[],at:0,contradictions:[]},()=>[])
+      if(dRound.stability.policy.churn!==0||dRound.feedback.entries.length)throw new Error("unexpected discovery history")
       if(new BeliefRound({namespace:"lab",records:[],at:0,contradictions:[]}).discoverConcepts([]).discovery.seedsFound!==0) throw new Error("unexpected winning seed")
 
 

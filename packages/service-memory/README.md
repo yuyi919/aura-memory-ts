@@ -1147,3 +1147,9 @@ const history = summarizeMaintenanceHistory({
 ### 当前赢家的概念
 
 调用 `round.discoverConcepts(verdicts)`。每个已产生赢家的信念都要给一项 `{ namespace, beliefId, winnerId, worldVerdict }`，未决组无需提供。请核实当前赢家的判定，有待核实就传 `EvidenceDebt`。`discovery` 只使用胜出成员和这些成员的支持量，`excluded` 说明信念证伪、记录证伪或标签歧义。低层 `discoverConcepts` 需要调用方提供一致的赢家投影。两处都排除带有证伪标记的来源。保留原始裁决与历史纠错。详见 [ADR 0068](../../docs/adr/0068-winner-concepts.md)。
+
+### 四层发现和反馈
+
+`new DiscoveryRound(input, decide, previous?)` 从完整的授权域快照计算当前 `belief`、`concept`、`causal`、`policy`、`feedback` 与 `stability`。`DiscoveryInput` 沿用信念轮次的时点、记录和显式冲突，记录可另带 `metadataOutcome`、`claimCertainty` 和 `relayedByModel`。同步回调 `decide(currentBeliefRound)` 必须为每个当前赢家返回一份真实判定。回调请保持只读。`surfacePolicyHints(limit?)` 使用与审计相同的输入。
+
+可在输入中传入 `retractions` 和 `invalidations`，每项为 `{target, reason}`。从紧邻前轮的活动提示摘取 `{namespace, id, key, lastUpdated}`，从活动因果模式摘取 `{namespace, id, key}`。先撤回提示，再使模式失效。用 `policyRetractions()`、`invalidations()` 查看记录。仅在成功后接收新实例，丢弃前轮会失去纠错和连续性。请在宿主侧保留外部判定及纠错，不向未授权调用方暴露完整证据。详见 [ADR 0070](../../docs/adr/0070-discovery-round.md)。

@@ -74,9 +74,16 @@ export class CausalHistory {
   #mode: CausalEvidenceMode = "StrictRepeatedWindows"
   #busy = false
 
-  constructor(namespace: string) {
+  constructor(namespace: string, previous?: CausalHistory) {
     if (!validId(textOf(namespace))) throw new TypeError("Invalid causal history namespace")
     this.#namespace = namespace
+    if (previous === undefined) return
+    if (previous.#busy) throw new Error("Cannot fork a pending causal update")
+    this.#checkScope(previous.#namespace)
+    this.#current = new Map(previous.#current)
+    this.#mode = previous.#mode
+    for (const [id, correction] of previous.#corrections)
+      this.#corrections.set(id, { ...correction, withdrawn: new Map(correction.withdrawn) })
   }
 
   #update<T>(apply: () => T) {
