@@ -41,6 +41,17 @@ function readOrigins(rows: unknown, records: ReadonlyMap<string, CausalRecord>) 
   return origins
 }
 
+// @aura-source src/belief.rs:L254-L278
+export function originConfidence(ids: readonly string[], origins: ReadonlyMap<string, Origin>) {
+  let sum = 0
+  for (const id of ids.toSorted(compareUtf8)) {
+    const origin = origins.get(id)
+    if (!origin) throw new TypeError("Missing policy evidence")
+    sum = f32(sum + origin.confidence)
+  }
+  return f32(sum / f32(ids.length))
+}
+
 type Winner = {
   readonly belief: BeliefResolution
   readonly prototypeRecordIds: readonly string[]
@@ -61,14 +72,8 @@ function currentWinners(
     if (b.winnerId === null) continue
     const winner = b.hypotheses.find((h) => h.id === b.winnerId)
     if (!winner) throw new TypeError("Missing policy winner")
-    let sum = 0
     const ids = winner.prototypeRecordIds
-    for (const id of ids.toSorted(compareUtf8)) {
-      const origin = origins.get(id)
-      if (!origin) throw new TypeError("Missing policy evidence")
-      sum = f32(sum + origin.confidence)
-    }
-    if (b.confidence !== winner.confidence || b.confidence !== f32(sum / f32(ids.length)))
+    if (b.confidence !== winner.confidence || b.confidence !== originConfidence(ids, origins))
       throw new TypeError("Inconsistent policy confidence")
     winners.set(b.beliefId, { belief: b, prototypeRecordIds: ids })
   }
@@ -134,7 +139,7 @@ export function readPolicyInput(
   const origins = readOrigins(fields.origins, records)
   const winners = currentWinners(beliefs, at, origins)
   const concepts = conceptIndex(fields.concepts, namespace, winners)
-  return { at, namespace, records, origins, winners, concepts, patterns, mode }
+  return { at, namespace, records, origins, winners, concepts, patterns, mode, beliefs }
 }
 
 export type PolicySnapshot = ReturnType<typeof readPolicyInput>

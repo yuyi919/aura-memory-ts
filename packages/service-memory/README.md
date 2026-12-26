@@ -1129,3 +1129,9 @@ const history = summarizeMaintenanceHistory({
 `groupMaintenanceClaims({ namespace, at, records })` 读取单域 `EpistemicRecord` 快照。`at` 为 Unix 秒。使用当时有效、存活、有标签且正文至少 10 个 UTF-8 字节的记录。按语义类型和前三个去重标签分桶，用当前正文的通用 SDR 做单链分组。仅返回至少两条记录的组，包含 `namespace`、`semanticType`、`tags`、`recordIds` 和 `key`。
 
 键用于对照成员，不能证明内容版本或事实等价。一次分组内也可能包含不同站点、不同事件的文本。正文修改后重新计算分组和后续证据，不能由候选直接触发合并。详见 [ADR 0065](../../docs/adr/0065-maintenance-claim-groups.md)。
+
+### 分层反馈预览
+
+在同一 `CausalHistory` 上调用 `discover` 后，把同一批已授权证据、原始裁决和来源交给 `previewLayerFeedback(input, previous, topology?)`。`input` 与 `policyHints` 共用 `PolicyInput`。`previous` 为本次每个信念提供一条 `{ namespace, beliefId, volatility }`，首次出现时显式给 0。原始裁决与上一轮波动的真实性由调用方负责。
+
+返回 `FeedbackReview`，含每个目标的预览值、触及及升降次数、净变化和逐来源解释。仅波动变化也算触及，极小变化的分摊可能为 0。请用前后值核账。手动撤回策略只排除该策略，撤回因果也排除其派生提示。预览不保存、不改变胜者和稳定次数，不能把预览分数写进下一次的 `BeliefResolution`。详见 [ADR 0066](../../docs/adr/0066-layer-feedback.md)。

@@ -1905,3 +1905,36 @@ node scripts/fixtures/claim-load.mjs
 ```
 
 `pnpm exec vp test run claim-groups` 核对 50 组文本、10 组数值和 10 组诊断。扩展扫描用种子 427 重放 128 个小批次与 1 个跨块批次，14,718 条向量共发现 106 组。打包产物脚本覆盖完全重复、近似文本和两种话题混合三类输入。只断言成员和分组，耗时仅供比较。
+
+## Phase 4 分层信念反馈
+
+在仓库根运行以下命令，需要同级固定上游、已缓存 Rust 依赖及已构建的工作区。`layer-feedback` 调用真实 `BeliefEngine::apply_layer_feedback`，每组重建引擎 32 次。只对输出顺序做归一化。`feedback-order` 另重建 8,192 次，要求五个来源的 120 种排列齐全，取实际按 ID 排序的一次为固定分支。另存中间除法溢出的 f32 位型。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+for name in layer-feedback feedback-order; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-4/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+cp scripts/fixtures/feedback-scan.rs "$work/examples/"
+for threads in 1 4; do
+  RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+    --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+    --example feedback-scan > "$work/scan-$threads.txt"
+done
+cmp "$work/scan-1.txt" "$work/scan-4.txt"
+node scripts/fixtures/feedback-scan.mjs < "$work/scan-1.txt"
+```
+
+`pnpm exec vp test run layer-feedback` 对照 65 组常规引擎输入、1 组固定顺序与 8 组诊断，并单独检查授权、纠错、波动和确定性。扩展脚本按种子 429 每次组合一个策略与一个因果模式，4,096 组共 8,192 条审计明细。脚本直连内部纯函数，公开入口另有针对同域证据与撤回状态的回归。

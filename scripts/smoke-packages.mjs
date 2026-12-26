@@ -431,6 +431,9 @@ try {
     assert.equal(assessPolicyEvidence({...policyBasis,causal:{...edgeEvidence,explicitSupport:1}},"ExplicitTrusted"),null)
     const policySnapshot={at:2,window:causalHistory,beliefs:[],concepts:[],origins:causalHistory.records.map(({id,namespace})=>({namespace,id,confidence:1,sourceType:"recorded"}))}
     assert.deepEqual(ledger.policyHints(policySnapshot).hints,[])
+    assert.deepEqual(ledger.previewLayerFeedback(policySnapshot,[]),{namespace:"work",at:2,beliefs:[],beliefsTouched:0,beliefsBoosted:0,beliefsDampened:0,netConfidenceDelta:0,netVolatilityDelta:0,entries:[]})
+    assert.throws(()=>ledger.previewLayerFeedback(policySnapshot,[{namespace:"other",beliefId:"b",volatility:0}]))
+    assert.equal("applyLayerFeedback" in (await import(${memory})),false)
     assert.throws(()=>ledger.policyHints({...policySnapshot,origins:[]}))
     assert.deepEqual(ledger.surfacePolicyHints(policySnapshot,3),[])
     assert.throws(()=>ledger.surfacePolicyHints(policySnapshot,-1))
@@ -921,6 +924,17 @@ try {
     const origins:readonly PolicyOrigin[]=causalHistory.records.map(({id,namespace})=>({namespace,id,confidence:1,sourceType:"recorded"}))
     const policySnapshot:PolicyInput={at:2,window:causalHistory,origins,beliefs:[],concepts:[]}
     const policyReport:PolicyDiscovery=ledger.policyHints(policySnapshot)
+    import {type FeedbackVolatility, type FeedbackBelief, type FeedbackEntry, type FeedbackReview} from ${memory}
+    const prior:readonly FeedbackVolatility[]=[]
+    const feedbackReview:FeedbackReview=ledger.previewLayerFeedback(policySnapshot,prior,scopedTopology)
+    const updates:readonly FeedbackBelief[]=feedbackReview.beliefs
+    const event:FeedbackEntry|undefined=feedbackReview.entries[0]
+    // @ts-expect-error raw policy hints cannot replace volatility
+    ledger.previewLayerFeedback(policySnapshot,policyReport.hints)
+    // @ts-expect-error evidence must include explicit volatility for each belief
+    ledger.previewLayerFeedback(policySnapshot)
+    // @ts-expect-error scores are immutable
+    if(updates[0]) updates[0].score=1
     const firstHint:PolicyHint|undefined=policyReport.hints[0]
     // @ts-expect-error inputs must identify their evidence
     ledger.policyHints({window:causalHistory,at:2,beliefs:[],concepts:[]})
@@ -1113,6 +1127,7 @@ try {
       if(assessPolicyEvidence(policyBasis)?.actionKind!=="Warn")throw new Error("policy scoring")
       const policySnapshot={at:1,window:{namespace:"work",records:edgeRows,links:[]},origins:edgeRows.map(({id,namespace})=>({id,namespace,confidence:1,sourceType:"recorded"})),beliefs:[],concepts:[]}
       if(ledger.policyHints(policySnapshot).hints.length) throw new Error("revoked policy evidence")
+      if(ledger.previewLayerFeedback(policySnapshot,[]).entries.length) throw new Error("revoked feedback")
       if(ledger.surfacePolicyHints(policySnapshot).length) throw new Error("revoked policy surfaced")
       if(ledger.policyRetractions().length || ledger.retractPolicyHint(policySnapshot,{namespace:"work",id:"absent",key:"absent",lastUpdated:1})) throw new Error("missing policy retraction")
 
