@@ -601,7 +601,7 @@ cmp "$work/formatted.json" "$fixture"
 
 ## Phase 3 上游问题观察
 
-[生成器](upstream-issues.rs)仅用上游公开接口和临时库。30 个确定性观察分别记录四级显式取消固定后两次重开、两个有效期边界、两种其他域标签分布、两种事实在启用或禁用合并时的维护结果，5 次显式规则与身份块观察，[11 次经验观察](#phase-3-经验置信度与重合度)及 [5 次信念观察](#phase-3-信念假设)。`expected` 是原版的观察值。见[问题台账](../../docs/references/upstream-issues.md)和[产品侧重开测试](../../packages/infra-storage-node/tests/fact-preservation.test.ts)。
+[生成器](upstream-issues.rs)仅用上游公开接口和临时库。36 个确定性观察分别记录四级显式取消固定后两次重开、两个有效期边界、两种其他域标签分布、两种事实在启用或禁用合并时的维护结果，5 次显式规则与身份块观察，[11 次经验观察](#phase-3-经验置信度与重合度)、[5 次信念观察](#phase-3-信念假设)及 [6 次裁决观察](#phase-3-信念裁决)。`expected` 是原版的观察值。见[问题台账](../../docs/references/upstream-issues.md)和[产品侧重开测试](../../packages/infra-storage-node/tests/fact-preservation.test.ts)。
 
 ```bash
 set -euo pipefail
@@ -820,3 +820,46 @@ for mode in midpoint exp log; do
   "$work/probe" "$mode" | node scripts/fixtures/hypothesis-float.mjs "$mode"
 done
 ```
+
+## Phase 3 信念裁决
+
+[生成器](resolution.rs)逐行提取私有二染色分组、固定时钟假设及强制未决条件。对完整 crate 的 `Hypothesis` 对齐时效并重算，调用公开 `Belief::resolve`。按 UTF-8 顺序分区，32 组包含 76 条证据、65 个假设。输入为调用方已划定的组，单条和空组直接测试裁决函数。未经过完整维护链的候选过滤和自动选组。
+
+```bash
+set -euo pipefail
+commit=739081e6d9c5ed3b1411f97ac27ea663be36e29f
+work=$(mktemp -d)
+git --no-replace-objects -C ../aura-memory archive "$commit" | tar -x -C "$work"
+mkdir -p "$work/examples/fixed"
+sed -n '40,44p;209,329p' "$work/src/belief.rs" > "$work/examples/fixed/hypothesis.rs"
+{
+  sed -n '29,36p' "$work/src/belief.rs"
+  echo 'struct Partition; impl Partition {'
+  sed -n '1641,1817p' "$work/src/belief.rs"
+  echo '}'
+  echo 'fn resolve(belief: &mut Belief, hyps: Vec<&LiveHypothesis>, partition: &ContradictionPartition) -> Option<String> {'
+  sed -n '1578,1583p' "$work/src/belief.rs"
+  echo 'prev_winner }'
+} > "$work/examples/fixed/partition.rs"
+for name in resolution hypothesis upstream-issues; do
+  cp "scripts/fixtures/$name.rs" "$work/examples/"
+  for threads in 1 4; do
+    RAYON_NUM_THREADS=$threads CARGO_PROFILE_DEV_DEBUG=0 cargo run \
+      --manifest-path "$work/Cargo.toml" --frozen --locked --no-default-features \
+      --example "$name" > "$work/$name-$threads.json"
+  done
+  cmp "$work/$name-1.json" "$work/$name-4.json"
+  fixture="fixtures/golden/phase-3/$name.json"
+  pnpm exec vp fmt --stdin-filepath="$fixture" < "$work/$name-1.json" > "$work/formatted.json"
+  cmp "$work/formatted.json" "$fixture"
+done
+pnpm exec vp test run hypothesis resolution upstream-issues
+pnpm run build:packages
+CARGO_PROFILE_DEV_DEBUG=0 cargo run --manifest-path "$work/Cargo.toml" \
+  --frozen --locked --no-default-features --example resolution -- --scan |
+  node scripts/fixtures/resolution-scan.mjs
+```
+
+最后的[流式扫描](resolution-scan.mjs)单独复查 0 到 5 个标号顶点的无向简单图。每个顶点有两种语义标记，每对不同顶点有连边或无边两种选择。第 `n` 层有 `2^(n(n+1)/2)` 种，按层分别比较 1、2、8、64、1024、32768 个 Rust 结果，合计 33,867。只穷举该范围内的图和语义标志，证据分值由顶点下标决定，历史为空。日常 `verify` 仅保留固定样本和独立业务检查。
+
+[原始观察](upstream-issues.rs)通过公开的 `BeliefEngine::update` 比较五种关系名称，再对同一信念调用三次 `resolve` 观察空组残留。见 [UP-019 和 UP-020](../../docs/references/upstream-issues.md#up-019)。

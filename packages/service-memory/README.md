@@ -728,3 +728,29 @@ const rule = scoreHypothesis({
 ```
 
 这里刚召回的规则仍有 28 天证据年龄，`rule.recency` 为 `0.1353352814912796`。`validFrom` 出现时取代创建时间，含 0。空组、重复 ID、信念或记录 ID 含 NUL、越界时点等会同步抛错。假设 ID 需要和域一起使用。本函数不写回、不推断分组、不选胜者。详见 [ADR 0033](../../docs/adr/0033-hypothesis-scoring.md)。
+
+## 在一个信念内裁决显式矛盾
+
+`resolveBelief` 接受上节相同的证据快照，允许空组。传入已确认的矛盾端点对和明确标为反方的记录 ID。未知端点、自环、重复反方 ID 或越界证据会同步抛错。成对的反向边会被合并。没有旧赢家时显式传 `previous: null`。
+
+```ts
+import { resolveBelief } from "@aura-memory/service-memory"
+
+const shared = { namespace: "lab", createdAt: 0, supportMass: 0, conflictMass: 0 }
+const result = resolveBelief({
+  group: {
+    namespace: "lab",
+    beliefId: "departure",
+    at: 0,
+    evidence: [
+      { ...shared, id: "nine", confidence: 0.8 },
+      { ...shared, id: "ten", confidence: 0.79 },
+    ],
+  },
+  contradictions: [{ left: "nine", right: "ten" }],
+  opposingIds: [],
+  previous: null,
+})
+```
+
+上例分数接近，返回 `state: "unresolved"` 和 `winnerId: null`。分数和置信度仍记录第一名，不能用它们判断是否胜出。`winnerId` 指向 `hypotheses` 中的假设，原记录在其 `prototypeRecordIds`。只有同域、同信念的上一次胜者才可作为 `previous` 传入，包含 `namespace`、`beliefId`、`winnerId` 和 `stability`。调用方负责确保来源、时序与身份真实。状态只描述候选间的共识，不证实事实。见 [ADR 0034](../../docs/adr/0034-belief-resolution.md)。

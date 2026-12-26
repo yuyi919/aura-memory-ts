@@ -205,6 +205,13 @@ try {
     const epochEvidence = {namespace:"lab",id:"epoch",confidence:1,supportMass:0,conflictMass:0,createdAt:0}
     const atMidpoint = {namespace:"lab",beliefId:"age",at:822747.2105611059,evidence:[epochEvidence]}
     assert.equal(scoreHypothesis(atMidpoint).recency,0.5065252184867859)
+    import { resolveBelief } from ${memory}
+    const ruling = { group:atMidpoint, previous:null, contradictions:[], opposingIds:[] }
+    assert.equal(resolveBelief(ruling).winnerId, scoreHypothesis(atMidpoint).id)
+    assert.throws(()=>resolveBelief({...ruling,contradictions:[{left:"epoch",right:"other"}]}))
+    assert.throws(()=>resolveBelief({...ruling,previous:undefined}))
+    assert.throws(()=>resolveBelief({...ruling,opposingIds:undefined}))
+    assert.throws(()=>resolveBelief({group:atMidpoint,previous:null,opposingIds:[]}))
     assert.throws(()=>scoreHypothesis({...atMidpoint,evidence:[{...epochEvidence,validUntil:atMidpoint.at}]}))
     assert.throws(()=>scoreHypothesis({...atMidpoint,evidence:[{...epochEvidence,validFrom:undefined}]}))
     import { describeExperienceSource, inspectGeneratedClaim, compareExperienceClaim, ExperienceThresholds } from ${memory}
@@ -445,6 +452,16 @@ try {
     const proofRow: HypothesisEvidence = {namespace:"lab",id:"a",confidence:1,supportMass:0,conflictMass:0,createdAt:0}
     const proofInput: HypothesisInput = {namespace:"lab",beliefId:"b",at:0,evidence:[proofRow]}
     const hypothesis: BeliefHypothesis = scoreHypothesis(proofInput)
+    import { resolveBelief, type BeliefInput, type BeliefResolution, type BeliefState, type ContradictionEdge, type PreviousWinner } from ${memory}
+    const opposition: readonly ContradictionEdge[] = []
+    const lastWinner: PreviousWinner = {namespace:"lab",beliefId:"b",winnerId:hypothesis.id,stability:1}
+    const round: BeliefInput = { group:proofInput, previous:lastWinner, contradictions:opposition, opposingIds:[] }
+    const decision: BeliefResolution = resolveBelief(round)
+    const consensus: BeliefState = decision.state
+    // @ts-expect-error contradiction edges must be supplied explicitly
+    resolveBelief({group:proofInput,previous:null,opposingIds:[]})
+    // @ts-expect-error no inherited winner across domains
+    resolveBelief({...round,previous:{beliefId:"b",winnerId:hypothesis.id,stability:1}})
     // @ts-expect-error a fixed clock is mandatory
     scoreHypothesis({namespace:"lab",beliefId:"b",evidence:[proofRow]})
     // @ts-expect-error omission carries semantics
@@ -541,6 +558,10 @@ try {
       import { scoreHypothesis } from ${memory}
       const epoch = {namespace:"lab",id:"epoch",confidence:1,supportMass:0,conflictMass:0,createdAt:0}
       if (scoreHypothesis({namespace:"lab",beliefId:"age",at:822747.2105611059,evidence:[epoch]}).score!==0.5065252184867859) throw new Error("belief midpoint")
+      import { resolveBelief } from ${memory}
+      const beliefGroup={namespace:"lab",beliefId:"age",at:0,evidence:[epoch,{...epoch,id:"later",confidence:0.99}]}
+      const ruling=resolveBelief({group:beliefGroup,previous:null,opposingIds:[],contradictions:[{left:"epoch",right:"later"}]})
+      if(ruling.state!=="unresolved"||ruling.winnerId!==null) throw new Error("belief tie")
       import { inspectGeneratedClaim, compareExperienceClaim } from ${memory}
       if (inspectGeneratedClaim({certainty:"hedged",level:4,contradictsRecordedBelief:true}).level!==3) throw new Error("level guard")
       if (compareExperienceClaim("lab","УКРАЇНА",{namespace:"lab",content:"україна"}).similarity!==1) throw new Error("case folding")

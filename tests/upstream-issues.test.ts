@@ -11,7 +11,7 @@ const ids = Array.from(ledger.matchAll(/^## (UP-\d{3})$/gm), (match) => match[1]
 const path = "docs/references/upstream-issues.md#"
 
 test("upstream observations and one-line source references point to unique, stable headings", () => {
-  expect(ids.length).toBeGreaterThanOrEqual(18)
+  expect(ids.length).toBeGreaterThanOrEqual(20)
   expect(new Set(ids).size).toBe(ids.length)
   for (const { issue } of [...observations.cases, ...salience.observations])
     expect(ids).toContain(issue)
@@ -48,6 +48,8 @@ test("upstream observations and one-line source references point to unique, stab
     "UP-016",
     "UP-017",
     "UP-018",
+    "UP-019",
+    "UP-020",
   ])
     expect(counts.has(id), id).toBe(true)
 })

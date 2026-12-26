@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-19T21:27:56Z'
-updated_date: '2026-12-26T10:10:28Z'
+updated_date: '2026-12-26T10:22:00Z'
 labels:
   - phase-3
   - belief
@@ -37,13 +37,13 @@ ordinal: 20000
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 信念时效衰减严格锚定 valid_from ?? created_at，复现防陈旧规则自增强机制
-- [ ] #2 BFS 二染色正确识别奇环与多连通分量并置为 BeliefState.Unresolved
+- [x] #2 BFS 二染色正确识别奇环与多连通分量并置为 BeliefState.Unresolved
 - [ ] #3 epistemic_runtime 波动率分带与矛盾簇汇总与原结构一致
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 补充二分图冲突测试集（双节点、链式、奇环三方冲突、接近平局）
+- [x] #1 补充二分图冲突测试集（双节点、链式、奇环三方冲突、接近平局）
 <!-- DOD:END -->
 
 ## Implementation Plan
@@ -56,4 +56,6 @@ ordinal: 20000
 
 <!-- SECTION:NOTES:BEGIN -->
 TASK-4.16 已交付评分与时钟防护，见 ADR 0033。26 组 Rust 假设和 8 个独立业务用例双端通过。剩余 BFS 裁决和 epistemic_runtime 摘要。
+
+TASK-4.17 与 ADR 0034 覆盖显式边、链、奇环、孤点、多分量和接近平局，32 组 Rust 严格一致，独立小图检查通过。余下波动率分带和矛盾簇汇总。
 <!-- SECTION:NOTES:END -->

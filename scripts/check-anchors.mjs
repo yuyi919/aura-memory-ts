@@ -161,6 +161,7 @@ const inventory = [
   "phase-3/experience.json",
   "phase-3/hypothesis.json",
   "phase-3/gates.json",
+  "phase-3/resolution.json",
   "phase-3/retention.json",
 ]
 const goldenRoot = resolve(root, "fixtures/golden")

@@ -445,6 +445,46 @@ export const BeliefHypothesis = Schema.Struct({
 });
 export type BeliefHypothesis = typeof BeliefHypothesis.Type;
 
+export const ContradictionEdge = Schema.Struct({
+  left: Schema.String,
+  right: Schema.String,
+});
+export type ContradictionEdge = typeof ContradictionEdge.Type;
+
+export const PreviousWinner = Schema.Struct({
+  namespace: Schema.String,
+  beliefId: Schema.String,
+  winnerId: Schema.String,
+  stability: Schema.Int.check(Schema.isGreaterThanOrEqualTo(1)).check(Schema.isLessThanOrEqualTo(16777216)),
+});
+export type PreviousWinner = typeof PreviousWinner.Type;
+
+export const BeliefInput = Schema.Struct({
+  group: HypothesisInput,
+  contradictions: Schema.Array(ContradictionEdge),
+  opposingIds: Schema.Array(Schema.String),
+  previous: Schema.Union([PreviousWinner, Schema.Null]),
+});
+export type BeliefInput = typeof BeliefInput.Type;
+
+export const BeliefState = Schema.Literals(["empty", "singleton", "unresolved", "resolved"]);
+export type BeliefState = typeof BeliefState.Type;
+
+export const BeliefResolution = Schema.Struct({
+  namespace: Schema.String,
+  beliefId: Schema.String,
+  at: Schema.Number,
+  hypotheses: Schema.Array(BeliefHypothesis),
+  state: BeliefState,
+  winnerId: Schema.Union([Schema.String, Schema.Null]),
+  score: Schema.Number,
+  confidence: Schema.Number,
+  supportMass: Schema.Number,
+  conflictMass: Schema.Number,
+  stability: Schema.Number,
+});
+export type BeliefResolution = typeof BeliefResolution.Type;
+
 export const ExperienceSource = Schema.Literals(["world_fact", "human_statement", "model_inference", "internal_hypothesis"]);
 export type ExperienceSource = typeof ExperienceSource.Type;
 
