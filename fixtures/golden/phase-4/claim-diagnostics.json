@@ -1,0 +1,65 @@
+{
+  "cases": [
+    { "expected": { "groups": 0, "score": "00000000" }, "input": { "shared": 0, "span": 20 } },
+    { "expected": { "groups": 0, "score": "3dcccccd" }, "input": { "shared": 2, "span": 20 } },
+    { "expected": { "groups": 1, "score": "3e19999a" }, "input": { "shared": 3, "span": 20 } },
+    { "expected": { "groups": 1, "score": "3e4ccccd" }, "input": { "shared": 4, "span": 20 } },
+    {
+      "expected": { "groups": 0, "score": "3e197f63" },
+      "input": { "shared": 1499, "span": 10000 }
+    },
+    {
+      "expected": { "groups": 1, "score": "3e19999a" },
+      "input": { "shared": 1500, "span": 10000 }
+    },
+    {
+      "expected": { "groups": 1, "score": "3e19b3d0" },
+      "input": { "shared": 1501, "span": 10000 }
+    },
+    { "expected": { "groups": 1, "score": "3f800000" }, "input": { "shared": 4096, "span": 4096 } },
+    { "expected": { "groups": 1, "score": "3f195810" }, "input": { "shared": 599, "span": 1000 } },
+    { "expected": { "groups": 1, "score": "3f19999a" }, "input": { "shared": 600, "span": 1000 } }
+  ],
+  "observations": [
+    {
+      "expected": {
+        "cold": { "beliefs": 0, "computed": 2, "grouped": false, "reused": 0 },
+        "initial": { "beliefs": 1, "computed": 2, "grouped": true, "reused": 0 },
+        "warm": { "beliefs": 1, "computed": 0, "grouped": true, "reused": 2 }
+      },
+      "input": {
+        "after": "季度财务报销票据的审批已被取消，请退还全部款项。",
+        "before": "The observatory stores photometry logs in a green cabinet.",
+        "first": "The observatory stores photometry logs in a green cabinet."
+      },
+      "issue": "UP-096",
+      "name": "separate"
+    },
+    {
+      "expected": {
+        "cold": { "beliefs": 1, "computed": 2, "grouped": true, "reused": 0 },
+        "initial": { "beliefs": 0, "computed": 2, "grouped": false, "reused": 0 },
+        "warm": { "beliefs": 0, "computed": 0, "grouped": false, "reused": 2 }
+      },
+      "input": {
+        "after": "The observatory stores photometry logs in a green cabinet.",
+        "before": "季度财务报销票据的审批已被取消，请退还全部款项。",
+        "first": "The observatory stores photometry logs in a green cabinet."
+      },
+      "issue": "UP-096",
+      "name": "join"
+    },
+    {
+      "expected": { "groups": 1, "score": "3e92e88a" },
+      "input": {
+        "first": "The observatory stores photometry logs in a green cabinet.",
+        "other": "The observatory stores seasonal readings in an isolated server."
+      },
+      "issue": "UP-099",
+      "name": "threshold-comment"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/belief.rs:L839-L1056",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

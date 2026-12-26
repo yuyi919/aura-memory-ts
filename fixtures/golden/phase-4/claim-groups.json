@@ -1,0 +1,1902 @@
+{
+  "cases": [
+    {
+      "expected": { "groups": [] },
+      "input": { "at": 0.0, "namespace": "ops", "records": [] },
+      "name": "empty"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "single"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": []
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": []
+          }
+        ]
+      },
+      "name": "no-tags"
+    },
+    {
+      "expected": { "groups": [["b", "c"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": []
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "c",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "one-untagged"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "123456789",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "123456789",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "ascii-nine"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "1234567890",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "1234567890",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "ascii-ten"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "观测站",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "观测站",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "han-nine"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "观测站A",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "观测站A",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "han-ten"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "🦋🦋A",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "🦋🦋A",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "emoji-nine"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "🦋🦋AB",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "🦋🦋AB",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "emoji-ten"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "CaféABC",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "CaféABC",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "combining-nine"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "CaféABCD",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "CaféABCD",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "combining-ten"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "  Beacon  ",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "  Beacon  ",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "padded-before-encoding"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "00000000",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "strength-zero"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3d4ccccc",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "strength-below"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3d4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "strength-at"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3d4cccce",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "strength-above"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f800000",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "strength-full"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": -1.5,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"],
+            "validFrom": -1.25
+          }
+        ]
+      },
+      "name": "before-start"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": -1.25,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"],
+            "validFrom": -1.25,
+            "validUntil": 0.0
+          }
+        ]
+      },
+      "name": "at-start"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": -0.25,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"],
+            "validUntil": 0.0
+          }
+        ]
+      },
+      "name": "before-end"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"],
+            "validFrom": -1.25,
+            "validUntil": 0.0
+          }
+        ]
+      },
+      "name": "at-end"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"],
+            "validUntil": -0.5
+          }
+        ]
+      },
+      "name": "after-end"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"],
+            "validFrom": 0.0
+          }
+        ]
+      },
+      "name": "zero-start"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": -0.125,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"],
+            "validFrom": 0.0
+          }
+        ]
+      },
+      "name": "future-zero-start"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 1700000000.125,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"],
+            "validFrom": 1700000000.0,
+            "validUntil": 1700000000.25
+          }
+        ]
+      },
+      "name": "subsecond-boundary"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["c", "b", "a"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["a", "b", "c"]
+          }
+        ]
+      },
+      "name": "tag-order"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["x", "a", "b", "c"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["y", "c", "b", "a"]
+          }
+        ]
+      },
+      "name": "sort-before-truncation"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["a", "b", "c"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["a", "b", "d"]
+          }
+        ]
+      },
+      "name": "third-tag-differs"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["b", "c", "d", "a"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["b", "c", "d"]
+          }
+        ]
+      },
+      "name": "early-fourth-tag"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["Topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "tag-case"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["a", "b", "𐀀", ""]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["a", "b", ""]
+          }
+        ]
+      },
+      "name": "utf8-tag-order"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "event",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "different-type"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "Fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "semantic-case"
+    },
+    {
+      "expected": { "groups": [["a", "b", "c", "d"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 2,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "c",
+            "level": 3,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "d",
+            "level": 4,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "mixed-levels"
+    },
+    {
+      "expected": {
+        "groups": [
+          ["a1", "a2"],
+          ["b1", "b2"],
+          ["c1", "c2"],
+          ["d1", "d2"],
+          ["e1", "e2"],
+          ["f1", "f2"],
+          ["g1", "g2"],
+          ["h1", "h2"],
+          ["i1", "i2"],
+          ["j1", "j2"],
+          ["k1", "k2"],
+          ["l1", "l2"],
+          ["m1", "m2"],
+          ["n1", "n2"],
+          ["o1", "o2"],
+          ["p1", "p2"]
+        ]
+      },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "signal 124",
+            "id": "a1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["a"]
+          },
+          {
+            "content": "signal 124",
+            "id": "a2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["a"]
+          },
+          {
+            "content": "signal 124",
+            "id": "b1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["b"]
+          },
+          {
+            "content": "signal 124",
+            "id": "b2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["b"]
+          },
+          {
+            "content": "signal 124",
+            "id": "c1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["c"]
+          },
+          {
+            "content": "signal 124",
+            "id": "c2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["c"]
+          },
+          {
+            "content": "signal 124",
+            "id": "d1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["d"]
+          },
+          {
+            "content": "signal 124",
+            "id": "d2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["d"]
+          },
+          {
+            "content": "signal 124",
+            "id": "e1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["e"]
+          },
+          {
+            "content": "signal 124",
+            "id": "e2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["e"]
+          },
+          {
+            "content": "signal 124",
+            "id": "f1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["f"]
+          },
+          {
+            "content": "signal 124",
+            "id": "f2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["f"]
+          },
+          {
+            "content": "signal 124",
+            "id": "g1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["g"]
+          },
+          {
+            "content": "signal 124",
+            "id": "g2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["g"]
+          },
+          {
+            "content": "signal 124",
+            "id": "h1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["h"]
+          },
+          {
+            "content": "signal 124",
+            "id": "h2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["h"]
+          },
+          {
+            "content": "signal 124",
+            "id": "i1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["i"]
+          },
+          {
+            "content": "signal 124",
+            "id": "i2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["i"]
+          },
+          {
+            "content": "signal 124",
+            "id": "j1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["j"]
+          },
+          {
+            "content": "signal 124",
+            "id": "j2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["j"]
+          },
+          {
+            "content": "signal 124",
+            "id": "k1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["k"]
+          },
+          {
+            "content": "signal 124",
+            "id": "k2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["k"]
+          },
+          {
+            "content": "signal 124",
+            "id": "l1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["l"]
+          },
+          {
+            "content": "signal 124",
+            "id": "l2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["l"]
+          },
+          {
+            "content": "signal 124",
+            "id": "m1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["m"]
+          },
+          {
+            "content": "signal 124",
+            "id": "m2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["m"]
+          },
+          {
+            "content": "signal 124",
+            "id": "n1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["n"]
+          },
+          {
+            "content": "signal 124",
+            "id": "n2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["n"]
+          },
+          {
+            "content": "signal 124",
+            "id": "o1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["o"]
+          },
+          {
+            "content": "signal 124",
+            "id": "o2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["o"]
+          },
+          {
+            "content": "signal 124",
+            "id": "p1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["p"]
+          },
+          {
+            "content": "signal 124",
+            "id": "p2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["p"]
+          }
+        ]
+      },
+      "name": "short-tag-buckets"
+    },
+    {
+      "expected": {
+        "groups": [
+          ["z", "z10"],
+          ["z1", "z2"],
+          ["z", "z𐀀"],
+          ["z𐀁", "z𐀂"]
+        ]
+      },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "z",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["x"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "z1",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["y"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "z10",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["x"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "z2",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["y"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "z",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["z"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "z𐀀",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["z"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "z𐀁",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["w"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "z𐀂",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["w"]
+          }
+        ]
+      },
+      "name": "utf8-prefixes"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "Station #1180 reports low tides",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "Station #1545 detected broken cables",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "similarity-below"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "Station #1106 reports low tides",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "Station #1931 detected broken cables",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "similarity-at"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "Station #1215 reports low tides",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "Station #1473 detected broken cables",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "similarity-above"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "identical"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores digital copies on a local drive.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "similar"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "季度财务报销票据的审批已被取消，请退还全部款项。",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "different-languages"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "  BEACON 713  ",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "beacon 713",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "ascii-case-trim"
+    },
+    {
+      "expected": { "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": " ПРОВЕРКА ",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "проверка",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "unicode-case-trim"
+    },
+    {
+      "expected": { "groups": [["a", "b", "c"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet. 季度财务报销票据的审批已被取消，请退还全部款项。",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "季度财务报销票据的审批已被取消，请退还全部款项。",
+            "id": "c",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "single-link-bridge"
+    },
+    {
+      "expected": { "groups": [["a", "b", "c"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "季度财务报销票据的审批已被取消，请退还全部款项。",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet. 季度财务报销票据的审批已被取消，请退还全部款项。",
+            "id": "c",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "last-link-bridge"
+    },
+    {
+      "expected": {
+        "groups": [
+          ["a", "c"],
+          ["b", "d"]
+        ]
+      },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "季度财务报销票据的审批已被取消，请退还全部款项。",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores digital copies on a local drive.",
+            "id": "c",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "季度财务报销票据的审批已被取消，请退还全部款项。",
+            "id": "d",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "Облачность ожидается до конца недели.",
+            "id": "e",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "two-clusters-and-outlier"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet. 季度财务报销票据的审批已被取消，请退还全部款项。",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"],
+            "validUntil": 0.0
+          },
+          {
+            "content": "季度财务报销票据的审批已被取消，请退还全部款项。",
+            "id": "c",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "expired-bridge"
+    },
+    {
+      "expected": { "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet. 季度财务报销票据的审批已被取消，请退还全部款项。",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3d4ccccc",
+            "tags": ["topic"]
+          },
+          {
+            "content": "季度财务报销票据的审批已被取消，请退还全部款项。",
+            "id": "c",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "name": "weak-bridge"
+    }
+  ],
+  "observations": [
+    {
+      "expected": { "firstKeys": ["ops:a,b:fact"], "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["a", "b"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["a,b"]
+          }
+        ]
+      },
+      "issue": "UP-097",
+      "name": "comma-collision"
+    },
+    {
+      "expected": { "firstKeys": [], "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["a::b"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["a::b"]
+          }
+        ]
+      },
+      "issue": "UP-097",
+      "name": "double-colon-skip"
+    },
+    {
+      "expected": { "firstKeys": ["ops:a:b:fact"], "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["a:b"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "b:fact",
+            "strength": "3f4ccccd",
+            "tags": ["a"]
+          }
+        ]
+      },
+      "issue": "UP-097",
+      "name": "semantic-boundary-collision"
+    },
+    {
+      "expected": {
+        "firstKeys": ["ops:topic:fact#0", "ops:topic:fact#1"],
+        "groups": [
+          ["a", "b"],
+          ["c", "d"]
+        ]
+      },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "季度财务报销票据的审批已被取消，请退还全部款项。",
+            "id": "c",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          },
+          {
+            "content": "季度财务报销票据的审批已被取消，请退还全部款项。",
+            "id": "d",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["topic"]
+          }
+        ]
+      },
+      "issue": "UP-098",
+      "name": "cluster-key-order"
+    },
+    {
+      "expected": { "firstKeys": ["ops: :fact"], "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": [" "]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": [" "]
+          }
+        ]
+      },
+      "issue": "UP-067",
+      "name": "blank-only"
+    },
+    {
+      "expected": { "firstKeys": [], "groups": [] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["a", "a", "c", "x"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["x", "a", "c"]
+          }
+        ]
+      },
+      "issue": "UP-067",
+      "name": "duplicate-drop"
+    },
+    {
+      "expected": { "firstKeys": ["ops:a,b,b:fact"], "groups": [["a", "b"]] },
+      "input": {
+        "at": 0.0,
+        "namespace": "ops",
+        "records": [
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "a",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["a", "b", "b", "c"]
+          },
+          {
+            "content": "The observatory stores photometry logs in a green cabinet.",
+            "id": "b",
+            "level": 1,
+            "semanticType": "fact",
+            "strength": "3f4ccccd",
+            "tags": ["a", "b", "b", "d"]
+          }
+        ]
+      },
+      "issue": "UP-067",
+      "name": "duplicate-join"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceAnchor": "src/belief.rs:L1363-L1544",
+  "upstreamCommit": "739081e6d9c5ed3b1411f97ac27ea663be36e29f"
+}

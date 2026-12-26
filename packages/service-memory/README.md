@@ -1123,3 +1123,9 @@ const history = summarizeMaintenanceHistory({
 ### 间接连接
 
 `discoverCrossConnections({ namespace, records, limit })` 在已经过授权和可见性筛选的单域图上，按 UTF-8 ID 顺序从前十个有出边的活起点查找两跳路径。默认返回至多三条。只检查起点生存状态，中间节点与终点可能是历史记录。结果的 `sourceId`、`viaId` 和 `targetId` 可用于检查原始路径。`message` 是按字节截断的提示，勿用来推断因果或创建连接。详见 [ADR 0064](../../docs/adr/0064-maintenance-connections.md)。
+
+### 信念候选分组
+
+`groupMaintenanceClaims({ namespace, at, records })` 读取单域 `EpistemicRecord` 快照。`at` 为 Unix 秒。使用当时有效、存活、有标签且正文至少 10 个 UTF-8 字节的记录。按语义类型和前三个去重标签分桶，用当前正文的通用 SDR 做单链分组。仅返回至少两条记录的组，包含 `namespace`、`semanticType`、`tags`、`recordIds` 和 `key`。
+
+键用于对照成员，不能证明内容版本或事实等价。一次分组内也可能包含不同站点、不同事件的文本。正文修改后重新计算分组和后续证据，不能由候选直接触发合并。详见 [ADR 0065](../../docs/adr/0065-maintenance-claim-groups.md)。

@@ -173,6 +173,12 @@ try {
     const linkWindow={namespace:"lab",records:[directed("x",["y"]),directed("y",["z"]),directed("z",[])]}
     assert.deepEqual(discoverCrossConnections(linkWindow),[{sourceId:"x",viaId:"y",targetId:"z",message:"x → y → z (indirect connection)"}])
     assert.throws(()=>discoverCrossConnections({...linkWindow,namespace:"other"}))
+    import {groupMaintenanceClaims} from ${memory}
+    const statement=(id,content)=>({...epistemicRow,row:{...atRisk,graph:{...atRisk.graph,record:{id,namespace:"lab",content,tags:["topic"]}}}})
+    const claimBatch={namespace:"lab",at:100,records:["y","x"].map(id=>statement(id,"星空观测笔记"))}
+    assert.deepEqual(groupMaintenanceClaims(claimBatch).map(group=>group.recordIds),[["x","y"]])
+    assert.throws(()=>groupMaintenanceClaims({...claimBatch,namespace:"other"}))
+    assert.equal("clusterSdr" in (await import(${memory})),false)
     assert.equal(cyclePreview.levelFix.totalIdentity,0)
     assert.equal(cyclePreview.records[0].volatility,Math.fround(0.3))
     assert.equal(Object.hasOwn(cyclePreview.records[0],"previousConfidence"),false)
@@ -626,6 +632,11 @@ try {
     import {discoverCrossConnections,type ConnectionWindow,type IndirectConnection} from ${memory}
     const crossInput:ConnectionWindow={namespace:"lab",records:currentGraph.records,limit:3}
     const leads:readonly IndirectConnection[]=discoverCrossConnections(crossInput)
+    import {groupMaintenanceClaims,type ClaimWindow,type ClaimGroup} from ${memory}
+    const claimSnapshot:ClaimWindow={...evidenceWindow,at:0}
+    const groups:readonly ClaimGroup[]=groupMaintenanceClaims(claimSnapshot)
+    // @ts-expect-error grouping needs an evaluation instant
+    groupMaintenanceClaims(evidenceWindow)
     // @ts-expect-error a graph window needs an authorized namespace
     discoverCrossConnections({records:currentGraph.records})
     // @ts-expect-error age rules require a retention quota
@@ -1136,6 +1147,8 @@ try {
       if(previewMaintenanceArchival({namespace:"lab",at:"2026-01-01T00:00:00Z",records:[]}).archived!==0)throw new Error("bad archival window")
       import {discoverCrossConnections} from ${memory}
       if(discoverCrossConnections({namespace:"lab",records:[]}).length)throw new Error("bad indirect connection")
+      import {groupMaintenanceClaims} from ${memory}
+      if(groupMaintenanceClaims({namespace:"lab",records:[],at:0}).length)throw new Error("bad claim window")
 
 
 
